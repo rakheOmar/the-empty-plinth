@@ -6,7 +6,7 @@ import type { SoundEngine, SoundName } from '@/lib/sound';
 import { cueForAcceptedEvent, playCueSafely } from '@/lib/game-audio-feedback';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { WITNESS_NAME, CAST_ROSTER, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
-import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
+import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, canReloadSavedCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
 import { useGameRuntime } from '@/hooks/use-game-runtime';
 import { useNotebookNavigation } from '@/hooks/use-notebook-navigation';
@@ -48,7 +48,7 @@ export default function App() {
   const { navigate, advanceIntro, skipIntro } = useNotebookNavigation({
     state, stateRef, panelRef, dispatch, play: playSound,
   });
-  const { operations, setRenderMode } = useGameRuntime({
+  const { operations, setRenderMode, clearSavedCase } = useGameRuntime({
     state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef,
   });
 
@@ -89,23 +89,46 @@ export default function App() {
   };
 
   const closed = isCaseClosed(state);
+  const saveBlocked = state.saveStatus.kind === 'blocked';
+  const showGame = state.engineLifecycle === 'ready' && !saveBlocked;
   const requestNewCase = () => {
     if (!canStartNewCase(stateRef.current)) return;
     dispatch({
       type: 'REQUEST_CONFIRM',
       modal: {
         kind: 'new-case', title: 'Start a new investigation?',
-        message: 'This clears the current case file and opens a fresh investigation. Your filed report will no longer be available in this session.',
+        message: 'This replaces the saved case on this browser with a fresh investigation. Its collected records, testimony and any filed report will be removed from this local save.',
         okLabel: 'Start new case',
+      },
+    });
+  };
+  const requestReloadSaved = () => {
+    if (!canReloadSavedCase(stateRef.current)) return;
+    dispatch({
+      type: 'REQUEST_CONFIRM',
+      modal: {
+        kind: 'reload-case', title: 'Reload the saved case?',
+        message: 'This discards any unsaved progress in this tab and opens the newer local checkpoint.',
+        okLabel: 'Reload saved case',
       },
     });
   };
   const handleConfirm = () => {
     const current = stateRef.current;
     if (current.confirmModal?.kind === 'new-case') {
-      if (isCaseClosed(current) && current.asyncStatus === 'confirming' && !current.notebookRefreshRequired) {
-        window.location.reload();
+      if (current.engineLifecycle === 'ready' && current.saveStatus.kind !== 'conflict' && current.asyncStatus === 'confirming' && !current.notebookRefreshRequired) {
+        if (clearSavedCase()) window.location.reload();
+        else {
+          dispatch({ type: 'CANCEL_CONFIRM' });
+          dispatch({ type: 'SET_TOAST', toast: { type: 'error', text: 'Could not verify that the previous local save was cleared. No new investigation was started.' } });
+        }
+      } else {
+        dispatch({ type: 'CANCEL_CONFIRM' });
       }
+      return;
+    }
+    if (current.confirmModal?.kind === 'reload-case') {
+      if (current.saveStatus.kind === 'conflict' && current.asyncStatus === 'confirming') window.location.reload();
       return;
     }
     void operations.execute({ kind: 'confirm' });
@@ -117,11 +140,11 @@ export default function App() {
     return () => cancelAnimationFrame(id);
   }, [closed, state.route, state.notebookRefreshRequired]);
 
-  const busy = state.asyncStatus !== 'idle' || state.notebookRefreshRequired;
+  const busy = !showGame || state.asyncStatus !== 'idle' || state.notebookRefreshRequired;
   const interviewBusy = state.asyncStatus === 'interviewing';
   const modelDisplay = selectModelDisplay(state);
 
-  const meta =
+  const routeMeta =
     closed ? 'Case closed' :
     state.route === 'witness'
       ? `Pass ${state.notebook?.witnesses.find((w) => w.id === state.witness)?.pass ?? 1}`
@@ -130,6 +153,11 @@ export default function App() {
         : state.route === 'cast'
           ? `${CAST_ROSTER.length} figures`
           : '';
+  const saveMeta = state.saveStatus.kind === 'saved' ? (routeMeta ? 'Saved' : 'Saved locally')
+    : state.saveStatus.kind === 'blocked' ? 'Save blocked'
+    : state.saveStatus.kind === 'unavailable' || state.saveStatus.kind === 'conflict' ? 'Not saved'
+    : '';
+  const meta = [routeMeta, saveMeta].filter(Boolean).join(' · ');
 
   const viewportClass =
     'viewport case-shell' +
@@ -205,7 +233,7 @@ export default function App() {
             dispatch({ type: 'TOGGLE_SHEET_EXPANDED' });
           }}
           onDismissToast={() => dispatch({ type: 'DISMISS_TOAST' })}
-          composer={!closed && state.route === 'witness' ? (
+          composer={showGame && !closed && state.route === 'witness' ? (
             <InterviewComposer
               notebook={state.notebook}
               witness={state.witness}
@@ -225,7 +253,7 @@ export default function App() {
               onUnpin={(cardId) => dispatchCue({ type: 'UNPIN', cardId })}
               onSend={handleSendComposer}
             />
-          ) : !closed && state.route === 'report' ? (
+          ) : showGame && !closed && state.route === 'report' ? (
             <ReportActions
               busy={busy}
               hasNotebook={Boolean(state.notebook && !state.notebookRefreshRequired)}
@@ -235,6 +263,27 @@ export default function App() {
             />
           ) : null}
         >
+          {state.engineLifecycle === 'booting' && (
+            <section className="case-save-notice" role="status">
+              <strong>Opening case file…</strong>
+              <p>Checking the local investigation record.</p>
+            </section>
+          )}
+          {state.engineLifecycle === 'fatal_error' && (
+            <section className="case-save-notice" role="alert">
+              <strong>Case file unavailable</strong>
+              <p>The investigation could not be opened. Any existing local save has not been replaced.</p>
+              <Button type="button" variant="secondary" onClick={() => window.location.reload()}>Retry loading</Button>
+            </section>
+          )}
+          {(saveBlocked || state.saveStatus.kind === 'unavailable' || state.saveStatus.kind === 'conflict') && (
+            <section className="case-save-notice" role="alert">
+              <strong>{saveBlocked ? 'Saved case needs attention' : state.saveStatus.kind === 'conflict' ? 'Local save changed' : 'Local autosave unavailable'}</strong>
+              <p>{state.saveStatus.message}</p>
+              {saveBlocked && <Button type="button" variant="secondary" disabled={!canStartNewCase(state)} onClick={requestNewCase}>Start new investigation</Button>}
+              {state.saveStatus.kind === 'conflict' && <Button type="button" variant="secondary" disabled={!canReloadSavedCase(state)} onClick={requestReloadSaved}>Reload saved case</Button>}
+            </section>
+          )}
           {state.notebookRefreshRequired && (
             <section className="investigation-actions" aria-label="Notebook refresh required">
               <Button type="button" disabled={state.asyncStatus !== 'idle'}
@@ -243,7 +292,7 @@ export default function App() {
               </Button>
             </section>
           )}
-          {state.route === 'establishing' && (
+          {showGame && state.route === 'establishing' && (
             <DeskView
               closed={closed}
               notebook={state.notebook}
@@ -253,9 +302,11 @@ export default function App() {
               onIntroNext={advanceIntro}
               onIntroSkip={skipIntro}
               onNavigate={(r) => navigate(r, true)}
+              onStartNewCase={requestNewCase}
+              newCaseDisabled={!canStartNewCase(state)}
             />
           )}
-          {state.route === 'leads' && (
+          {showGame && state.route === 'leads' && (
             <LeadsView
               closed={closed}
               notebook={state.notebook}
@@ -274,7 +325,7 @@ export default function App() {
               }}
             />
           )}
-          {state.route === 'evidence' && (
+          {showGame && state.route === 'evidence' && (
             <EvidenceView
               notebook={state.notebook}
               selectedCard={state.selectedCard}
@@ -299,7 +350,7 @@ export default function App() {
               }}
             />
           )}
-          {state.route === 'board' && (
+          {showGame && state.route === 'board' && (
             <BoardView
               closed={closed}
               notebook={state.notebook}
@@ -339,7 +390,7 @@ export default function App() {
               onRequestRewind={requestRewind}
             />
           )}
-          {state.route === 'witness' && (
+          {showGame && state.route === 'witness' && (
             <InterviewView
               closed={closed}
               notebook={state.notebook}
@@ -395,7 +446,7 @@ export default function App() {
               onRetry={() => void operations.execute({ kind: 'retry' })}
             />
           )}
-          {state.route === 'compare' && (
+          {showGame && state.route === 'compare' && (
             <CompareView
               closed={closed}
               notebook={state.notebook}
@@ -405,11 +456,11 @@ export default function App() {
               onOpenBoard={() => navigate('board', true)}
             />
           )}
-          {state.route === 'timeline' && <TimelineView closed={closed} notebook={state.notebook} onOpenLeads={() => navigate('leads', true)} onOpenEvidence={(cardId) => {
+          {showGame && state.route === 'timeline' && <TimelineView closed={closed} notebook={state.notebook} onOpenLeads={() => navigate('leads', true)} onOpenEvidence={(cardId) => {
             dispatchCue({ type: 'SELECT_CARD', cardId });
             navigate('evidence', true);
           }} />}
-          {state.route === 'report' && (
+          {showGame && state.route === 'report' && (
             <ReportView
               notebook={state.notebookRefreshRequired ? null : state.notebook}
               selectedFindings={state.selectedFindings}
@@ -419,7 +470,7 @@ export default function App() {
               newCaseDisabled={!canStartNewCase(state)}
             />
           )}
-          {state.route === 'cast' && (
+          {showGame && state.route === 'cast' && (
             <CastView
               closed={closed}
               selectedCast={state.selectedCast}

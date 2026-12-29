@@ -3,7 +3,7 @@ import type { NavRoute, Notebook, RenderMode, WitnessId } from '@/types/game';
 import { CAST_ROSTER, FINDING_LABELS, WITNESS_NAME } from '@/lib/constants';
 import { getDeskGuidance } from '@/lib/investigation-guidance';
 import { CaretRight, Check } from '@/components/Icons';
-import { CaretDown, ChatCircleDots, Files, FolderOpen } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, CaretDown, ChatCircleDots, Files, FolderOpen } from '@phosphor-icons/react';
 import '@/styles/polish-desk-cast.css';
 
 export interface DeskViewProps {
@@ -15,6 +15,8 @@ export interface DeskViewProps {
   onIntroNext: () => void;
   onIntroSkip: () => void;
   onNavigate: (route: NavRoute) => void;
+  onStartNewCase?: () => void;
+  newCaseDisabled?: boolean;
 }
 
 const INTRO_BEATS = [
@@ -53,6 +55,8 @@ export function DeskView({
   onIntroNext,
   onIntroSkip,
   onNavigate,
+  onStartNewCase,
+  newCaseDisabled,
 }: DeskViewProps) {
   if (!closed && introStep !== null) {
     const beat = INTRO_BEATS[introStep];
@@ -197,6 +201,13 @@ export function DeskView({
             <CaretRight size={15} aria-hidden="true" />
           </Button>
           {renderMode === '3d' && <p className="desk-hint">Select an object on the desk to open its view.</p>}
+        </div>
+      )}
+      {!closed && onStartNewCase && (
+        <div className="desk-restart-action">
+          <Button type="button" variant="ghost" disabled={newCaseDisabled} onClick={onStartNewCase}>
+            <ArrowCounterClockwise size={15} aria-hidden="true" /> Restart investigation
+          </Button>
         </div>
       )}
     </section>

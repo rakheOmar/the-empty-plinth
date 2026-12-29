@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
+import { CASE_SAVE_KEY, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
 import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
 import { createSound, type SoundEngine, type SoundName, type SoundScene } from '@/lib/sound';
 import { playCueSafely } from '@/lib/game-audio-feedback';
@@ -23,6 +24,20 @@ function audioScene(state: GameMachineState): SoundScene {
   const decision = state.confirmModal?.kind === 'file' || state.confirmModal?.kind === 'accept' || state.confirmModal?.kind === 'decline';
   const listening = state.route === 'witness' && state.asyncStatus === 'interviewing' && state.lastInterview?.command.id === state.witness;
   return decision ? 'decision' : listening ? 'listening' : 'room';
+}
+
+function caseStorage(): CaseStorage | null {
+  try { return window.localStorage; } catch { return null; }
+}
+
+function saveLocation(state: GameMachineState): SaveLocation {
+  return {
+    route: state.route,
+    witness: state.witness,
+    selectedCard: state.selectedCard,
+    selectedCast: state.selectedCast,
+    introStep: state.introStep,
+  };
 }
 
 interface RuntimeProps {
@@ -81,21 +96,53 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
   }, [soundRef, state.route, state.witness, state.asyncStatus, state.lastInterview?.command.id, state.confirmModal?.kind]);
 
   useEffect(() => {
-    let cancelled = false;
-    void createBloodEngine().then(engine => {
-      if (cancelled) return;
+    const abort = new AbortController();
+    void createBloodEngine({
+      signal: abort.signal,
+      persistence: {
+        storage: caseStorage(),
+        readLocation: () => saveLocation(stateRef.current),
+        onStatus: status => { if (!abort.signal.aborted) dispatch({ type: 'SET_SAVE_STATUS', status }); },
+      },
+    }).then(engine => {
+      if (abort.signal.aborted) return;
       engineRef.current = engine;
-      dispatch({ type: 'ENGINE_READY', notebook: engine.getNotebook(stateRef.current.witness, null) });
+      const resumed = engine.getResumeInfo();
+      const notebook = engine.getNotebook(resumed.location?.witness ?? stateRef.current.witness, resumed.filedReport);
+      dispatch({
+        type: 'ENGINE_READY',
+        notebook,
+        restored: resumed.restored,
+        hadProgress: resumed.hadProgress,
+        location: resumed.location,
+        saveStatus: resumed.status,
+      });
     }).catch(error => {
-      if (cancelled) return;
+      if (abort.signal.aborted) return;
       dispatch({ type: 'ENGINE_FAILED', error: error instanceof Error ? error.message : String(error) });
     });
     return () => {
-      cancelled = true;
+      abort.abort();
       operations.reset();
       engineRef.current = null;
     };
   }, [dispatch, operations, stateRef]);
+
+  useEffect(() => {
+    if (state.engineLifecycle !== 'ready') return;
+    const timer = window.setTimeout(() => engineRef.current?.saveLocation(saveLocation(stateRef.current)), 160);
+    return () => window.clearTimeout(timer);
+  }, [state.engineLifecycle, state.route, state.witness, state.selectedCard, state.selectedCast, state.introStep, stateRef]);
+
+  useEffect(() => {
+    const check = (event: StorageEvent) => {
+      if (event.key === CASE_SAVE_KEY || event.key === null) engineRef.current?.checkSaveConflict();
+    };
+    window.addEventListener('storage', check);
+    return () => window.removeEventListener('storage', check);
+  }, []);
+
+  const clearSavedCase = useCallback(() => engineRef.current?.clearSavedCase() ?? false, []);
 
   useEffect(() => {
     const abort = new AbortController();
@@ -190,5 +237,5 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
     else if (mode === '3d' && !stageLoading.current) setManifestAttempt(attempt => attempt + 1);
   };
 
-  return { operations, setRenderMode };
+  return { operations, setRenderMode, clearSavedCase };
 }

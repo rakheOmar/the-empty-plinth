@@ -21,6 +21,7 @@ import type {
   ToastState,
   WitnessId,
 } from '@/types/game';
+import { CHECKING_SAVE, type CaseSaveStatus, type SaveLocation } from '@/lib/case-journal';
 import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
@@ -36,6 +37,7 @@ export type OperationRequest =
 
 export interface GameMachineState {
   engineLifecycle: EngineLifecycle;
+  saveStatus: CaseSaveStatus;
   fatalError: string | null;
   asyncStatus: AsyncStatus;
   activeOperationId: number | null;
@@ -74,7 +76,8 @@ export interface GameMachineState {
 }
 
 export type GameEvent =
-  | { type: 'ENGINE_READY'; notebook: Notebook }
+  | { type: 'ENGINE_READY'; notebook: Notebook; restored?: boolean; hadProgress?: boolean; location?: SaveLocation | null; saveStatus?: CaseSaveStatus }
+  | { type: 'SET_SAVE_STATUS'; status: CaseSaveStatus }
   | { type: 'ENGINE_FAILED'; error: string }
   | { type: 'SET_MODEL_HEALTH'; health: ModelHealthState; message: string }
   | { type: 'SET_RENDER_MODE'; mode: RenderMode; reason?: string }
@@ -121,6 +124,7 @@ export type GameEvent =
 export function createInitialState(muted = false, renderMode: RenderMode = 'static'): GameMachineState {
   return {
     engineLifecycle: 'booting',
+    saveStatus: CHECKING_SAVE,
     fatalError: null,
     asyncStatus: 'idle',
     activeOperationId: null,
@@ -170,12 +174,17 @@ export function isCaseClosed(state: GameMachineState): boolean {
 }
 
 export function canStartAsync(state: GameMachineState): boolean {
-  return !isCaseClosed(state) && state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
+  return !isCaseClosed(state) && state.saveStatus.kind !== 'blocked' && state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
 }
 
 export function canStartNewCase(state: GameMachineState): boolean {
-  return isCaseClosed(state) && state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' &&
+  return state.saveStatus.kind !== 'conflict' && state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' &&
     state.confirmModal === null && !state.notebookRefreshRequired;
+}
+
+export function canReloadSavedCase(state: GameMachineState): boolean {
+  return state.saveStatus.kind === 'conflict' && state.engineLifecycle === 'ready' &&
+    state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
 }
 
 export function canRefreshNotebook(state: GameMachineState): boolean {
@@ -278,17 +287,36 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
   if (isCaseClosed(state) && closedDraftEvents.has(event.type)) return state;
   switch (event.type) {
     case 'ENGINE_READY': {
+      const location = event.restored ? event.location : null;
+      const requestedWitness = location?.witness ?? state.witness;
+      const witness = event.notebook.witnesses.some(entry => entry.id === requestedWitness && entry.available)
+        ? requestedWitness : 'arthur';
+      const selectedCard = location && event.notebook.cards.some(card => card.id === location.selectedCard)
+        ? location.selectedCard : event.notebook.cards.some(card => card.id === state.selectedCard)
+          ? state.selectedCard : event.notebook.cards[0]?.id ?? 'accession';
       return {
         ...state,
         engineLifecycle: 'ready',
+        saveStatus: event.saveStatus ?? state.saveStatus,
         fatalError: null,
         asyncStatus: 'idle',
         activeOperationId: null,
         notebook: event.notebook,
+        witness,
+        selectedCard,
+        selectedCast: location?.selectedCast ?? state.selectedCast,
+        route: location?.route ?? state.route,
+        introStep: event.hadProgress ? null : location ? location.introStep : state.introStep,
         pinned: shareableExhibitIds(event.notebook, state.pinned),
-        mode: clampModeForWitness(event.notebook, state.witness, state.mode),
+        mode: clampModeForWitness(event.notebook, witness, state.mode),
+        ...(event.restored && event.hadProgress ? { announcement: 'Saved investigation resumed.' } : {}),
         ...(event.notebook.filed ? closeCaseView(state, event.notebook.report?.filed ? event.notebook.report : null) : {}),
       };
+    }
+
+    case 'SET_SAVE_STATUS': {
+      if (state.saveStatus.kind === event.status.kind && state.saveStatus.message === event.status.message) return state;
+      return { ...state, saveStatus: event.status };
     }
 
     case 'ENGINE_FAILED': {
@@ -471,7 +499,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     case 'START_OPERATION': {
       const request = event.request;
       if (request.kind === 'confirm') {
-        if (isCaseClosed(state) || state.engineLifecycle !== 'ready' || state.asyncStatus !== 'confirming' || !state.confirmModal || state.confirmModal.kind === 'new-case') return state;
+        if (isCaseClosed(state) || state.engineLifecycle !== 'ready' || state.asyncStatus !== 'confirming' || !state.confirmModal || (state.confirmModal.kind === 'new-case' || state.confirmModal.kind === 'reload-case')) return state;
         return {
           ...state,
           activeOperationId: event.id,
@@ -509,6 +537,8 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     case 'REQUEST_CONFIRM': {
       if (event.modal.kind === 'new-case') {
         if (!canStartNewCase(state)) return state;
+      } else if (event.modal.kind === 'reload-case') {
+        if (!canReloadSavedCase(state)) return state;
       } else {
         if (!canStartAsync(state)) return state;
         if (event.modal.kind === 'file' && !validFilingSelection(state.notebook, event.modal.findings)) return state;

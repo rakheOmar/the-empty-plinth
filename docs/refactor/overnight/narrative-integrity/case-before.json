@@ -1,0 +1,633 @@
+{
+  "title": "The Empty Plinth",
+  "opening": "08:15, Alderbrook Civic Hall. A pipe drips onto the empty shelf where a 1976 time capsule should sit. The opening ceremony is this morning. Curator Mina Sato asks if Edna Reyes's sealed reel could wait until after the press leaves. You are Mara Vale, the city's compliance investigator. Find the capsule, decide what happened at the side door, and put only what you can prove in the public record.",
+  "initial": [
+    "accession",
+    "program",
+    "shelf"
+  ],
+  "cards": [
+    {
+      "id": "accession",
+      "title": "Accession card",
+      "text": "TC-1976. Brass and oak, 8.4 kg. Assigned to shelf B-2.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "program",
+      "title": "Clerk's running order",
+      "text": "Founding donor tribute, then unsealing of TC-1976 and playback of Edna Reyes's reel R-1976-04. Only the clerk can authorize a change.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "shelf",
+      "title": "Shelf B-2",
+      "text": "An empty rectangle in the dust. A cold pipe drips directly onto it.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "overnight",
+      "title": "Alarm and morning roster",
+      "text": "Alarm armed 20:00–07:30. No triggering entry. The roster records morning arrivals, not movement inside the hall.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "door",
+      "title": "West door and annunciator log",
+      "text": "Badge #04 out 18:42:00, in 18:46:00. Door propped 18:44:00–18:45:01. Override held 18:44:02–18:45:01. The badge alone does not identify its bearer.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "duty",
+      "title": "Signed duty sheet",
+      "text": "Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "panel",
+      "title": "Annunciator inspection",
+      "text": "The override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "alley",
+      "title": "Synchronized exterior footage",
+      "text": "Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.",
+      "facts": {
+        "1842-arthur": "alley",
+        "1844-arthur": "alley",
+        "1844-carton": "tailgate",
+        "1844-operator": "another person",
+        "1846-arthur": "inside",
+        "1846-carton": "inside"
+      },
+      "factNeeds": {
+        "1844-operator": [
+          "panel"
+        ]
+      }
+    },
+    {
+      "id": "urn",
+      "title": "Coat-rack carton and receipt",
+      "text": "Matching double yellow tape and FRAGILE-TOP sticker. Factory seal intact before inspection. Receipt M-418 and Tom's copy identify the 4.1 kg carton as a coffee urn. The opened carton contains the urn.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "apprentice-key",
+      "title": "Locker key register",
+      "text": "June signed out a locker key at 18:34 to finish aprons and returned it at 19:01. She had no evening desk assignment. The cuff is standard apprentice trim.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "runner",
+      "title": "Setup runner's account",
+      "text": "At the synchronized override timestamp, the runner saw June at the panel while delivering aprons. They did not see Arthur's delivery. Their setup record places them there at 18:44.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "correction",
+      "title": "June's confidential signed correction",
+      "text": "I covered the desk while Arthur fetched the urn. I held the override and called to him to close the door. Signed June Bell, added to private personnel record.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "transfer",
+      "title": "Maintenance carbon #47",
+      "text": "Daria Kowalski cleared shelf B-2 under leak protocol at 17:40, before Arthur's shift. The capsule went to a dry, red-tagged Annex crate. This copy omits the crate ID.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "crates",
+      "title": "Crate comparison",
+      "text": "Annex A-1 #11, red tag, net 8.4 kg, old Lighting Brackets stencil. Annex #14, red tag, net 4.1 kg. Basement #19, no red tag, net 8.4 kg.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "seal",
+      "title": "Crate #11 inspection",
+      "text": "The window shows brass accession TC-1976. Security tie S-441 is intact. You did not open the crate.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "handoff",
+      "title": "Single-item custody acknowledgment",
+      "text": "Kowalski's 17:40 transfer to #11 under tie S-441. Sato signed acknowledgment at 07:42. Clerk retains this copy.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "bulletin",
+      "title": "Reporter's bulletin copy",
+      "text": "Sato drafted the claim that TC-1976 vanished on Arthur's shift at 07:55 and sent it at 08:16.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "reyes-draft",
+      "title": "Donor objection and archive transcript",
+      "text": "07:48. Donor's office objects to the unedited R-1976-04 reel in the signed running order. Reyes describes unpaid night cleaners and a grievance absent from the official minutes.",
+      "facts": {},
+      "factNeeds": {}
+    },
+    {
+      "id": "donor-letter",
+      "title": "Conditional sponsorship letter",
+      "text": "The donor's office ties sponsorship to presenting the approved founding tribute. This does not change the physical custody evidence.",
+      "facts": {},
+      "factNeeds": {}
+    }
+  ],
+  "leads": [
+    {
+      "id": "security",
+      "label": "Check the alarm, shift sheet and door records.",
+      "cards": [
+        "overnight",
+        "door",
+        "duty"
+      ],
+      "needs": [],
+      "any": []
+    },
+    {
+      "id": "panel",
+      "label": "Test the recessed hold-to-mute switch.",
+      "cards": [
+        "panel"
+      ],
+      "needs": [
+        "door"
+      ],
+      "any": []
+    },
+    {
+      "id": "alley",
+      "label": "Review the continuous synced alley footage.",
+      "cards": [
+        "alley"
+      ],
+      "needs": [
+        "door"
+      ],
+      "any": []
+    },
+    {
+      "id": "coat-rack",
+      "label": "Trace the marked carton from the exterior footage or an admission.",
+      "cards": [
+        "urn"
+      ],
+      "needs": [],
+      "any": [
+        "alley",
+        "ask-tom"
+      ]
+    },
+    {
+      "id": "roster",
+      "label": "Check setup access against the apprentice cuff or Arthur's tip.",
+      "cards": [
+        "apprentice-key"
+      ],
+      "needs": [],
+      "any": [
+        "panel",
+        "ask-june"
+      ]
+    },
+    {
+      "id": "runner",
+      "label": "Locate the runner on the setup roster and check the time against both feeds.",
+      "cards": [
+        "runner"
+      ],
+      "needs": [
+        "apprentice-key",
+        "panel",
+        "alley"
+      ],
+      "any": []
+    },
+    {
+      "id": "runner-tip",
+      "label": "Use June's account of the apron delivery to find the runner directly.",
+      "needs": [
+        "runner-tip"
+      ],
+      "cards": [
+        "runner"
+      ]
+    },
+    {
+      "id": "maintenance",
+      "label": "Follow the leak to the work-order board.",
+      "cards": [
+        "transfer"
+      ],
+      "needs": [
+        "shelf"
+      ],
+      "any": []
+    },
+    {
+      "id": "annex",
+      "label": "Compare the candidate crates in the Annex and basement.",
+      "cards": [
+        "crates"
+      ],
+      "needs": [
+        "transfer"
+      ],
+      "any": []
+    },
+    {
+      "id": "crate-11",
+      "label": "Check the accession through the window and inspect tie S-441.",
+      "cards": [
+        "seal"
+      ],
+      "needs": [],
+      "any": [
+        "crates",
+        "handoff"
+      ]
+    },
+    {
+      "id": "press",
+      "label": "Ask the reporter for the message and the attachment history.",
+      "cards": [
+        "bulletin"
+      ],
+      "needs": [],
+      "any": []
+    },
+    {
+      "id": "clerk",
+      "label": "Request the single-item custody copy with work order or disputed bulletin in hand.",
+      "cards": [
+        "handoff"
+      ],
+      "needs": [],
+      "any": [
+        "transfer",
+        "bulletin",
+        "ask-clerk"
+      ]
+    },
+    {
+      "id": "archive",
+      "label": "Check the approved program against Reyes's indexed transcript.",
+      "cards": [
+        "reyes-draft"
+      ],
+      "needs": [
+        "program",
+        "bulletin"
+      ],
+      "any": []
+    },
+    {
+      "id": "donor",
+      "label": "Request the sponsorship terms using the archive objection and restitution records.",
+      "cards": [
+        "donor-letter"
+      ],
+      "needs": [
+        "reyes-draft",
+        "handoff"
+      ],
+      "any": []
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "arthur",
+      "name": "Arthur Bell",
+      "brief": "My hands hurt and I'm up for renewal. I signed that I never left the desk. I want to minimize what I did and protect whoever helped at the door. Under pressure, answer with a limited, testable concession. If reassured, lean toward a witness who can clear me rather than another denial.",
+      "responses": [
+        {
+          "id": "hold-line",
+          "description": "Answer narrowly and concede that the duty sheet omitted the exit. Do not identify a second person.",
+          "line": "I shouldn't have signed that I stayed at the desk. That's all I can correct right now."
+        },
+        {
+          "id": "trace-carton",
+          "description": "Concede that Tom handed you the carton and offer to check behind the coat rack. Choose when challenged about the exit or delivery.",
+          "line": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+          "triggers": [
+            "door",
+            "alley",
+            "1844-carton",
+            "1844-arthur"
+          ],
+          "grants": [
+            "ask-tom"
+          ]
+        },
+        {
+          "id": "ask-apprentice",
+          "description": "Concede that someone helped at the switch and direct the investigator to the apprentice register. Protect the individual's name in your reply.",
+          "line": "Someone from setup helped me. Check who signed out a locker key.",
+          "triggers": [
+            "panel",
+            "1844-operator",
+            "apprentice-key"
+          ],
+          "grants": [
+            "ask-june"
+          ],
+          "mustShow": [
+            "panel",
+            "alley"
+          ]
+        },
+        {
+          "id": "admit-bypass",
+          "description": "Put the duty-sheet discrepancy on record after the two synchronized feeds are presented. Keep the operator unnamed.",
+          "line": "I was outside while the buzzer was silenced. I signed a sheet that said I never left.",
+          "needs": [
+            "panel",
+            "alley"
+          ],
+          "triggers": [
+            "1844-operator",
+            "1844-arthur",
+            "panel"
+          ],
+          "grants": [
+            "arthur-admission"
+          ],
+          "signed": true,
+          "mustShow": [
+            "panel",
+            "alley"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "june",
+      "name": "June Bell",
+      "brief": "I stayed after daytime setup. I want Arthur cleared, and public identification could cost my apprenticeship. Reassurance makes a confidentiality bargain attractive. If pressed, send them to independent records instead of trusting a promise.",
+      "responses": [
+        {
+          "id": "request-privacy",
+          "description": "Offer a signed correction in exchange for keeping your name out of the public report. Prefer after a reassuring or policy-grounded request backed by the timeline.",
+          "line": "I'll sign what I did if you keep my name out of the public report. It can stay in the personnel record.",
+          "needs": [
+            "panel",
+            "alley"
+          ],
+          "triggers": [
+            "panel",
+            "alley",
+            "apprentice-key"
+          ],
+          "offer": true,
+          "mustShow": [
+            "panel",
+            "alley"
+          ]
+        },
+        {
+          "id": "point-to-runner",
+          "description": "Tell them to corroborate independently through the setup runner. Prefer when the investigator presses for public attribution.",
+          "line": "Ask the person who brought the last apron rack down the corridor. Check when they delivered it.",
+          "triggers": [
+            "apprentice-key",
+            "panel",
+            "alley"
+          ],
+          "grants": [
+            "runner-tip"
+          ]
+        },
+        {
+          "id": "explain-key",
+          "description": "Explain the locker key. Confirm its innocent purpose, without signing a panel correction.",
+          "line": "I signed out the locker key to finish the aprons. That entry isn't an evening desk assignment.",
+          "triggers": [
+            "apprentice-key",
+            "duty"
+          ],
+          "grants": [
+            "june-key-context"
+          ]
+        },
+        {
+          "id": "request-proof",
+          "description": "Ask for the door and panel timeline before discussing a correction.",
+          "line": "Show me what the two cameras establish. A cuff doesn't put a name in your report."
+        }
+      ]
+    },
+    {
+      "id": "sato",
+      "name": "Mina Sato",
+      "brief": "I signed for the crate at 07:42 and sent the bulletin later. I wanted the press to leave before the reel played. Prefer narrowing inconvenient inferences to conceding intent; concede the direct contradiction when the player presents both records with a cite-policy or reassuring stance.",
+      "responses": [
+        {
+          "id": "dispute-custody",
+          "description": "Limit your defense to official transfer paperwork. Direct them to the clerk's copy instead of discussing the donor.",
+          "line": "The clerk keeps the custody acknowledgment. Put that beside what the reporter received.",
+          "triggers": [
+            "transfer",
+            "bulletin"
+          ],
+          "grants": [
+            "ask-clerk"
+          ]
+        },
+        {
+          "id": "dispute-motive",
+          "description": "Challenge the inference about funding. Refer only to the already collected objection and transcript.",
+          "line": "An objection to the running order isn't evidence of a funding threat. Keep those claims separate.",
+          "needs": [
+            "reyes-draft",
+            "handoff"
+          ],
+          "triggers": [
+            "reyes-draft",
+            "donor-letter"
+          ],
+          "grants": [
+            "sato-motive-disputed"
+          ]
+        },
+        {
+          "id": "sign-custody",
+          "description": "Sign a correction acknowledging you knew the crate's location when you sent the bulletin. Leave donor motive out.",
+          "line": "I signed for the crate before I sent the bulletin. I'll put that correction in writing.",
+          "needs": [
+            "handoff",
+            "bulletin"
+          ],
+          "triggers": [
+            "handoff"
+          ],
+          "grants": [
+            "sato-admission"
+          ],
+          "signed": true,
+          "mustShow": [
+            "handoff",
+            "bulletin"
+          ]
+        },
+        {
+          "id": "delay-only",
+          "description": "Acknowledge trying to delay the opening until after the press left, but decline to certify a funding motive.",
+          "line": "I planned to bring it out after lunch, once the cameras were gone. That's the timing I'll stand by.",
+          "needs": [
+            "handoff",
+            "bulletin"
+          ],
+          "triggers": [
+            "bulletin"
+          ],
+          "grants": [
+            "sato-delay"
+          ]
+        },
+        {
+          "id": "hold-program",
+          "description": "Refer to the approved running order without confessing or certifying a fact about the loss.",
+          "line": "The clerk owns the running order. I can't speak for what the donor meant."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "recovery",
+      "text": "TC-1976 recovered with its custody tie intact. The 17:40 leak transfer preceded Arthur's shift.",
+      "proof": "physically verified",
+      "needs": [
+        "transfer",
+        "seal"
+      ]
+    },
+    {
+      "id": "door",
+      "text": "Arthur left his desk and took in a coffee urn. Another person held the override. The desk sheet was inaccurate.",
+      "proof": "documented",
+      "needs": [
+        "duty",
+        "door",
+        "panel",
+        "alley",
+        "urn"
+      ]
+    },
+    {
+      "id": "public-june",
+      "text": "June Bell operated the panel while Arthur was outside.",
+      "proof": "corroborated",
+      "needs": [
+        "apprentice-key",
+        "panel",
+        "alley"
+      ],
+      "any": [
+        "runner",
+        "correction"
+      ]
+    },
+    {
+      "id": "custody",
+      "text": "Sato acknowledged custody at 07:42, then sent a bulletin blaming Arthur's shift.",
+      "proof": "documented",
+      "needs": [
+        "handoff",
+        "bulletin"
+      ]
+    },
+    {
+      "id": "motive",
+      "text": "The donor objected to the unedited reel, and the sponsorship terms support a financial motive for delaying it.",
+      "proof": "corroborated",
+      "needs": [
+        "handoff",
+        "bulletin",
+        "reyes-draft",
+        "donor-letter"
+      ]
+    }
+  ],
+  "slots": {
+    "1842-arthur": [
+      "desk",
+      "door",
+      "alley",
+      "unknown"
+    ],
+    "1842-carton": [
+      "van",
+      "tailgate",
+      "threshold",
+      "inside",
+      "unknown"
+    ],
+    "1842-operator": [
+      "inactive",
+      "Arthur",
+      "another person",
+      "unknown"
+    ],
+    "1844-arthur": [
+      "desk",
+      "panel",
+      "threshold",
+      "alley",
+      "unknown"
+    ],
+    "1844-carton": [
+      "van",
+      "tailgate",
+      "threshold",
+      "inside",
+      "unknown"
+    ],
+    "1844-operator": [
+      "Arthur",
+      "another person",
+      "inactive",
+      "unknown"
+    ],
+    "1846-arthur": [
+      "desk",
+      "threshold",
+      "alley",
+      "inside",
+      "unknown"
+    ],
+    "1846-carton": [
+      "van",
+      "tailgate",
+      "threshold",
+      "inside",
+      "unknown"
+    ],
+    "1846-operator": [
+      "inactive",
+      "Arthur",
+      "another person",
+      "unknown"
+    ]
+  }
+}

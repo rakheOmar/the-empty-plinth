@@ -18,7 +18,7 @@ const context: EngineInterviewContext = {
   recent_turns: [],
   options: [
     { id: 'statement', description: 'Neutral response' },
-    { id: 'hold-line', description: 'Concede duty sheet discrepancy' },
+    { id: 'hold-line', description: 'Maintain original signed duty-sheet account' },
   ],
 };
 const command: InterviewCommand = { mode: 'ask', id: 'arthur', stance: 'press', slot: '', show: [], question: context.question };
@@ -48,7 +48,7 @@ describe('case-grounded conversational prompts', () => {
     expect((incidental.schema.properties as { option: { enum: string[] } }).option.enum).toEqual(['statement']);
     expect((incidental.schema.properties as { placements: { properties: object } }).placements.properties).toEqual({});
     expect(incidental.prompt).not.toContain('Badge #04');
-    expect(incidental.prompt).not.toContain('Concede duty sheet discrepancy');
+    expect(incidental.prompt).not.toContain('Maintain original signed duty-sheet account');
     expect(options({ ...discovered, question: 'What colour was the carton at the door?' })).toContain('hold-line');
     expect(options({ ...discovered, question: 'Were you at the desk all evening?' })).toContain('hold-line');
   });
@@ -100,6 +100,15 @@ describe('case-grounded conversational prompts', () => {
     expect((repeat.schema.properties as { option: { enum: string[] } }).option.enum).toEqual(['statement']);
   });
 
+  it('discards repeated or meta prose for an authorized formal ASK because Blood supplies its canonical line', () => {
+    const request = prepareTestimony({ ...context, question: 'What happened?', recent_turns: [previous] });
+    expect(request.parse(response(previous.answer, 'hold-line'))).toEqual({ option: 'hold-line', placements: {}, answer: '' });
+    expect(request.parse(response('As an AI language model, I cannot answer.', 'hold-line')).answer).toBe('');
+    expect(() => request.parse(response(previous.answer))).toThrow(/repeated an earlier answer/i);
+    expect(() => request.parse(response('', 'hold-line'))).toThrow(/no usable spoken answer/i);
+    expect(() => request.parse(response('x'.repeat(161), 'hold-line'))).toThrow(/overlong answer/i);
+  });
+
   it('strips safe formatting but rejects model and protocol-control text', () => {
     const request = prepareTestimony(context);
     expect(request.parse(response('Answer: I was at the desk.')).answer).toBe('I was at the desk.');
@@ -115,7 +124,9 @@ describe('case-grounded conversational prompts', () => {
     const model = { option: 'statement', placements: {}, answer: 'The capsule is in crate #11.' };
     expect(() => witnessCommit(command, context, model)).toThrow(MinicoError);
     expect(() => witnessCommit(command, context, { ...model, answer: 'Yes. June held the switch.' })).toThrow(/unestablished details/i);
-    expect(witnessCommit(command, context, { ...model, answer: 'I left the desk. June held the switch.' }).answer).toBe('I left the desk.');
+    expect(() => witnessCommit(command, context, { ...model, answer: 'I left the desk. June held the switch.' })).toThrow(/departure before any relevant exhibit/i);
+    const shownDoor = { ...context, evidence: [{ id: 'door', title: 'West door', text: 'Badge #04 out 18:42:00' }] };
+    expect(witnessCommit(command, shownDoor, { ...model, answer: 'I left the desk. June held the switch.' }).answer).toBe('I left the desk.');
     const formal = witnessCommit(command, context, { option: 'trace-carton', placements: {}, answer: 'The carton holds a coffee urn.' });
     expect(formal.choice).toBe('trace-carton');
     expect(formal.answer).toBe('');

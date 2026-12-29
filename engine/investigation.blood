@@ -237,22 +237,24 @@ priv fn current_board(history: Vec<Testimony>, pass: u64) -> Map<str, str> {
     board
 }
 
+priv fn fact_is_shown(card: Card, slot: str, shown: Vec<str>) -> bool {
+    if !shown.contains(card.id) { return false }
+    if card.factNeeds.lookup(slot) is .Some(required) {
+        for id in required {
+            if !shown.contains(id) { return false }
+        }
+    }
+    true
+}
+
 priv fn contradiction(case_file: CaseFile, board: Map<str, str>, command: Command) -> str {
     let .Some(position) = board.lookup(command.slot) else { return "" }
     if position == "unknown" { return "" }
     for card in case_file.cards {
-        if command.cards.contains(card.id) {
-            if card.factNeeds.lookup(command.slot) is .Some(required) {
-                let present = true
-                for id in required {
-                    if !command.cards.contains(id) { present = false }
-                }
-                if !present { continue }
-            }
-            if card.facts.lookup(command.slot) is .Some(observed) {
-                if observed != position {
-                    return "The witness placed ${command.slot} at ${position}. ${card.title} establishes $observed."
-                }
+        if !fact_is_shown(card, command.slot, command.cards) { continue }
+        if card.facts.lookup(command.slot) is .Some(observed) {
+            if observed != position {
+                return "The witness placed ${command.slot} at ${position}. ${card.title} establishes $observed."
             }
         }
     }
@@ -316,13 +318,7 @@ priv fn available_slots(case_file: CaseFile, visible: Vec<str>) -> Map<str, Vec<
     for card in case_file.cards {
         if !visible.contains(card.id) { continue }
         for slot in card.facts.keys_view() {
-            let supported = true
-            if card.factNeeds.lookup(slot) is .Some(required) {
-                for id in required {
-                    if !visible.contains(id) { supported = false }
-                }
-            }
-            if supported {
+            if fact_is_shown(card, slot, visible) {
                 if card.facts.lookup(slot) is .Some(value) {
                     slots.insert(slot.clone(), [move value, "unknown"])
                 }
@@ -330,6 +326,53 @@ priv fn available_slots(case_file: CaseFile, visible: Vec<str>) -> Map<str, Vec<
         }
     }
     slots
+}
+
+priv fn panel_pair(slot: str) -> str {
+    if slot == "1844-arthur" { "1844-operator" }
+    else if slot == "1844-operator" { "1844-arthur" }
+    else { "" }
+}
+
+priv fn requires_paired_withdrawal(board: Map<str, str>, slot: str, value: str) -> bool {
+    let paired = panel_pair(slot)
+    if paired.is_empty() || panel_conflict(board) { return false }
+    let revised = board.clone()
+    revised.insert(slot.clone(), value.clone())
+    if !panel_conflict(revised) { return false }
+    revised.insert(paired.clone(), "unknown")
+    !panel_conflict(revised)
+}
+
+priv fn confrontation_slots(case_file: CaseFile, board: Map<str, str>, command: Command) -> Map<str, Vec<str>> {
+    // Confrontation is a revision, not a second reconstruction. Only current exhibits authorize other changes.
+    let choices: Map<str, Vec<str>> = Map.new()
+    for card in case_file.cards {
+        if !command.cards.contains(card.id) { continue }
+        for slot in card.facts.keys_view() {
+            if !fact_is_shown(card, slot, command.cards) { continue }
+            let .Some(observed) = card.facts.lookup(slot) else { continue }
+            let .Some(legal) = case_file.slots.lookup(slot) else { continue }
+            if observed == "unknown" || !legal.contains(observed) || observed == (board.lookup(slot) ?? "unknown") { continue }
+            let values: Vec<str> = choices.lookup(slot) ?? []
+            if !values.contains(observed) { values.push(observed.clone()) }
+            choices.insert(slot.clone(), move values)
+        }
+    }
+    let .Some(target) = choices.lookup(command.slot) else { return Map.new() }
+    let paired = panel_pair(command.slot)
+    let needs_withdrawal = false
+    for value in target {
+        if requires_paired_withdrawal(board, command.slot, value) { needs_withdrawal = true }
+    }
+    target.push("unknown")
+    choices.insert(command.slot.clone(), move target)
+    if needs_withdrawal {
+        let values: Vec<str> = choices.lookup(paired) ?? []
+        if !values.contains("unknown") { values.push("unknown") }
+        choices.insert(paired.clone(), move values)
+    }
+    choices
 }
 
 priv fn record(
@@ -375,20 +418,6 @@ priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -
     } else {
         []
     }
-    let slots: Map<str, Vec<str>> = if uses_board {
-        available_slots(case_file, visible)
-    } else {
-        Map.new()
-    }
-    let updated: Option<Map<str, str>> = if command.op == "commit" {
-        board_update(board, slots, command.placements, command.mode == "reconstruct")
-    } else { .Some(Map.new()) }
-    let .Some(next_board) = updated else {
-        return reject_code("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.", "invalid-placement")
-    }
-    if panel_conflict(next_board) {
-        return reject_code("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.", "panel-conflict")
-    }
     let challenge = ""
     if command.mode == "confront" {
         challenge = contradiction(case_file, board, command)
@@ -396,6 +425,36 @@ priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -
         if command.op == "commit" && !command.placements.contains(command.slot) {
             return reject("The witness must revise or withdraw the challenged placement.")
         }
+    }
+    let slots: Map<str, Vec<str>> = if command.mode == "confront" {
+        confrontation_slots(case_file, board, command)
+    } else if uses_board {
+        available_slots(case_file, visible)
+    } else {
+        Map.new()
+    }
+    if command.mode == "confront" && !slots.contains(command.slot) {
+        return reject("That exhibit does not establish a valid correction for the challenged placement.")
+    }
+    let updated: Option<Map<str, str>> = if command.op == "commit" {
+        board_update(board, slots, command.placements, command.mode == "reconstruct")
+    } else { .Some(Map.new()) }
+    let .Some(next_board) = updated else {
+        if command.mode == "confront" {
+            return reject_code("Only the challenged placement or a change established by currently shown exhibits may be revised. Nothing was recorded.", "invalid-confront-change")
+        }
+        return reject_code("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.", "invalid-placement")
+    }
+    if command.mode == "confront" && command.op == "commit" {
+        let selected_value = command.placements.lookup(command.slot) ?? "unknown"
+        let paired = panel_pair(command.slot)
+        if !paired.is_empty() && (command.placements.lookup(paired) ?? "") == "unknown" &&
+            !requires_paired_withdrawal(board, command.slot, selected_value) {
+            return reject_code("Withdraw the paired 18:44 placement only when the challenged revision creates a physical conflict. Nothing was recorded.", "invalid-confront-change")
+        }
+    }
+    if panel_conflict(next_board) {
+        return reject_code("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.", "panel-conflict")
     }
     if command.mode == "reply" {
         if command.id != "sato" || !has(state, "handoff") || !has(state, "bulletin") {

@@ -52,8 +52,9 @@ export async function runInterviewTurn(
     const result = await generateTestimony(ctx, { baseUrl, signal });
     throwIfCancelled(signal);
     const commit = witnessCommit(command, ctx, result);
-    engine.commit(commit);
-    return { ...result, answer: String(commit.answer ?? '') };
+    const committed = engine.commit(commit);
+    const stored = committed?.statements?.[command.id]?.at(-1);
+    return { ...result, answer: stored?.answer ?? String(commit.answer ?? '') };
   };
 
   try {

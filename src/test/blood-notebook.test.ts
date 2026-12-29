@@ -352,6 +352,27 @@ describe('Blood authority across report and interview boundaries', () => {
     expect(next.board).toEqual({});
   });
 
+  it('rejects unsupported confrontation collateral without changing the real notebook, but allows exact currently shown evidence', async () => {
+    const { engine } = await setup();
+    for (const lead of ['security', 'panel', 'alley']) engine.search(lead);
+    const board = { ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'inactive' };
+    engine.reconstruct({ id: 'arthur', placements: board, cards: [], stance: 'press' });
+    const command = { op: 'commit', mode: 'confront', id: 'arthur', choice: 'ask-apprentice', cards: ['panel', 'alley'], slot: '1844-operator' };
+    const context = engine.buildContext({ id: 'arthur', mode: 'confront', cards: ['panel', 'alley'], stance: 'press', slot: '1844-operator', question: '' });
+    expect(context.slots).toEqual({ '1844-operator': ['another person', 'unknown'], '1844-carton': ['tailgate'] });
+    const before = engine.getState();
+    const snapshot = structuredClone(before);
+    let caught: unknown;
+    try { engine.commit({ ...command, placements: { '1844-operator': 'another person', '1846-operator': 'Arthur' } }); } catch (error) { caught = error; }
+    expect(caught).toBeInstanceOf(BloodValidationError);
+    expect(caught).toMatchObject({ code: 'invalid-confront-change' });
+    expect(engine.getState()).toBe(before);
+    expect(engine.getState()).toEqual(snapshot);
+    engine.commit({ ...command, placements: { '1844-operator': 'another person', '1844-carton': 'tailgate' } });
+    expect(engine.getNotebook('arthur', null).board).toEqual({ ...board, '1844-operator': 'another person', '1844-carton': 'tailgate' });
+    expect(engine.getState().tips).toContain('ask-june');
+  });
+
   it('exposes the authored answer for a formal spoken tactic and never feeds contradictory generated speech back into the prompt', async () => {
     const { engine } = await setup();
     engine.search('security');

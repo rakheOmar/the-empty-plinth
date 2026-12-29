@@ -292,6 +292,67 @@ function verifyCanonicalFormalAsk(run: Runner) {
   expect(nonAsk.statements.arthur.at(-1)).toMatchObject({ line: hold.line, answer: '' });
 }
 
+function verifyConfrontationChanges(run: Runner) {
+  const send = (state: Record<string, unknown> | undefined, command: Record<string, unknown>) =>
+    run({ case_file: emptyPlinthCase, ...(state === undefined ? {} : { state }), command }, 'investigation\n');
+  let state = send(undefined, { op: 'start' });
+  for (const id of ['security', 'panel', 'alley']) state = send(state, { op: 'search', id });
+  const make = (placements: Record<string, string>, cards: string[] = []) =>
+    send(state, { op: 'commit', mode: 'reconstruct', id: 'arthur', choice: 'statement', placements, cards });
+  const operatorBoard = make({ ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'inactive' });
+  const operatorChallenge = { mode: 'confront', id: 'arthur', slot: '1844-operator', cards: ['panel', 'alley'] };
+  const commitOperator = (placements: Record<string, string>) =>
+    send(operatorBoard, { op: 'commit', ...operatorChallenge, choice: 'ask-apprentice', placements });
+  const opContext = send(operatorBoard, { op: 'context', ...operatorChallenge });
+  expect(opContext.required_slot).toBe('1844-operator');
+  expect(opContext.slots).toEqual({
+    '1844-operator': ['another person', 'unknown'],
+    '1844-carton': ['tailgate'],
+  });
+  expect(Object.keys(opContext.board)).toHaveLength(9);
+  expect(commitOperator({ '1844-operator': 'another person', '1846-operator': 'Arthur' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitOperator({ '1844-operator': 'another person', '1846-operator': 'unknown' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitOperator({ '1844-operator': 'another person', '1844-carton': 'inside' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitOperator({ '1844-operator': 'inactive' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitOperator({ '1844-carton': 'tailgate' }).error).toMatch(/must revise/);
+  expect(commitOperator({ '1844-operator': 'another person' }).statements.arthur.at(-1).board)
+    .toEqual({ ...operatorBoard.statements.arthur.at(-1).board, '1844-operator': 'another person' });
+  expect(commitOperator({ '1844-operator': 'another person', '1844-carton': 'tailgate' }).statements.arthur.at(-1).board)
+    .toEqual({ ...operatorBoard.statements.arthur.at(-1).board, '1844-operator': 'another person', '1844-carton': 'tailgate' });
+
+  // Previously shown panel proof does not authorize an independently changed operator in this confrontation.
+  const priorPanel = make({ ...firstBoard, '1844-operator': 'inactive' }, ['panel']);
+  const locationChallenge = { mode: 'confront', id: 'arthur', slot: '1844-arthur', cards: ['alley'] };
+  const commitLocation = (from: Record<string, unknown>, placements: Record<string, string>, cards = ['alley']) =>
+    send(from, { op: 'commit', ...locationChallenge, cards, choice: 'trace-carton', placements });
+  const currentOnly = send(priorPanel, { op: 'context', ...locationChallenge });
+  expect(currentOnly.evidence.map(({ id }: { id: string }) => id)).toContain('panel');
+  expect(currentOnly.slots).not.toHaveProperty('1844-operator');
+  expect(commitLocation(priorPanel, { '1844-arthur': 'alley', '1844-operator': 'another person' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitLocation(priorPanel, { '1844-arthur': 'alley', '1844-operator': 'unknown' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitLocation(priorPanel, { '1844-arthur': 'alley' }).statements.arthur.at(-1).board['1844-arthur']).toBe('alley');
+
+  // A paired withdrawal is possible only when the actual selected correction creates the physical conflict.
+  const coupled = make(firstBoard);
+  const pairContext = send(coupled, { op: 'context', ...locationChallenge });
+  expect(pairContext.slots['1844-arthur']).toEqual(['alley', 'unknown']);
+  expect(pairContext.slots['1844-operator']).toEqual(['unknown']);
+  expect(commitLocation(coupled, { '1844-arthur': 'alley' })).toMatchObject({ code: 'panel-conflict' });
+  expect(commitLocation(coupled, { '1844-arthur': 'alley', '1844-operator': 'unknown' }).statements.arthur.at(-1).board)
+    .toEqual({ ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'unknown' });
+  expect(commitLocation(coupled, { '1844-arthur': 'unknown', '1844-operator': 'unknown' })).toMatchObject({ code: 'invalid-confront-change' });
+  expect(commitLocation(coupled, { '1844-arthur': 'unknown' }).statements.arthur.at(-1).board)
+    .toEqual({ ...firstBoard, '1844-arthur': 'unknown' });
+  const completePair = send(coupled, { op: 'context', ...locationChallenge, cards: ['panel', 'alley'] });
+  expect(completePair.slots['1844-operator']).toEqual(['another person', 'unknown']);
+  expect(commitLocation(coupled, { '1844-arthur': 'alley', '1844-operator': 'another person' }, ['panel', 'alley']).statements.arthur.at(-1).board)
+    .toEqual({ ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'another person' });
+
+  // The narrow confrontation DTO must not restrict reconstruction or ordinary question modes.
+  expect(Object.keys(send(state, { op: 'context', mode: 'reconstruct', id: 'arthur' }).slots)).toHaveLength(9);
+  expect(Object.keys(send(operatorBoard, { op: 'context', mode: 'ask', id: 'arthur', question: 'What next?' }).slots)).toHaveLength(9);
+}
+
 describe('Blood engine (Native + WebAssembly)', () => {
   it('passes Empty Plinth rules on the native engine', () => {
     verifyEmptyPlinth(nativeRun);
@@ -318,5 +379,14 @@ describe('Blood engine (Native + WebAssembly)', () => {
   it('records canonical authored spoken tactics and genuine neutral speech in Blood WASM', async () => {
     const run = await openBloodWasm(wasmBuffer());
     verifyCanonicalFormalAsk((req, prefix) => run(req, prefix));
+  });
+
+  it('limits confrontation cochanges to current proof or necessary paired withdrawal in native Blood', () => {
+    verifyConfrontationChanges(nativeRun);
+  });
+
+  it('limits confrontation cochanges to current proof or necessary paired withdrawal in Blood WASM', async () => {
+    const run = await openBloodWasm(wasmBuffer());
+    verifyConfrontationChanges((req, prefix) => run(req, prefix));
   });
 });

@@ -27,6 +27,67 @@ const REPEAT_REQUEST =
 const MODEL_META =
   /(?:<\|[^>]+\|>|‹\|[^›]+\|›|<\/?think>|^\s*[\[{]|(?:^|[.?!;]\s+)\s*(?:role|voice|tone)\s*:|^\s*(?:(?:as|i am|i'm) (?:an? )?(?:ai(?: language model)?|language model)\b|(?:system|assistant|analysis|reasoning)\s*:|here(?:'s| is) (?:the )?json\b))/i;
 
+const SHIFT_ACCOUNT_PATTERN =
+  /\b(?:shifts?|duty|desk|stay(?:ed)?|leave|left|exit|sign(?:ed|ature)?|sheet|where were you|last (?:night|evening)|what happened|(?:18|19):[0-5]\d|20:00)\b/i;
+const SHORT_FOLLOWUP =
+  /^(?:why|how|what (?:happened next|do you mean)|tell me (?:more|again)|and (?:then|why)|could you (?:elaborate|say that again))[?!. ]*$/i;
+const EXIT_EVIDENCE_IDS = new Set(['door', 'alley', 'panel']);
+const SIGNATURE_DENIAL =
+  /(?:^|[.!?;]\s+|\bbut\s+|,\s+)\s*(?:no[,.! ]+)?i (?:didn't|did not|never|haven't|have not) sign(?:ed)? (?:that i (?:stayed|remained) at (?:the|my) (?:front )?desk|(?:(?:the|my|a) )?(?:duty|shift) sheet|(?:the|my|a) sheet saying i (?:stayed|remained)|anything|any (?:paperwork|duty sheets?))\b/i;
+const DIRECT_EXIT_ADMISSION =
+  /(?:^|[.!?;]\s+|\bbut\s+|,\s+)\s*(?:yes[,.! ]+)?i (?:left (?:the|my) (?:front )?desk|did leave (?:the|my) (?:front )?desk|stepped (?:out\b|outside|away from (?:the|my) (?:front )?desk)|went (?:outside|out of the hall|to the alley)|(?:was|had been) (?:outside|in the alley|away from (?:the|my) (?:front )?desk)|(?:didn't|did not) stay at (?:the|my) (?:front )?desk|(?:wasn't|was not) at (?:the|my) (?:front )?desk|shouldn't have signed that i stayed at (?:the|my) (?:front )?desk)\b/i;
+const SHIFT_END =
+  /\b(?:after (?:my|the) shift (?:ended|finished)|when (?:my|the) shift (?:ended|finished)|at the end of (?:my|the) shift|at (?:20:00|eight(?: o'clock)?|8(?: pm| p\.m\.)?))\b/i;
+const BADGE_TOPIC_PATTERN = /\b(?:badge|door log|entries|entry|18:42|18:46)\b/i;
+const CARTON_TOPIC = /\b(?:cartons?|box|van|tailgate|tom|deliver(?:y|ed)|coat[- ]rack)\b/i;
+const SPECIFIC_ACCOUNT_TOPIC = /\b(?:badge|door (?:log|entries|records?)|duty sheet|shift sheet|shifts?|on duty|stay(?:ed)? at (?:the|your) desk|where were you|what time did you (?:leave|return)|18:42|18:46)\b/i;
+const SIGNED_ACCOUNT_CHALLENGE = /\b(?:signed|signature|duty sheet|shift sheet|contradict|why did you (?:leave|exit))\b/i;
+const BROAD_OPEN_REQUEST = /^(?:what happened|tell me what happened|tell me everything you remember)(?: (?:last (?:night|evening)|yesterday|during (?:your|the) shift))?[?!. ]*$/i;
+const BADGE_FACT_QUERY = /\b(?:badge|door log|door entries|entries|entry)\b/i;
+
+function anAccountWithoutCarton(question: string): boolean {
+  return !BROAD_OPEN_REQUEST.test(question) && SPECIFIC_ACCOUNT_TOPIC.test(question) && !CARTON_TOPIC.test(question);
+}
+
+function badgeDetailsOnly(question: string): boolean {
+  return anAccountWithoutCarton(question) && BADGE_FACT_QUERY.test(question) && !SIGNED_ACCOUNT_CHALLENGE.test(question);
+}
+
+const BADGE_WRONG_DIRECTION =
+  /\b(?:badge(?:\s*#?\s*04)?|(?:door\s+)?log|entry|it)\s+(?:(?:shows?|records?|said|says|was|did)\s+){0,2}(?:(?:left|exited|departed|went out|badged out|out)\s+(?:at\s+)?(?:18:46(?::00)?|18:42(?::00)?\s*(?:and|,|&)\s*18:46(?::00)?)|(?:entered|returned|came in|badged in|in)\s+(?:at\s+)?18:42(?::00)?)\b/i;
+const BADGE_REVERSED_TIMESTAMP =
+  /(?:^|[;,]\s*)18:42(?::00)?\s+(?:was\s+)?(?:in|entry|arrival)\b|(?:^|[;,]\s*)18:46(?::00)?\s+(?:was\s+)?(?:out|exit|departure)\b/i;
+
+
+function aboutShiftAccount(context: EngineInterviewContext, question: string): boolean {
+  const previousQuestion = context.recent_turns?.at(-1)?.question ??
+    context.recent_dialogue.at(-1)?.split('\nA: ')[0]?.replace(/^Q: /, '') ?? '';
+  return SHIFT_ACCOUNT_PATTERN.test(question) ||
+    (SHORT_FOLLOWUP.test(question) && SHIFT_ACCOUNT_PATTERN.test(previousQuestion));
+}
+
+function hasExitEvidence(context: EngineInterviewContext): boolean {
+  return context.evidence.some(({ id }) => EXIT_EVIDENCE_IDS.has(id));
+}
+
+function validateArthurOpenDialogue(context: EngineInterviewContext, question: string, answer: string): void {
+  const normalized = answer.replaceAll('’', "'");
+  if (SIGNATURE_DENIAL.test(normalized)) {
+    throw new MinicoError('model', 'The witness reply denied the established signed record. Nothing was recorded; try again.');
+  }
+  if (!hasExitEvidence(context) && aboutShiftAccount(context, question) &&
+    normalized.split(/(?<=[.!?])\s+/).some((sentence) =>
+      !sentence.endsWith('?') && DIRECT_EXIT_ADMISSION.test(sentence) && !SHIFT_END.test(sentence))) {
+    throw new MinicoError('model', 'The witness reply introduced a departure before any relevant exhibit was shown. Nothing was recorded; try again.');
+  }
+  if (context.evidence.some(({ id }) => id === 'door') &&
+    (BADGE_TOPIC_PATTERN.test(question) || BADGE_TOPIC_PATTERN.test(normalized)) &&
+    normalized.split(/(?<=[.!?])\s+/).some((sentence) =>
+      !sentence.endsWith('?') && (BADGE_WRONG_DIRECTION.test(sentence) || BADGE_REVERSED_TIMESTAMP.test(sentence)))) {
+    throw new MinicoError('model', 'The witness reply misquoted the shown badge log. Nothing was recorded; try again.');
+  }
+}
+
 const CHARACTER_PERSONAS = {
   arthur:
     'You work the evening front desk at Alderbrook Civic Hall from 18:00 to 20:00. You are tired, plain-spoken, and careful about keeping your job.',
@@ -87,6 +148,12 @@ export function witnessCommit(
   context: EngineInterviewContext,
   model: TestimonyModelResult,
 ): Record<string, unknown> {
+  if (command.mode === 'ask' && command.id === 'arthur' &&
+    ((model.option === 'trace-carton' && anAccountWithoutCarton(command.question)) ||
+      (model.option !== 'statement' && badgeDetailsOnly(command.question)))) {
+    throw new MinicoError('model', 'The witness selected a tactic unrelated to the question. Nothing was recorded; try again.');
+  }
+
   const visible = [
     ...context.evidence.flatMap(({ title, text }) => [title, text]),
     ...context.existing,
@@ -127,6 +194,10 @@ export function witnessCommit(
     throw new MinicoError('model', 'The witness reply contained unestablished details. Nothing was recorded; try again.');
   }
 
+  if (command.mode === 'ask' && command.id === 'arthur' && model.option === 'statement') {
+    validateArthurOpenDialogue(context, command.question, safeAnswer);
+  }
+
   const filteredPlacements = Object.fromEntries(
     Object.entries(model.placements).filter(([key, value]) => {
       const slotKey = key as SlotId;
@@ -160,7 +231,7 @@ export interface TestimonyRequest {
 }
 
 function focusedAskTactic(persona: WitnessId, question: string, available: Set<string>): string | undefined {
-  const mentionsCarton = /\b(?:cartons?|box|van|tailgate|tom|deliver(?:y|ed)|coat[- ]rack)\b/i.test(question);
+  const mentionsCarton = CARTON_TOPIC.test(question);
   const deliveryQuestion = /\b(?:bring|brought|deliver(?:y|ed)|hand(?:ed|off)|gave|give|receive[ds]?|fetch(?:ed)?|collect(?:ed)?|trace|from whom|who (?:gave|handed|brought)|where (?:did|was|is))\b/i.test(question);
   const mixedDoorAccount = /\b(?:desk|duty|shifts?|buzzer|override|operator|panel|switch|apprentice|who helped|where were you|signed|sheet)\b/i.test(question);
   return persona === 'arthur' && mentionsCarton && deliveryQuestion && !mixedDoorAccount && available.has('trace-carton')
@@ -182,17 +253,19 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
   const explicitRepeat = REPEAT_REQUEST.test(question);
 
   const substantiveAsk = !social && !explicitRepeat && SUBSTANTIVE_ASK_PATTERN.test(question);
-  const statementOnly =
-    spoken && !substantiveAsk && context.options.some(({ id }) => id === 'statement');
-
   const personaKey = selectPersona(context);
-  const available = new Set(context.options.map(({ id }) => id));
+  const accountQuestion = spoken && personaKey === 'arthur' && anAccountWithoutCarton(question);
+  const statementOnly =
+    spoken && (!substantiveAsk || (accountQuestion && badgeDetailsOnly(question))) && context.options.some(({ id }) => id === 'statement');
+
+  const availableIds = context.options.map(({ id }) => id).filter((id) => !(accountQuestion && id === 'trace-carton'));
+  const available = new Set(availableIds);
   const focus = spoken && !statementOnly ? focusedAskTactic(personaKey, question, available) : undefined;
   const valid = statementOnly
     ? ['statement']
     : focus
-      ? context.options.map(({ id }) => id).filter((id) => id === 'statement' || id === focus)
-      : context.options.map(({ id }) => id);
+      ? availableIds.filter((id) => id === 'statement' || id === focus)
+      : availableIds;
   const activeOptions = context.options.filter(({ id }) => valid.includes(id));
   const choices = activeOptions.map(({ id, description }) => `${id}: ${description}`).join('\n');
 
@@ -288,6 +361,14 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     user = [
       (refined ? COMPACT_PERSONAS : CHARACTER_PERSONAS)[personaKey],
       `Tone: ${stanceHint}.`,
+      personaKey === 'arthur' && !social && aboutShiftAccount(context, question)
+        ? hasExitEvidence(context)
+          ? 'You signed the duty sheet stating that you stayed at the desk for 18:00–20:00. Do not deny having signed it; respond to shown evidence.'
+          : 'You signed that you stayed at the desk for 18:00–20:00. Maintain that account before any exit evidence is shown. Do not deny signing, concede a departure, or identify another person.'
+        : '',
+      personaKey === 'arthur' && !social && BADGE_TOPIC_PATTERN.test(question) && context.evidence.some(({ id }) => id === 'door')
+        ? 'Badge #04 was logged OUT at 18:42 and IN at 18:46. The badge log alone does not identify its bearer. Do not reverse the recorded directions.'
+        : '',
       !social && context.existing.length > 0 ? `On record:\n${context.existing.join('\n')}` : '',
       !social && evidence ? `Shown this pass:\n${evidence}` : '',
       !social && compactBoard ? `Board: ${compactBoard}` : '',
@@ -420,7 +501,9 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
       throw new MinicoError('model', 'Minico returned an overlong answer. Nothing was recorded.');
     }
 
-    if (spoken && MODEL_META.test(cleanedAnswer)) {
+    const generatedDialogue = spoken && parsed.option === 'statement';
+
+    if (generatedDialogue && MODEL_META.test(cleanedAnswer)) {
       throw new MinicoError('model', 'Minico returned model or control text instead of testimony. Nothing was recorded.');
     }
 
@@ -435,7 +518,7 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
         .trim();
 
     if (
-      spoken && !social &&
+      generatedDialogue && !social &&
       cleanedAnswer.split(/\s+/).length >= 6 &&
       !(explicitRepeat && previousAnswers.length > 0 && normalizeReply(previousAnswers.at(-1)!) === normalizeReply(cleanedAnswer)) &&
       previousAnswers.some((prior) => normalizeReply(prior) === normalizeReply(cleanedAnswer))
@@ -446,7 +529,7 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     return {
       option: parsed.option,
       placements: parsed.placements as BoardPlacements,
-      answer: cleanedAnswer,
+      answer: generatedDialogue ? cleanedAnswer : '',
     };
   };
 

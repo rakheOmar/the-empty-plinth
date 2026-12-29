@@ -1,5 +1,7 @@
 import rawCaseFile from '@/data/empty-plinth.json';
 import wasmUrl from '../../engine/build/engine.wasm?url';
+import { caseRulesFingerprint, normalizeJournalCommand, openCaseJournal, type CaseSaveStatus, type CaseStorage, type JournalCommand, type SaveLocation } from '@/lib/case-journal';
+import { witnessCommit } from '@/lib/testimony-policy';
 import type {
   BoardPass,
   BoardPlacements,
@@ -110,6 +112,10 @@ function latestBoard(state: EngineState, id: WitnessId, pass: number): BoardPlac
 
 export interface BloodEngine {
   getState(): EngineState;
+  getResumeInfo(): { restored: boolean; hadProgress: boolean; location: SaveLocation | null; filedReport: Report | null; status: CaseSaveStatus };
+  saveLocation(location: SaveLocation): void;
+  checkSaveConflict(): void;
+  clearSavedCase(): boolean;
   getNotebook(activeWitness: WitnessId, lastReport: Report | null): Notebook;
   search(leadId: string): {
     nextState: EngineState;
@@ -140,15 +146,37 @@ export interface BloodEngine {
   commit(command: Record<string, unknown>): EngineState;
 }
 
-export async function createBloodEngine(): Promise<BloodEngine> {
-  const response = await fetch(wasmUrl);
+export interface BloodEngineOptions {
+  signal?: AbortSignal;
+  persistence?: {
+    storage: CaseStorage | null;
+    readLocation: () => SaveLocation | null;
+    onStatus: (status: CaseSaveStatus) => void;
+  };
+}
+
+export async function createBloodEngine(options: BloodEngineOptions = {}): Promise<BloodEngine> {
+  const { signal, persistence } = options;
+  const checkCancelled = () => {
+    if (signal?.aborted) throw new Error('Investigation loading cancelled.');
+  };
+  checkCancelled();
+  const response = await fetch(wasmUrl, { signal });
   if (!response.ok) throw new Error(`Failed to fetch engine.wasm (HTTP ${response.status}).`);
   const bytes = await response.arrayBuffer();
   const run = await openBloodWasm(bytes);
+  checkCancelled();
+  const journal = persistence
+    ? openCaseJournal({ storage: persistence.storage, rules: await caseRulesFingerprint(bytes, caseFile), caseFile, onStatus: persistence.onStatus })
+    : null;
+  checkCancelled();
 
   const initialRaw = run<EngineState>({ case_file: caseFile, command: { op: 'start' } }, 'investigation\n');
   if (initialRaw?.error) throw new Error(initialRaw.error);
   let state: EngineState = initialRaw;
+  let filedReport: Report | null = null;
+  let restored = false;
+  let resumedLocation: SaveLocation | null = null;
 
   const exec = <T>(
     command: Record<string, unknown>,
@@ -310,12 +338,128 @@ export async function createBloodEngine(): Promise<BloodEngine> {
     };
   };
 
+  const buildContext: BloodEngine['buildContext'] = ({ mode, id, cards, stance, slot, question }) => {
+    const raw = exec<Partial<EngineInterviewContext>>({
+      op: 'context',
+      mode,
+      id,
+      cards,
+      stance,
+      slot,
+      question,
+    });
+    return {
+      witness: raw.witness ?? id,
+      witness_id: id,
+      brief: raw.brief ?? '',
+      mode,
+      stance,
+      existing: asArray(raw.existing),
+      board: raw.board ?? {},
+      slots: raw.slots ?? {},
+      evidence: asArray<EngineContextEvidence>(raw.evidence),
+      challenge: raw.challenge,
+      required_slot: raw.required_slot,
+      question: raw.question ?? question,
+      recent_dialogue: asArray(raw.recent_dialogue),
+      recent_turns: asArray(raw.recent_turns),
+      options: asArray(raw.options),
+      feedback: raw.feedback,
+    };
+  };
+
+  function checkpoint(command: Record<string, unknown>) {
+    if (!journal || !persistence) return;
+    try {
+      let accepted = normalizeJournalCommand(command, caseFile);
+      // Formal dialogue is reconstructed from the canonical authored Blood line, not stored as raw model prose.
+      if (accepted.op === 'commit' && accepted.mode === 'ask' && accepted.choice !== 'statement') {
+        const turn = state.statements?.[accepted.id]?.at(-1);
+        if (turn?.line && turn.answer === turn.line) accepted = { ...accepted, answer: '' };
+      }
+      let location: SaveLocation | null = null;
+      try { location = persistence.readLocation(); } catch { /* Save the committed action without optional view metadata. */ }
+      journal.append(accepted, location);
+    } catch {
+      journal.disable('A recorded action could not be saved locally. The last good checkpoint is preserved; new progress is in this tab only.');
+    }
+  }
+
+  function applyMutation(command: Record<string, unknown>, checkpointAccepted = true): { nextState: EngineState; report?: Report } {
+    if (command.op === 'commit' && !state.filed && state.protected && Array.isArray(command.cards) && command.cards.includes('correction')) {
+      throw new BloodValidationError('The confidential correction must remain in the private record.', 'private-exhibit');
+    }
+    if (command.op === 'file') {
+      const { state_delta, ...report } = exec<FiledReport>(command);
+      if (state_delta?.filed !== true || report.filed !== true) {
+        throw new Error('Blood did not return a valid filing transition.');
+      }
+      state = { ...state, filed: state_delta.filed };
+      filedReport = report;
+      if (checkpointAccepted) checkpoint(command);
+      return { nextState: state, report };
+    }
+    state = exec<EngineState>(command);
+    if (checkpointAccepted) checkpoint(command);
+    return { nextState: state };
+  }
+
+  function verifyReplay(command: JournalCommand) {
+    if (command.op !== 'commit') return;
+    if (command.cards.some((id) => !asArray(state.evidence).includes(id) || state.protected && id === 'correction')) {
+      throw new Error('Unavailable or confidential exhibit in save.');
+    }
+    if (command.mode !== 'ask' && command.answer) throw new Error('Unexpected dialogue in saved action.');
+    const context = buildContext({
+      mode: command.mode, id: command.id, cards: command.cards, stance: command.stance,
+      slot: command.slot, question: command.question,
+    });
+    const verified = witnessCommit({
+      mode: command.mode, id: command.id, show: command.cards, stance: command.stance,
+      slot: command.slot, question: command.question,
+    }, context, { option: command.choice, answer: command.answer, placements: command.placements });
+    if (verified.answer !== command.answer || JSON.stringify(verified.placements) !== JSON.stringify(command.placements)) {
+      throw new Error('Saved witness dialogue failed validation.');
+    }
+  }
+
+  if (journal?.loaded) {
+    try {
+      const saved = journal.loaded;
+      for (let index = 0; index < saved.commands.length; index++) {
+        checkCancelled();
+        const command = saved.commands[index];
+        verifyReplay(command);
+        applyMutation(command, false);
+        // Keep restoration responsive and abortable on long cases, rather than blocking one event-loop turn.
+        if ((index + 1) % 8 === 0) await new Promise<void>((resolve) => setTimeout(resolve, 0));
+      }
+      checkCancelled();
+      restored = true;
+      resumedLocation = saved.location;
+      journal.checkConflict();
+      journal.markRestored();
+    } catch {
+      checkCancelled();
+      state = initialRaw;
+      filedReport = null;
+      journal.block('The saved investigation did not pass the current rules. It has not been overwritten. Start a new investigation only to replace it.');
+    }
+  }
+
   return {
     getState: () => state,
     getNotebook,
+    getResumeInfo: () => ({
+      restored, hadProgress: restored && Boolean(journal?.loaded?.commands.length), location: resumedLocation, filedReport,
+      status: journal?.status() ?? { kind: 'unavailable', message: 'Local autosave unavailable' },
+    }),
+    saveLocation: (location) => journal?.saveLocation(location),
+    checkSaveConflict: () => journal?.checkConflict(),
+    clearSavedCase: () => journal?.clear() ?? true,
     search(leadId) {
       const before = new Set(asArray(state.evidence));
-      state = exec<EngineState>({ op: 'search', id: leadId });
+      applyMutation({ op: 'search', id: leadId });
       const afterIds = asArray(state.evidence).filter((id) => !before.has(id));
       const addedTitles = afterIds.map((id) => caseFile.cards.find((c) => c.id === id)?.title ?? id);
       return {
@@ -329,30 +473,23 @@ export async function createBloodEngine(): Promise<BloodEngine> {
       return exec({ op: 'inspect', id: cardId });
     },
     rewind(witnessId) {
-      state = exec<EngineState>({ op: 'rewind', id: witnessId });
-      return state;
+      return applyMutation({ op: 'rewind', id: witnessId }).nextState;
     },
     accept() {
-      state = exec<EngineState>({ op: 'accept' });
-      return state;
+      return applyMutation({ op: 'accept' }).nextState;
     },
     decline() {
-      state = exec<EngineState>({ op: 'decline' });
-      return state;
+      return applyMutation({ op: 'decline' }).nextState;
     },
     preview(findings) {
       return exec<Report>({ op: 'preview', findings });
     },
     file(findings) {
-      const { state_delta, ...report } = exec<FiledReport>({ op: 'file', findings });
-      if (state_delta?.filed !== true || report.filed !== true) {
-        throw new Error('Blood did not return a valid filing transition.');
-      }
-      state = { ...state, filed: state_delta.filed };
-      return { nextState: state, report };
+      const result = applyMutation({ op: 'file', findings });
+      return { nextState: result.nextState, report: result.report! };
     },
     reconstruct({ id, placements, cards, stance }) {
-      state = exec<EngineState>({
+      return applyMutation({
         op: 'commit',
         mode: 'reconstruct',
         id,
@@ -360,41 +497,11 @@ export async function createBloodEngine(): Promise<BloodEngine> {
         cards,
         stance,
         placements,
-      });
-      return state;
+      }).nextState;
     },
-    buildContext({ mode, id, cards, stance, slot, question }) {
-      const raw = exec<Partial<EngineInterviewContext>>({
-        op: 'context',
-        mode,
-        id,
-        cards,
-        stance,
-        slot,
-        question,
-      });
-      return {
-        witness: raw.witness ?? id,
-        witness_id: id,
-        brief: raw.brief ?? '',
-        mode,
-        stance,
-        existing: asArray(raw.existing),
-        board: raw.board ?? {},
-        slots: raw.slots ?? {},
-        evidence: asArray<EngineContextEvidence>(raw.evidence),
-        challenge: raw.challenge,
-        required_slot: raw.required_slot,
-        question: raw.question ?? question,
-        recent_dialogue: asArray(raw.recent_dialogue),
-        recent_turns: asArray(raw.recent_turns),
-        options: asArray(raw.options),
-        feedback: raw.feedback,
-      };
-    },
+    buildContext,
     commit(command) {
-      state = exec<EngineState>(command);
-      return state;
+      return applyMutation(command).nextState;
     },
   };
 }

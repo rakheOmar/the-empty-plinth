@@ -15,6 +15,7 @@ const confirmationIcons = {
   decline: ShieldWarning,
   file: FileText,
   'new-case': ArrowCounterClockwise,
+  'reload-case': ArrowCounterClockwise,
 } as const;
 
 export interface ConfirmDialogProps {

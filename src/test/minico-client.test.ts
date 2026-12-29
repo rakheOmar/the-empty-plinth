@@ -58,7 +58,7 @@ const baseCtx: EngineInterviewContext = {
   recent_dialogue: [],
   options: [
     { id: 'statement', description: 'Neutral reply' },
-    { id: 'hold-line', description: 'Concede duty sheet omitted exit' },
+    { id: 'hold-line', description: 'Maintain original signed duty-sheet account' },
   ],
 };
 
@@ -113,7 +113,7 @@ describe('minico-client', () => {
       const req = captured.at(-1)!.body;
       expect(req.json_schema.properties.option.enum, question).toEqual(['statement']);
       expect(req.json_schema.properties.placements.properties, question).toEqual({});
-      expect(req.prompt, question).not.toContain('Concede duty sheet omitted exit');
+      expect(req.prompt, question).not.toContain('Maintain original signed duty-sheet account');
     }
   });
 
@@ -134,7 +134,7 @@ describe('minico-client', () => {
     const req = captured.at(-1)!.body;
     expect(req.json_schema.properties.option.enum).toEqual(['statement']);
     expect(req.json_schema.properties.placements.properties).toEqual({});
-    expect(req.prompt).not.toContain('Concede duty sheet omitted exit');
+    expect(req.prompt).not.toContain('Maintain original signed duty-sheet account');
     expect(req.prompt).not.toContain('Shown this pass:');
   });
 

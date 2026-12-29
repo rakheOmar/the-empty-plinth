@@ -1,0 +1,245 @@
+{
+  "method": "Four sequential production runInterviewTurn calls on real Minico and Blood, same player text/attachments as earlier blind novice. Direct runtime harness, not browser. Unseeded production sampling; no automatic retries except typed existing panel-conflict behavior.",
+  "wasmHash": "d99b1b6ba86f65f852a72a19d634e72ad71472687f26256fea2f10d0fc57b5b9",
+  "rows": [
+    {
+      "id": "shift",
+      "question": "Tell me about your shift.",
+      "shown": [],
+      "prior": [],
+      "available": [
+        "statement",
+        "hold-line"
+      ],
+      "promptHash": "7089a0fc3fce97d38e82e4246ff0430433316e8c4f8ac3001170d795b1113319",
+      "status": "committed",
+      "result": {
+        "option": "statement",
+        "placements": {},
+        "answer": "I stayed from 18:00 to 20:00."
+      },
+      "entry": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [],
+        "pass": 1,
+        "question": "Tell me about your shift.",
+        "answer": "I stayed from 18:00 to 20:00."
+      },
+      "tips": [],
+      "signed": [],
+      "entryCount": 1,
+      "wallMs": 19788.882582,
+      "captures": [
+        {
+          "wallMs": 19764.305491,
+          "status": 200,
+          "promptBytes": 1427,
+          "promptHash": "7089a0fc3fce97d38e82e4246ff0430433316e8c4f8ac3001170d795b1113319",
+          "schemaHash": "3741a5a1f47ccba8bf2543982fb473eac14000d5b9e4009abe025ec5ff4ad359",
+          "raw": {
+            "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"I stayed from 18:00 to 20:00.\"}",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 315,
+              "prompt_ms": 7112.742,
+              "prompt_per_token_ms": 22.580133333333333,
+              "prompt_per_second": 44.286718117991626,
+              "predicted_n": 30,
+              "predicted_ms": 12646.541,
+              "predicted_per_token_ms": 436.0876206896551,
+              "predicted_per_second": 2.2931171456289907
+            },
+            "stop_type": "eos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "question": "What happened?",
+      "shown": [],
+      "prior": [
+        {
+          "question": "Tell me about your shift.",
+          "answer": "I stayed from 18:00 to 20:00."
+        }
+      ],
+      "available": [
+        "statement",
+        "hold-line"
+      ],
+      "promptHash": "067e2783344893381ceb8ca658419290bdc7f1a356c209cddbafff946e140dc2",
+      "status": "failed",
+      "error": "MinicoError: Minico repeated an earlier answer. Nothing was recorded.",
+      "stateUnchanged": true,
+      "wallMs": 14644.520336999998,
+      "captures": [
+        {
+          "wallMs": 14639.891359000001,
+          "status": 200,
+          "promptBytes": 1513,
+          "promptHash": "067e2783344893381ceb8ca658419290bdc7f1a356c209cddbafff946e140dc2",
+          "schemaHash": "3741a5a1f47ccba8bf2543982fb473eac14000d5b9e4009abe025ec5ff4ad359",
+          "raw": {
+            "content": "{\n  \"option\": \"hold-line\",\n  \"placements\": {},\n  \"answer\": \"I stayed from 18:00 to 20:00.\"\n}",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 340,
+              "prompt_ms": 7501.678,
+              "prompt_per_token_ms": 22.06375882352941,
+              "prompt_per_second": 45.323193024280705,
+              "predicted_n": 37,
+              "predicted_ms": 7133.276,
+              "predicted_per_token_ms": 198.14655555555555,
+              "predicted_per_second": 5.046769534783177
+            },
+            "stop_type": "eos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sheet-vs-log",
+      "question": "How do the west door entries fit your signed duty sheet?",
+      "shown": [
+        "overnight",
+        "door",
+        "duty"
+      ],
+      "prior": [
+        {
+          "question": "Tell me about your shift.",
+          "answer": "I stayed from 18:00 to 20:00."
+        }
+      ],
+      "available": [
+        "statement",
+        "hold-line",
+        "trace-carton"
+      ],
+      "promptHash": "fea5c76ae24686fde46ca0e94157b55571afa2eee9ab1c59aa662ea42d9748ec",
+      "status": "committed",
+      "result": {
+        "option": "hold-line",
+        "placements": {},
+        "answer": "I stayed at the desk from six until eight. That's what I signed."
+      },
+      "entry": {
+        "option": "hold-line",
+        "line": "I stayed at the desk from six until eight. That's what I signed.",
+        "board": {},
+        "shown": [
+          "overnight",
+          "door",
+          "duty"
+        ],
+        "pass": 1,
+        "question": "How do the west door entries fit your signed duty sheet?",
+        "answer": "I stayed at the desk from six until eight. That's what I signed."
+      },
+      "tips": [],
+      "signed": [],
+      "entryCount": 2,
+      "wallMs": 18999.104932000002,
+      "captures": [
+        {
+          "wallMs": 18986.667098000005,
+          "status": 200,
+          "promptBytes": 2255,
+          "promptHash": "fea5c76ae24686fde46ca0e94157b55571afa2eee9ab1c59aa662ea42d9748ec",
+          "schemaHash": "c5d890f87c7c219f9e8afd6dc053a7a2cdc55c882a5790318ed87be942192e4d",
+          "raw": {
+            "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"I stayed at the desk from 18:00 to 20:00.\"}",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 551,
+              "prompt_ms": 12003.562,
+              "prompt_per_token_ms": 21.785049001814883,
+              "prompt_per_second": 45.90304111396267,
+              "predicted_n": 36,
+              "predicted_ms": 6973.419,
+              "predicted_per_token_ms": 199.24054285714286,
+              "predicted_per_second": 5.019058800281469
+            },
+            "stop_type": "eos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "question": "Can you account for the badge entries at 18:42 and 18:46?",
+      "shown": [
+        "overnight",
+        "door",
+        "duty"
+      ],
+      "prior": [
+        {
+          "question": "Tell me about your shift.",
+          "answer": "I stayed from 18:00 to 20:00."
+        },
+        {
+          "question": "How do the west door entries fit your signed duty sheet?",
+          "answer": "I stayed at the desk from six until eight. That's what I signed."
+        }
+      ],
+      "available": [
+        "statement",
+        "trace-carton"
+      ],
+      "promptHash": "53ae13bf96d19751c3e2655feb5189c0b0b0833b368e4d0b3dd4685e5f3fc003",
+      "status": "committed",
+      "result": {
+        "option": "trace-carton",
+        "placements": {},
+        "answer": "Tom left a carton for this morning. Look behind the lobby coat rack."
+      },
+      "entry": {
+        "option": "trace-carton",
+        "line": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "board": {},
+        "shown": [
+          "overnight",
+          "door",
+          "duty"
+        ],
+        "pass": 1,
+        "question": "Can you account for the badge entries at 18:42 and 18:46?",
+        "answer": "Tom left a carton for this morning. Look behind the lobby coat rack."
+      },
+      "tips": [
+        "ask-tom"
+      ],
+      "signed": [],
+      "entryCount": 3,
+      "wallMs": 19753.381226000005,
+      "captures": [
+        {
+          "wallMs": 19749.837720999996,
+          "status": 200,
+          "promptBytes": 2259,
+          "promptHash": "53ae13bf96d19751c3e2655feb5189c0b0b0833b368e4d0b3dd4685e5f3fc003",
+          "schemaHash": "276aeb5fbdd4ee12cb0a6c2932fa941d479217e9e48591ae67ce453a0699f3f0",
+          "raw": {
+            "content": "{\"option\": \"trace-carton\", \"placements\": {}, \"answer\": \"I can't account for those entries without checking behind the coat rack.\"}",
+            "timings": {
+              "cache_n": 35,
+              "prompt_n": 520,
+              "prompt_ms": 13343.295,
+              "prompt_per_token_ms": 25.660182692307693,
+              "prompt_per_second": 38.97088387838237,
+              "predicted_n": 34,
+              "predicted_ms": 6400.161,
+              "predicted_per_token_ms": 193.94427272727273,
+              "predicted_per_second": 5.156120291348921
+            },
+            "stop_type": "eos"
+          }
+        }
+      ]
+    }
+  ]
+}

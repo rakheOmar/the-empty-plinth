@@ -134,6 +134,7 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
               text = 'Offer declined.';
               break;
             case 'new-case':
+            case 'reload-case':
               throw new Error('Starting a new case requires resetting the investigation.');
             case 'file': {
               const filing = engine.file(modal.findings);

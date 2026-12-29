@@ -299,7 +299,8 @@ export type ConfirmModalState =
   | { kind: 'accept'; title: string; message: string; okLabel: string }
   | { kind: 'decline'; title: string; message: string; okLabel: string }
   | { kind: 'file'; findings: string[]; title: string; message: string; okLabel: string }
-  | { kind: 'new-case'; title: string; message: string; okLabel: string };
+  | { kind: 'new-case'; title: string; message: string; okLabel: string }
+  | { kind: 'reload-case'; title: string; message: string; okLabel: string };
 
 export interface CastAssetEntry {
   path: string;

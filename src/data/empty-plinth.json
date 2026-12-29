@@ -59,7 +59,7 @@
     {
       "id": "alley",
       "title": "Synchronized exterior footage",
-      "text": "Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.",
+      "text": "Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.",
       "facts": {
         "1842-arthur": "alley",
         "1844-arthur": "alley",
@@ -126,7 +126,7 @@
     {
       "id": "handoff",
       "title": "Single-item custody acknowledgment",
-      "text": "Kowalski's 17:40 transfer to #11 under tie S-441. Sato signed acknowledgment at 07:42. Clerk retains this copy.",
+      "text": "Kowalski's 17:40 transfer of TC-1976 to Crate #11 under tie S-441. Sato signed acknowledgment at 07:42. Clerk retains this copy.",
       "facts": {},
       "factNeeds": {}
     },
@@ -303,7 +303,7 @@
     },
     {
       "id": "donor",
-      "label": "Request the sponsorship terms using the archive objection and restitution records.",
+      "label": "Request the sponsorship terms using the archive objection and custody acknowledgment.",
       "cards": [
         "donor-letter"
       ],
@@ -322,8 +322,8 @@
       "responses": [
         {
           "id": "hold-line",
-          "description": "Answer narrowly and concede that the duty sheet omitted the exit. Do not identify a second person.",
-          "line": "I shouldn't have signed that I stayed at the desk. That's all I can correct right now."
+          "description": "Maintain your original signed duty-sheet account: you stayed at the desk from 18:00 to 20:00. Be defensive; do not concede a departure or name a second person.",
+          "line": "I stayed at the desk from six until eight. That's what I signed."
         },
         {
           "id": "trace-carton",
@@ -502,6 +502,10 @@
           ],
           "grants": [
             "sato-delay"
+          ],
+          "mustShow": [
+            "handoff",
+            "bulletin"
           ]
         },
         {

@@ -1,0 +1,91 @@
+{
+  "method": "Deterministic recovery of exact earlier rejected formal completion, then separate one-call real Minico rerun of badge question on exact earlier successful prior entries. No additional inference for replays; production unseeded sampling. Old first-stage 3/4 remains unchanged.",
+  "wasmHash": "d99b1b6ba86f65f852a72a19d634e72ad71472687f26256fea2f10d0fc57b5b9",
+  "recovered": {
+    "id": "follow-up",
+    "previousStatus": "failed",
+    "actualRaw": "{\n  \"option\": \"hold-line\",\n  \"placements\": {},\n  \"answer\": \"I stayed from 18:00 to 20:00.\"\n}",
+    "validatedOption": "hold-line",
+    "entry": {
+      "option": "hold-line",
+      "line": "I stayed at the desk from six until eight. That's what I signed.",
+      "board": {},
+      "shown": [],
+      "pass": 1,
+      "question": "What happened?",
+      "answer": "I stayed at the desk from six until eight. That's what I signed."
+    }
+  },
+  "row": {
+    "id": "badge-targeted",
+    "prior": [
+      {
+        "question": "Tell me about your shift.",
+        "answer": "I stayed from 18:00 to 20:00."
+      },
+      {
+        "question": "How do the west door entries fit your signed duty sheet?",
+        "answer": "I stayed at the desk from six until eight. That's what I signed."
+      }
+    ],
+    "question": "Can you account for the badge entries at 18:42 and 18:46?",
+    "shown": [
+      "overnight",
+      "door",
+      "duty"
+    ],
+    "options": [
+      "statement"
+    ],
+    "availableInBlood": [
+      "statement",
+      "trace-carton"
+    ],
+    "promptHash": "41c459103dd95e2a234f57fa81f876b5744a6b181c99be112b78bf97a9b597a8",
+    "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+    "status": "committed",
+    "result": {
+      "option": "statement",
+      "placements": {},
+      "answer": "I can account for them; I was at the desk from six until eight, as signed."
+    },
+    "entry": {
+      "option": "statement",
+      "line": "",
+      "board": {},
+      "shown": [
+        "overnight",
+        "door",
+        "duty"
+      ],
+      "pass": 1,
+      "question": "Can you account for the badge entries at 18:42 and 18:46?",
+      "answer": "I can account for them; I was at the desk from six until eight, as signed."
+    },
+    "tips": [],
+    "signed": [],
+    "wallMs": 18703.867319,
+    "captures": [
+      {
+        "wallMs": 18692.033984,
+        "status": 200,
+        "promptBytes": 1987,
+        "raw": {
+          "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"I can account for them; I was at the desk from six until eight, as signed.\"}",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 504,
+            "prompt_ms": 9887.45,
+            "prompt_per_token_ms": 19.617956349206352,
+            "prompt_per_second": 50.97370909587406,
+            "predicted_n": 40,
+            "predicted_ms": 8789.777,
+            "predicted_per_token_ms": 225.37889743589744,
+            "predicted_per_second": 4.436972633094104
+          },
+          "stop_type": "eos"
+        }
+      }
+    ]
+  }
+}
