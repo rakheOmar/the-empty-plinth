@@ -128,11 +128,31 @@ describe('record notebook views', () => {
     expect(html).toContain('Arthur corrected his opening statement.');
     expect(html).toContain('Unstructured source note.');
     expect(html).not.toContain('09:00');
-    const draft = renderToStaticMarkup(createElement(ReportView, { notebook: fixture({ report: { filed: false, headline: ['Draft content.'] } }), selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn() }));
+    const potential = { filed: false, headline: ['All available content.'] };
+    const notebookWithAvailable = fixture({ report: potential, findings: [
+      { id: 'recovery', title: 'Recovery available', available: true, blocked: false, status: 'Open', proof: 'Documented' },
+    ] });
+    const baseProps = { notebook: notebookWithAvailable, selectedFindings: ['recovery'], archivedReport: null, onToggleFinding: vi.fn() };
+    const unpreviewed = renderToStaticMarkup(createElement(ReportView, baseProps));
+    expect(unpreviewed).not.toContain('Last draft preview');
+    expect(unpreviewed).not.toContain('All available content.');
+    const explicitDraft = { findings: ['recovery'], report: { filed: false, headline: ['Draft content.'] } };
+    const draft = renderToStaticMarkup(createElement(ReportView, { ...baseProps, draftReport: explicitDraft }));
+    expect(draft).toContain('Draft content.');
+    expect(renderToStaticMarkup(createElement(ReportView, { ...baseProps, selectedFindings: [], draftReport: explicitDraft }))).not.toContain('Draft content.');
     expect(draft).toContain('Draft — not filed');
     expect(draft).not.toContain('Filed public report');
     expect(draft).not.toContain('Signed admission');
     expect(draft).toContain('Findings for publication');
+  });
+
+  it('keeps a fresh private addendum reviewable without requiring any public finding', () => {
+    const props = { notebook: fixture({ report: { filed: false, private_note: 'Private correction', headline: ['All available summary'] } }), selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn() };
+    const open = renderToStaticMarkup(createElement(ReportView, props));
+    expect(open).toContain('Private addendum (not public)');
+    expect(open).toContain('Private correction');
+    expect(open).not.toContain('All available summary');
+    expect(renderToStaticMarkup(createElement(ReportView, { ...props, notebook: null }))).not.toContain('Private correction');
   });
 
   it('offers the actual selected witness a second pass only when available, without a redundant disabled CTA', () => {

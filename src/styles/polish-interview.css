@@ -1215,3 +1215,20 @@
   .interview-reply-brief .reply-source-button[aria-pressed="true"]:hover:not(:disabled) { background: #cfdbc3; color: #23372a; }
   .interview-reply-brief .reply-clear-extras:hover:not(:disabled) { background: var(--recorder-hover); color: var(--recorder-paper); }
 }
+
+.interview-draft-instruction {
+  margin: 0 0 5px;
+  color: var(--interview-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.interview-folio .starter-draft-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--interview-text);
+  font-size: 11.5px;
+  font-weight: 650;
+}

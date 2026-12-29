@@ -72,12 +72,10 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
     const isCurrent = () => active === operation && !abort.signal.aborted && getEngine() === engine;
     let committed = false;
     let complete: Completion = () => ({});
-    let preview: Report | null = null;
     let sound: SoundName = 'paper';
 
     const refresh = () => {
       const current = engine.getNotebook(readState().witness, null);
-      if (preview !== null) return { ...current, report: preview };
       // Filing closes the case permanently. The validated snapshot is authoritative, even if its first projection failed.
       const archive = readState().archivedReport ?? filedReport;
       return archive?.filed ? { ...current, filed: true, report: archive } : current;
@@ -132,9 +130,12 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
           complete = () => ({ toast: { type: 'ok', text: 'Reconstruction saved.' } });
           sound = 'token';
           break;
-        case 'preview':
-          preview = engine.preview(before.selectedFindings);
+        case 'preview': {
+          const findings = [...before.selectedFindings];
+          const report = engine.preview(findings);
+          complete = () => ({ draftReport: { findings, report } });
           break;
+        }
         case 'refresh':
           if (pendingRefresh) {
             complete = pendingRefresh.complete;

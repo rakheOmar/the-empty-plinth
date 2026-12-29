@@ -47,7 +47,7 @@ function renderRecord(notebook: Notebook, witness: WitnessId): string {
     interviewBusy: false,
     canRetry: false,
     onSelectWitness: noop,
-    onAskStarter: noop,
+    onPrepareQuestion: noop,
     onRequestAccept: noop,
     onRequestDecline: noop,
     onRetry: noop,

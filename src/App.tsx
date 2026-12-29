@@ -424,21 +424,17 @@ export default function App() {
               onSelectWitness={(id: WitnessId) => {
                 dispatchCue({ type: 'SELECT_WITNESS', witnessId: id });
               }}
-              onAskStarter={(q, cardIds) => {
-                const current = stateRef.current;
-                if (!canStartAsync(current)) return;
-                const collected = cardIds.filter(id => current.notebook?.cards.some(card => card.id === id));
-                const show = [...new Set([...current.pinned, ...collected])];
-                if (collected.length) dispatch({ type: 'PIN_CARDS', cardIds: collected });
-                dispatch({ type: 'SET_MODE', mode: 'ask' });
-                dispatch({ type: 'SET_QUESTION', question: q });
-                void executeInterview({
-                  mode: 'ask',
-                  id: current.witness,
-                  stance: current.stance,
-                  show,
-                  question: q,
-                  slot: '',
+              onPrepareQuestion={(question, cardIds) => {
+                if (!dispatchCue({
+                  type: 'PREPARE_INTERVIEW_DRAFT',
+                  witnessId: state.witness,
+                  question,
+                  cardIds,
+                })) return;
+                requestAnimationFrame(() => {
+                  const current = stateRef.current;
+                  if (current.route === 'witness' && current.witness === state.witness && current.mode === 'ask' &&
+                      !isCaseClosed(current)) document.getElementById('question')?.focus({ preventScroll: true });
                 });
               }}
               onRequestAccept={() =>
@@ -486,6 +482,7 @@ export default function App() {
               notebook={state.notebookRefreshRequired ? null : state.notebook}
               selectedFindings={state.selectedFindings}
               archivedReport={state.archivedReport}
+              draftReport={state.draftReport}
               onToggleFinding={(findingId) => dispatchCue({ type: 'TOGGLE_FINDING', findingId })}
               onStartNewCase={requestNewCase}
               newCaseDisabled={!canStartNewCase(state)}

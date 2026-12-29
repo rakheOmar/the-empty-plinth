@@ -25,6 +25,7 @@ export function cueForAcceptedEvent(
         after.notebook?.slotOptions[event.slot]?.includes(after.draftBoard[event.slot] ?? 'unknown') ? 'tab' : null;
     case 'SET_CONFRONT_SLOT':
       return before.confrontSlot !== after.confrontSlot ? 'tab' : null;
+    case 'PREPARE_INTERVIEW_DRAFT':
     case 'PIN_CARDS':
     case 'TOGGLE_PIN':
     case 'UNPIN':

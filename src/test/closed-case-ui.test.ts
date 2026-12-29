@@ -55,7 +55,7 @@ describe('closed-case read-only views', () => {
     notebook.transcript.june = [{ witness: 'june', pass: 1, question: 'Why were you there?', answer: 'A recorded answer.', shown: [], board: {} }];
     const html = renderToStaticMarkup(createElement(TooltipProvider, null, createElement(InterviewView, {
       notebook, witness: 'june', closed: true, busy: false, interviewBusy: true, canRetry: true, modelHealth: 'offline',
-      onSelectWitness: noop, onAskStarter: noop, onRequestAccept: noop, onRequestDecline: noop, onRetry: noop,
+      onSelectWitness: noop, onPrepareQuestion: noop, onRequestAccept: noop, onRequestDecline: noop, onRetry: noop,
       onOpenLeads: noop,
     })));
     expect(html).toContain('A recorded answer.');

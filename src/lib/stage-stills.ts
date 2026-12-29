@@ -40,17 +40,31 @@ export interface StillSwap {
 }
 
 /** Two-image swap with monotonically increasing requests; outdated load/error callbacks cannot win. */
-export function createStillSwap(images: HTMLImageElement[], reducedMotion: () => boolean): StillSwap {
+export function createStillSwap(
+  images: HTMLImageElement[],
+  reducedMotion: () => boolean,
+  onlineTarget: Pick<EventTarget, 'addEventListener' | 'removeEventListener'> | undefined = typeof window === 'undefined' ? undefined : window,
+): StillSwap {
   let imageIndex = images.findIndex(image => image.classList.contains('visible'));
   if (imageIndex < 0) imageIndex = 0;
   let request = 0;
   let wanted = '';
+  let exhausted: { frames: readonly StillFrame[]; instant: boolean } | null = null;
   const initialSrc = images[imageIndex]?.getAttribute('src') ?? '';
   let visibleWitness = (/^\/fallback\/witness-(arthur|june|sato)-neutral\.webp$/.exec(initialSrc)?.[1] as WitnessId | undefined) ?? null;
+
+  const onOnline = () => {
+    if (!exhausted) return;
+    const failed = exhausted;
+    wanted = '';
+    show(failed.frames, failed.instant);
+  };
 
   const cancel = () => {
     request++;
     wanted = '';
+    exhausted = null;
+    onlineTarget?.removeEventListener('online', onOnline);
     for (const image of images) {
       image.onload = null;
       image.onerror = null;
@@ -60,7 +74,7 @@ export function createStillSwap(images: HTMLImageElement[], reducedMotion: () =>
   const show = (frames: readonly StillFrame[], instant = false) => {
     if (images.length < 2 || !frames.length) return;
     const key = frames.map(frame => frame.path).join('|');
-    if (key === wanted) return;
+    if (key === wanted && (!exhausted || typeof navigator !== 'undefined' && navigator.onLine === false)) return;
     cancel();
     wanted = key;
     const generation = request;
@@ -76,7 +90,14 @@ export function createStillSwap(images: HTMLImageElement[], reducedMotion: () =>
     }
 
     const load = (index: number) => {
-      if (generation !== request || index >= frames.length) return;
+      if (generation !== request) return;
+      if (index >= frames.length) {
+        target.onload = null;
+        target.onerror = null;
+        exhausted = { frames: [...frames], instant };
+        onlineTarget?.addEventListener('online', onOnline, { once: true });
+        return;
+      }
       const frame = frames[index];
       if (oldImage.getAttribute('src') === frame.path && oldImage.classList.contains('visible')) {
         target.onload = null;

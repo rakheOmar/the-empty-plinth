@@ -345,13 +345,41 @@ describe('operation admission and completion', () => {
     expect(h.state().draftBoard).toEqual({});
   });
 
+  it('scopes a draft to an explicit preview, then invalidates it after changed selection or later search', async () => {
+    const h = harness();
+    expect(await h.operations.execute({ kind: 'preview' })).toBe(false);
+    h.dispatch({ type: 'TOGGLE_FINDING', findingId: 'recovery' });
+    expect(await h.operations.execute({ kind: 'preview' })).toBe(true);
+    expect(h.engine.preview).toHaveBeenCalledWith(['recovery']);
+    expect(h.state().draftReport?.findings).toEqual(['recovery']);
+    h.dispatch({ type: 'TOGGLE_FINDING', findingId: 'recovery' });
+    expect(h.state().draftReport).toBeNull();
+    h.dispatch({ type: 'TOGGLE_FINDING', findingId: 'recovery' });
+    expect(await h.operations.execute({ kind: 'preview' })).toBe(true);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(true);
+    expect(h.state().selectedFindings).toEqual(['recovery']);
+    expect(h.state().draftReport).toBeNull();
+  });
+
+  it('cannot publish preview completion for a different selection', async () => {
+    const h = harness();
+    h.dispatch({ type: 'TOGGLE_FINDING', findingId: 'recovery' });
+    const pending = h.operations.execute({ kind: 'preview' });
+    h.dispatch({ type: 'TOGGLE_FINDING', findingId: 'recovery' });
+    expect(await pending).toBe(true);
+    expect(h.engine.preview).toHaveBeenCalledWith(['recovery']);
+    expect(h.state().draftReport).toBeNull();
+  });
+
   it('invalidates stale draft after confidentiality and preserves the final immutable archive', async () => {
     const h = harness();
-    await h.operations.execute({ kind: 'preview' });
-    expect(h.state().notebook?.report?.headline).toEqual(['June Bell operated the panel.']);
+    h.dispatch({ type: 'TOGGLE_FINDING', findingId: 'recovery' });
+    expect(await h.operations.execute({ kind: 'preview' })).toBe(true);
+    expect(h.state().draftReport?.report.headline).toEqual(['June Bell operated the panel.']);
     h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } });
     expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
     expect(h.state().notebook?.report?.headline).toEqual(['Confidential finding omitted.']);
+    expect(h.state().draftReport).toBeNull();
     h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
     expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
     expect(isCaseClosed(h.state())).toBe(true);

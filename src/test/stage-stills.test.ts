@@ -91,6 +91,53 @@ describe('witness-specific still fallback', () => {
     expect(second.image.alt).toContain('June Bell');
   });
 
+  it('retries the same exhausted witness view after reconnect without showing stale pixels', () => {
+    const first = frame(true, '/fallback/witness-arthur-neutral.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const swap = createStillSwap([first.dom, second.dom], () => false, online);
+    const frames = stillFrames('witness', 'june');
+    swap.show(frames);
+    const staleLoad = second.image.onload!;
+    second.image.onerror?.(); second.image.onerror?.(); second.image.onerror?.();
+    expect(second.requests).toEqual(frames.map(item => item.path));
+    expect(first.classes.has('visible')).toBe(false);
+    expect(second.classes.has('visible')).toBe(false);
+    online.dispatchEvent(new Event('online'));
+    expect(second.requests.at(-1)).toBe(frames[0].path);
+    expect(second.requests).toHaveLength(4);
+    staleLoad();
+    expect(second.classes.has('visible')).toBe(false);
+    online.dispatchEvent(new Event('online'));
+    expect(second.requests).toHaveLength(4);
+    second.image.onload?.();
+    expect(second.image.alt).toContain('June Bell');
+    expect(second.classes.has('visible')).toBe(true);
+    expect(first.classes.has('visible')).toBe(false);
+  });
+
+  it('allows a manual same-route retry after exhaustion and cancels the old owner reconnect callback', () => {
+    const first = frame(true, '/fallback/witness-arthur-neutral.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const swap = createStillSwap([first.dom, second.dom], () => false, online);
+    const frames = stillFrames('witness', 'june');
+    swap.show(frames);
+    second.image.onerror?.(); second.image.onerror?.(); second.image.onerror?.();
+    expect(second.requests).toHaveLength(3);
+    swap.show(frames);
+    expect(second.requests).toHaveLength(4);
+    second.image.onerror?.(); second.image.onerror?.(); second.image.onerror?.();
+    expect(second.requests).toHaveLength(6);
+    swap.cancel();
+    const nextOwner = createStillSwap([first.dom, second.dom], () => false, online);
+    nextOwner.show(stillFrames('witness', 'sato'));
+    const before = [...first.requests, ...second.requests];
+    online.dispatchEvent(new Event('online'));
+    expect([...first.requests, ...second.requests]).toEqual(before);
+    nextOwner.cancel();
+  });
+
   it('degrades through generic assets, never loops, and cancels late events on departure', () => {
     const { first, second, swap } = setup();
     swap.show(stillFrames('witness', 'sato'));

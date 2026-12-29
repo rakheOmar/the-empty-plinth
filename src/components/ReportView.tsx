@@ -3,12 +3,14 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { CaretRight, Check, Lock } from '@/components/Icons';
 import { FINDING_LABELS } from '@/lib/constants';
 import type { Notebook, Report } from '@/types/game';
+import type { ReportDraft } from '@/state/game-machine';
 import '@/styles/polish-records.css';
 
 export interface ReportViewProps {
   notebook: Notebook | null;
   selectedFindings: string[];
   archivedReport: Report | null;
+  draftReport?: ReportDraft | null;
   onToggleFinding: (findingId: string) => void;
   onStartNewCase?: () => void;
   newCaseDisabled?: boolean;
@@ -105,13 +107,14 @@ export function ReportView({
   notebook,
   selectedFindings,
   archivedReport,
+  draftReport = null,
   onToggleFinding,
   onStartNewCase,
   newCaseDisabled,
 }: ReportViewProps) {
   const findings = notebook?.findings ?? [];
-  const available = findings.filter((finding) => finding.available);
-  const unavailable = findings.filter((finding) => !finding.available);
+  const available = findings.filter((finding) => finding.available && !finding.blocked);
+  const unavailable = findings.filter((finding) => !finding.available || finding.blocked);
   const selectedCount = available.filter((finding) => selectedFindings.includes(finding.id)).length;
   // A validated filed snapshot is the final document, never a regenerated draft.
   const report = archivedReport?.filed ? archivedReport : notebook?.report;
@@ -126,19 +129,28 @@ export function ReportView({
       </section>
     );
   }
-  const hasReportBody = Boolean(
-    report && ((report.headline?.length ?? 0) > 0 || report.private_note),
-  );
+  const preview = notebook && draftReport && !draftReport.report.filed && draftReport.findings.length > 0 &&
+    draftReport.findings.length === selectedFindings.length &&
+    draftReport.findings.every(id => selectedFindings.includes(id) && available.some(finding => finding.id === id))
+    ? draftReport.report : null;
+  const hasReportBody = Boolean(preview && ((preview.headline?.length ?? 0) > 0 || preview.private_note));
 
   return (
     <section className="narrative-view narrative-report case-report" aria-label="Public report findings and document">
-      {hasReportBody && report && <ReportDocument report={report} />}
+      {hasReportBody && preview && <ReportDocument report={preview} />}
+      {!hasReportBody && notebook?.report?.private_note && (
+        <section className="case-private-addendum" aria-label="Private addendum">
+          <header><Lock size={16} aria-hidden="true" /><h3>Private addendum (not public)</h3></header>
+          <p>{notebook.report.private_note}</p>
+        </section>
+      )}
 
       <section className="narrative-paper case-report-index" aria-labelledby="case-findings-heading" aria-busy={!notebook}>
         <header className="case-record-heading case-findings-heading">
           <h2 id="case-findings-heading">Findings for publication</h2>
           {available.length > 0 && <span className="case-record-count" role="status">{`${selectedCount} of ${available.length} selected`}</span>}
         </header>
+        {available.length > 0 && !hasReportBody && <p className="case-record-empty-copy">Select findings, then choose Preview to review the draft before filing.</p>}
         {!notebook ? (
           <p className="case-record-empty-copy" role="status">Opening notebook…</p>
         ) : available.length > 0 ? (
@@ -214,7 +226,7 @@ export function ReportActions({
   if (closed) return null;
   return (
     <div className="report-actions-dock case-report-actions" role="group" aria-label="Report actions">
-      <Button type="button" variant="secondary" disabled={busy || !hasNotebook} onClick={onPreview}>
+      <Button type="button" variant="secondary" disabled={busy || !hasNotebook || !hasSelection} onClick={onPreview}>
         Preview
       </Button>
       <Button type="button" disabled={busy || !hasNotebook || !hasSelection} onClick={onRequestFile}>

@@ -19,7 +19,7 @@ export interface InterviewViewProps {
   modelHealth?: ModelHealthState;
   onOpenLeads?: () => void;
   onSelectWitness: (id: WitnessId) => void;
-  onAskStarter: (question: string, cardIds: readonly string[]) => void;
+  onPrepareQuestion: (question: string, cardIds: readonly string[]) => void;
   onRequestAccept: () => void;
   onRequestDecline: () => void;
   onRetry: () => void;
@@ -35,7 +35,7 @@ export function InterviewView({
   modelHealth,
   onOpenLeads,
   onSelectWitness,
-  onAskStarter,
+  onPrepareQuestion,
   onRequestAccept,
   onRequestDecline,
   onRetry,
@@ -228,6 +228,7 @@ export function InterviewView({
         <section className="interview-empty-record" aria-label={turns.length > 0 ? 'Questions from collected records' : 'Suggested questions'}>
           <h3 className="interview-starter-title">{signedSato ? 'Separate motive questions' : turns.length > 0 ? 'Follow up on the record' : 'Suggested questions'}</h3>
           {signedSato && <p className="interview-signed-scope">Custody is signed. These collected records concern the separate question of motive.</p>}
+          <p className="interview-draft-instruction">Choose a draft to replace your current question and attachments. Review or edit it, then Send.</p>
           <div className="starter-list">
             {starters.map(({ question, cards }) => (
               <Button
@@ -236,17 +237,16 @@ export function InterviewView({
                 variant="ghost"
                 className="starter-q h-auto justify-between whitespace-normal"
                 disabled={busy || !notebook}
-                onClick={() => onAskStarter(question, cards)}
+                aria-label={'Draft this question: ' + question}
+                onClick={() => onPrepareQuestion(question, cards)}
               >
                 <span className="flex min-w-0 flex-col gap-1">
                   <span>{question}</span>
-                  {cards.length > 0 && (
-                    <span className="text-[11.5px] font-normal text-muted-foreground">
-                      Attach: {cards.map((id) => cardTitles.get(id) ?? id).join(' · ')}
-                    </span>
-                  )}
+                  <span className="text-[11.5px] font-normal text-muted-foreground">
+                    {cards.length > 0 ? 'Attach: ' + cards.map((id) => cardTitles.get(id) ?? id).join(' · ') : 'No exhibits'}
+                  </span>
                 </span>
-                <CaretRight size={14} weight="regular" aria-hidden="true" />
+                <span className="starter-draft-cta" aria-hidden="true">Draft <CaretRight size={14} weight="regular" /></span>
               </Button>
             ))}
           </div>

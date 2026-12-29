@@ -43,7 +43,7 @@ function record(overrides: Partial<InterviewViewProps> = {}) {
     interviewBusy: false,
     canRetry: false,
     onSelectWitness: noop,
-    onAskStarter: noop,
+    onPrepareQuestion: noop,
     onRequestAccept: noop,
     onRequestDecline: noop,
     onRetry: noop,
@@ -250,4 +250,19 @@ describe('custody Reply mode', () => {
     expect(html).not.toContain('custody acknowledgment');
     expect(html).toMatch(/aria-label="Send reply action"[^>]*disabled/);
   });
+});
+
+it('labels suggested questions as editable drafts with their intended attachments before sending', () => {
+  const notebook = sampleNotebook();
+  notebook.cards.push(
+    { id: 'door', title: 'West door and annunciator log', text: 'West door record', facts: [] },
+    { id: 'duty', title: 'Signed duty sheet', text: 'Duty record', facts: [] },
+  );
+  const html = record({ notebook });
+  expect(html).toContain('Choose a draft to replace your current question and attachments.');
+  expect(html).toContain('Review or edit it, then Send.');
+  expect(html).toContain('aria-label="Draft this question:');
+  expect(html).toContain('Attach: West door and annunciator log · Signed duty sheet');
+  expect(html).toContain('starter-draft-cta');
+  expect(record()).toContain('No exhibits');
 });

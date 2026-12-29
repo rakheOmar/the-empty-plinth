@@ -36,6 +36,11 @@ export type OperationRequest =
   | { kind: 'retry' }
   | { kind: 'confirm' };
 
+export interface ReportDraft {
+  findings: readonly string[];
+  report: Report;
+}
+
 export interface GameMachineState {
   engineLifecycle: EngineLifecycle;
   saveStatus: CaseSaveStatus;
@@ -73,6 +78,7 @@ export interface GameMachineState {
   announcement: string;
   notebook: Notebook | null;
   archivedReport: Report | null;
+  draftReport: ReportDraft | null;
   scrollResetToken: number;
 }
 
@@ -97,6 +103,7 @@ export type GameEvent =
   | { type: 'SET_STANCE'; stance: Stance }
   | { type: 'SET_CONFRONT_SLOT'; slot: SlotId }
   | { type: 'SET_QUESTION'; question: string }
+  | { type: 'PREPARE_INTERVIEW_DRAFT'; witnessId: WitnessId; question: string; cardIds: readonly string[] }
   | { type: 'SET_PIN_OPEN'; open: boolean }
   | { type: 'TOGGLE_PIN'; cardId: string }
   | { type: 'UNPIN'; cardId: string }
@@ -113,6 +120,7 @@ export type GameEvent =
       selectedCard?: string;
       discovery?: LeadDiscovery | null;
       archivedReport?: Report;
+      draftReport?: ReportDraft;
       clearQuestionRevision?: number;
     }
   | { type: 'OP_FAILED'; id: number; error: string; retryableInterview?: boolean; modelOffline?: boolean; notebookRefreshRequired?: boolean; interviewRecorded?: boolean; archivedReport?: Report }
@@ -161,6 +169,7 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     announcement: '',
     notebook: null,
     archivedReport: null,
+    draftReport: null,
     scrollResetToken: 0,
   };
 }
@@ -265,7 +274,7 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
 }
 
 const closedDraftEvents = new Set<GameEvent['type']>([
-  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION',
+  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT',
   'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
 ]);
 
@@ -283,6 +292,7 @@ function closeCaseView(state: GameMachineState, report: Report | null) {
     lastInterview: null,
     lastDiscovery: null,
     archivedReport: report,
+    draftReport: null,
     scrollResetToken: state.scrollResetToken + 1,
   };
 }
@@ -306,6 +316,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         asyncStatus: 'idle',
         activeOperationId: null,
         notebook: event.notebook,
+        draftReport: null,
         witness,
         selectedCard,
         selectedCast: location?.selectedCast ?? state.selectedCast,
@@ -457,6 +468,30 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return { ...state, confrontSlot: event.slot };
     }
 
+    case 'PREPARE_INTERVIEW_DRAFT': {
+      const command: InterviewCommand = {
+        mode: 'ask',
+        id: event.witnessId,
+        question: event.question,
+        stance: state.stance,
+        show: [...event.cardIds],
+        slot: '',
+      };
+      if (!canStartAsync(state) || state.route !== 'witness' || state.witness !== event.witnessId ||
+          !canExecuteInterview(state, command)) return state;
+      return {
+        ...state,
+        mode: 'ask',
+        question: event.question,
+        questionRevision: state.questionRevision + 1,
+        pinned: shareableExhibitIds(state.notebook, event.cardIds),
+        pinOpen: false,
+        lastInterview: null,
+        toast: null,
+        announcement: 'Question prepared. Review or edit the draft before sending.',
+      };
+    }
+
     case 'SET_QUESTION': {
       if (event.question === state.question) return state;
       return { ...state, question: event.question, questionRevision: state.questionRevision + 1 };
@@ -490,10 +525,11 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
 
     case 'TOGGLE_FINDING': {
       const finding = state.notebook?.findings.find((f) => f.id === event.findingId);
-      if (finding && !finding.available) return state;
+      if (!finding?.available || finding.blocked) return state;
       const exists = state.selectedFindings.includes(event.findingId);
       return {
         ...state,
+        draftReport: null,
         selectedFindings: exists
           ? state.selectedFindings.filter((id) => id !== event.findingId)
           : [...state.selectedFindings, event.findingId],
@@ -517,6 +553,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         return { ...state, activeOperationId: event.id, asyncStatus: 'searching', toast: null };
       }
       if (!canStartAsync(state)) return state;
+      if (request.kind === 'preview' && !validFilingSelection(state.notebook, state.selectedFindings)) return state;
       if (request.kind === 'interview' || request.kind === 'retry') {
         const command = request.kind === 'retry' ? state.lastInterview?.command : request.command;
         if (!command || !canExecuteInterview(state, command)) return state;
@@ -566,7 +603,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     case 'OP_SUCCEEDED': {
       if (state.activeOperationId !== event.id) return state;
       const validFindingIds = new Set(
-        event.notebook.findings.filter((f) => f.available).map((f) => f.id),
+        event.notebook.findings.filter((f) => f.available && !f.blocked).map((f) => f.id),
       );
       const arthurPass = (notebook: Notebook | null) => notebook?.witnesses.find((w) => w.id === 'arthur')?.pass;
       const clearQuestion = event.clearQuestionRevision === state.questionRevision;
@@ -581,6 +618,8 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         notebook,
         pinned: shareableExhibitIds(notebook, state.pinned),
         archivedReport: archive,
+        draftReport: event.draftReport && !event.draftReport.report.filed && !archive && event.draftReport.findings.length === state.selectedFindings.length &&
+          event.draftReport.findings.every(id => state.selectedFindings.includes(id) && validFindingIds.has(id)) ? event.draftReport : null,
         draftBoard: arthurPass(state.notebook) !== arthurPass(event.notebook) ? {} : state.draftBoard,
         lastInterview: state.asyncStatus === 'interviewing' ? null : state.lastInterview,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
@@ -612,6 +651,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         asyncStatus: 'idle',
         activeOperationId: null,
         notebookRefreshRequired: state.notebookRefreshRequired || Boolean(event.notebookRefreshRequired),
+        draftReport: event.notebookRefreshRequired ? null : state.draftReport,
         lastInterview,
         toast: { type: 'error', text: event.error },
         announcement: event.error,
