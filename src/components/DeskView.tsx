@@ -146,9 +146,9 @@ export function DeskView({
 
       <details className="narrative-ledger desk-progress-ledger">
         <summary className="desk-progress-summary">
-          <span className="desk-progress-title">{closed ? 'Findings at filing' : 'Case progress'}</span>
+          <span className="desk-progress-title">{closed ? 'Core findings at filing' : 'Core findings'}</span>
           <span className="desk-progress-count" aria-live="polite">
-            {notebook ? <><strong>{verified}</strong> of {findings.length} verified</> : 'Opening notebook…'}
+            {notebook ? <><strong>{verified}</strong> of {findings.length}<span className="sr-only"> core findings</span> verified</> : 'Opening notebook…'}
           </span>
           <CaretDown size={16} className="desk-progress-caret" aria-hidden="true" />
           {findings.length > 0 && (

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -5,7 +7,8 @@ import { CompareView } from '@/components/CompareView';
 import { ReportActions, ReportView } from '@/components/ReportView';
 import { TimelineView } from '@/components/TimelineView';
 import { ALL_SLOT_IDS } from '@/lib/constants';
-import type { Notebook, TimelineItem } from '@/types/game';
+import { caseFile, openBloodWasm } from '@/lib/blood-engine';
+import type { EngineState, Notebook, Report, TimelineItem } from '@/types/game';
 
 function fixture(overrides: Partial<Notebook> = {}): Notebook {
   return {
@@ -155,5 +158,73 @@ describe('record notebook views', () => {
     expect(html).toContain('Badge does not identify bearer');
     expect(html).not.toContain('Unspecified time');
     expect(renderToStaticMarkup(createElement(TimelineView, { notebook: fixture(), onOpenLeads: vi.fn(), onOpenEvidence: vi.fn() }))).toContain('Check leads');
+  });
+});
+
+describe('immutable filed closeout provenance', () => {
+  it('uses exact actual Blood available IDs for optional counts and includes only selected findings', async () => {
+    const buf = readFileSync(fileURLToPath(new URL('../../engine/build/engine.wasm', import.meta.url)));
+    const run = await openBloodWasm(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+    const send = <T>(state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<T>({ case_file: caseFile, state, command }, 'investigation\n');
+    const start = send<EngineState>(undefined, { op: 'start' });
+    function search(ids: string[]) {
+      let state = start;
+      for (const id of ids) {
+        state = send<EngineState>(state, { op: 'search', id });
+        expect(state.error).toBeUndefined();
+      }
+      return state;
+    }
+    const all = search(['security', 'panel', 'alley', 'coat-rack', 'roster', 'runner', 'maintenance', 'annex', 'crate-11', 'press', 'clerk', 'archive', 'donor']);
+    function renderFiled(state: EngineState, findings: string[]) {
+      const report = send<Report>(state, { op: 'file', findings });
+      expect(report.filed).toBe(true);
+      const html = renderToStaticMarkup(createElement(ReportView, {
+        notebook: fixture({ report: { headline: ['Unfiled stale draft'] } }),
+        selectedFindings: ['motive'], archivedReport: report, onToggleFinding: vi.fn(),
+      }));
+      const closeout = html.match(/<section class="case-closeout".*?<\/section>/s)?.[0] ?? '';
+      expect(closeout).not.toBe('');
+      expect(html).not.toContain('Unfiled stale draft');
+      return { report, closeout, html };
+    }
+    const recovery = renderFiled(all, ['recovery']);
+    expect(recovery.report.available).toEqual(['recovery', 'door', 'public-june', 'custody', 'motive']);
+    expect(recovery.report.open).toEqual(['door', 'custody', 'motive']);
+    expect(recovery.closeout).toContain('<strong>1</strong> finding filed');
+    expect(recovery.closeout).toContain('<strong>3</strong> core findings not filed');
+    expect(recovery.closeout).toContain('<strong>1</strong> optional finding not filed');
+    expect(recovery.closeout).toContain('The clerk can bring the sealed capsule');
+    expect(recovery.closeout).not.toContain('signed acknowledgment and later bulletin');
+    expect(recovery.closeout).not.toContain('financial motive');
+
+    const custody = renderFiled(search(['press','clerk']), ['custody']);
+    expect(custody.report.available).toEqual(['custody']);
+    expect(custody.closeout).toContain('The signed acknowledgment and later bulletin');
+    expect(custody.closeout).not.toContain('Capsule recovery on record');
+    expect(custody.closeout).not.toContain('optional finding');
+    expect(custody.closeout).not.toContain('sealed capsule');
+
+    const identity = renderFiled(all, ['public-june']);
+    expect(identity.closeout).toContain('corroborated panel identification');
+    expect(identity.closeout).toContain('<strong>4</strong> core findings not filed');
+    expect(identity.closeout).not.toContain('optional finding');
+    expect(identity.closeout).not.toContain('June Bell');
+
+    const full = renderFiled(all, ['recovery', 'door', 'public-june', 'custody', 'motive']);
+    expect(full.closeout).toContain('<strong>5</strong> findings filed');
+    expect(full.closeout).not.toContain('not filed');
+    expect(full.closeout).toContain('possible financial motive, not a proved funding ultimatum');
+
+    const offer = send<EngineState>(all, { op: 'commit', id: 'june', mode: 'question', cards: ['panel', 'alley'], choice: 'request-privacy' });
+    const protectedState = send<EngineState>(offer, { op: 'accept' });
+    const protectedCase = renderFiled(protectedState, ['door']);
+    expect(protectedCase.report.available).not.toContain('public-june');
+    expect(protectedCase.closeout).toContain('The confidentiality promise remains in force.');
+    expect(protectedCase.closeout).toContain('private personnel record');
+    expect(protectedCase.closeout).not.toContain('optional finding');
+    expect(protectedCase.closeout).not.toContain('June Bell');
+    expect(protectedCase.closeout).not.toContain('sealed capsule');
   });
 });

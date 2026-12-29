@@ -1,6 +1,6 @@
 # Local autosave and resume
 
-Status: implemented. Before this change, refresh reset all case progress: `createBloodEngine()` called Blood's start, `useGameState` built the initial reducer state, and only mute used localStorage. The bridge now replays the accepted investigation from the local journal on boot. Verification: 35/35 scoped journal, real-WASM resume, FSM and controller tests passed on the canonical-answer WASM (d99b1b6…). A later collateral-guard WASM and three added tests require the final integrated rerun. The opt-in 20/100/512-action stress measurements and actual browser reload pilot are pending.
+Status: implemented. Before this change, refresh reset all case progress: `createBloodEngine()` called Blood's start, `useGameState` built the initial reducer state, and only mute used localStorage. The bridge now replays the accepted investigation from the local journal on boot. Verification: 39/39 scoped journal, real-WASM resume, FSM and controller tests passed, including old client policy incompatibility, on the collateral-guard WASM (121367be…) with journal policy version 2. TypeScript passed. Actual browser reload pilot on the latest integrated snapshot is pending.
 
 ## Save the accepted investigation, not the rendered notebook
 
@@ -23,3 +23,15 @@ The journal is capped at 512 accepted actions and 768 KiB; an exceeded cap prese
 - Corrupt JSON; unknown schema/fingerprint; forged/unavailable commands or hidden card; illegal placement, duplicate/rejected rewind, file then mutation; oversized save. Reject conservatively and do not overwrite. Do not call stored dialogue trusted proof or leak a private correction.
 - Quota/security exception, denied storage, second-tab stale revision; previous checkpoint intact, visible failure, no blocking documentary play. Fresh case starts after explicit confirmation and does not inherit prior private evidence.
 - Measure replay latency/blocked-main-thread time for ordinary 20–30 actions and oversized histories, including throttled old-device CPU. No fake speed claims. Browser refresh on mobile and desktop is required in addition to unit tests.
+
+## Measured replay and checkpoint CPU
+
+`autosave-measurements.json` records real compiled Blood WASM replays, three samples per size, under Node/Vitest using in-memory storage (not physical browser localStorage latency). The workload is repeated short, accepted neutral witness turns; measurements are not game-wide CPU throughput or exact old-phone estimates.
+
+| Accepted actions | Journal bytes | Checkpoint CPU p50 | Replay median | Replay range |
+| ---: | ---: | ---: | ---: | ---: |
+| 20 | 3,542 | 0.138 ms | 81.145 ms | 52.407–171.169 ms |
+| 100 | 16,503 | 0.082 ms | 238.691 ms | 84.960–348.330 ms |
+| 512 | 83,247 | 0.472 ms | 2,745.049 ms | 2,600.933–3,156.368 ms |
+
+Each replay reproduced the exact engine state and made no Minico request. 512 actions stayed under the 768 KiB size limit but reached the explicit action cap. Timing variation (including cold/JIT/system activity) is retained in the raw data. Browser storage and throttled-device constraints are checked separately in the integration pilot.

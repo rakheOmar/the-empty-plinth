@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { caseFile, createBloodEngine } from '@/lib/blood-engine';
-import { CASE_SAVE_KEY, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
+import { CASE_SAVE_KEY, caseRulesFingerprint, openCaseJournal, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
 import { runInterviewTurn } from '@/lib/minico-client';
 import { canStartAsync, canStartNewCase, createInitialState, gameReducer, isCaseClosed, type GameEvent } from '@/state/game-machine';
 import { createGameOperations } from '@/state/game-operations';
@@ -160,6 +161,32 @@ describe('actual WASM save and replay', () => {
     expect(restarted.getResumeInfo().status.kind).toBe('blocked');
     expect(restarted.getState().second ?? []).toEqual([]);
     expect(values.get(CASE_SAVE_KEY)).toBe(repeat);
+  });
+
+  it('preserves and refuses a journal created under the previous client admission policy, even with the same case and WASM', async () => {
+    onlyWasmFetch();
+    const { storage, values } = memoryStorage();
+    const wasm = bytes();
+    const currentFingerprint = await caseRulesFingerprint(wasm, caseFile);
+    const priorInput = Buffer.concat([
+      Buffer.from(JSON.stringify(['the-empty-plinth', 1, 1, caseFile])),
+      Buffer.from(wasm),
+    ]);
+    let previousFingerprint: string;
+    if (currentFingerprint.startsWith('sha256-')) {
+      previousFingerprint = 'sha256-' + createHash('sha256').update(priorInput).digest('hex');
+    } else {
+      let hash = 0x811c9dc5;
+      for (const byte of priorInput) hash = Math.imul(hash ^ byte, 0x01000193);
+      previousFingerprint = 'fnv32-' + (hash >>> 0).toString(16).padStart(8, '0');
+    }
+    expect(previousFingerprint).not.toBe(currentFingerprint);
+    openCaseJournal({ storage, rules: previousFingerprint, caseFile }).append({ op: 'search', id: 'security' }, location);
+    const original = values.get(CASE_SAVE_KEY);
+    const reopened = await engine(storage);
+    expect(reopened.getResumeInfo().status.kind).toBe('blocked');
+    expect(reopened.getState().evidence).toEqual(caseFile.initial);
+    expect(values.get(CASE_SAVE_KEY)).toBe(original);
   });
 
   it('rejects a checksum-valid but impossible command without showing a partially restored notebook or replacing its save', async () => {

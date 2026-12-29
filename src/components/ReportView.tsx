@@ -19,9 +19,17 @@ function CaseCloseout({ report, onStartNewCase, newCaseDisabled }: { report: Rep
     const match = /^([^ ]+) \[[^\]]+\] — /u.exec(line);
     return match && Object.hasOwn(FINDING_LABELS, match[1]) ? [match[1]] : [];
   }));
-  const remaining = [...new Set((report.open ?? []).filter(id => id !== 'public-june' && Object.hasOwn(FINDING_LABELS, id)))];
+  const remainingCore = [...new Set((report.open ?? []).filter(id => id !== 'public-june' && Object.hasOwn(FINDING_LABELS, id) && !published.has(id)))];
   const recovered = published.has('recovery');
   const privateRecord = Boolean(report.private_note);
+  const optionalUnfiled = !privateRecord && !published.has('public-june') && (report.available ?? []).includes('public-june');
+  const consequences = [
+    recovered ? 'The clerk can bring the sealed capsule to the ceremony under the approved running order.' : '',
+    published.has('door') ? 'The side-door discrepancy stands in the record separately from the capsule loss.' : '',
+    published.has('custody') ? 'The signed acknowledgment and later bulletin are now part of the official record.' : '',
+    published.has('motive') ? 'The evidence supports a possible financial motive, not a proved funding ultimatum.' : '',
+    published.has('public-june') ? 'The corroborated panel identification is part of the filed record.' : '',
+  ].filter(Boolean);
   return (
     <section className="case-closeout" aria-label="Filed case outcome">
       <div className="case-closeout-mark" aria-hidden="true"><Check size={19} weight="regular" /></div>
@@ -30,8 +38,13 @@ function CaseCloseout({ report, onStartNewCase, newCaseDisabled }: { report: Rep
       <p>{recovered
         ? 'Mara has filed the verified recovery of TC-1976. Its custody tie was intact.'
         : 'Mara has filed what the evidence supports. The rest is not part of this public record.'}</p>
-      {published.size > 0 && <p className="case-closeout-count"><strong>{published.size}</strong> {published.size === 1 ? 'finding' : 'findings'} filed{remaining.length > 0 && <> · <strong>{remaining.length}</strong> not filed</>}</p>}
-      {privateRecord && <p className="case-closeout-private"><Lock size={15} aria-hidden="true" /> The confidentiality promise remains in force.</p>}
+      {consequences.length > 0 && <p className="case-closeout-consequences">{consequences.join(' ')}</p>}
+      {published.size > 0 && <p className="case-closeout-count">
+        <strong>{published.size}</strong> {published.size === 1 ? 'finding' : 'findings'} filed
+        {remainingCore.length > 0 && <> · <strong>{remainingCore.length}</strong> core {remainingCore.length === 1 ? 'finding' : 'findings'} not filed</>}
+        {optionalUnfiled && <> · <strong>1</strong> optional finding not filed</>}
+      </p>}
+      {privateRecord && <p className="case-closeout-private"><Lock size={15} aria-hidden="true" /> The confidentiality promise remains in force. The signed correction stays in the private personnel record.</p>}
       <p>The case is closed. You can review its exhibits and recorded testimony, but cannot change its findings.</p>
       {onStartNewCase && <Button type="button" variant="secondary" disabled={newCaseDisabled} onClick={onStartNewCase}>Start new investigation <CaretRight size={15} aria-hidden="true" /></Button>}
     </section>

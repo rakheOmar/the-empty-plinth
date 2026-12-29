@@ -43,6 +43,7 @@ export function InterviewView({
   const witnesses = notebook?.witnesses ?? [];
   const turns = notebook?.transcript[witness] ?? [];
   const starters = closed ? [] : getInterviewSuggestions(notebook, witness);
+  const signedSato = witness === 'sato' && Boolean(witnesses.find(entry => entry.id === 'sato')?.signed);
   const cardTitles = new Map((notebook?.cards ?? []).map((card) => [card.id, card.title]));
   const activeWitness = WITNESS_NAME[witness];
   const offerVisible = !closed && Boolean(notebook?.offered && witness === 'june');
@@ -225,7 +226,8 @@ export function InterviewView({
 
       {starters.length > 0 && !interviewBusy && (
         <section className="interview-empty-record" aria-label={turns.length > 0 ? 'Questions from collected records' : 'Suggested questions'}>
-          <h3 className="interview-starter-title">{turns.length > 0 ? 'Follow up on the record' : 'Suggested questions'}</h3>
+          <h3 className="interview-starter-title">{signedSato ? 'Separate motive questions' : turns.length > 0 ? 'Follow up on the record' : 'Suggested questions'}</h3>
+          {signedSato && <p className="interview-signed-scope">Custody is signed. These collected records concern the separate question of motive.</p>}
           <div className="starter-list">
             {starters.map(({ question, cards }) => (
               <Button

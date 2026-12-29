@@ -203,10 +203,18 @@ priv fn is_open(state: Notebook, lead: Lead) -> bool {
     all(state, lead.needs) && any(state, lead.any)
 }
 
+priv fn has_uncollected_reward(state: Notebook, lead: Lead) -> bool {
+    if lead.cards.is_empty() { return true }
+    for id in lead.cards {
+        if !state.evidence.contains(id) { return true }
+    }
+    false
+}
+
 priv fn list_locations(case_file: CaseFile, state: Notebook) -> str {
     let items: Vec<Label> = []
     for lead in case_file.leads {
-        if is_open(state, lead) && !state.leads.contains(lead.id) {
+        if is_open(state, lead) && !state.leads.contains(lead.id) && has_uncollected_reward(state, lead) {
             items.push(Label { id: lead.id.clone(), label: lead.label.clone() })
         }
     }

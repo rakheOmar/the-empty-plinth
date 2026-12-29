@@ -1,0 +1,11 @@
+# Evidence-scoped confrontation policy
+
+The actual novice confrontation changed the selected 18:44 operator and silently changed an unrelated 18:46 operator. Blood now projects only the targeted observed value(s) or unknown, plus exact additional facts from the CURRENT shown records with fact dependencies satisfied. It permits unknown in a paired 18:44 slot only for a target-only physical conflict requiring a withdrawal. Engine validates final changes independently.
+
+This client patch consumes the projected slot map unchanged. The ordinary evidence-scoped schema is a single object; only physically coupled targets with conditional legality receive anyOf branches. For an 18:44 Arthur-location challenge with a prior Arthur operator claim, choosing alley requires a compatible paired operator change (unknown as necessary withdrawal or exact separately supported fact). Choosing unknown cannot make a gratuitous paired withdrawal, though a shown exact collateral fact can still be changed. The parser independently rejects unsupported keys/values, unnecessary non-target unknown, missing necessary pair, and inconsistent pairs; no new case facts are duplicated into the client. Reconstruction and other modes preserve their existing required fields and physical validation.
+
+The spoken system premise now says the investigator is speaking this morning after the time capsule was found missing, rather than falsely pinning every interview to 08:15. No change to the authored case JSON or hidden solution.
+
+Actual merged WASM digest: 121367beb079e4382201f2d8901d17d088535b283effd3644f41509d2b141149. Scoped run: 36/36 tests passed in 4.66 s with one worker (confront-policy, testimony-policy, minico-client, narrative-integrity). Three real Blood contexts explicitly exercise unsupported arbitrary 18:46 cochange, necessary withdrawal vs gratuitous withdrawal, and exact currently shown coupled evidence. Tests parse model-shaped fixture outputs and commit accepted ones through actual Blood. No model generation was performed for this client schema change, and no new runtime speed/quality claim is made.
+
+Autosave owner coordinates version mismatch behavior separately because admission/validation constraints were tightened. Exact accepted policy SHA256 d9f0bc6c235bcefa406335edf55d26e9b16e3ca636feaa1de5a2fcfcf1b881ce.

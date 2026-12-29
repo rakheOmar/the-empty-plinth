@@ -32,7 +32,8 @@ const options = (ctx: EngineInterviewContext) => (prepareTestimony(ctx).schema.p
 describe('case-grounded conversational prompts', () => {
   it('includes only public premise, not the authored private witness brief or unseen location', () => {
     const { prompt } = prepareTestimony(context);
-    expect(prompt).toContain('time capsule is missing from its shelf');
+    expect(prompt).toContain('this morning after the time capsule was found missing from its shelf');
+    expect(prompt).not.toContain('at 08:15');
     expect(prompt).not.toContain(context.brief);
     expect(prompt).not.toMatch(/crate #11|coffee urn|donor pressure|sponsorship terms/i);
   });

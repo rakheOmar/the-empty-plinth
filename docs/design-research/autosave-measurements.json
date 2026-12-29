@@ -1,0 +1,70 @@
+{
+  "note": "Node/Vitest with in-memory storage, real compiled Blood WASM and 3 replays per size. Checkpoint CPU includes JSON and checksum, not physical browser localStorage latency. Replay includes loading/instantiation, compatibility fingerprint, rule and dialogue validation, scheduled yields. No Minico requests.",
+  "results": [
+    {
+      "actions": 20,
+      "bytes": 3542,
+      "checkpoint_cpu_with_memory_storage_ms": {
+        "p50": 0.138,
+        "p95": 1.709,
+        "final": 0.087
+      },
+      "blood_commit_plus_checkpoint_ms": {
+        "p50": 2.234,
+        "p95": 11.312,
+        "final": 58.145
+      },
+      "replay_total_ms": [
+        171.169,
+        81.145,
+        52.407
+      ]
+    },
+    {
+      "actions": 100,
+      "bytes": 16503,
+      "checkpoint_cpu_with_memory_storage_ms": {
+        "p50": 0.082,
+        "p95": 12.25,
+        "final": 4.865
+      },
+      "blood_commit_plus_checkpoint_ms": {
+        "p50": 0.837,
+        "p95": 6.446,
+        "final": 1.176
+      },
+      "replay_total_ms": [
+        348.33,
+        238.691,
+        84.96
+      ]
+    },
+    {
+      "actions": 512,
+      "bytes": 83247,
+      "checkpoint_cpu_with_memory_storage_ms": {
+        "p50": 0.472,
+        "p95": 2.975,
+        "final": 0.925
+      },
+      "blood_commit_plus_checkpoint_ms": {
+        "p50": 2.252,
+        "p95": 6.138,
+        "final": 6.226
+      },
+      "replay_total_ms": [
+        3156.368,
+        2745.049,
+        2600.933
+      ]
+    }
+  ],
+  "snapshot": {
+    "wasm_sha256": "121367beb079e4382201f2d8901d17d088535b283effd3644f41509d2b141149",
+    "case_sha256": "3a36c6215fec1251c2989588f279f3f18aaa994209553534d33ca7d19e061b23",
+    "policy_sha256": "d9f0bc6c235bcefa406335edf55d26e9b16e3ca636feaa1de5a2fcfcf1b881ce",
+    "journal_sha256": "2997410a5be00cb9f2420ce7aed3397a9bc4cc8b8fc92d5f56969bb828bf7a92",
+    "journal_policy_version": 2,
+    "vitest_duration_s": 13.18
+  }
+}

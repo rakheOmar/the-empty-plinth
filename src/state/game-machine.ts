@@ -22,6 +22,7 @@ import type {
   WitnessId,
 } from '@/types/game';
 import { CHECKING_SAVE, type CaseSaveStatus, type SaveLocation } from '@/lib/case-journal';
+import { isCustodyReplyReady } from '@/lib/investigation-guidance';
 import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
@@ -197,6 +198,7 @@ export function isCurrentWitnessInterviewing(state: GameMachineState): boolean {
 
 export function canExecuteInterview(state: GameMachineState, command: InterviewCommand): boolean {
   if (isCaseClosed(state) || !command.show.every(id => isShareableExhibit(state.notebook, id))) return false;
+  if (command.mode === 'reply' && !isCustodyReplyReady(state.notebook, command.id, command.show)) return false;
   const witness = state.notebook?.witnesses.find((w) => w.id === command.id);
   if (!witness?.available || !witness.modes.includes(command.mode)) return false;
   return command.mode !== 'ask' || Boolean(command.question.trim()) && questionByteLength(command.question) <= MAX_QUESTION_BYTES;
@@ -204,6 +206,7 @@ export function canExecuteInterview(state: GameMachineState, command: InterviewC
 
 export function canSendInterview(state: GameMachineState): boolean {
   if (!canStartAsync(state) || !state.pinned.every(id => isShareableExhibit(state.notebook, id))) return false;
+  if (state.mode === 'reply' && !isCustodyReplyReady(state.notebook, state.witness, state.pinned)) return false;
   const witness = state.notebook?.witnesses.find(w => w.id === state.witness);
   // Keep the send control available for nonblank oversized input so the UI can explain the limit.
   return Boolean(witness?.available && witness.modes.includes(state.mode) &&

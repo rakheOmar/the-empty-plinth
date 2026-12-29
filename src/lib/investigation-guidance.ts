@@ -1,5 +1,7 @@
 import { STARTER_QUESTIONS } from '@/lib/constants';
-import type { Notebook, WitnessId } from '@/types/game';
+import { isShareableExhibit } from '@/lib/evidence-access';
+import rawCase from '@/data/empty-plinth.json';
+import type { Card, CaseFile, Notebook, WitnessId } from '@/types/game';
 
 export interface InterviewSuggestion {
   question: string;
@@ -87,6 +89,42 @@ const RECORD_QUESTIONS: Readonly<Record<WitnessId, readonly InterviewSuggestion[
   ],
 };
 
+const custodyAdmission = (rawCase as unknown as CaseFile).witnesses
+  .find(witness => witness.id === 'sato')?.responses.find(response => response.id === 'sign-custody');
+const CUSTODY_RECORD_IDS = [...new Set(custodyAdmission?.mustShow ?? [])];
+
+export interface CustodyReplyGuidance {
+  proposition: string;
+  records: Card[];
+  attached: string[];
+  missing: string[];
+  extras: string[];
+  ready: boolean;
+}
+
+export function getCustodyReplyGuidance(
+  notebook: Notebook | null, witness: WitnessId, pinned: readonly string[],
+): CustodyReplyGuidance | null {
+  if (!notebook || notebook.filed || witness !== 'sato' || CUSTODY_RECORD_IDS.length === 0) return null;
+  const summary = notebook.witnesses.find(entry => entry.id === witness);
+  if (!summary?.available || !summary.modes.includes('reply') ||
+      !CUSTODY_RECORD_IDS.every(id => isShareableExhibit(notebook, id))) return null;
+
+  const records = CUSTODY_RECORD_IDS.map(id => notebook.cards.find(card => card.id === id)!);
+  const attached = CUSTODY_RECORD_IDS.filter(id => pinned.includes(id));
+  const missing = CUSTODY_RECORD_IDS.filter(id => !pinned.includes(id));
+  const extras = [...new Set(pinned.filter(id => !records.some(card => card.id === id)))];
+  return {
+    proposition: "You signed for the crate before telling the press it disappeared during Arthur's shift.",
+    records, attached, missing, extras,
+    ready: missing.length === 0 && extras.length === 0,
+  };
+}
+
+export function isCustodyReplyReady(notebook: Notebook | null, witness: WitnessId, pinned: readonly string[]): boolean {
+  return getCustodyReplyGuidance(notebook, witness, pinned)?.ready === true;
+}
+
 function questionKey(question: string): string {
   return question.trim().toLocaleLowerCase('en').replace(/[.!?]+$/, '').replace(/\s+/g, ' ');
 }
@@ -95,18 +133,22 @@ function questionKey(question: string): string {
 export function getInterviewSuggestions(notebook: Notebook | null, witness: WitnessId): InterviewSuggestion[] {
   if (!notebook || notebook.filed) return [];
   const summary = notebook.witnesses.find((entry) => entry.id === witness);
-  if (!summary?.available || !summary.modes.includes('ask') || summary.signed) return [];
+  if (!summary?.available || !summary.modes.includes('ask')) return [];
   if (witness === 'june' && (notebook.offered || notebook.protected)) return [];
+  const history = notebook.transcript[witness] ?? [];
+  const signedCustody = witness === 'sato' && summary.signed &&
+    (history.some(turn => turn.option === 'sign-custody') || notebook.tips.includes('sato-admission'));
+  if (summary.signed && !signedCustody) return [];
 
-  const turns = (notebook.transcript[witness] ?? []).filter((turn) => turn.pass === summary.pass);
+  const turns = history.filter((turn) => signedCustody || turn.pass === summary.pass);
   const asked = new Set(turns.flatMap((turn) => turn.question ? [questionKey(turn.question)] : []));
-  const known = new Set(notebook.cards.map((card) => card.id));
   const unasked = (suggestion: InterviewSuggestion) => !asked.has(questionKey(suggestion.question));
   const relevant = RECORD_QUESTIONS[witness].filter((suggestion) =>
-    suggestion.cards.every((id) => known.has(id)) && unasked(suggestion),
+    (!signedCustody || suggestion.cards.includes('reyes-draft')) &&
+    suggestion.cards.every((id) => isShareableExhibit(notebook, id)) && unasked(suggestion),
   );
 
-  if (turns.length > 0) return relevant.slice(0, 2);
+  if (signedCustody || turns.length > 0) return relevant.slice(0, 2);
   const neutral = STARTER_QUESTIONS[witness].map((question) => ({ question, cards: [] }));
   return [...relevant, ...neutral].filter(unasked).slice(0, 3);
 }

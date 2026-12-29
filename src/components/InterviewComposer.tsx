@@ -6,10 +6,11 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { InterviewMode, Notebook, SlotId, Stance, WitnessId } from '@/types/game';
+import { getCustodyReplyGuidance } from '@/lib/investigation-guidance';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { MAX_QUESTION_BYTES, questionByteLength, slotDescription, WITNESS_NAME } from '@/lib/constants';
 import { ArrowUp, Plus, X } from '@/components/Icons';
-import { Clock } from '@phosphor-icons/react';
+import { Check, Clock, Paperclip } from '@phosphor-icons/react';
 
 export interface InterviewComposerProps {
   notebook: Notebook | null;
@@ -46,6 +47,7 @@ const STANCE_LABELS: Record<Stance, string> = {
 };
 
 function describeAction(mode: InterviewMode, slot: SlotId): string {
+  if (mode === 'reply') return 'Put the custody draft to Sato';
   if (mode !== 'confront') return `${MODE_LABELS[mode]} with attached exhibits`;
   const { time, subject } = slotDescription(slot);
   return `Confront ${time.short} · ${subject.spoken}`;
@@ -77,6 +79,11 @@ export function InterviewComposer({
   const pinChips = pinned
     .map((id) => cards.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const reply = mode === 'reply' ? getCustodyReplyGuidance(notebook, witness, pinned) : null;
+  const sendReady = canSend && (mode !== 'reply' || reply?.ready === true);
+  const actionLabel = mode === 'reply' && !reply ? 'Reply unavailable' : describeAction(mode, confrontSlot);
+  const displayedChips = reply ? pinChips.filter(chip => !reply.records.some(card => card.id === chip.id)) : pinChips;
+  const availableAttachments = reply ? reply.records : cards;
   const firstName = WITNESS_NAME[witness].split(' ')[0];
   const attachRef = useRef<HTMLButtonElement>(null);
   const previous = useRef({ witness, mode, stance, pinned });
@@ -94,15 +101,15 @@ export function InterviewComposer({
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
-      if (canSend) onSend();
+      if (sendReady) onSend();
     }
   };
 
   return (
     <div className="interview-composer" role="region" aria-label={`Interview actions for ${firstName}`} aria-busy={interviewBusy}>
-      {pinChips.length > 0 && (
+      {displayedChips.length > 0 && (
         <div className="floating-pin-chips" aria-label="Attached exhibits">
-          {pinChips.map((chip) => (
+          {displayedChips.map((chip) => (
             <Badge
               key={chip.id}
               variant="secondary"
@@ -187,13 +194,13 @@ export function InterviewComposer({
             aria-label="Attach collected exhibits"
           >
             <header className="interview-exhibit-header">
-              <h2>Collected exhibits</h2>
-              <span>{pinChips.length} attached</span>
+              <h2>{reply ? 'Custody reply exhibits' : 'Collected exhibits'}</h2>
+              <span>{reply ? reply.attached.length : pinChips.length} attached</span>
             </header>
-            {cards.length > 0 ? (
+            {availableAttachments.length > 0 ? (
               <ScrollArea className="interview-exhibit-scroll">
                 <div className="pin-popover-list">
-                  {cards.map((card) => {
+                  {availableAttachments.map((card) => {
                     const id = `pin-${card.id}`;
                     return (
                       <label key={card.id} htmlFor={id} className="check-row" data-checked={pinned.includes(card.id)}>
@@ -219,6 +226,45 @@ export function InterviewComposer({
         </Popover>
       </div>
 
+      {mode === 'reply' && (
+        <section className="interview-reply-brief" aria-label="Custody right of reply">
+          {reply ? (
+            <>
+              <p className="reply-proposition"><strong>Public custody draft</strong> {reply.proposition}</p>
+              <div className="reply-source-pair" role="group" aria-label="Required custody exhibits">
+                {reply.records.map(card => (
+                  <Button
+                    key={card.id}
+                    type="button"
+                    variant="ghost"
+                    className="reply-source-button"
+                    aria-pressed={reply.attached.includes(card.id)}
+                    aria-label={`${reply.attached.includes(card.id) ? 'Detach' : 'Attach'} ${card.title} for custody reply`}
+                    disabled={interviewBusy}
+                    onClick={() => onTogglePin(card.id)}
+                  >
+                    {reply.attached.includes(card.id) ? <Check size={15} weight="bold" aria-hidden="true" /> : <Paperclip size={15} aria-hidden="true" />}
+                    <span>{card.title}</span>
+                  </Button>
+                ))}
+              </div>
+              <p className="reply-scope" role="status">
+                {reply.extras.length > 0 ? 'Remove unrelated attachments before sending.'
+                  : reply.ready ? (reply.records.length === 2 ? 'Both public records attached. Reply concerns custody only.' : 'All required public records attached. Reply concerns custody only.')
+                  : (reply.records.length === 2 ? 'Attach both records before sending. Reply concerns custody only.' : 'Attach all required records before sending. Reply concerns custody only.')}
+              </p>
+              {reply.extras.length > 0 && (
+                <Button type="button" variant="ghost" className="reply-clear-extras" disabled={interviewBusy} onClick={() => reply.extras.forEach(onUnpin)}>
+                  Remove other attachments ({reply.extras.length})
+                </Button>
+              )}
+            </>
+          ) : (
+            <p className="reply-scope">This reply is not available. Choose Ask or Question.</p>
+          )}
+        </section>
+      )}
+
       <div className="composer-pill" data-over-budget={overBudget || undefined}>
         {mode === 'ask' ? (
           <input
@@ -234,8 +280,8 @@ export function InterviewComposer({
             onKeyDown={handleKeyDown}
           />
         ) : (
-          <div className="interview-composer-action" aria-label="Selected interview action" title={describeAction(mode, confrontSlot)}>
-            {describeAction(mode, confrontSlot)}
+          <div className="interview-composer-action" aria-label="Selected interview action" title={actionLabel}>
+            {actionLabel}
           </div>
         )}
         {showBudget && (
@@ -248,11 +294,11 @@ export function InterviewComposer({
         )}
         <button
           type="button"
-          className={canSend ? 'pill-send-btn ready' : 'pill-send-btn'}
+          className={sendReady ? 'pill-send-btn ready' : 'pill-send-btn'}
           data-pending={interviewBusy || undefined}
           aria-label={interviewBusy ? 'Interview action in progress' : mode === 'ask' ? 'Send question' : `Send ${MODE_LABELS[mode].toLowerCase()} action`}
-          disabled={!canSend}
-          onClick={onSend}
+          disabled={!sendReady}
+          onClick={() => { if (sendReady) onSend(); }}
         >
           <span className="composer-send-label" aria-hidden="true">
             Send <ArrowUp size={14} weight="bold" />

@@ -1151,3 +1151,67 @@
 @media (max-width: 767px) {
   .interview-unavailable-note button { min-height: 44px; }
 }
+
+.interview-composer .interview-reply-brief {
+  border-block: 1px solid color-mix(in srgb, var(--recorder-brass) 45%, var(--recorder-cover));
+  padding: 5px 2px;
+  color: var(--recorder-paper);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.interview-reply-brief .reply-proposition,
+.interview-reply-brief .reply-scope {
+  margin: 0;
+  font-size: 12px;
+  color: inherit;
+  line-height: 1.4;
+}
+.interview-reply-brief .reply-proposition strong { font-weight: 650; margin-inline-end: 3px; }
+.interview-reply-brief .reply-source-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-block: 5px;
+}
+.interview-reply-brief .reply-source-button {
+  color: #384337;
+  border: 1px dashed #9e8d6e;
+  background: #f1e9d3;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.2;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 4px 6px;
+  gap: 5px;
+  font-size: 12px;
+}
+.interview-reply-brief .reply-source-button svg { flex-shrink: 0; }
+.interview-reply-brief .reply-source-button[aria-pressed="true"] {
+  background: #dce4d2;
+  border-style: solid;
+  border-color: #8d9b7e;
+  color: #28412f;
+}
+.interview-reply-brief .reply-clear-extras {
+  min-height: 44px;
+  height: auto;
+  justify-content: flex-start;
+  padding-inline: 0;
+  white-space: normal;
+  color: var(--recorder-paper);
+  font-size: 12px;
+}
+.interview-signed-scope {
+  margin: 0 0 6px;
+  color: var(--case-text, #28261f);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .interview-reply-brief .reply-source-button:hover:not(:disabled) { background: #e7dcc0; color: #27362c; }
+  .interview-reply-brief .reply-source-button[aria-pressed="true"]:hover:not(:disabled) { background: #cfdbc3; color: #23372a; }
+  .interview-reply-brief .reply-clear-extras:hover:not(:disabled) { background: var(--recorder-hover); color: var(--recorder-paper); }
+}

@@ -163,3 +163,53 @@ it('does not show a protected correction among attachments, even if a stale pin 
   expect(html).not.toContain('Detach Confidential signed correction');
   expect(html).not.toContain('pin-correction');
 });
+
+describe('custody Reply mode', () => {
+  function custodyNotebook() {
+    const notebook = sampleNotebook();
+    notebook.witnesses.find(witness => witness.id === 'sato')!.modes = ['ask', 'question', 'reply'];
+    notebook.cards.push(
+      { id: 'handoff', title: 'Single-item custody acknowledgment', text: 'Sato acknowledged custody before the bulletin', facts: [] },
+      { id: 'bulletin', title: 'Reporter’s bulletin copy', text: 'A later bulletin', facts: [] },
+    );
+    return notebook;
+  }
+
+  it('shows the precise public custody proposition and explicitly requires both held records before send', () => {
+    const notebook = custodyNotebook();
+    const empty = composer({ notebook, witness: 'sato', mode: 'reply', canSend: true });
+    expect(empty).toContain('Public custody draft');
+    expect(empty).toContain('You signed for the crate before telling the press it disappeared');
+    expect(empty).toContain('Put the custody draft to Sato');
+    expect(empty).toContain('Attach Single-item custody acknowledgment for custody reply');
+    expect(empty).toContain('Reporter’s bulletin copy');
+    expect(empty).toMatch(/aria-label="Send reply action"[^>]*disabled/);
+    const single = composer({ notebook, witness: 'sato', mode: 'reply', pinned: ['handoff'], canSend: true });
+    expect(single).toContain('Detach Single-item custody acknowledgment for custody reply');
+    expect(single).toMatch(/aria-label="Send reply action"[^>]*disabled/);
+    const pair = composer({ notebook, witness: 'sato', mode: 'reply', pinned: ['handoff', 'bulletin'], canSend: true });
+    expect(pair).toContain('Both public records attached. Reply concerns custody only.');
+    expect(pair).not.toMatch(/aria-label="Send reply action"[^>]*disabled/);
+    expect(pair).not.toContain('floating-pin-chips');
+  });
+
+  it('prevents extra or private attachments from being sent as the custody reply and allows clearing them explicitly', () => {
+    const notebook = custodyNotebook();
+    notebook.protected = true;
+    notebook.cards.push({ id: 'correction', title: 'Confidential correction', text: 'Private text', facts: [] });
+    const html = composer({ notebook, witness: 'sato', mode: 'reply', pinned: ['handoff', 'bulletin', 'accession', 'correction'], canSend: true });
+    expect(html).toContain('Remove unrelated attachments before sending.');
+    expect(html).toContain('Remove other attachments (2)');
+    expect(html).not.toContain('Confidential correction');
+    expect(html).not.toContain('Private text');
+    expect(html).toMatch(/aria-label="Send reply action"[^>]*disabled/);
+  });
+
+  it('does not reveal a custody draft before the corresponding records or mode are actually available', () => {
+    const html = composer({ witness: 'sato', mode: 'reply', canSend: true });
+    expect(html).toContain('Reply unavailable');
+    expect(html).not.toContain('You signed for the crate');
+    expect(html).not.toContain('custody acknowledgment');
+    expect(html).toMatch(/aria-label="Send reply action"[^>]*disabled/);
+  });
+});
