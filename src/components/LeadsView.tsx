@@ -16,6 +16,7 @@ import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 
 export interface LeadsViewProps {
   notebook: Notebook | null;
+  closed?: boolean;
   lastDiscovery: LeadDiscovery | null;
   busy: boolean;
   onSearch: (leadId: string) => void;
@@ -27,6 +28,7 @@ export interface LeadsViewProps {
 
 export function LeadsView({
   notebook,
+  closed = Boolean(notebook?.filed),
   lastDiscovery,
   busy,
   onSearch,
@@ -62,9 +64,33 @@ export function LeadsView({
   }, [lastDiscovery]);
 
   function searchLead(leadId: string) {
-    if (busy) return;
+    if (busy || closed) return;
     setSearchingLead(leadId);
     onSearch(leadId);
+  }
+
+  if (closed) {
+    return (
+      <div className="investigation-view lead-register">
+        <div className="investigation-empty leads-empty">
+          <Lock size={22} aria-hidden="true" />
+          <div><h2>Case closed</h2><p>Collected exhibits remain in Evidence. Leads cannot be pursued after filing.</p></div>
+        </div>
+        {rows.length > 0 && (
+          <div className="lead-groups" aria-label="Unpursued leads at filing">
+            <p className="lead-progress-explainer">{rows.length} {rows.length === 1 ? 'lead remained' : 'leads remained'} open at filing.</p>
+            {grouped.map((group) => (
+              <section key={group.key} className="lead-register-group" aria-label={group.label}>
+                <div className="ledger-heading lead-folder-heading"><h2>{group.label}</h2></div>
+                <ul className="lead-register-list">
+                  {group.items.map((lead) => <li key={lead.id} className="lead-register-item"><div className="lead-register-row"><span className="lead-register-title col-span-full">{getLeadDisplayTitle(lead)}</span></div></li>)}
+                </ul>
+              </section>
+            ))}
+          </div>
+        )}
+      </div>
+    );
   }
 
   return (

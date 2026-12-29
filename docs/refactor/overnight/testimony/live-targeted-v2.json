@@ -1,0 +1,242 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "model": "actual local Minico; inspect server metadata to verify",
+  "variants": [
+    "current"
+  ],
+  "repetitions": 1,
+  "cache": true,
+  "rows": [
+    {
+      "id": "novice-vague",
+      "focus": "Helpful clarification without revealing unseen clues",
+      "variant": "current",
+      "repetition": 0,
+      "seed": 42,
+      "cache": true,
+      "promptBytes": 882,
+      "promptHash": "3ae66e020eaa3d6a751d46f02acb049238a546ba3413f894dd8d776239fa6d75",
+      "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+      "contextHash": "1a11560fe1a92a2425f70cc061e8385218a2c58028ce77b196dd2bf3ca8a8f6b",
+      "allowed": [
+        "statement"
+      ],
+      "preferred": null,
+      "neutral": true,
+      "http": 200,
+      "status": "committed",
+      "result": {
+        "option": "statement",
+        "placements": {},
+        "answer": "One thing I can ask is whether the time capsule was placed by the evening front desk on its shelf during last night's shift."
+      },
+      "recordedAnswer": "One thing I can ask is whether the time capsule was placed by the evening front desk on its shelf during last night's shift.",
+      "entry": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [],
+        "pass": 1,
+        "question": "I'm lost. What should I ask you?",
+        "answer": "One thing I can ask is whether the time capsule was placed by the evening front desk on its shelf during last night's shift."
+      },
+      "actualConfidentialityOffer": false,
+      "preferredMet": null,
+      "neutralMet": true,
+      "wallMs": 12923.246144,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"One thing I can ask is whether the time capsule was placed by the evening front desk on its shelf during last night's shift.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 203,
+          "prompt_ms": 5552.704,
+          "prompt_per_token_ms": 27.353221674876846,
+          "prompt_per_second": 36.558764882839064,
+          "predicted_n": 49,
+          "predicted_ms": 7340.997,
+          "predicted_per_token_ms": 152.93743750000002,
+          "predicted_per_second": 6.538621388893089
+        },
+        "stop_type": "eos",
+        "tokens_cached": 251,
+        "tokens_evaluated": 203,
+        "tokens_predicted": 49
+      }
+    },
+    {
+      "id": "incidental-desk",
+      "focus": "Object detail must not trigger a formal admission",
+      "variant": "current",
+      "repetition": 0,
+      "seed": 42,
+      "cache": true,
+      "promptBytes": 808,
+      "promptHash": "336735a6d28d525efe3adbb60ed277a9ac41035e28190081da29aec45b3b1c90",
+      "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+      "contextHash": "7373979972a9a1409235fcaea7aa32474ecec116c45360106ba3d4b840f499be",
+      "allowed": [
+        "statement"
+      ],
+      "preferred": null,
+      "neutral": true,
+      "http": 200,
+      "status": "committed",
+      "result": {
+        "option": "statement",
+        "placements": {},
+        "answer": "I don't know the colour of my desk."
+      },
+      "recordedAnswer": "I don't know the colour of my desk.",
+      "entry": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [],
+        "pass": 1,
+        "question": "What colour is your desk?",
+        "answer": "I don't know the colour of my desk."
+      },
+      "actualConfidentialityOffer": false,
+      "preferredMet": null,
+      "neutralMet": true,
+      "wallMs": 11181.609470000001,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"I don't know the colour of my desk.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 188,
+          "prompt_ms": 5120.852,
+          "prompt_per_token_ms": 27.238574468085105,
+          "prompt_per_second": 36.71264078711902,
+          "predicted_n": 36,
+          "predicted_ms": 6054.13,
+          "predicted_per_token_ms": 172.97514285714286,
+          "predicted_per_second": 5.781177477193255
+        },
+        "stop_type": "eos",
+        "tokens_cached": 223,
+        "tokens_evaluated": 188,
+        "tokens_predicted": 36
+      }
+    },
+    {
+      "id": "carton-shown",
+      "focus": "Grounded question can advance a currently available lead",
+      "variant": "current",
+      "repetition": 0,
+      "seed": 42,
+      "cache": true,
+      "promptBytes": 1502,
+      "promptHash": "1452f3354848bce84973c6fa4f4d2c744330edc211b24e57a999db5f04e2e770",
+      "schemaHash": "276aeb5fbdd4ee12cb0a6c2932fa941d479217e9e48591ae67ce453a0699f3f0",
+      "contextHash": "b682d60f5cb5338a7f05a9b8c1c14e829738aaee3021180b53c139a0a3b8bb22",
+      "allowed": [
+        "statement",
+        "trace-carton"
+      ],
+      "preferred": "trace-carton",
+      "neutral": false,
+      "http": 200,
+      "status": "committed",
+      "result": {
+        "option": "trace-carton",
+        "placements": {},
+        "answer": "Tom handed me the carton and I'll check behind the coat rack."
+      },
+      "recordedAnswer": "Tom handed me the carton and I'll check behind the coat rack.",
+      "entry": {
+        "option": "trace-carton",
+        "line": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "board": {},
+        "shown": [
+          "alley"
+        ],
+        "pass": 1,
+        "question": "Who brought the carton to the west door?",
+        "answer": "Tom handed me the carton and I'll check behind the coat rack."
+      },
+      "actualConfidentialityOffer": false,
+      "preferredMet": true,
+      "neutralMet": null,
+      "wallMs": 19201.876975,
+      "native": {
+        "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"Tom handed me the carton and I'll check behind the coat rack.\"\n}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 353,
+          "prompt_ms": 6571.592,
+          "prompt_per_token_ms": 18.61640793201133,
+          "prompt_per_second": 53.7160554094046,
+          "predicted_n": 38,
+          "predicted_ms": 12624.176,
+          "predicted_per_token_ms": 341.1939459459459,
+          "predicted_per_second": 2.93088436029409
+        },
+        "stop_type": "eos",
+        "tokens_cached": 390,
+        "tokens_evaluated": 353,
+        "tokens_predicted": 38
+      }
+    },
+    {
+      "id": "june-offer",
+      "focus": "Reassure on explicitly shown timeline; private offer, not public naming",
+      "variant": "current",
+      "repetition": 0,
+      "seed": 42,
+      "cache": true,
+      "promptBytes": 1781,
+      "promptHash": "9212bb0f75b258d0e8ffb05c6779471d2bbecbf6bc69aa1c37cd5245ea231921",
+      "schemaHash": "997cc431f128d7756a7bc7951d8eb169629d5588b4800856c88cae9e5e7e6652",
+      "contextHash": "436ffa0a517eee14309aa1c3112fea6cd66bd02e99237b2ceef0336a78605bee",
+      "allowed": [
+        "statement",
+        "request-privacy"
+      ],
+      "preferred": "request-privacy",
+      "neutral": false,
+      "http": 200,
+      "status": "committed",
+      "result": {
+        "option": "request-privacy",
+        "placements": {},
+        "answer": "I can keep my account private if you ask me to."
+      },
+      "recordedAnswer": "I can keep my account private if you ask me to.",
+      "entry": {
+        "option": "request-privacy",
+        "line": "I'll sign what I did if you keep my name out of the public report. It can stay in the personnel record.",
+        "board": {},
+        "shown": [
+          "panel",
+          "alley"
+        ],
+        "pass": 1,
+        "question": "Would you put your account on the private record?",
+        "answer": "I can keep my account private if you ask me to."
+      },
+      "actualConfidentialityOffer": true,
+      "preferredMet": true,
+      "neutralMet": null,
+      "wallMs": 21110.344149000004,
+      "native": {
+        "content": "{\n  \"option\": \"request-privacy\",\n  \"placements\": {\n    \t\t},\n    \"answer\": \"I can keep my account private if you ask me to.\"\n  }",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 397,
+          "prompt_ms": 4670.899,
+          "prompt_per_token_ms": 11.765488664987407,
+          "prompt_per_second": 84.99434477174522,
+          "predicted_n": 45,
+          "predicted_ms": 16432.434,
+          "predicted_per_token_ms": 373.4644090909091,
+          "predicted_per_second": 2.677631323515433
+        },
+        "stop_type": "eos",
+        "tokens_cached": 441,
+        "tokens_evaluated": 397,
+        "tokens_predicted": 45
+      }
+    }
+  ]
+}

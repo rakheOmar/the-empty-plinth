@@ -29,13 +29,16 @@ describe('record notebook views', () => {
   it('gives partial closure without implying unfiled findings or revealing a protected identity', () => {
     const report = { filed: true, headline: ['door [Corroborated] — The shift sheet was inaccurate.'], open: ['recovery', 'custody', 'motive'], private_note: 'Confidential record.' };
     const html = renderToStaticMarkup(createElement(ReportView, {
-      notebook: fixture({ report }), selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn(), onContinueInvestigation: vi.fn(),
+      notebook: fixture({ report }), selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn(), onStartNewCase: vi.fn(),
     }));
     expect(html).toContain('Your findings are on record');
     expect(html).not.toContain('Capsule recovery on record');
     expect(html).toContain('not filed');
     expect(html).toContain('The confidentiality promise remains in force.');
-    expect(html).toContain('Continue investigating');
+    expect(html).toContain('Start new investigation');
+    expect(html).toContain('Case closed');
+    expect(html).not.toContain('Findings for publication');
+    expect(html).not.toContain('role="checkbox"');
     expect(html).not.toContain('June Bell');
   });
   it('shows supported findings and their proof without revealing unavailable finding text', () => {
@@ -57,17 +60,23 @@ describe('record notebook views', () => {
     expect(html).toContain('aria-describedby="finding-recovery-proof"');
   });
 
-  it('keeps preview, archived public record, and private note distinct; disables stale actions when notebook missing', () => {
+  it('never substitutes a stale draft for the immutable archive and hides further filing actions', () => {
     const notebook = fixture({ report: { headline: ['Draft content'], private_note: 'Private material', filed: false } });
     const html = renderToStaticMarkup(createElement(ReportView, {
       notebook, selectedFindings: [], archivedReport: { headline: ['Historical content'], filed: true }, onToggleFinding: vi.fn(),
     }));
-    expect(html).toContain('Last draft preview');
-    expect(html).toContain('Draft content');
-    expect(html).toContain('Private addendum');
-    expect(html).toContain('Private material');
-    expect(html).toContain('Archived filed report');
+    expect(html).not.toContain('Last draft preview');
+    expect(html).not.toContain('Draft content');
+    expect(html).not.toContain('Private material');
+    expect(html).toContain('Filed public report');
     expect(html).toContain('Historical content');
+    expect(html).not.toContain('Findings for publication');
+    const failedProjection = renderToStaticMarkup(createElement(ReportView, {
+      notebook: null, selectedFindings: [], archivedReport: { headline: ['Filed despite projection failure'], filed: true }, onToggleFinding: vi.fn(), onStartNewCase: vi.fn(), newCaseDisabled: true,
+    }));
+    expect(failedProjection).toContain('Filed despite projection failure');
+    expect(failedProjection).toMatch(/<button[^>]+disabled=""[^>]*>Start new investigation/);
+    expect(renderToStaticMarkup(createElement(ReportActions, { closed: true, busy: false, hasNotebook: true, hasSelection: true, onPreview: vi.fn(), onRequestFile: vi.fn() }))).toBe('');
     const dock = renderToStaticMarkup(createElement(ReportActions, { busy: false, hasNotebook: false, hasSelection: true, onPreview: vi.fn(), onRequestFile: vi.fn() }));
     expect(dock.match(/ disabled=""/g)).toHaveLength(2);
   });
@@ -120,6 +129,7 @@ describe('record notebook views', () => {
     expect(draft).toContain('Draft — not filed');
     expect(draft).not.toContain('Filed public report');
     expect(draft).not.toContain('Signed admission');
+    expect(draft).toContain('Findings for publication');
   });
 
   it('offers the actual selected witness a second pass only when available, without a redundant disabled CTA', () => {
@@ -137,13 +147,13 @@ describe('record notebook views', () => {
       { id: 'transfer', time: '17:40', title: 'Transfer order', text: 'Evening source', caveat: 'Destination not recorded' },
       { id: 'door', time: '18:42–18:46', title: 'Door record', text: 'Door source', caveat: 'Badge does not identify bearer' },
     ];
-    const html = renderToStaticMarkup(createElement(TimelineView, { notebook: fixture({ timeline: items }), onOpenLeads: vi.fn() }));
+    const html = renderToStaticMarkup(createElement(TimelineView, { notebook: fixture({ timeline: items, cards: items.map(item => ({ id: item.id, title: item.title, text: item.text, facts: [] })) }), onOpenLeads: vi.fn(), onOpenEvidence: vi.fn() }));
     expect(html).toContain('Previous evening &amp; overnight');
     expect(html).toContain('This morning');
     expect(html.indexOf('Transfer order')).toBeLessThan(html.indexOf('Door record'));
     expect(html.indexOf('Door record')).toBeLessThan(html.indexOf('Morning bulletin'));
     expect(html).toContain('Badge does not identify bearer');
     expect(html).not.toContain('Unspecified time');
-    expect(renderToStaticMarkup(createElement(TimelineView, { notebook: fixture(), onOpenLeads: vi.fn() }))).toContain('Check leads');
+    expect(renderToStaticMarkup(createElement(TimelineView, { notebook: fixture(), onOpenLeads: vi.fn(), onOpenEvidence: vi.fn() }))).toContain('Check leads');
   });
 });

@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { BoardView, type BoardViewProps } from '@/components/BoardView';
 import { LeadsView, type LeadsViewProps } from '@/components/LeadsView';
+import { EvidenceView, type EvidenceViewProps } from '@/components/EvidenceView';
+import { TimelineView } from '@/components/TimelineView';
 import { sampleNotebook } from './notebook-fixture';
 
 function renderBoard(overrides: Partial<BoardViewProps> = {}) {
@@ -64,5 +66,73 @@ describe('investigation affordances', () => {
     expect(html).toContain('aria-label="Dismiss found exhibit"');
     expect(html).toContain('<details class="discovery-details">');
     expect(html).toContain('Completed searches are filed in Evidence.');
+  });
+});
+
+function renderEvidence(overrides: Partial<EvidenceViewProps> = {}) {
+  return renderToStaticMarkup(createElement(EvidenceView, {
+    notebook: sampleNotebook(), selectedCard: 'accession', pinned: [], busy: false,
+    onTogglePin: vi.fn(), onAttachAndInterview: vi.fn(), onSelectCard: vi.fn(), onViewCast: vi.fn(),
+    ...overrides,
+  }));
+}
+
+describe('evidence-to-action shortcuts', () => {
+  it('attaches only the displayed collected exhibit and exposes a direct interview action', () => {
+    const notebook = sampleNotebook();
+    notebook.cards.push({ id: 'door', title: 'West door log', text: 'West door record', facts: [] });
+    const html = renderEvidence({ notebook, selectedCard: 'door' });
+    expect(html).toContain('aria-label="Attach exhibit: West door log"');
+    expect(html).toContain('aria-label="Ask witness about this exhibit: West door log"');
+    expect(html).not.toContain('aria-label="Attach exhibit: Accession card"');
+    expect(html).toContain('West door record');
+    expect(html).toContain('Limit of proof');
+    const attached = renderEvidence({ notebook, selectedCard: 'door', pinned: ['door'] });
+    expect(attached).toContain('aria-label="Remove attached exhibit: West door log"');
+    expect(attached).toContain('data-attached="true"');
+    const fallback = renderEvidence({ notebook, selectedCard: 'missing', pinned: ['accession'] });
+    expect(fallback).toContain('aria-label="Remove attached exhibit: Accession card"');
+    expect(fallback).not.toContain('aria-label="Attach exhibit: missing"');
+  });
+
+  it('disables busy mutations and removes shortcuts in the filed read-only notebook', () => {
+    const busy = renderEvidence({ busy: true });
+    expect(busy).toMatch(/aria-label="Attach exhibit: Accession card"[^>]+disabled=""/);
+    expect(busy).toMatch(/aria-label="Ask witness about this exhibit: Accession card"[^>]+disabled=""/);
+    const notebook = sampleNotebook();
+    notebook.filed = true;
+    const closed = renderEvidence({ notebook, pinned: ['accession'] });
+    expect(closed).not.toContain('exhibit-action-strip');
+    expect(closed).not.toContain('Ask witness about this');
+    expect(closed).toContain('Browse exhibit register');
+    expect(closed).toContain('Next exhibit');
+    expect(closed).toContain('TC-1976');
+  });
+
+  it('keeps a protected signed correction in the private record rather than offering a generic interview attachment', () => {
+    const notebook = sampleNotebook();
+    notebook.protected = true;
+    notebook.cards.push({ id: 'correction', title: 'Confidential signed correction', text: 'Private correction', facts: [] });
+    const html = renderEvidence({ notebook, selectedCard: 'correction' });
+    expect(html).toContain('Private correction');
+    expect(html).toContain('Private personnel record');
+    expect(html).not.toContain('exhibit-action-strip');
+  });
+
+  it('opens collected timestamped exhibits even after filing and keeps their caveats visible', () => {
+    const notebook = sampleNotebook();
+    notebook.filed = true;
+    notebook.cards.push({ id: 'door', title: 'West door log', text: 'West door record', facts: [] });
+    notebook.timeline = [
+      { id: 'door', time: '18:42–18:46', title: 'West door log', text: 'West door record', caveat: 'Badge is not a bearer identification.' },
+      { id: 'uncollected', time: 'unknown', title: 'Orphaned entry', text: 'An entry', caveat: '' },
+    ];
+    const html = renderToStaticMarkup(createElement(TimelineView, {
+      notebook, onOpenLeads: vi.fn(), onOpenEvidence: vi.fn(),
+    }));
+    expect(html).toContain('aria-label="Open exhibit: West door log"');
+    expect(html).not.toContain('aria-label="Open exhibit: Orphaned entry"');
+    expect(html).toContain('Badge is not a bearer identification.');
+    expect(html).not.toContain('Check leads');
   });
 });

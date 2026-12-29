@@ -619,3 +619,23 @@
 }
 .case-closeout-private { display:flex; align-items:center; gap:6px; }
 .case-closeout button { margin-top: 6px; min-height: 44px; }
+
+.case-timeline .case-timeline-exhibit {
+  justify-content: flex-start;
+  gap: 6px;
+  white-space: normal;
+  min-height: 44px;
+  height: auto;
+  padding-inline: 0;
+  color: #354638;
+  font-size: 12px;
+  font-weight: 650;
+}
+.case-timeline .case-timeline-exhibit svg { flex-shrink: 0; }
+.case-timeline .case-timeline-exhibit > span { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) {
+  .case-timeline .case-timeline-exhibit:hover:not(:disabled) {
+    background: transparent;
+    color: #17291e;
+  }
+}

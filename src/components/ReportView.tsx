@@ -10,28 +10,30 @@ export interface ReportViewProps {
   selectedFindings: string[];
   archivedReport: Report | null;
   onToggleFinding: (findingId: string) => void;
-  onContinueInvestigation?: () => void;
+  onStartNewCase?: () => void;
+  newCaseDisabled?: boolean;
 }
 
-function CaseCloseout({ report, onContinue }: { report: Report; onContinue?: () => void }) {
+function CaseCloseout({ report, onStartNewCase, newCaseDisabled }: { report: Report; onStartNewCase?: () => void; newCaseDisabled?: boolean }) {
   const published = new Set((report.headline ?? []).flatMap(line => {
     const match = /^([^ ]+) \[[^\]]+\] — /u.exec(line);
     return match && Object.hasOwn(FINDING_LABELS, match[1]) ? [match[1]] : [];
   }));
-  const remaining = (report.open ?? []).filter(id => id !== 'public-june' && Object.hasOwn(FINDING_LABELS, id));
+  const remaining = [...new Set((report.open ?? []).filter(id => id !== 'public-june' && Object.hasOwn(FINDING_LABELS, id)))];
   const recovered = published.has('recovery');
   const privateRecord = Boolean(report.private_note);
   return (
     <section className="case-closeout" aria-label="Filed case outcome">
       <div className="case-closeout-mark" aria-hidden="true"><Check size={19} weight="regular" /></div>
-      <span className="case-closeout-label">On the public record</span>
+      <span className="case-closeout-label">Filed · Case closed</span>
       <h2>{recovered ? 'Capsule recovery on record' : 'Your findings are on record'}</h2>
       <p>{recovered
         ? 'Mara has filed the verified recovery of TC-1976. Its custody tie was intact.'
         : 'Mara has filed what the evidence supports. The rest is not part of this public record.'}</p>
       {published.size > 0 && <p className="case-closeout-count"><strong>{published.size}</strong> {published.size === 1 ? 'finding' : 'findings'} filed{remaining.length > 0 && <> · <strong>{remaining.length}</strong> not filed</>}</p>}
       {privateRecord && <p className="case-closeout-private"><Lock size={15} aria-hidden="true" /> The confidentiality promise remains in force.</p>}
-      {onContinue && <Button type="button" variant="secondary" onClick={onContinue}>Continue investigating <CaretRight size={15} aria-hidden="true" /></Button>}
+      <p>The case is closed. You can review its exhibits and recorded testimony, but cannot change its findings.</p>
+      {onStartNewCase && <Button type="button" variant="secondary" disabled={newCaseDisabled} onClick={onStartNewCase}>Start new investigation <CaretRight size={15} aria-hidden="true" /></Button>}
     </section>
   );
 }
@@ -59,8 +61,8 @@ function ReportEntry({ line }: { line: string }) {
   );
 }
 
-function ReportDocument({ report, historical = false }: { report: Report; historical?: boolean }) {
-  const heading = historical ? 'Historical filed record' : report.filed ? 'Official record' : 'Last draft preview';
+function ReportDocument({ report }: { report: Report }) {
+  const heading = report.filed ? 'Official record' : 'Last draft preview';
   return (
     <article className="narrative-paper case-report-document" aria-label={heading}>
       <header className="case-document-masthead">
@@ -91,20 +93,32 @@ export function ReportView({
   selectedFindings,
   archivedReport,
   onToggleFinding,
-  onContinueInvestigation,
+  onStartNewCase,
+  newCaseDisabled,
 }: ReportViewProps) {
   const findings = notebook?.findings ?? [];
   const available = findings.filter((finding) => finding.available);
   const unavailable = findings.filter((finding) => !finding.available);
   const selectedCount = available.filter((finding) => selectedFindings.includes(finding.id)).length;
-  const report = notebook?.report;
+  // A validated filed snapshot is the final document, never a regenerated draft.
+  const report = archivedReport?.filed ? archivedReport : notebook?.report;
+  const closed = Boolean(report?.filed || notebook?.filed);
+  if (closed) {
+    return (
+      <section className="narrative-view narrative-report case-report" aria-label="Filed public report">
+        {report?.filed ? <>
+          <CaseCloseout report={report} onStartNewCase={onStartNewCase} newCaseDisabled={newCaseDisabled} />
+          <ReportDocument report={report} />
+        </> : <div className="case-report-no-findings" role="status">Case closed. The filed document is not yet available to display.</div>}
+      </section>
+    );
+  }
   const hasReportBody = Boolean(
     report && ((report.headline?.length ?? 0) > 0 || report.private_note),
   );
 
   return (
     <section className="narrative-view narrative-report case-report" aria-label="Public report findings and document">
-      {report?.filed && <CaseCloseout report={report} onContinue={onContinueInvestigation} />}
       {hasReportBody && report && <ReportDocument report={report} />}
 
       <section className="narrative-paper case-report-index" aria-labelledby="case-findings-heading" aria-busy={!notebook}>
@@ -165,37 +179,33 @@ export function ReportView({
         )}
       </section>
 
-      {archivedReport?.filed && !report?.filed && (
-        <details className="narrative-paper narrative-report-archive case-report-archive">
-          <summary><CaretRight size={14} aria-hidden="true" /> Archived filed report</summary>
-          <p className="narrative-folio-note">Historical record before the latest updates. This is not the current draft.</p>
-          <ReportDocument report={archivedReport} historical />
-        </details>
-      )}
     </section>
   );
 }
 
 export function ReportActions({
   busy,
+  closed = false,
   hasNotebook,
   hasSelection,
   onPreview,
   onRequestFile,
 }: {
   busy: boolean;
+  closed?: boolean;
   hasNotebook: boolean;
   hasSelection: boolean;
   onPreview: () => void;
   onRequestFile: () => void;
 }) {
+  if (closed) return null;
   return (
     <div className="report-actions-dock case-report-actions" role="group" aria-label="Report actions">
       <Button type="button" variant="secondary" disabled={busy || !hasNotebook} onClick={onPreview}>
         Preview
       </Button>
       <Button type="button" disabled={busy || !hasNotebook || !hasSelection} onClick={onRequestFile}>
-        File report
+        File &amp; close
       </Button>
     </div>
   );

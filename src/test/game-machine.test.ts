@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   canFileReport,
+  canStartNewCase,
+  isCaseClosed,
   canRetryInterview,
   canSendInterview,
   createInitialState,
@@ -85,11 +87,27 @@ describe('gameReducer finite state machine', () => {
     s = gameReducer(s, {
       type: 'OP_SUCCEEDED',
       id: 1,
-      notebook: sampleNotebook(),
+      notebook: { ...sampleNotebook(), filed: true },
+      archivedReport: { filed: true, headline: ['Verified recovery'] },
       toast: { type: 'ok', text: 'Report filed.' },
     });
     expect(s.asyncStatus).toBe('idle');
     expect(s.toast?.text).toBe('Report filed.');
+    expect(isCaseClosed(s)).toBe(true);
+    expect(canFileReport(s)).toBe(false);
+    expect(canSendInterview(s)).toBe(false);
+    expect(canStartNewCase(s)).toBe(true);
+    expect(s.selectedFindings).toEqual([]);
+    expect(gameReducer(s, { type: 'TOGGLE_FINDING', findingId: 'recovery' })).toBe(s);
+    expect(gameReducer(s, { type: 'SET_QUESTION', question: 'Stale question' })).toBe(s);
+    expect(gameReducer(s, { type: 'SET_DRAFT_SLOT', slot: '1844-arthur', value: 'desk' })).toBe(s);
+    expect(gameReducer(s, { type: 'PIN_CARDS', cardIds: ['accession'] })).toBe(s);
+    expect(gameReducer(s, { type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Yes' } })).toBe(s);
+    expect(gameReducer(s, { type: 'START_OPERATION', id: 2, request: { kind: 'preview' } })).toBe(s);
+    const review = gameReducer(s, { type: 'NAVIGATE', route: 'evidence' });
+    expect(review.route).toBe('evidence');
+    expect(isCaseClosed(review)).toBe(true);
+    expect(review.archivedReport).toEqual(s.archivedReport);
   });
 
   it('prevents blank/concurrent interviews and allows exactly one manual retry', () => {

@@ -1,11 +1,14 @@
 import { Button } from '@/components/ui/button';
+import { CaretRight, FileText } from '@phosphor-icons/react';
 import type { Notebook, TimelineItem } from '@/types/game';
 import { TIMELINE_HINTS } from '@/lib/constants';
 import '@/styles/polish-records.css';
 
 export interface TimelineViewProps {
   notebook: Notebook | null;
+  closed?: boolean;
   onOpenLeads: () => void;
+  onOpenEvidence: (cardId: string) => void;
 }
 
 const DAY_SECONDS = 24 * 60 * 60;
@@ -18,7 +21,8 @@ function timelinePeriod(item: TimelineItem): Period {
   return chronology < DAY_SECONDS ? 'Previous evening & overnight' : 'This morning';
 }
 
-export function TimelineView({ notebook, onOpenLeads }: TimelineViewProps) {
+export function TimelineView({ notebook, closed = Boolean(notebook?.filed), onOpenLeads, onOpenEvidence }: TimelineViewProps) {
+  const collected = new Set(notebook?.cards.map(card => card.id) ?? []);
   const items = [...(notebook?.timeline ?? [])].sort((a, b) => (TIMELINE_HINTS[a.id]?.chronology ?? Infinity) - (TIMELINE_HINTS[b.id]?.chronology ?? Infinity));
   if (items.length === 0) {
     return (
@@ -30,8 +34,8 @@ export function TimelineView({ notebook, onOpenLeads }: TimelineViewProps) {
           </header>
           <div className="case-record-empty">
             <h3>{notebook ? 'No timestamped records yet' : 'Opening notebook…'}</h3>
-            <p>{notebook ? 'Search leads for records you can place in chronological order.' : 'Collected records will appear here.'}</p>
-            {notebook && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenLeads}>Check leads</Button>}
+            <p>{closed ? 'No timestamped records were collected before filing.' : notebook ? 'Search leads for records you can place in chronological order.' : 'Collected records will appear here.'}</p>
+            {notebook && !closed && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenLeads}>Check leads</Button>}
           </div>
         </div>
       </section>
@@ -59,6 +63,13 @@ export function TimelineView({ notebook, onOpenLeads }: TimelineViewProps) {
                       <h4>{item.title}</h4>
                       <p>{item.text}</p>
                       {item.caveat && <p className="case-timeline-limit"><strong>Limit:</strong> {item.caveat}</p>}
+                      {collected.has(item.id) && (
+                        <Button type="button" variant="ghost" className="case-timeline-exhibit" aria-label={'Open exhibit: ' + item.title} onClick={() => onOpenEvidence(item.id)}>
+                          <FileText size={15} aria-hidden="true" />
+                          <span>Open exhibit</span>
+                          <CaretRight size={13} aria-hidden="true" />
+                        </Button>
+                      )}
                     </div>
                   </li>
                 ))}

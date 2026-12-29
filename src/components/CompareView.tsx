@@ -7,13 +7,14 @@ import '@/styles/polish-records.css';
 
 export interface CompareViewProps {
   notebook: Notebook | null;
+  closed?: boolean;
   witness: WitnessId;
   busy: boolean;
   onOpenBoard: () => void;
   onRequestRewind: (witnessId: WitnessId) => void;
 }
 
-export function CompareView({ notebook, witness, busy, onOpenBoard, onRequestRewind }: CompareViewProps) {
+export function CompareView({ notebook, closed = Boolean(notebook?.filed), witness, busy, onOpenBoard, onRequestRewind }: CompareViewProps) {
   const passes = notebook?.passes ?? [];
   const p1 = passes.find((p) => p.pass === 1);
   const p2 = passes.find((p) => p.pass === 2);
@@ -24,8 +25,8 @@ export function CompareView({ notebook, witness, busy, onOpenBoard, onRequestRew
   const comparable = Boolean(p1 && p2);
   const changed = comparable ? keys.filter((key) => p1?.board[key] !== p2?.board[key]).length : 0;
   const passStatus = comparable ? `${changed} of ${keys.length} changed` : 'One pass recorded';
-  const canRewind = Boolean(currentW?.canRewind);
-  const rewindLockedReason = currentW?.signed
+  const canRewind = !closed && Boolean(currentW?.canRewind);
+  const rewindLockedReason = closed ? 'The case is closed. Recorded passes remain available to review.' : currentW?.signed
     ? 'A signed statement or binding agreement prevents another pass.'
     : currentW?.pass === 2 ? 'This witness has already started their second pass.' : null;
 
@@ -95,7 +96,7 @@ export function CompareView({ notebook, witness, busy, onOpenBoard, onRequestRew
           )}
           <div className="case-record-empty">
             <h3>{notebook ? 'No reconstruction recorded' : 'Opening notebook…'}</h3>
-            <p>{notebook ? 'Record a reconstruction on the board, then return to compare the passes.' : 'Recorded reconstructions will appear here.'}</p>
+            <p>{closed ? 'No reconstruction was recorded before filing.' : notebook ? 'Record a reconstruction on the board, then return to compare the passes.' : 'Recorded reconstructions will appear here.'}</p>
             {notebook && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenBoard}>Open reconstruction board</Button>}
           </div>
         </div>

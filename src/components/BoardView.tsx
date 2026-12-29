@@ -35,6 +35,7 @@ function formatSlotLabel(slot: SlotId): string {
 
 export interface BoardViewProps {
   notebook: Notebook | null;
+  closed?: boolean;
   draftBoard: BoardPlacements;
   confrontSlot: SlotId;
   pinned: string[];
@@ -51,6 +52,7 @@ export interface BoardViewProps {
 
 export function BoardView({
   notebook,
+  closed = Boolean(notebook?.filed),
   draftBoard,
   confrontSlot,
   pinned,
@@ -69,13 +71,24 @@ export function BoardView({
   const locked = Object.keys(board).length > 0;
   const arthur = notebook?.witnesses.find((w) => w.id === 'arthur');
   const pass = arthur?.pass ?? 1;
-  const proof = locked && notebook ? challengeEvidence(notebook, confrontSlot, pinned) : null;
-  const draftProblem = !locked && notebook ? draftBoardProblem(notebook, draftBoard, pinned) : null;
+  const proof = !closed && locked && notebook ? challengeEvidence(notebook, confrontSlot, pinned) : null;
+  const draftProblem = !closed && !locked && notebook ? draftBoardProblem(notebook, draftBoard, pinned) : null;
 
   const filledCount = ALL_SLOT_IDS.filter((slot) => {
     const value = locked ? board[slot] : draftBoard[slot];
     return typeof value === 'string' && value !== '' && value !== 'unknown';
   }).length;
+
+  if (closed && !locked) {
+    return (
+      <div className="investigation-view reconstruction-ledger">
+        <section className="reconstruction-sheet" aria-label="Filed reconstruction record">
+          <div className="reconstruction-sheet-heading"><h2>No reconstruction recorded</h2></div>
+          <p className="reconstruction-origin-note">The case was filed without recording a door reconstruction. This record is read-only.</p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="investigation-view reconstruction-ledger">
@@ -85,7 +98,7 @@ export function BoardView({
             <h2>Door reconstruction</h2>
             <span className="reconstruction-status" data-locked={locked || undefined}>
               {locked && <Lock size={13} aria-hidden="true" />}
-              {locked ? 'On record (not verified)' : 'Investigator sketch'} · Pass {pass}
+              {closed ? 'Filed case · Read only' : locked ? 'On record (not verified)' : 'Investigator sketch'} · Pass {pass}
             </span>
           </div>
           {!locked && (
@@ -104,7 +117,7 @@ export function BoardView({
             </div>
           )}
         </div>
-        <Table className="reconstruction-table" aria-label={locked ? 'Recorded placements; select a slot to challenge' : 'Investigator sketch of the door incident'}>
+        <Table className="reconstruction-table" aria-label={closed ? 'Recorded placements, read only' : locked ? 'Recorded placements; select a slot to challenge' : 'Investigator sketch of the door incident'}>
           <TableHeader>
             <TableRow>
               <TableHead scope="col" className="reconstruction-time">Time</TableHead>
@@ -132,7 +145,12 @@ export function BoardView({
                   const valueLabel = val === 'unknown' ? (locked ? 'Unknown' : 'Not set') : val;
                   return (
                     <TableCell key={key} className="reconstruction-cell">
-                      {locked ? (
+                      {closed ? (
+                        <div className="reconstruction-token pointer-events-none" data-subject={col} data-unknown={val === 'unknown' || undefined}>
+                          <span className="reconstruction-piece" aria-hidden="true" />
+                          <span>{valueLabel}</span>
+                        </div>
+                      ) : locked ? (
                         <Button
                           type="button"
                           variant="ghost"
@@ -185,7 +203,7 @@ export function BoardView({
           : 'Operator = whoever held the interior override. Sketch a theory, or ask Arthur to place the tokens.'}</p>
       </section>
 
-      {locked && (
+      {!closed && locked && (
         <section className="reconstruction-proof-sheet" aria-label="Collected proof for the selected position">
           {proof?.cards.length ? (
             <details className="reconstruction-proof" open={!proof.ready}>
@@ -208,7 +226,7 @@ export function BoardView({
         </section>
       )}
 
-      <div className="reconstruction-action-dock" aria-label={locked ? 'Recorded account actions' : 'Draft board actions'}>
+      {!closed && <div className="reconstruction-action-dock" aria-label={locked ? 'Recorded account actions' : 'Draft board actions'}>
         {locked ? (
           <>
             <div className="reconstruction-challenge">
@@ -267,7 +285,7 @@ export function BoardView({
           </>
         )}
         {busy && <p className="reconstruction-busy" role="status">Updating case record…</p>}
-      </div>
+      </div>}
     </div>
   );
 }

@@ -21,14 +21,12 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
   let sequence = 0;
   let active: AbortController | null = null;
   let filedReport: Report | null = null;
-  let filedUnderProtection = false;
   let pendingRefresh: Completion | null = null;
 
   function reset() {
     active?.abort();
     active = null;
     filedReport = null;
-    filedUnderProtection = false;
     pendingRefresh = null;
   }
 
@@ -54,10 +52,9 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
     const refresh = () => {
       const current = engine.getNotebook(readState().witness, null);
       if (preview !== null) return { ...current, report: preview };
-      // An earlier public document is archival, never the current draft after a confidentiality promise.
-      return filedReport && (!current.protected || filedUnderProtection)
-        ? { ...current, report: filedReport }
-        : current;
+      // Filing closes the case permanently. The validated snapshot is authoritative, even if its first projection failed.
+      const archive = readState().archivedReport ?? filedReport;
+      return archive?.filed ? { ...current, filed: true, report: archive } : current;
     };
 
     try {
@@ -132,11 +129,15 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
               engine.decline();
               text = 'Offer declined.';
               break;
+            case 'new-case':
+              throw new Error('Starting a new case requires resetting the investigation.');
             case 'file': {
               const filing = engine.file(modal.findings);
+              if (filing.report.filed !== true || filing.nextState.filed !== true) {
+                throw new Error('The rules engine did not confirm a filed case.');
+              }
               filedReport = filing.report;
-              filedUnderProtection = Boolean(filing.nextState.protected);
-              text = 'Report filed.';
+              text = 'Report filed. Case closed.';
               sound = 'stamp';
               break;
             }
@@ -176,6 +177,7 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
         interviewRecorded: isInterview && committed,
         notebookRefreshRequired: refreshRequired,
         modelOffline,
+        archivedReport: filedReport?.filed ? filedReport : undefined,
       });
       if (accepted) play('error');
       return false;

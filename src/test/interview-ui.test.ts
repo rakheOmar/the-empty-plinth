@@ -55,6 +55,17 @@ describe('interview presentation states', () => {
     expect(html).toContain('Search records');
     expect(record({ modelHealth: 'online' })).not.toContain('The witness model is offline');
   });
+  it('gives a beginner a direct documentary next step after an opening question', () => {
+    const notebook = sampleNotebook();
+    notebook.transcript.arthur = [{ witness: 'arthur', pass: 1, question: 'Tell me about your shift.', answer: 'I worked the desk.', line: '', shown: [], board: {} }];
+    const overrides = { notebook, modelHealth: 'online' as const, onOpenLeads: noop };
+    expect(record(overrides)).toContain('Check open leads');
+    expect(record({ ...overrides, interviewBusy: true })).not.toContain('Check open leads');
+    expect(record({ ...overrides, modelHealth: 'offline' })).not.toContain('Check open leads');
+    expect(record({ ...overrides, closed: true })).not.toContain('Check open leads');
+    notebook.leads = [];
+    expect(record(overrides)).not.toContain('Check open leads');
+  });
   it('keeps the normal composer quiet and labels its real controls', () => {
     const html = composer();
     expect(html).toContain('aria-label="Question for Arthur"');
@@ -106,6 +117,20 @@ describe('interview presentation states', () => {
     expect(html).toContain('composer-working-label" aria-hidden="true"');
   });
 
+  it('displays an identical canonical formal answer exactly once as a recorded statement', () => {
+    const notebook = sampleNotebook();
+    const line = 'Tom left a carton for this morning. Look behind the lobby coat rack.';
+    notebook.transcript.arthur = [{
+      witness: 'arthur', pass: 1, option: 'trace-carton', question: 'Who brought the carton?',
+      answer: line, line, shown: ['accession'], board: {},
+    }];
+    const html = record({ notebook });
+    expect(html).toContain('Recorded statement');
+    expect(html.match(/Tom left a carton for this morning\./g)).toHaveLength(1);
+    expect(html).not.toContain('Arthur Bell · Dialogue');
+    expect(html).toContain('Who brought the carton?');
+  });
+
   it('renders reconnectable testimony and the signed correction offer without historical entry motion', () => {
     const notebook = sampleNotebook();
     notebook.transcript.arthur = [{
@@ -126,4 +151,15 @@ describe('interview presentation states', () => {
     expect(offer).toContain('Accept offer');
     expect(offer).not.toContain('data-arriving="true"');
   });
+});
+
+it('does not show a protected correction among attachments, even if a stale pin references it', () => {
+  const notebook = sampleNotebook();
+  notebook.protected = true;
+  notebook.cards.push({ id: 'correction', title: 'Confidential signed correction', text: 'Private record', facts: [] });
+  const html = composer({ notebook, pinned: ['accession', 'correction'], pinOpen: true });
+  expect(html).toContain('Attach exhibits (1 attached)');
+  expect(html).toContain('Detach Accession card');
+  expect(html).not.toContain('Detach Confidential signed correction');
+  expect(html).not.toContain('pin-correction');
 });

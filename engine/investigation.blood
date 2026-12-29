@@ -513,6 +513,11 @@ priv fn dispatch(move input: Request) -> str {
     let state = move input.state
     let case_file = move input.case_file
     let command = move input.command
+    // Filing closes the playthrough; record review and an independent new start remain available.
+    if state.filed && (command.op == "search" || command.op == "context" || command.op == "commit" ||
+        command.op == "rewind" || command.op == "accept" || command.op == "decline" || command.op == "file") {
+        return reject_code("This case has been filed and closed. Start a new investigation to make changes.", "case-closed")
+    }
     match command.op {
         "start" => {
             return std.json.encode(Notebook { evidence: case_file.initial.clone() })

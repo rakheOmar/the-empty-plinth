@@ -298,7 +298,8 @@ export type ConfirmModalState =
   | { kind: 'rewind'; witnessId: WitnessId; title: string; message: string; okLabel: string }
   | { kind: 'accept'; title: string; message: string; okLabel: string }
   | { kind: 'decline'; title: string; message: string; okLabel: string }
-  | { kind: 'file'; findings: string[]; title: string; message: string; okLabel: string };
+  | { kind: 'file'; findings: string[]; title: string; message: string; okLabel: string }
+  | { kind: 'new-case'; title: string; message: string; okLabel: string };
 
 export interface CastAssetEntry {
   path: string;

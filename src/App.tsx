@@ -1,10 +1,11 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import type { CastId, InterviewCommand, SlotId, WitnessId } from '@/types/game';
 import type { SoundEngine, SoundName } from '@/lib/sound';
+import { isShareableExhibit } from '@/lib/evidence-access';
 import { WITNESS_NAME, CAST_ROSTER, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
-import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness } from '@/state/game-machine';
+import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
 import { useGameRuntime } from '@/hooks/use-game-runtime';
 import { useNotebookNavigation } from '@/hooks/use-notebook-navigation';
@@ -41,6 +42,7 @@ export default function App() {
   const executeInterview = (command: InterviewCommand) => operations.execute({ kind: 'interview', command });
   const handleSendComposer = () => {
     const s = stateRef.current;
+    if (!canSendInterview(s)) return;
     if (s.mode === 'ask' && questionByteLength(s.question) > MAX_QUESTION_BYTES) {
       dispatch({ type: 'SET_TOAST', toast: { type: 'error', text: `Question exceeds ${MAX_QUESTION_BYTES} bytes.` } });
       return;
@@ -66,18 +68,48 @@ export default function App() {
     dispatch({
       type: 'REQUEST_CONFIRM',
       modal: {
-        kind: 'file', findings: current.selectedFindings, title: 'File public report?',
-        message: 'Blood validates each selected finding against your collected evidence.',
-        okLabel: 'File report',
+        kind: 'file', findings: current.selectedFindings, title: 'File report and close case?',
+        message: 'Only the selected verified findings will go on the public record. Filing ends this investigation permanently; you may still review the case file.',
+        okLabel: 'File and close',
       },
     });
   };
+
+  const closed = isCaseClosed(state);
+  const requestNewCase = () => {
+    if (!canStartNewCase(stateRef.current)) return;
+    dispatch({
+      type: 'REQUEST_CONFIRM',
+      modal: {
+        kind: 'new-case', title: 'Start a new investigation?',
+        message: 'This clears the current case file and opens a fresh investigation. Your filed report will no longer be available in this session.',
+        okLabel: 'Start new case',
+      },
+    });
+  };
+  const handleConfirm = () => {
+    const current = stateRef.current;
+    if (current.confirmModal?.kind === 'new-case') {
+      if (isCaseClosed(current) && current.asyncStatus === 'confirming' && !current.notebookRefreshRequired) {
+        window.location.reload();
+      }
+      return;
+    }
+    void operations.execute({ kind: 'confirm' });
+  };
+
+  useEffect(() => {
+    if (!closed || state.route !== 'report') return;
+    const id = requestAnimationFrame(() => panelRef.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(id);
+  }, [closed, state.route, state.notebookRefreshRequired]);
 
   const busy = state.asyncStatus !== 'idle' || state.notebookRefreshRequired;
   const interviewBusy = state.asyncStatus === 'interviewing';
   const modelDisplay = selectModelDisplay(state);
 
   const meta =
+    closed ? 'Case closed' :
     state.route === 'witness'
       ? `Pass ${state.notebook?.witnesses.find((w) => w.id === state.witness)?.pass ?? 1}`
       : state.route === 'evidence'
@@ -160,7 +192,7 @@ export default function App() {
             dispatch({ type: 'TOGGLE_SHEET_EXPANDED' });
           }}
           onDismissToast={() => dispatch({ type: 'DISMISS_TOAST' })}
-          composer={state.route === 'witness' ? (
+          composer={!closed && state.route === 'witness' ? (
             <InterviewComposer
               notebook={state.notebook}
               witness={state.witness}
@@ -180,7 +212,7 @@ export default function App() {
               onUnpin={(cardId) => dispatch({ type: 'UNPIN', cardId })}
               onSend={handleSendComposer}
             />
-          ) : state.route === 'report' ? (
+          ) : !closed && state.route === 'report' ? (
             <ReportActions
               busy={busy}
               hasNotebook={Boolean(state.notebook && !state.notebookRefreshRequired)}
@@ -200,6 +232,7 @@ export default function App() {
           )}
           {state.route === 'establishing' && (
             <DeskView
+              closed={closed}
               notebook={state.notebook}
               introStep={state.introStep}
               seatedWitness={selectSeatedWitness(state)}
@@ -211,6 +244,7 @@ export default function App() {
           )}
           {state.route === 'leads' && (
             <LeadsView
+              closed={closed}
               notebook={state.notebook}
               lastDiscovery={state.lastDiscovery}
               busy={busy}
@@ -233,6 +267,18 @@ export default function App() {
             <EvidenceView
               notebook={state.notebook}
               selectedCard={state.selectedCard}
+              closed={closed}
+              busy={busy}
+              pinned={state.pinned}
+              onTogglePin={(cardId) => {
+                if (!canStartAsync(stateRef.current) || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
+                dispatch({ type: 'TOGGLE_PIN', cardId });
+              }}
+              onAttachAndInterview={(cardId) => {
+                if (!canStartAsync(stateRef.current) || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
+                dispatch({ type: 'PIN_CARDS', cardIds: [cardId] });
+                navigate('witness', true);
+              }}
               onSelectCard={(cardId) => {
                 playSound('paper');
                 dispatch({ type: 'SELECT_CARD', cardId });
@@ -245,6 +291,7 @@ export default function App() {
           )}
           {state.route === 'board' && (
             <BoardView
+              closed={closed}
               notebook={state.notebook}
               draftBoard={state.draftBoard}
               confrontSlot={state.confrontSlot}
@@ -284,6 +331,7 @@ export default function App() {
           )}
           {state.route === 'witness' && (
             <InterviewView
+              closed={closed}
               notebook={state.notebook}
               witness={state.witness}
               busy={busy}
@@ -340,6 +388,7 @@ export default function App() {
           )}
           {state.route === 'compare' && (
             <CompareView
+              closed={closed}
               notebook={state.notebook}
               witness={state.witness}
               busy={busy}
@@ -347,18 +396,23 @@ export default function App() {
               onOpenBoard={() => navigate('board', true)}
             />
           )}
-          {state.route === 'timeline' && <TimelineView notebook={state.notebook} onOpenLeads={() => navigate('leads', true)} />}
+          {state.route === 'timeline' && <TimelineView closed={closed} notebook={state.notebook} onOpenLeads={() => navigate('leads', true)} onOpenEvidence={(cardId) => {
+            dispatch({ type: 'SELECT_CARD', cardId });
+            navigate('evidence', true);
+          }} />}
           {state.route === 'report' && (
             <ReportView
               notebook={state.notebookRefreshRequired ? null : state.notebook}
               selectedFindings={state.selectedFindings}
               archivedReport={state.archivedReport}
               onToggleFinding={(findingId) => dispatch({ type: 'TOGGLE_FINDING', findingId })}
-              onContinueInvestigation={() => navigate('leads', true)}
+              onStartNewCase={requestNewCase}
+              newCaseDisabled={!canStartNewCase(state)}
             />
           )}
           {state.route === 'cast' && (
             <CastView
+              closed={closed}
               selectedCast={state.selectedCast}
               renderMode={state.renderMode}
               notebook={state.notebook}
@@ -391,7 +445,7 @@ export default function App() {
         <ConfirmDialog
           modal={state.confirmModal}
           onCancel={() => dispatch({ type: 'CANCEL_CONFIRM' })}
-          onConfirm={() => void operations.execute({ kind: 'confirm' })}
+          onConfirm={handleConfirm}
         />
       </div>
 

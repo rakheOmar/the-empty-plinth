@@ -1,15 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Card as CaseCardView, CastId, Notebook } from '@/types/game';
+import { isShareableExhibit } from '@/lib/evidence-access';
 import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS } from '@/lib/constants';
 import { Receipt, type ReceiptLine, type ReceiptMetaRow } from '@/components/ephemera/receipt';
 import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 import { CaretRight } from '@/components/Icons';
-import { CaretDown, CaretLeft, ListBullets, FileText } from '@phosphor-icons/react';
+import { CaretDown, CaretLeft, ListBullets, FileText, Paperclip, Check, ChatCircleText } from '@phosphor-icons/react';
 
 export interface EvidenceViewProps {
   notebook: Notebook | null;
   selectedCard: string;
+  closed?: boolean;
+  busy: boolean;
+  pinned: readonly string[];
+  onTogglePin: (cardId: string) => void;
+  onAttachAndInterview: (cardId: string) => void;
   onSelectCard: (cardId: string) => void;
   onViewCast: (castId: CastId) => void;
 }
@@ -123,12 +129,19 @@ function cardStamp(card: CaseCardView): { label: string; sub?: string; ink: 'red
 export function EvidenceView({
   notebook,
   selectedCard,
+  closed = Boolean(notebook?.filed),
+  busy,
+  pinned,
+  onTogglePin,
+  onAttachAndInterview,
   onSelectCard,
   onViewCast,
 }: EvidenceViewProps) {
   const rows = notebook?.cards ?? [];
   const chosen = rows.find((card) => card.id === selectedCard) ?? rows[0];
   const ordinal = chosen ? rows.indexOf(chosen) + 1 : 0;
+  const attached = Boolean(chosen && pinned.includes(chosen.id));
+  const privateRecord = Boolean(chosen && !isShareableExhibit(notebook, chosen.id));
   const linked = chosen ? CARD_CHARACTER[chosen.id] : undefined;
   const castObj = linked ? CAST_ROSTER.find((member) => member.id === linked) : undefined;
   const receipt = chosen ? RECEIPT_SPECS[chosen.id] : undefined;
@@ -231,7 +244,7 @@ export function EvidenceView({
           <FileText size={22} weight="light" aria-hidden="true" />
           <div>
             <h2>{notebook ? 'No exhibits yet' : 'Preparing the register'}</h2>
-            <p>{notebook ? 'Search open leads to collect your first exhibit.' : 'The case records are being prepared.'}</p>
+            <p>{closed ? 'No exhibits were collected before filing.' : notebook ? 'Search open leads to collect your first exhibit.' : 'The case records are being prepared.'}</p>
           </div>
         </div>
       )}
@@ -250,6 +263,36 @@ export function EvidenceView({
               </RubberStamp>
             )}
           </div>
+
+          {!closed && !privateRecord && (
+            <div className="exhibit-action-strip" role="group" aria-label="Use selected exhibit">
+              <Button
+                type="button"
+                variant="secondary"
+                className="exhibit-attach-action"
+                data-attached={attached || undefined}
+                aria-pressed={attached}
+                aria-label={`${attached ? 'Remove attached exhibit' : 'Attach exhibit'}: ${chosen.title}`}
+                disabled={busy}
+                onClick={() => onTogglePin(chosen.id)}
+              >
+                {attached ? <Check size={15} weight="bold" aria-hidden="true" /> : <Paperclip size={16} aria-hidden="true" />}
+                <span>{attached ? 'Remove attached' : 'Attach exhibit'}</span>
+              </Button>
+              <Button
+                type="button"
+                className="exhibit-ask-action"
+                aria-label={'Ask witness about this exhibit: ' + chosen.title}
+                disabled={busy}
+                onClick={() => onAttachAndInterview(chosen.id)}
+              >
+                <ChatCircleText size={16} aria-hidden="true" />
+                <span>Ask witness about this</span>
+              </Button>
+            </div>
+          )}
+
+          {privateRecord && !closed && <p className="exhibit-private-action-note">Private personnel record. Retain it in the addendum rather than sharing it in an interview.</p>}
 
           {receipt && (
             <Receipt

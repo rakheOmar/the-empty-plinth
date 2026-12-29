@@ -93,7 +93,7 @@ function questionKey(question: string): string {
 
 /** Offer only questions the investigator can ask from the public case or records actually collected. */
 export function getInterviewSuggestions(notebook: Notebook | null, witness: WitnessId): InterviewSuggestion[] {
-  if (!notebook) return [];
+  if (!notebook || notebook.filed) return [];
   const summary = notebook.witnesses.find((entry) => entry.id === witness);
   if (!summary?.available || !summary.modes.includes('ask') || summary.signed) return [];
   if (witness === 'june' && (notebook.offered || notebook.protected)) return [];

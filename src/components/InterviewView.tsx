@@ -11,6 +11,7 @@ import { Paperclip } from '@phosphor-icons/react';
 
 export interface InterviewViewProps {
   notebook: Notebook | null;
+  closed?: boolean;
   witness: WitnessId;
   busy: boolean;
   interviewBusy: boolean;
@@ -26,6 +27,7 @@ export interface InterviewViewProps {
 
 export function InterviewView({
   notebook,
+  closed = Boolean(notebook?.filed),
   witness,
   busy,
   interviewBusy,
@@ -40,10 +42,10 @@ export function InterviewView({
 }: InterviewViewProps) {
   const witnesses = notebook?.witnesses ?? [];
   const turns = notebook?.transcript[witness] ?? [];
-  const starters = getInterviewSuggestions(notebook, witness);
+  const starters = closed ? [] : getInterviewSuggestions(notebook, witness);
   const cardTitles = new Map((notebook?.cards ?? []).map((card) => [card.id, card.title]));
   const activeWitness = WITNESS_NAME[witness];
-  const offerVisible = Boolean(notebook?.offered && witness === 'june');
+  const offerVisible = !closed && Boolean(notebook?.offered && witness === 'june');
   const previousRecord = useRef({ witness, count: turns.length, offered: Boolean(notebook?.offered) });
   const arrivingIndex = previousRecord.current.witness === witness && turns.length > previousRecord.current.count
     ? turns.length - 1
@@ -80,7 +82,7 @@ export function InterviewView({
                 <span className="witness-pill-info">
                   <span className="witness-pill-name">{w.title.split(' ')[0]}</span>
                   <span className="witness-pill-status">
-                    {!w.available ? 'Locked' : isSelected ? 'Current' : 'Available'}
+                    {!w.available ? 'Locked' : isSelected ? 'Current' : closed ? 'On record' : 'Available'}
                   </span>
                 </span>
                 {!w.available ? (
@@ -99,7 +101,7 @@ export function InterviewView({
                   <span className="witness-pill-wrap">{item}</span>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
-                  {w.id === 'june'
+                  {closed ? 'This witness was not unlocked before the case closed' : w.id === 'june'
                     ? 'Follow a lead that connects this witness to the investigation, or ask Arthur first'
                     : 'Collect the records needed to unlock this witness'}
                 </TooltipContent>
@@ -132,20 +134,20 @@ export function InterviewView({
       <div className="interview-record-heading">
         <h2>{activeWitness}</h2>
         <span className="interview-record-count">
-          {turns.length === 0 ? 'No testimony yet' : turns.length === 1 ? '1 entry' : `${turns.length} entries`}
+          {turns.length === 0 ? closed ? 'No testimony recorded' : 'No testimony yet' : turns.length === 1 ? '1 entry' : `${turns.length} entries`}
         </span>
       </div>
       <p className="interview-record-disclaimer">
-        Testimony is not verified evidence.
+        {closed ? 'Case closed. Testimony is available for review only.' : 'Testimony is not verified evidence.'}
       </p>
-      {modelHealth === 'offline' && !interviewBusy && (
+      {!closed && modelHealth === 'offline' && !interviewBusy && (
         <div className="interview-unavailable-note" role="note">
           <p>The witness model is offline. You can keep investigating through the documents.</p>
           {onOpenLeads && <Button type="button" size="sm" variant="secondary" onClick={onOpenLeads}>Search records <CaretRight size={13} aria-hidden="true" /></Button>}
         </div>
       )}
 
-      {turns.length > 0 || interviewBusy ? (
+      {turns.length > 0 || (!closed && interviewBusy) ? (
         <div className="thread interview-record" role="log" aria-label={`${activeWitness} interview record`} aria-live="polite" aria-relevant="additions text">
           {turns.map((turn, idx) => (
             <Fragment key={`${turn.pass}-${idx}`}>
@@ -165,7 +167,7 @@ export function InterviewView({
                   )}
                   <div className="turn-a">
                     <div className="turn-a-body">
-                      {turn.answer && (
+                      {turn.answer && turn.answer !== turn.line && (
                         <>
                           <div className="interview-speaker-row">
                             <DitherAvatar id={witness} size={18} />
@@ -208,7 +210,7 @@ export function InterviewView({
               </article>
             </Fragment>
           ))}
-          {interviewBusy && (
+          {!closed && interviewBusy && (
             <div className="interview-pending" role="status">
               <span className="interview-pending-mark" aria-hidden="true"><i /><i /><i /></span>
               <span>Interview action in progress…</span>
@@ -249,7 +251,14 @@ export function InterviewView({
         </section>
       )}
 
-      {canRetry && (
+      {!closed && !offerVisible && !interviewBusy && modelHealth !== 'offline' && turns.length > 0 && starters.length === 0 && Boolean(notebook?.leads.length) && onOpenLeads && (
+        <section className="interview-unavailable-note" aria-label="Next investigative step">
+          <p>Check the witness’s account against the records. Follow an open lead to collect more evidence.</p>
+          <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={onOpenLeads}>Check open leads <CaretRight size={13} aria-hidden="true" /></Button>
+        </section>
+      )}
+
+      {!closed && canRetry && (
         <div className="interview-retry">
           <p>Retry the previous interview action once.</p>
           <Button type="button" variant="secondary" size="sm" disabled={interviewBusy} onClick={onRetry}>

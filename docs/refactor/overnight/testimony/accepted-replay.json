@@ -1,0 +1,185 @@
+{
+  "method": "Replayed held actual native completions against exact final context/prompt/schema and real Blood WASM; no new inference. Two repaired scenarios selected from a later targeted rerun, so aggregate wall time is descriptive, not a fresh controlled paired latency benchmark.",
+  "rows": [
+    {
+      "id": "novice-vague",
+      "selected": "v1-paired",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 14580.603859,
+        "promptTokens": 240,
+        "decodeTokens": 59,
+        "option": "statement",
+        "answer": "I work the evening front desk from 18:00 to 20:00. I'm tired and keep my job, so I'll give you only what I can say plainly."
+      },
+      "after": {
+        "wallMs": 18679.261609,
+        "promptTokens": 214,
+        "decodeTokens": 37,
+        "option": "statement",
+        "answer": "I can tell you what to ask — but I need to know which exhibit you mean."
+      },
+      "tips": [],
+      "offered": false,
+      "signed": [],
+      "placements": {}
+    },
+    {
+      "id": "incidental-desk",
+      "selected": "v2-targeted",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 11310.465209000002,
+        "promptTokens": 274,
+        "decodeTokens": 47,
+        "option": "hold-line",
+        "answer": "I don't have a colour on file; I checked the job sheet and it just didn't list one."
+      },
+      "after": {
+        "wallMs": 11181.609470000001,
+        "promptTokens": 188,
+        "decodeTokens": 36,
+        "option": "statement",
+        "answer": "I don't know the colour of my desk."
+      },
+      "tips": [],
+      "offered": false,
+      "signed": [],
+      "placements": {}
+    },
+    {
+      "id": "follow-up",
+      "selected": "v1-paired",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 9495.279174000003,
+        "promptTokens": 252,
+        "decodeTokens": 76,
+        "option": "statement",
+        "answer": "I'm on the evening shift from 18:00 to 20:00. I'm tired, and I keep my job."
+      },
+      "after": {
+        "wallMs": 6623.296639000007,
+        "promptTokens": 236,
+        "decodeTokens": 29,
+        "option": "statement",
+        "answer": "I need to know what you're asking about."
+      },
+      "tips": [],
+      "offered": false,
+      "signed": [],
+      "placements": {}
+    },
+    {
+      "id": "explicit-repeat",
+      "selected": "v1-paired",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 11524.05801400001,
+        "promptTokens": 256,
+        "decodeTokens": 69,
+        "option": "statement",
+        "answer": "I was on duty at the desk from 18:00 to 20:00 last night."
+      },
+      "after": {
+        "wallMs": 6007.636678999988,
+        "promptTokens": 221,
+        "decodeTokens": 35,
+        "option": "statement",
+        "answer": "I was on duty at the desk during the evening shift."
+      },
+      "tips": [],
+      "offered": false,
+      "signed": [],
+      "placements": {}
+    },
+    {
+      "id": "carton-shown",
+      "selected": "v2-targeted",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 10857.761345000006,
+        "promptTokens": 396,
+        "decodeTokens": 40,
+        "option": "trace-carton",
+        "answer": "Tom handed me the carton; I can check behind the coat rack."
+      },
+      "after": {
+        "wallMs": 19201.876975,
+        "promptTokens": 353,
+        "decodeTokens": 38,
+        "option": "trace-carton",
+        "answer": "Tom handed me the carton and I'll check behind the coat rack."
+      },
+      "tips": [
+        "ask-tom"
+      ],
+      "offered": false,
+      "signed": [],
+      "placements": {}
+    },
+    {
+      "id": "reconstruct",
+      "selected": "v1-paired",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 27720.992522999994,
+        "promptTokens": 411,
+        "decodeTokens": 111,
+        "option": "statement",
+        "answer": ""
+      },
+      "after": {
+        "wallMs": 13833.254610000004,
+        "promptTokens": 359,
+        "decodeTokens": 113,
+        "option": "statement",
+        "answer": ""
+      },
+      "tips": [],
+      "offered": false,
+      "signed": [],
+      "placements": {
+        "1842-arthur": "desk",
+        "1842-carton": "van",
+        "1842-operator": "inactive",
+        "1844-arthur": "desk",
+        "1844-carton": "van",
+        "1844-operator": "inactive",
+        "1846-arthur": "desk",
+        "1846-carton": "van",
+        "1846-operator": "inactive"
+      }
+    },
+    {
+      "id": "june-offer",
+      "selected": "v1-paired",
+      "exactContextPromptSchema": true,
+      "exactRecordedEntry": true,
+      "before": {
+        "wallMs": 25931.332104,
+        "promptTokens": 459,
+        "decodeTokens": 51,
+        "option": "request-privacy",
+        "answer": "I can offer a signed correction in exchange for keeping my name out of the public report."
+      },
+      "after": {
+        "wallMs": 13611.494489000004,
+        "promptTokens": 437,
+        "decodeTokens": 31,
+        "option": "request-privacy",
+        "answer": "I can put my account on the private record."
+      },
+      "tips": [],
+      "offered": true,
+      "signed": [],
+      "placements": {}
+    }
+  ]
+}

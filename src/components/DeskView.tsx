@@ -8,6 +8,7 @@ import '@/styles/polish-desk-cast.css';
 
 export interface DeskViewProps {
   notebook: Notebook | null;
+  closed?: boolean;
   introStep: 0 | 1 | 2 | null;
   seatedWitness: WitnessId;
   renderMode: RenderMode;
@@ -45,6 +46,7 @@ const INTRO_BEATS = [
 
 export function DeskView({
   notebook,
+  closed = Boolean(notebook?.filed),
   introStep,
   seatedWitness,
   renderMode,
@@ -52,7 +54,7 @@ export function DeskView({
   onIntroSkip,
   onNavigate,
 }: DeskViewProps) {
-  if (introStep !== null) {
+  if (!closed && introStep !== null) {
     const beat = INTRO_BEATS[introStep];
     return (
       <section className="narrative-view cold-open case-dossier-intro" aria-label={`Introduction step ${introStep + 1} of 3`}>
@@ -102,7 +104,7 @@ export function DeskView({
   const verified = findings.filter((finding) => Boolean(finding.available)).length;
   const cardsCount = notebook ? notebook.cards.length : '—';
   const leadsCount = notebook ? notebook.leads.length : '—';
-  const nextStep = getDeskGuidance(notebook);
+  const nextStep = closed ? 'The investigation has been filed and closed. The case file remains available to review.' : getDeskGuidance(notebook);
 
   return (
     <section className="narrative-view narrative-desk">
@@ -113,15 +115,15 @@ export function DeskView({
         <h2 className="dossier-title">The missing time capsule</h2>
       </header>
 
-      <div className="btn-row narrative-actions desk-action-line" aria-label="Continue investigation">
-        <Button type="button" onClick={() => onNavigate('leads')}>
+      <div className="btn-row narrative-actions desk-action-line" aria-label={closed ? 'Review closed case' : 'Continue investigation'}>
+        <Button type="button" onClick={() => onNavigate(closed ? 'report' : 'leads')}>
           <FolderOpen size={17} aria-hidden="true" />
-          Check leads ({leadsCount})
+          {closed ? 'Filed report' : <>Check leads ({leadsCount})</>}
           <CaretRight size={13} className="dossier-action-arrow" aria-hidden="true" />
         </Button>
-        <Button type="button" variant="secondary" onClick={() => onNavigate('witness')}>
+        <Button type="button" variant="secondary" onClick={() => onNavigate(closed ? 'evidence' : 'witness')}>
           <ChatCircleDots size={17} aria-hidden="true" />
-          Talk to {seatedName.split(' ')[0]}
+          {closed ? 'Review exhibits' : <>Talk to {seatedName.split(' ')[0]}</>}
         </Button>
       </div>
 
@@ -140,7 +142,7 @@ export function DeskView({
 
       <details className="narrative-ledger desk-progress-ledger">
         <summary className="desk-progress-summary">
-          <span className="desk-progress-title">Case progress</span>
+          <span className="desk-progress-title">{closed ? 'Findings at filing' : 'Case progress'}</span>
           <span className="desk-progress-count" aria-live="polite">
             {notebook ? <><strong>{verified}</strong> of {findings.length} verified</> : 'Opening notebook…'}
           </span>
@@ -164,7 +166,7 @@ export function DeskView({
                     {done && <Check size={10} weight="bold" aria-hidden="true" />}
                   </span>
                   <span>{label}</span>
-                  <span className="check-status">{done ? 'Verified' : 'Open'}</span>
+                  <span className="check-status">{done ? 'Verified' : closed ? 'Unresolved' : 'Open'}</span>
                 </li>
               );
             })

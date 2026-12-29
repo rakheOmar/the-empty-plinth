@@ -9,6 +9,7 @@ export interface CastViewProps {
   selectedCast: CastId;
   renderMode: RenderMode;
   notebook: Notebook | null;
+  closed?: boolean;
   onSelectCast: (castId: CastId) => void;
   onEnable3D: () => void;
   onOpenWitness: (id: WitnessId) => void;
@@ -24,6 +25,7 @@ export function CastView({
   selectedCast,
   renderMode,
   notebook,
+  closed = Boolean(notebook?.filed),
   onSelectCast,
   onEnable3D,
   onOpenWitness,
@@ -40,7 +42,7 @@ export function CastView({
     : !notebook
       ? 'Opening notebook…'
       : witness?.available
-        ? 'Interview available'
+        ? closed ? 'Record available' : 'Interview available'
         : 'Interview locked';
 
   return (
@@ -78,7 +80,7 @@ export function CastView({
             )}
             {witness?.available && (
               <Button type="button" variant={still ? 'secondary' : 'default'} onClick={() => onOpenWitness(witness.id)}>
-                <ChatCircleDots size={17} aria-hidden="true" /> Interview
+                <ChatCircleDots size={17} aria-hidden="true" /> {closed ? 'Review testimony' : 'Interview'}
               </Button>
             )}
           </div>

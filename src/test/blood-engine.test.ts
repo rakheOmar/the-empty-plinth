@@ -68,6 +68,7 @@ function verifyEmptyPlinth(run: Runner) {
   search('maintenance');
   search('annex');
   search('crate-11');
+  // Probe filing eligibility on this snapshot; the terminal test below applies the state delta.
   const recovery = act('file', { findings: ['recovery'] });
   expect(recovery.filed).toBe(true);
   expect(recovery.headline[0]).toMatch(/physically verified/);
@@ -153,6 +154,12 @@ function verifyEmptyPlinth(run: Runner) {
   ).toMatch(/unavailable/);
   commit('question', 'june', 'request-privacy', ['panel', 'alley']);
   const unaccepted = structuredClone(state);
+  const filedWhileOfferPending = act('file', { findings: ['recovery'] });
+  const closedWhileOfferPending = { ...state, ...filedWhileOfferPending.state_delta };
+  expect(closedWhileOfferPending.offered).toBe(true);
+  for (const op of ['accept', 'decline']) {
+    expect(send(closedWhileOfferPending, { op })).toMatchObject({ code: 'case-closed' });
+  }
 
   state = act('accept');
   expect(state.protected).toBe(true);
@@ -160,6 +167,11 @@ function verifyEmptyPlinth(run: Runner) {
   expect(act('rewind', { id: 'june' }).error).toMatch(/prevents another pass/);
   expect(act('file', { findings: ['public-june'] }).error).toMatch(/promise/);
   expect(act('preview').private_note).toMatch(/private shift record/);
+  const protectedFiling = act('file', { findings: ['recovery'] });
+  expect(protectedFiling.private_note).toMatch(/private shift record/);
+  expect(protectedFiling.headline.join('\n')).not.toMatch(/June Bell operated/);
+  expect(send({ ...state, ...protectedFiling.state_delta }, { op: 'file', findings: ['public-june'] }))
+    .toMatchObject({ code: 'case-closed' });
 
   state = unaccepted;
   state = act('decline');
@@ -183,13 +195,80 @@ function verifyEmptyPlinth(run: Runner) {
   expect(act('file', { findings: ['motive'] }).filed).toBe(true);
 }
 
+function verifyFiledCase(run: Runner) {
+  const send = (state: Record<string, unknown> | undefined, command: Record<string, unknown>) =>
+    run({ case_file: emptyPlinthCase, ...(state === undefined ? {} : { state }), command }, 'investigation\n');
+  const start = send(undefined, { op: 'start' });
+  expect(send(start, { op: 'file', findings: ['recovery'] })).toMatchObject({ error: expect.stringMatching(/does not establish/) });
+  expect(start.filed).toBe(false);
+
+  let state = start;
+  for (const id of ['maintenance', 'annex', 'crate-11']) {
+    state = send(state, { op: 'search', id });
+    expect(state.error).toBeUndefined();
+  }
+  const draft = send(state, { op: 'preview', findings: ['recovery'] });
+  expect(draft.filed).toBe(false);
+  const cardsBefore = send(state, { op: 'cards' });
+  const leadsBefore = send(state, { op: 'leads' });
+  const exhibitBefore = send(state, { op: 'inspect', id: 'seal' });
+  const { state_delta: delta, ...report } = send(state, { op: 'file', findings: ['recovery'] });
+  expect(delta).toEqual({ filed: true });
+  expect(report.filed).toBe(true);
+  expect(report.headline).toEqual(draft.headline);
+  expect(report.available).toEqual(['recovery']);
+  expect(report.open).toEqual(['door', 'custody', 'motive']);
+
+  // Native dispatch is stateless; the caller applies the successful filing delta.
+  const closed = { ...state, ...delta };
+  const snapshot = structuredClone(closed);
+  const blocked = [
+    { op: 'search', id: 'security' },
+    { op: 'context', mode: 'ask', id: 'arthur', question: 'Hello' },
+    { op: 'commit', mode: 'ask', id: 'arthur', choice: 'statement', question: 'Hello', answer: 'Good morning.' },
+    { op: 'commit', mode: 'reconstruct', id: 'arthur', choice: 'statement', placements: firstBoard },
+    { op: 'rewind', id: 'arthur' },
+    { op: 'accept' },
+    { op: 'decline' },
+    { op: 'file', findings: ['recovery'] },
+  ];
+  for (const command of blocked) {
+    expect(send(closed, command), command.op).toEqual({
+      code: 'case-closed',
+      error: 'This case has been filed and closed. Start a new investigation to make changes.',
+    });
+    expect(closed).toEqual(snapshot);
+  }
+
+  expect(send(closed, { op: 'cards' })).toEqual(cardsBefore);
+  expect(send(closed, { op: 'leads' })).toEqual(leadsBefore);
+  expect(send(closed, { op: 'inspect', id: 'seal' })).toEqual(exhibitBefore);
+  expect(send(closed, { op: 'inspect', id: 'door' })).toMatchObject({ error: expect.stringMatching(/not in your notebook/) });
+  expect(send(closed, { op: 'preview', findings: ['recovery'] })).toEqual(draft);
+  expect(closed).toEqual(snapshot);
+
+  const replay = send(closed, { op: 'start' });
+  expect(replay).toEqual(start);
+  expect(send(replay, { op: 'search', id: 'security' }).evidence).toContain('door');
+  expect(send(replay, { op: 'file', findings: ['recovery'] }).error).toMatch(/does not establish/);
+}
+
 describe('Blood engine (Native + WebAssembly)', () => {
-  it('passes Empty Plinth rules on native engine.exe', () => {
+  it('passes Empty Plinth rules on the native engine', () => {
     verifyEmptyPlinth(nativeRun);
   });
 
   it('passes Empty Plinth rules on engine.wasm', async () => {
     const run = await openBloodWasm(wasmBuffer());
     verifyEmptyPlinth((req, prefix) => run(req, prefix));
+  });
+
+  it('closes a partial filing and permits read-only review and independent replay on the native engine', () => {
+    verifyFiledCase(nativeRun);
+  });
+
+  it('closes a partial filing and permits read-only review and independent replay on engine.wasm', async () => {
+    const run = await openBloodWasm(wasmBuffer());
+    verifyFiledCase((req, prefix) => run(req, prefix));
   });
 });

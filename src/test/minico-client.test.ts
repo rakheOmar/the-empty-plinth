@@ -262,12 +262,11 @@ describe('minico-client', () => {
     );
     expect(urnBlocked.answer).toBe('');
 
-    const programBlocked = witnessCommit(
+    expect(() => witnessCommit(
       cmd,
       { ...baseCtx, evidence: [{ id: 'program', title: 'Program', text: 'Founding donor tribute' }] },
       { option: 'statement', placements: {}, answer: 'The sponsorship terms matter.' },
-    );
-    expect(programBlocked.answer).toBe('');
+    )).toThrow(/unestablished details/i);
 
     const reyesAllowed = witnessCommit(
       cmd,

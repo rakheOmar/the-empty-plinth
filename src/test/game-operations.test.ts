@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { BloodEngine } from '@/lib/blood-engine';
 import { createGameOperations } from '@/state/game-operations';
-import { canRetryInterview, createInitialState, gameReducer, isCurrentWitnessInterviewing, type GameEvent } from '@/state/game-machine';
+import { canRetryInterview, canStartNewCase, createInitialState, gameReducer, isCaseClosed, isCurrentWitnessInterviewing, type GameEvent } from '@/state/game-machine';
 import type { InterviewCommand, Report } from '@/types/game';
 import { sampleNotebook } from './notebook-fixture';
 
@@ -22,7 +22,7 @@ function harness() {
   let notebook = sampleNotebook();
   let state = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook });
   const report: Report = { headline: ['June Bell operated the panel.'], filed: false };
-  const filed: Report = { ...report, filed: true };
+  const filed: Report = { headline: ['recovery [physically verified] — Capsule recovered.'], open: ['door', 'custody', 'motive'], filed: true };
   notebook = { ...notebook, report };
   const engine = {
     getNotebook: vi.fn(() => notebook),
@@ -38,7 +38,10 @@ function harness() {
     }),
     decline: vi.fn(() => ({})),
     preview: vi.fn(() => report),
-    file: vi.fn(() => ({ nextState: { filed: true }, report: filed })),
+    file: vi.fn(() => {
+      notebook = { ...notebook, filed: true, report: filed };
+      return { nextState: { filed: true, protected: notebook.protected }, report: filed };
+    }),
   };
   const interview = vi.fn(async (_engine: BloodEngine, _command: InterviewCommand, _signal: AbortSignal): Promise<unknown> => {});
   const play = vi.fn();
@@ -166,16 +169,32 @@ describe('operation admission and completion', () => {
     expect(h.engine.search).toHaveBeenCalledTimes(1);
   });
 
-  it('retains the filed snapshot and privacy state when confirmation committed before view refresh failed', async () => {
+  it('closes immediately when filing commits even if projection fails, and allows only refresh recovery', async () => {
     const h = harness();
     h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
     h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
     expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(isCaseClosed(h.state())).toBe(true);
+    expect(h.state().route).toBe('report');
+    expect(h.state().archivedReport).toEqual(h.filed);
     expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(canStartNewCase(h.state())).toBe(false);
+    expect(h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'new-case', title: 'Restart?', message: '', okLabel: 'Restart' } })).toBe(false);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('still unavailable'); });
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(false);
+    expect(h.state().archivedReport).toEqual(h.filed);
     expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
     expect(h.engine.file).toHaveBeenCalledTimes(1);
     expect(h.state().archivedReport).toEqual(h.filed);
+    expect(h.state().notebook?.report).toEqual(h.filed);
+    expect(h.state().notebook?.filed).toBe(true);
+    expect(canStartNewCase(h.state())).toBe(true);
+  });
 
+  it('recovers a committed confidentiality promise in an open case without replaying it', async () => {
+    const h = harness();
     h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } });
     h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
     expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
@@ -185,7 +204,8 @@ describe('operation admission and completion', () => {
     expect(h.engine.accept).toHaveBeenCalledTimes(1);
     expect(h.state().notebook?.protected).toBe(true);
     expect(h.state().notebook?.report?.headline).toEqual(['Confidential finding omitted.']);
-    expect(h.state().archivedReport).toEqual(h.filed);
+    expect(h.state().archivedReport).toBeNull();
+    expect(isCaseClosed(h.state())).toBe(false);
   });
 
   it('does not retry an already-recorded interview when notebook refresh fails', async () => {
@@ -227,19 +247,53 @@ describe('operation admission and completion', () => {
     expect(h.state().draftBoard).toEqual({});
   });
 
-  it('does not carry a stale draft across mutations and separates historical filing after confidentiality', async () => {
+  it('invalidates stale draft after confidentiality and preserves the final immutable archive', async () => {
     const h = harness();
     await h.operations.execute({ kind: 'preview' });
     expect(h.state().notebook?.report?.headline).toEqual(['June Bell operated the panel.']);
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
+    expect(h.state().notebook?.report?.headline).toEqual(['Confidential finding omitted.']);
     h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
-    await h.operations.execute({ kind: 'confirm' });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
+    expect(isCaseClosed(h.state())).toBe(true);
     expect(h.state().archivedReport).toEqual(h.filed);
     expect(h.state().notebook?.report).toEqual(h.filed);
-    h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } });
-    await h.operations.execute({ kind: 'confirm' });
+    expect(h.state().notebook?.protected).toBe(true);
+    expect(h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } })).toBe(false);
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'preview' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'reconstruct' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'retry' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    expect(h.engine.file).toHaveBeenCalledTimes(1);
+    expect(h.engine.accept).toHaveBeenCalledTimes(1);
+    expect(h.engine.preview).toHaveBeenCalledTimes(1);
+    expect(h.engine.search).not.toHaveBeenCalled();
+    expect(h.engine.reconstruct).not.toHaveBeenCalled();
+    expect(h.interview).not.toHaveBeenCalled();
+    expect(h.dispatch({ type: 'NAVIGATE', route: 'evidence' })).toBe(true);
     expect(h.state().archivedReport).toEqual(h.filed);
-    expect(h.state().notebook?.report?.headline).toEqual(['Confidential finding omitted.']);
-    expect(h.state().notebook?.report?.filed).toBe(false);
     expect(h.engine.getNotebook.mock.calls.every((args: unknown[]) => args[1] === null)).toBe(true);
+  });
+
+  it('keeps a failed filing open, and new-case confirmation cannot invoke an engine mutation', async () => {
+    const h = harness();
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+    h.engine.file.mockImplementationOnce(() => { throw new Error('Report cannot be filed'); });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(isCaseClosed(h.state())).toBe(false);
+    expect(h.state().archivedReport).toBeNull();
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(true);
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
+    expect(canStartNewCase(h.state())).toBe(true);
+    expect(h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'new-case', title: 'Restart?', message: '', okLabel: 'Restart' } })).toBe(true);
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(h.state().confirmModal?.kind).toBe('new-case');
+    expect(h.dispatch({ type: 'CANCEL_CONFIRM' })).toBe(true);
+    expect(h.engine.file).toHaveBeenCalledTimes(2);
+    expect(isCaseClosed(h.state())).toBe(true);
   });
 });

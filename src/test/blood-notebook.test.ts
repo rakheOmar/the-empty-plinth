@@ -243,9 +243,41 @@ describe('Blood authority across report and interview boundaries', () => {
     expect(nextState.filed).toBe(true);
     expect(report.filed).toBe(true);
     expect(report).not.toHaveProperty('state_delta');
-    engine.search('press');
+    const closed = engine.getState();
+    const snapshot = structuredClone(closed);
+    const blocked = [
+      () => engine.search('press'),
+      () => engine.buildContext({ mode: 'ask', id: 'arthur', cards: [], stance: 'press', slot: '', question: 'Hello' }),
+      () => engine.commit({ op: 'commit', mode: 'ask', id: 'arthur', choice: 'statement', question: 'Hello', answer: 'Good morning.' }),
+      () => engine.reconstruct({ id: 'arthur', placements: firstBoard, cards: [], stance: 'press' }),
+      () => engine.rewind('arthur'),
+      () => engine.accept(),
+      () => engine.decline(),
+      () => engine.file(['recovery']),
+    ];
+    for (const action of blocked) {
+      let caught: unknown;
+      try { action(); } catch (error) { caught = error; }
+      expect(caught).toBeInstanceOf(BloodValidationError);
+      expect(caught).toMatchObject({ code: 'case-closed' });
+      expect(engine.getState()).toBe(closed);
+      expect(engine.getState()).toEqual(snapshot);
+    }
     expect(engine.getNotebook('june', report).report).toEqual(report);
-    expect(engine.getNotebook('june', null).report?.filed).toBe(false);
+    const review = engine.getNotebook('june', null);
+    expect(review.filed).toBe(true);
+    expect(review.protected).toBe(true);
+    expect(review.report?.filed).toBe(false);
+    expect(review.report?.headline?.join('\n')).not.toMatch(/June Bell operated/);
+    expect(engine.inspect('seal')).toBeDefined();
+    expect(() => engine.inspect('bulletin')).toThrow(/not in your notebook/);
+
+    const fresh = await createBloodEngine();
+    expect(fresh.getState().filed).toBe(false);
+    expect(fresh.getState().protected).toBe(false);
+    expect(fresh.getState().evidence).toEqual(caseFile.initial);
+    expect(fresh.getNotebook('arthur', null).transcript.arthur).toHaveLength(0);
+    expect(engine.getState()).toEqual(snapshot);
   });
 
   it('distinguishes invalid placements from a retryable panel conflict and preserves prior state', async () => {

@@ -6,6 +6,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { InterviewMode, Notebook, SlotId, Stance, WitnessId } from '@/types/game';
+import { isShareableExhibit } from '@/lib/evidence-access';
 import { MAX_QUESTION_BYTES, questionByteLength, slotDescription, WITNESS_NAME } from '@/lib/constants';
 import { ArrowUp, Plus, X } from '@/components/Icons';
 import { Clock } from '@phosphor-icons/react';
@@ -71,7 +72,8 @@ export function InterviewComposer({
 }: InterviewComposerProps) {
   const currentW = notebook?.witnesses.find((w) => w.id === witness);
   const modes: InterviewMode[] = currentW?.modes.length ? currentW.modes : ['ask', 'question'];
-  const cards = notebook?.cards ?? [];
+  const cards = (notebook?.cards ?? []).filter(card => isShareableExhibit(notebook, card.id));
+  const hasPrivateCorrection = Boolean(notebook?.protected && notebook.cards.some(card => card.id === 'correction'));
   const pinChips = pinned
     .map((id) => cards.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -207,8 +209,9 @@ export function InterviewComposer({
                 </div>
               </ScrollArea>
             ) : (
-              <p className="interview-no-exhibits">No exhibits collected yet.</p>
+              <p className="interview-no-exhibits">{hasPrivateCorrection ? 'No shareable exhibits yet.' : 'No exhibits collected yet.'}</p>
             )}
+            {hasPrivateCorrection && <p className="interview-no-exhibits">The signed correction stays in the private addendum.</p>}
             <Button type="button" variant="secondary" size="sm" className="interview-exhibit-done" onClick={() => onSetPinOpen(false)}>
               Done
             </Button>

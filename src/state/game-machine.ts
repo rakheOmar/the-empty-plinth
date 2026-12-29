@@ -21,6 +21,7 @@ import type {
   ToastState,
   WitnessId,
 } from '@/types/game';
+import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
 /** UI state transitions. Engine operations enter through START_OPERATION and complete only with the matching ID. */
@@ -110,7 +111,7 @@ export type GameEvent =
       archivedReport?: Report;
       clearQuestionRevision?: number;
     }
-  | { type: 'OP_FAILED'; id: number; error: string; retryableInterview?: boolean; modelOffline?: boolean; notebookRefreshRequired?: boolean; interviewRecorded?: boolean }
+  | { type: 'OP_FAILED'; id: number; error: string; retryableInterview?: boolean; modelOffline?: boolean; notebookRefreshRequired?: boolean; interviewRecorded?: boolean; archivedReport?: Report }
   | { type: 'DISMISS_TOAST' }
   | { type: 'SET_TOAST'; toast: ToastState }
   | { type: 'SET_HOVER'; tooltip: HoverTooltipState | null }
@@ -164,8 +165,17 @@ function clampModeForWitness(notebook: Notebook | null, witnessId: WitnessId, cu
   return allowed.includes(current) ? current : allowed[0];
 }
 
+export function isCaseClosed(state: GameMachineState): boolean {
+  return state.archivedReport?.filed === true || state.notebook?.filed === true;
+}
+
 export function canStartAsync(state: GameMachineState): boolean {
-  return state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
+  return !isCaseClosed(state) && state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
+}
+
+export function canStartNewCase(state: GameMachineState): boolean {
+  return isCaseClosed(state) && state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' &&
+    state.confirmModal === null && !state.notebookRefreshRequired;
 }
 
 export function canRefreshNotebook(state: GameMachineState): boolean {
@@ -177,13 +187,14 @@ export function isCurrentWitnessInterviewing(state: GameMachineState): boolean {
 }
 
 export function canExecuteInterview(state: GameMachineState, command: InterviewCommand): boolean {
+  if (isCaseClosed(state) || !command.show.every(id => isShareableExhibit(state.notebook, id))) return false;
   const witness = state.notebook?.witnesses.find((w) => w.id === command.id);
   if (!witness?.available || !witness.modes.includes(command.mode)) return false;
   return command.mode !== 'ask' || Boolean(command.question.trim()) && questionByteLength(command.question) <= MAX_QUESTION_BYTES;
 }
 
 export function canSendInterview(state: GameMachineState): boolean {
-  if (!canStartAsync(state)) return false;
+  if (!canStartAsync(state) || !state.pinned.every(id => isShareableExhibit(state.notebook, id))) return false;
   const witness = state.notebook?.witnesses.find(w => w.id === state.witness);
   // Keep the send control available for nonblank oversized input so the UI can explain the limit.
   return Boolean(witness?.available && witness.modes.includes(state.mode) &&
@@ -196,8 +207,14 @@ export function canRetryInterview(state: GameMachineState): boolean {
     pending.command.id === state.witness && canExecuteInterview(state, pending.command);
 }
 
+function validFilingSelection(notebook: Notebook | null, findings: readonly string[]): boolean {
+  return findings.length > 0 && findings.every((id) =>
+    notebook?.findings.some((finding) => finding.id === id && finding.available && !finding.blocked),
+  );
+}
+
 export function canFileReport(state: GameMachineState): boolean {
-  return canStartAsync(state) && state.selectedFindings.length > 0;
+  return canStartAsync(state) && validFilingSelection(state.notebook, state.selectedFindings);
 }
 
 export function selectActiveMood(state: GameMachineState): CharacterMood {
@@ -234,7 +251,31 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
   return { health: state.modelHealth, message: state.modelMessage };
 }
 
+const closedDraftEvents = new Set<GameEvent['type']>([
+  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION',
+  'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
+]);
+
+function closeCaseView(state: GameMachineState, report: Report | null) {
+  return {
+    route: 'report' as const,
+    panelLayout: state.panelLayout === 'collapsed' ? 'open' as const : state.panelLayout,
+    introStep: null,
+    pinOpen: false,
+    pinned: [],
+    draftBoard: {},
+    selectedFindings: [],
+    question: '',
+    questionRevision: state.questionRevision + 1,
+    lastInterview: null,
+    lastDiscovery: null,
+    archivedReport: report,
+    scrollResetToken: state.scrollResetToken + 1,
+  };
+}
+
 export function gameReducer(state: GameMachineState, event: GameEvent): GameMachineState {
+  if (isCaseClosed(state) && closedDraftEvents.has(event.type)) return state;
   switch (event.type) {
     case 'ENGINE_READY': {
       return {
@@ -244,7 +285,9 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         asyncStatus: 'idle',
         activeOperationId: null,
         notebook: event.notebook,
+        pinned: shareableExhibitIds(event.notebook, state.pinned),
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
+        ...(event.notebook.filed ? closeCaseView(state, event.notebook.report?.filed ? event.notebook.report : null) : {}),
       };
     }
 
@@ -347,10 +390,8 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'PIN_CARDS': {
-      const next = [...state.pinned];
-      for (const id of event.cardIds) {
-        if (!next.includes(id)) next.push(id);
-      }
+      const next = shareableExhibitIds(state.notebook, [...state.pinned, ...event.cardIds]);
+      if (next.length === state.pinned.length && next.every((id, index) => id === state.pinned[index])) return state;
       return { ...state, pinned: next };
     }
 
@@ -395,6 +436,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
 
     case 'TOGGLE_PIN': {
       const exists = state.pinned.includes(event.cardId);
+      if (!exists && !isShareableExhibit(state.notebook, event.cardId)) return state;
       return {
         ...state,
         pinned: exists
@@ -429,7 +471,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     case 'START_OPERATION': {
       const request = event.request;
       if (request.kind === 'confirm') {
-        if (state.engineLifecycle !== 'ready' || state.asyncStatus !== 'confirming' || !state.confirmModal) return state;
+        if (isCaseClosed(state) || state.engineLifecycle !== 'ready' || state.asyncStatus !== 'confirming' || !state.confirmModal || state.confirmModal.kind === 'new-case') return state;
         return {
           ...state,
           activeOperationId: event.id,
@@ -465,8 +507,12 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'REQUEST_CONFIRM': {
-      if (!canStartAsync(state)) return state;
-      if (event.modal.kind === 'file' && event.modal.findings.length === 0) return state;
+      if (event.modal.kind === 'new-case') {
+        if (!canStartNewCase(state)) return state;
+      } else {
+        if (!canStartAsync(state)) return state;
+        if (event.modal.kind === 'file' && !validFilingSelection(state.notebook, event.modal.findings)) return state;
+      }
       return {
         ...state,
         asyncStatus: 'confirming',
@@ -490,13 +536,17 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       );
       const arthurPass = (notebook: Notebook | null) => notebook?.witnesses.find((w) => w.id === 'arthur')?.pass;
       const clearQuestion = event.clearQuestionRevision === state.questionRevision;
+      const archive = state.archivedReport?.filed ? state.archivedReport : event.archivedReport?.filed ? event.archivedReport : event.notebook.filed && event.notebook.report?.filed ? event.notebook.report : null;
+      const notebook = archive ? { ...event.notebook, filed: true, report: archive } : event.notebook;
+      const newlyFiled = Boolean(event.archivedReport?.filed || notebook.filed && !isCaseClosed(state));
       return {
         ...state,
         asyncStatus: 'idle',
         activeOperationId: null,
         notebookRefreshRequired: false,
-        notebook: event.notebook,
-        archivedReport: event.archivedReport ?? state.archivedReport,
+        notebook,
+        pinned: shareableExhibitIds(notebook, state.pinned),
+        archivedReport: archive,
         draftBoard: arthurPass(state.notebook) !== arthurPass(event.notebook) ? {} : state.draftBoard,
         lastInterview: state.asyncStatus === 'interviewing' ? null : state.lastInterview,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
@@ -510,6 +560,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         modelHealth: state.asyncStatus === 'interviewing' ? 'online' : state.modelHealth,
         modelHealthRevision: state.modelHealthRevision + Number(state.asyncStatus === 'interviewing'),
         modelMessage: state.asyncStatus === 'interviewing' ? 'Minico ready' : state.modelMessage,
+        ...(newlyFiled ? closeCaseView(state, archive) : {}),
       };
     }
 
@@ -520,6 +571,8 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         : event.retryableInterview && state.lastInterview
           ? { ...state.lastInterview, status: 'failed' as const }
           : null;
+      const archive = state.archivedReport?.filed ? state.archivedReport : event.archivedReport?.filed ? event.archivedReport : null;
+      const newlyFiled = Boolean(event.archivedReport?.filed && !isCaseClosed(state));
       return {
         ...state,
         asyncStatus: 'idle',
@@ -531,6 +584,10 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         modelHealth: event.interviewRecorded ? 'online' : event.modelOffline ? 'offline' : state.modelHealth,
         modelHealthRevision: state.modelHealthRevision + Number(state.asyncStatus === 'interviewing'),
         modelMessage: event.interviewRecorded ? 'Minico ready' : event.modelOffline ? 'Minico offline' : state.modelMessage,
+        ...(newlyFiled ? {
+          ...closeCaseView(state, archive),
+          notebook: state.notebook && archive ? { ...state.notebook, filed: true, report: archive } : state.notebook,
+        } : {}),
       };
     }
 
