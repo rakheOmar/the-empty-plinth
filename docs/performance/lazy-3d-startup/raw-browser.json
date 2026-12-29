@@ -1,0 +1,1552 @@
+[
+  {
+    "label": "control",
+    "trial": 0,
+    "readyWall": 5763.562583999999,
+    "actualInteractionMs": 6570.992483999999,
+    "ready": {
+      "marks": {
+        "shell": 4000.600000000559,
+        "interactReady": 5406.200000000186
+      },
+      "longTasks": [
+        92,
+        208,
+        950,
+        64,
+        58,
+        95,
+        87,
+        52
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:5828/assets/index-D6jBUK8u.js",
+          "transferSize": 376106,
+          "encodedBodySize": 375806,
+          "decodedBodySize": 1356067
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/index-B950uuRg.css",
+          "transferSize": 41315,
+          "encodedBodySize": 41015,
+          "decodedBodySize": 223371
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+          "transferSize": 49384,
+          "encodedBodySize": 49084,
+          "decodedBodySize": 49084
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+          "transferSize": 62004,
+          "encodedBodySize": 61704,
+          "decodedBodySize": 61704
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/engine-ck1yut_1.wasm",
+          "transferSize": 98480,
+          "encodedBodySize": 98180,
+          "decodedBodySize": 324701
+        },
+        {
+          "name": "http://127.0.0.1:5828/cast/manifest.json",
+          "transferSize": 2608,
+          "encodedBodySize": 2308,
+          "decodedBodySize": 17558
+        },
+        {
+          "name": "http://127.0.0.1:5828/fallback/establishing.webp",
+          "transferSize": 169332,
+          "encodedBodySize": 169032,
+          "decodedBodySize": 169032
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/icon.svg",
+          "transferSize": 613,
+          "encodedBodySize": 313,
+          "decodedBodySize": 625
+        }
+      ]
+    },
+    "initial": {
+      "requests": 10,
+      "scriptBytes": 376051,
+      "scripts": [
+        "/assets/index-D6jBUK8u.js"
+      ],
+      "manifest": 1,
+      "glbs": [],
+      "failed": []
+    },
+    "initialRequests": [
+      {
+        "url": "http://127.0.0.1:5828/?render=static",
+        "type": "Document",
+        "time": 5033.554813,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5033.806356,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-D6jBUK8u.js",
+        "type": "Script",
+        "time": 5033.805854,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 376051,
+        "path": "/assets/index-D6jBUK8u.js"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5036.970639,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/cast/manifest.json",
+        "type": "Fetch",
+        "time": 5037.449623,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 2537,
+        "path": "/cast/manifest.json"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/icon.svg",
+        "type": "Image",
+        "time": 5037.560416,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5036.988103,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5037.39061,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5037.558053,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/minico/health",
+        "type": "Fetch",
+        "time": 5037.418027,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "witness": "Archive still of Arthur Bell seated across the investigation desk",
+    "afterWitness": {
+      "requests": 12,
+      "scriptBytes": 376051,
+      "scripts": [
+        "/assets/index-D6jBUK8u.js"
+      ],
+      "manifest": 1,
+      "glbs": [],
+      "failed": []
+    },
+    "witnessRequests": [
+      {
+        "url": "http://127.0.0.1:5828/?render=static",
+        "type": "Document",
+        "time": 5033.554813,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5033.806356,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-D6jBUK8u.js",
+        "type": "Script",
+        "time": 5033.805854,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 376051,
+        "path": "/assets/index-D6jBUK8u.js"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5036.970639,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/cast/manifest.json",
+        "type": "Fetch",
+        "time": 5037.449623,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 2537,
+        "path": "/cast/manifest.json"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/icon.svg",
+        "type": "Image",
+        "time": 5037.560416,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5036.988103,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5037.39061,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5037.558053,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/evidence.webp",
+        "type": "Image",
+        "time": 5039.924628,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 82486,
+        "path": "/fallback/evidence.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 5040.682008,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/minico/health",
+        "type": "Fetch",
+        "time": 5037.418027,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "metrics": {
+      "Timestamp": 5041.315251,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 860,
+      "LayoutObjects": 606,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 786,
+      "Resources": 21,
+      "ContextLifecycleStateObservers": 16,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 52,
+      "LayoutCount": 17,
+      "RecalcStyleCount": 31,
+      "LayoutDuration": 0.928793,
+      "RecalcStyleDuration": 0.405115,
+      "DevToolsCommandDuration": 0.611819,
+      "ScriptDuration": 1.241479,
+      "V8CompileDuration": 0,
+      "TaskDuration": 4.439483,
+      "TaskOtherDuration": 1.252277,
+      "ThreadTime": 6.536586,
+      "ProcessTime": 9.08,
+      "JSHeapUsedSize": 8327460,
+      "JSHeapTotalSize": 12468224,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 5036.594616,
+      "NavigationStart": 5033.553335
+    },
+    "errors": []
+  },
+  {
+    "label": "lazy",
+    "trial": 0,
+    "readyWall": 5431.376152999999,
+    "actualInteractionMs": 6146.451159999999,
+    "ready": {
+      "marks": {
+        "shell": 3033.2999999998137,
+        "interactReady": 4918.600000000559
+      },
+      "longTasks": [
+        98,
+        933,
+        160,
+        57
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+          "transferSize": 211649,
+          "encodedBodySize": 211349,
+          "decodedBodySize": 698511
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+          "transferSize": 41315,
+          "encodedBodySize": 41015,
+          "decodedBodySize": 223371
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+          "transferSize": 49384,
+          "encodedBodySize": 49084,
+          "decodedBodySize": 49084
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+          "transferSize": 62004,
+          "encodedBodySize": 61704,
+          "decodedBodySize": 61704
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+          "transferSize": 98480,
+          "encodedBodySize": 98180,
+          "decodedBodySize": 324701
+        },
+        {
+          "name": "http://127.0.0.1:5829/fallback/establishing.webp",
+          "transferSize": 169332,
+          "encodedBodySize": 169032,
+          "decodedBodySize": 169032
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/icon.svg",
+          "transferSize": 613,
+          "encodedBodySize": 313,
+          "decodedBodySize": 625
+        }
+      ]
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 211594,
+      "scripts": [
+        "/assets/index-YUg10pzX.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "initialRequests": [
+      {
+        "url": "http://127.0.0.1:5829/?render=static",
+        "type": "Document",
+        "time": 5046.38574,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5046.809518,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+        "type": "Script",
+        "time": 5046.80384,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 211594,
+        "path": "/assets/index-YUg10pzX.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/icon.svg",
+        "type": "Image",
+        "time": 5049.41912,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5049.137131,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5049.153116,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5049.342666,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5049.418848,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/minico/health",
+        "type": "Fetch",
+        "time": 5049.354489,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "witness": "Archive still of Arthur Bell seated across the investigation desk",
+    "afterWitness": {
+      "requests": 11,
+      "scriptBytes": 211594,
+      "scripts": [
+        "/assets/index-YUg10pzX.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "witnessRequests": [
+      {
+        "url": "http://127.0.0.1:5829/?render=static",
+        "type": "Document",
+        "time": 5046.38574,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5046.809518,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+        "type": "Script",
+        "time": 5046.80384,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 211594,
+        "path": "/assets/index-YUg10pzX.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/icon.svg",
+        "type": "Image",
+        "time": 5049.41912,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5049.137131,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5049.153116,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5049.342666,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5049.418848,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/evidence.webp",
+        "type": "Image",
+        "time": 5052.279074,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 82486,
+        "path": "/fallback/evidence.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 5052.977322,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/minico/health",
+        "type": "Fetch",
+        "time": 5049.354489,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "metrics": {
+      "Timestamp": 5053.575413,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 835,
+      "LayoutObjects": 606,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 786,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 16,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 51,
+      "LayoutCount": 22,
+      "RecalcStyleCount": 32,
+      "LayoutDuration": 0.69543,
+      "RecalcStyleDuration": 0.266869,
+      "DevToolsCommandDuration": 0.531022,
+      "ScriptDuration": 1.362303,
+      "V8CompileDuration": 0,
+      "TaskDuration": 4.259929,
+      "TaskOtherDuration": 1.404305,
+      "ThreadTime": 5.830117,
+      "ProcessTime": 7.69,
+      "JSHeapUsedSize": 6791008,
+      "JSHeapTotalSize": 11157504,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 5048.459363,
+      "NavigationStart": 5046.38533
+    },
+    "errors": []
+  },
+  {
+    "label": "lazy",
+    "trial": 1,
+    "readyWall": 4649.589522999999,
+    "actualInteractionMs": 5799.651686000001,
+    "ready": {
+      "marks": {
+        "shell": 2776.0999999996275,
+        "interactReady": 4423.899999999441
+      },
+      "longTasks": [
+        326,
+        115,
+        59,
+        711,
+        112,
+        99,
+        64
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+          "transferSize": 211649,
+          "encodedBodySize": 211349,
+          "decodedBodySize": 698511
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+          "transferSize": 41315,
+          "encodedBodySize": 41015,
+          "decodedBodySize": 223371
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+          "transferSize": 49384,
+          "encodedBodySize": 49084,
+          "decodedBodySize": 49084
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+          "transferSize": 62004,
+          "encodedBodySize": 61704,
+          "decodedBodySize": 61704
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+          "transferSize": 98480,
+          "encodedBodySize": 98180,
+          "decodedBodySize": 324701
+        },
+        {
+          "name": "http://127.0.0.1:5829/fallback/establishing.webp",
+          "transferSize": 169332,
+          "encodedBodySize": 169032,
+          "decodedBodySize": 169032
+        },
+        {
+          "name": "http://127.0.0.1:5829/assets/icon.svg",
+          "transferSize": 613,
+          "encodedBodySize": 313,
+          "decodedBodySize": 625
+        }
+      ]
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 211594,
+      "scripts": [
+        "/assets/index-YUg10pzX.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "initialRequests": [
+      {
+        "url": "http://127.0.0.1:5829/?render=static",
+        "type": "Document",
+        "time": 5054.752553,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5055.003071,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+        "type": "Script",
+        "time": 5054.990158,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 211594,
+        "path": "/assets/index-YUg10pzX.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/icon.svg",
+        "type": "Image",
+        "time": 5057.532079,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5057.214918,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5057.226032,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5057.419286,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5057.529542,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/minico/health",
+        "type": "Fetch",
+        "time": 5057.422722,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "witness": "Archive still of Arthur Bell seated across the investigation desk",
+    "afterWitness": {
+      "requests": 11,
+      "scriptBytes": 211594,
+      "scripts": [
+        "/assets/index-YUg10pzX.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "witnessRequests": [
+      {
+        "url": "http://127.0.0.1:5829/?render=static",
+        "type": "Document",
+        "time": 5054.752553,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5055.003071,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+        "type": "Script",
+        "time": 5054.990158,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 211594,
+        "path": "/assets/index-YUg10pzX.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/icon.svg",
+        "type": "Image",
+        "time": 5057.532079,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5057.214918,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5057.226032,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5057.419286,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5057.529542,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/evidence.webp",
+        "type": "Image",
+        "time": 5060.030843,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 82486,
+        "path": "/fallback/evidence.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 5061.373817,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/minico/health",
+        "type": "Fetch",
+        "time": 5057.422722,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "metrics": {
+      "Timestamp": 5061.909907,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 835,
+      "LayoutObjects": 606,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 786,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 16,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 51,
+      "LayoutCount": 20,
+      "RecalcStyleCount": 32,
+      "LayoutDuration": 0.541373,
+      "RecalcStyleDuration": 0.648058,
+      "DevToolsCommandDuration": 0.80545,
+      "ScriptDuration": 1.538897,
+      "V8CompileDuration": 0,
+      "TaskDuration": 4.832762,
+      "TaskOtherDuration": 1.298984,
+      "ThreadTime": 6.084424,
+      "ProcessTime": 8.41,
+      "JSHeapUsedSize": 6870360,
+      "JSHeapTotalSize": 11157504,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 5056.754316,
+      "NavigationStart": 5054.752142
+    },
+    "errors": []
+  },
+  {
+    "label": "control",
+    "trial": 1,
+    "readyWall": 7180.715660000002,
+    "actualInteractionMs": 8366.192854,
+    "ready": {
+      "marks": {
+        "shell": 5440.700000000186,
+        "interactReady": 6943.4000000003725
+      },
+      "longTasks": [
+        60,
+        50,
+        268,
+        2283,
+        81,
+        89,
+        84,
+        345,
+        101
+      ],
+      "resources": [
+        {
+          "name": "http://127.0.0.1:5828/assets/index-D6jBUK8u.js",
+          "transferSize": 376106,
+          "encodedBodySize": 375806,
+          "decodedBodySize": 1356067
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/index-B950uuRg.css",
+          "transferSize": 41315,
+          "encodedBodySize": 41015,
+          "decodedBodySize": 223371
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+          "transferSize": 49384,
+          "encodedBodySize": 49084,
+          "decodedBodySize": 49084
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+          "transferSize": 62004,
+          "encodedBodySize": 61704,
+          "decodedBodySize": 61704
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/engine-ck1yut_1.wasm",
+          "transferSize": 98480,
+          "encodedBodySize": 98180,
+          "decodedBodySize": 324701
+        },
+        {
+          "name": "http://127.0.0.1:5828/cast/manifest.json",
+          "transferSize": 2608,
+          "encodedBodySize": 2308,
+          "decodedBodySize": 17558
+        },
+        {
+          "name": "http://127.0.0.1:5828/fallback/establishing.webp",
+          "transferSize": 169332,
+          "encodedBodySize": 169032,
+          "decodedBodySize": 169032
+        },
+        {
+          "name": "http://127.0.0.1:5828/assets/icon.svg",
+          "transferSize": 613,
+          "encodedBodySize": 313,
+          "decodedBodySize": 625
+        }
+      ]
+    },
+    "initial": {
+      "requests": 10,
+      "scriptBytes": 376051,
+      "scripts": [
+        "/assets/index-D6jBUK8u.js"
+      ],
+      "manifest": 1,
+      "glbs": [],
+      "failed": []
+    },
+    "initialRequests": [
+      {
+        "url": "http://127.0.0.1:5828/?render=static",
+        "type": "Document",
+        "time": 5062.722641,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5062.967931,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-D6jBUK8u.js",
+        "type": "Script",
+        "time": 5062.963302,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 376051,
+        "path": "/assets/index-D6jBUK8u.js"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5067.16165,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5067.244562,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/cast/manifest.json",
+        "type": "Fetch",
+        "time": 5067.936802,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 2537,
+        "path": "/cast/manifest.json"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/icon.svg",
+        "type": "Image",
+        "time": 5068.166952,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5067.813561,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5068.166105,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/minico/health",
+        "type": "Fetch",
+        "time": 5067.863721,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "witness": "Archive still of Arthur Bell seated across the investigation desk",
+    "afterWitness": {
+      "requests": 12,
+      "scriptBytes": 376051,
+      "scripts": [
+        "/assets/index-D6jBUK8u.js"
+      ],
+      "manifest": 1,
+      "glbs": [],
+      "failed": []
+    },
+    "witnessRequests": [
+      {
+        "url": "http://127.0.0.1:5828/?render=static",
+        "type": "Document",
+        "time": 5062.722641,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5062.967931,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/index-D6jBUK8u.js",
+        "type": "Script",
+        "time": 5062.963302,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 376051,
+        "path": "/assets/index-D6jBUK8u.js"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5067.16165,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5067.244562,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5828/cast/manifest.json",
+        "type": "Fetch",
+        "time": 5067.936802,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 2537,
+        "path": "/cast/manifest.json"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/icon.svg",
+        "type": "Image",
+        "time": 5068.166952,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5828/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5067.813561,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5068.166105,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/evidence.webp",
+        "type": "Image",
+        "time": 5070.87427,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 82486,
+        "path": "/fallback/evidence.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 5071.428683,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5828/minico/health",
+        "type": "Fetch",
+        "time": 5067.863721,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "metrics": {
+      "Timestamp": 5071.963044,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 860,
+      "LayoutObjects": 606,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 786,
+      "Resources": 21,
+      "ContextLifecycleStateObservers": 16,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 52,
+      "LayoutCount": 20,
+      "RecalcStyleCount": 33,
+      "LayoutDuration": 0.972653,
+      "RecalcStyleDuration": 1.140685,
+      "DevToolsCommandDuration": 0.651436,
+      "ScriptDuration": 2.01786,
+      "V8CompileDuration": 0,
+      "TaskDuration": 6.41635,
+      "TaskOtherDuration": 1.633716,
+      "ThreadTime": 8.091865,
+      "ProcessTime": 10.93,
+      "JSHeapUsedSize": 7862900,
+      "JSHeapTotalSize": 10108928,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 5065.847232,
+      "NavigationStart": 5062.722285
+    },
+    "errors": []
+  },
+  {
+    "label": "chunk-failure-retry",
+    "result": "live",
+    "initial": {
+      "requests": 10,
+      "scriptBytes": 211594,
+      "scripts": [
+        "/assets/index-YUg10pzX.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "failure": {
+      "requests": 12,
+      "scriptBytes": 211594,
+      "scripts": [
+        "/assets/index-YUg10pzX.js",
+        "/assets/stage-DpMLZdPH.js"
+      ],
+      "manifest": 1,
+      "glbs": [],
+      "failed": [
+        {
+          "path": "/assets/stage-DpMLZdPH.js",
+          "failed": "net::ERR_INTERNET_DISCONNECTED"
+        }
+      ]
+    },
+    "retry": {
+      "requests": 18,
+      "scriptBytes": 377659,
+      "scripts": [
+        "/assets/index-YUg10pzX.js",
+        "/assets/stage-DpMLZdPH.js",
+        "/assets/stage-DpMLZdPH.js"
+      ],
+      "manifest": 2,
+      "glbs": [
+        "/assets/desk-mobile.glb",
+        "/cast/witness-arthur-mobile.glb",
+        "/cast/arthur-mug-anchor.glb"
+      ],
+      "failed": [
+        {
+          "path": "/assets/stage-DpMLZdPH.js",
+          "failed": "net::ERR_INTERNET_DISCONNECTED"
+        }
+      ]
+    },
+    "records": [
+      {
+        "url": "http://127.0.0.1:5829/?render=static",
+        "type": "Document",
+        "time": 5072.723727,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 544,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-B950uuRg.css",
+        "type": "Stylesheet",
+        "time": 5072.769017,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 41252,
+        "path": "/assets/index-B950uuRg.css"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/index-YUg10pzX.js",
+        "type": "Script",
+        "time": 5072.767782,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 211594,
+        "path": "/assets/index-YUg10pzX.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/establishing.webp",
+        "type": "Image",
+        "time": 5073.119689,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/icon.svg",
+        "type": "Image",
+        "time": 5073.120676,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 5073.075233,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 5073.073022,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/engine-ck1yut_1.wasm",
+        "type": "Fetch",
+        "time": 5073.105886,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 98410,
+        "path": "/assets/engine-ck1yut_1.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5829/fallback/evidence.webp",
+        "type": "Image",
+        "time": 5073.667231,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 82486,
+        "path": "/fallback/evidence.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/stage-DpMLZdPH.js",
+        "type": "Script",
+        "time": 5075.565006,
+        "finished": true,
+        "failed": "net::ERR_INTERNET_DISCONNECTED",
+        "path": "/assets/stage-DpMLZdPH.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/cast/manifest.json",
+        "type": "Fetch",
+        "time": 5075.549419,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 2537,
+        "path": "/cast/manifest.json"
+      },
+      {
+        "url": "http://127.0.0.1:5829/cast/manifest.json",
+        "type": "Fetch",
+        "time": 5076.364983,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 2537,
+        "path": "/cast/manifest.json"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/stage-DpMLZdPH.js",
+        "type": "Script",
+        "time": 5076.37134,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 166065,
+        "path": "/assets/stage-DpMLZdPH.js"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/desk-mobile.glb",
+        "type": "Fetch",
+        "time": 5076.75777,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 3967185,
+        "path": "/assets/desk-mobile.glb"
+      },
+      {
+        "url": "http://127.0.0.1:5829/assets/anchors.json",
+        "type": "Fetch",
+        "time": 5077.243702,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 566,
+        "path": "/assets/anchors.json"
+      },
+      {
+        "url": "http://127.0.0.1:5829/cast/witness-arthur-mobile.glb",
+        "type": "Fetch",
+        "time": 5077.251671,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 2193565,
+        "path": "/cast/witness-arthur-mobile.glb"
+      },
+      {
+        "url": "http://127.0.0.1:5829/cast/arthur-mug-anchor.glb",
+        "type": "Fetch",
+        "time": 5077.677914,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 30311,
+        "path": "/cast/arthur-mug-anchor.glb"
+      },
+      {
+        "url": "http://127.0.0.1:5829/minico/health",
+        "type": "Fetch",
+        "time": 5073.107568,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "route": "evidence",
+    "retained": false,
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "Stage init failed: TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5829/assets/stage-DpMLZdPH.js"
+    ]
+  }
+]

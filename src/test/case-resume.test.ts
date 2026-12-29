@@ -250,7 +250,7 @@ describe('actual WASM save and replay', () => {
     expect(values.get(CASE_SAVE_KEY)).toBe(tampered);
   });
 
-  it('does not checkpoint an aborted in-flight model turn even when the transport resolves late', async () => {
+  it('cancels an actual in-flight model turn without a checkpoint, permits documentary play, and ignores a late transport response', async () => {
     const { storage, values } = memoryStorage();
     let finish!: (response: Response) => void;
     const completion = new Promise<Response>((resolve) => { finish = resolve; });
@@ -260,17 +260,39 @@ describe('actual WASM save and replay', () => {
     const first = await engine(storage);
     first.search('security');
     const before = values.get(CASE_SAVE_KEY);
-    const controller = new AbortController();
-    const pending = runInterviewTurn(first, { mode: 'ask', id: 'arthur', stance: 'press', show: [], question: 'Hello', slot: '' },
-      'http://127.0.0.1:8080', controller.signal).catch(error => error);
+    let ui = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook: first.getNotebook('arthur', null) });
+    const dispatch = (event: GameEvent) => {
+      const next = gameReducer(ui, event);
+      if (next === ui) return false;
+      ui = next;
+      return true;
+    };
+    dispatch({ type: 'SET_QUESTION', question: 'Hello' });
+    const play = vi.fn();
+    const controller = createGameOperations({
+      readState: () => ui, dispatch, getEngine: () => first,
+      interview: (blood, command, signal) => runInterviewTurn(blood, command, 'http://127.0.0.1:8080', signal),
+      play,
+    });
+    const pending = controller.execute({ kind: 'interview', command: { mode: 'ask', id: 'arthur', stance: 'press', show: [], question: 'Hello', slot: '' } });
+    await Promise.resolve();
     expect(fetch.mock.calls.some(call => call[1]?.method === 'POST')).toBe(true);
-    controller.abort();
-    finish(new Response(JSON.stringify({ content: JSON.stringify({ option: 'statement', placements: {}, answer: 'Good morning.' }) })));
-    expect(await pending).toMatchObject({ kind: 'aborted' });
+    const id = ui.activeOperationId!;
+    expect(controller.cancelInterview(id)).toBe(true);
+    expect(fetch.mock.calls.find(call => call[1]?.method === 'POST')?.[1]?.signal?.aborted).toBe(true);
     expect(values.get(CASE_SAVE_KEY)).toBe(before);
+    expect(ui.question).toBe('Hello');
+    expect(ui.toast?.type).toBe('info');
+    expect(await controller.execute({ kind: 'search', leadId: 'press' })).toBe(true);
+    const afterSearch = values.get(CASE_SAVE_KEY);
+    finish(new Response(JSON.stringify({ content: JSON.stringify({ option: 'statement', placements: {}, answer: 'Good morning.' }) })));
+    expect(await pending).toBe(false);
+    expect(play).not.toHaveBeenCalledWith('error');
+    expect(values.get(CASE_SAVE_KEY)).toBe(afterSearch);
     const resumed = await engine(storage);
     expect(resumed.getState().statements?.arthur ?? []).toEqual([]);
     expect(resumed.getState().evidence).toContain('door');
+    expect(resumed.getState().evidence).toContain('bulletin');
     expect(fetch.mock.calls.filter(call => call[1]?.method === 'POST')).toHaveLength(1);
   });
 

@@ -284,7 +284,7 @@ export interface PendingInterview {
 }
 
 export interface ToastState {
-  type: 'ok' | 'error';
+  type: 'ok' | 'error' | 'info';
   text: string;
 }
 

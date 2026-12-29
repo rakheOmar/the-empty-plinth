@@ -3,6 +3,10 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { InterviewComposer, type InterviewComposerProps } from '@/components/InterviewComposer';
 import { InterviewView, type InterviewViewProps } from '@/components/InterviewView';
+import { InterviewPendingControl } from '@/components/InterviewPendingControl';
+import { ToastBanner } from '@/components/ToastBanner';
+import { Workbench } from '@/components/Workbench';
+import { CanvasHud } from '@/components/CanvasHud';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { sampleNotebook } from './notebook-fixture';
 
@@ -115,6 +119,40 @@ describe('interview presentation states', () => {
     expect(html).toContain('data-pending="true"');
     expect(html).toMatch(/aria-label="Interview action in progress"[^>]*disabled/);
     expect(html).toContain('composer-working-label" aria-hidden="true"');
+  });
+
+  it('exposes a separate cancellation control named for the admitted witness, never a cancel after commit', () => {
+    const pending = renderToStaticMarkup(createElement(InterviewPendingControl, { witness: 'arthur', onCancel: noop }));
+    expect(pending).toContain('Arthur Bell');
+    expect(pending).toContain('Waiting for testimony');
+    expect(pending).toMatch(/<button[^>]+interview-cancel-button[^>]*>.*Cancel interview<\/button>/);
+    expect(pending).not.toContain('disabled=""');
+    const finishing = renderToStaticMarkup(createElement(InterviewPendingControl, { witness: 'arthur' }));
+    expect(finishing).toContain('Finishing interview');
+    expect(finishing).not.toContain('Cancel interview');
+    const announcement = renderToStaticMarkup(createElement(ToastBanner, { toast: { type: 'info', text: 'Interview cancelled. No testimony was recorded.' }, onDismiss: noop }));
+    expect(announcement).toContain('role="status"');
+    expect(announcement).toContain('archival-alert-info');
+    expect(announcement).not.toContain('archival-alert-error');
+  });
+
+  it('keeps current operation and neutral cancellation feedback outside the scrollable notebook, including the collapsed HUD', () => {
+    const pending = createElement(InterviewPendingControl, { witness: 'arthur', onCancel: noop });
+    const toast = { type: 'info' as const, text: 'Interview cancelled. No testimony was recorded.' };
+    const renderWorkbench = (operationControl?: typeof pending, notification: typeof toast | null = null) => renderToStaticMarkup(createElement(TooltipProvider, null, createElement(Workbench, {
+      route: 'board', layout: 'open', meta: '', toast: notification, panelRef: { current: null }, workbenchRef: { current: null },
+      onNavigate: noop, onCollapse: noop, onReopen: noop, onToggleSheet: noop, onDismissToast: noop, operationControl,
+      children: 'Reconstruction board content',
+    })));
+    expect(renderWorkbench(pending)).toMatch(/<\/main><div class="wb-composer-wrap">.*Cancel interview/);
+    const cancelled = renderWorkbench(undefined, toast);
+    expect(cancelled).toMatch(/<\/main><div class="wb-composer-wrap">.*Interview cancelled/);
+    expect(cancelled.match(/Interview cancelled/g)).toHaveLength(1);
+    const hud = renderToStaticMarkup(createElement(TooltipProvider, null, createElement(CanvasHud, {
+      route: 'board', modelHealth: 'busy', modelMessage: 'Thinking…', renderMode: 'static', renderReason: '', muted: true,
+      progressMessage: '', onToggleMute: noop, onSetRenderMode: noop, operationControl: pending,
+    })));
+    expect(hud).toMatch(/class="hud-operation">.*Cancel interview/);
   });
 
   it('displays an identical canonical formal answer exactly once as a recorded statement', () => {

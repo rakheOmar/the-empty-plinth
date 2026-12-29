@@ -19,3 +19,6 @@ This is a development record, not a claim that the game is finished. Measurement
 - `aaf5263`: the formal-empty inference optimization was **rejected**. Eight real paired calls were legal, but the candidate lost meaningful custody admission and its lead; the one equivalent formal response emitted fewer tokens without a wall-time improvement. The [raw experiment](refactor/overnight/formal-empty/README.md) is retained, not used by the app.
 
 See [recovery procedure](recovery/LOCAL-HISTORY.md). Native Linux and WebAssembly artifacts correspond to accepted Blood source; rebuild the legacy Windows executable on that OS before native tests.
+
+- `ab31d52`: lazy-load Three.js only for 3D; [actual paired mobile startup tests](performance/lazy-3d-startup/README.md) reduced mandatory JavaScript transfer 376,051→211,594 bytes (43.7%); measured ready median 6.472→5.040 s across two alternating cold pairs, not a universal speed claim. The actual browser recovered a dropped renderer request without losing the evidence route or saved records.
+- `cf6d4cb`: cancel an in-flight interview before a Blood commit, preserve the draft and prior evidence, and ignore late responses. A recorded mutation cannot be canceled or repeated. [58/58 scoped assertions and TypeScript passed](design-research/interview-cancellation.md); actual held-transport browser acceptance remains separate.

@@ -1,0 +1,16 @@
+# Interview cancellation and late responses
+
+Measured real Minico inference has taken 11–58 seconds in the project pilot; cancelling a pending interview should let a detective continue with documentary evidence instead of forcing a long wait. This change cancels the local request and recording attempt. It does not claim that a remote inference server necessarily stops computing immediately.
+
+- Every admitted operation has its own ID, AbortController and rules-engine reference. Interview/retry also captures the actual Blood state object. The bridge replaces that object only upon a successful mutation, before checkpointing. Cancel is available only while that specific interview is active and the state has not changed.
+- Cancel removes the current operation and aborts its signal; the UI returns to idle with “Interview cancelled. No testimony was recorded.” The existing draft, collected records, previous testimony, selected witness, model health and journal remain unchanged. Cancellation does not create a retry or play an error cue.
+- A late result/rejection from a cancelled adapter cannot clear or overwrite a newer operation. The actual Minico service also checks AbortSignal directly before committing to Blood. After a successful commit the cancel control disappears; if an adapter or notebook projection subsequently fails, recovery is refresh-only rather than replaying that interview.
+- A separate control names the admitted witness (not the selected witness) in the fixed notebook dock on every route. On a collapsed notebook it moves into the scene HUD instead. This is separate from Send, so a repeated click on Send cannot become Cancel. Neutral cancellation feedback remains in the dock/HUD, not above a potentially scrolled transcript.
+
+## Scoped validation
+
+Tested on base `7db15ec54c74d4d93564380d388064bf54150616` plus the cancellation patch; Blood WASM SHA-256 `a57a21972131777ac402f8ad108c4553aa4d1fdb3efd721f7d8d621d683d2bf1`. TypeScript check passed. Four focused files (controller, FSM, actual-WASM/journal, audio) passed 43/43. Initial UI static test mistakenly matched the word "disabled" in a Tailwind CSS class rather than an HTML attribute; after correcting only that assertion, the complete UI file passed 15/15. Total: 58/58 scoped assertions across five files.
+
+Covered pre-invocation cancellation, exact ID/stale events, deferred old adapter resolving/rejecting after a newer action, wrong-witness navigation, cancellation of retry, non-interview guard, commit/cancel race, post-commit adapter error requiring refresh, neutral status, accessibility label and fixed dock/HUD placement. The actual-WASM case-resume test holds a mocked transport response, invokes real controller cancellation, continues actual Blood documentary search, then lets the ignored transport resolve; journal replay contains the new documentary record but no unauthorised testimony. No live model inference was made for this test.
+
+An isolated Playwright held-transport UI acceptance is prepared; pending a browser slot. It will verify visible controls, the collapsed HUD, preserved draft, documentary continuation and late response behavior using production build, without accepting synthetic model testimony.

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -12,6 +13,7 @@ export interface CanvasHudProps {
   renderReason: string;
   muted: boolean;
   progressMessage: string;
+  operationControl?: ReactNode;
   onToggleMute: () => void;
   onSetRenderMode: (mode: RenderMode) => void;
 }
@@ -24,6 +26,7 @@ export function CanvasHud({
   renderReason,
   muted,
   progressMessage,
+  operationControl,
   onToggleMute,
   onSetRenderMode,
 }: CanvasHudProps) {
@@ -93,6 +96,7 @@ export function CanvasHud({
           {progressMessage}
         </div>
       </div>
+      {operationControl && <div className="hud-operation">{operationControl}</div>}
     </section>
   );
 }

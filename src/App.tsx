@@ -19,6 +19,8 @@ import { EvidenceView } from '@/components/EvidenceView';
 import { BoardView } from '@/components/BoardView';
 import { InterviewView } from '@/components/InterviewView';
 import { InterviewComposer } from '@/components/InterviewComposer';
+import { InterviewPendingControl } from '@/components/InterviewPendingControl';
+import { ToastBanner } from '@/components/ToastBanner';
 import { CompareView } from '@/components/CompareView';
 import { TimelineView } from '@/components/TimelineView';
 import { ReportActions, ReportView } from '@/components/ReportView';
@@ -143,6 +145,23 @@ export default function App() {
   const busy = !showGame || state.asyncStatus !== 'idle' || state.notebookRefreshRequired;
   const interviewBusy = state.asyncStatus === 'interviewing';
   const modelDisplay = selectModelDisplay(state);
+  const interviewId = interviewBusy ? state.activeOperationId : null;
+  const cancelActiveInterview = (id: number) => {
+    const focused = Boolean(document.activeElement?.closest('.interview-cancel-button'));
+    if (!operations.cancelInterview(id) || !focused) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const current = stateRef.current;
+      if (current.panelLayout === 'collapsed') document.getElementById('reopen-panel')?.focus({ preventScroll: true });
+      else panelRef.current?.focus({ preventScroll: true });
+    });
+  };
+  const operationControl = interviewId !== null && state.lastInterview?.status === 'running' ? (
+    <InterviewPendingControl
+      witness={state.lastInterview.command.id}
+      onCancel={operations.canCancelInterview(interviewId) ? () => cancelActiveInterview(interviewId) : undefined}
+    />
+  ) : null;
 
   const routeMeta =
     closed ? 'Case closed' :
@@ -200,6 +219,7 @@ export default function App() {
           renderReason={state.renderReason}
           muted={state.muted}
           progressMessage={state.progressMessage}
+          operationControl={state.panelLayout === 'collapsed' ? operationControl ?? (state.toast?.type === 'info' ? <ToastBanner toast={state.toast} onDismiss={() => dispatch({ type: 'DISMISS_TOAST' })} /> : null) : null}
           onToggleMute={() => {
             const next = !state.muted;
             soundRef.current?.setMuted(next);
@@ -233,6 +253,7 @@ export default function App() {
             dispatch({ type: 'TOGGLE_SHEET_EXPANDED' });
           }}
           onDismissToast={() => dispatch({ type: 'DISMISS_TOAST' })}
+          operationControl={state.panelLayout === 'collapsed' ? null : operationControl}
           composer={showGame && !closed && state.route === 'witness' ? (
             <InterviewComposer
               notebook={state.notebook}

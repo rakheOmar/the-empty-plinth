@@ -116,6 +116,7 @@ export type GameEvent =
       clearQuestionRevision?: number;
     }
   | { type: 'OP_FAILED'; id: number; error: string; retryableInterview?: boolean; modelOffline?: boolean; notebookRefreshRequired?: boolean; interviewRecorded?: boolean; archivedReport?: Report }
+  | { type: 'OP_CANCELLED'; id: number }
   | { type: 'DISMISS_TOAST' }
   | { type: 'SET_TOAST'; toast: ToastState }
   | { type: 'SET_HOVER'; tooltip: HoverTooltipState | null }
@@ -621,6 +622,19 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
           ...closeCaseView(state, archive),
           notebook: state.notebook && archive ? { ...state.notebook, filed: true, report: archive } : state.notebook,
         } : {}),
+      };
+    }
+
+    case 'OP_CANCELLED': {
+      if (state.activeOperationId !== event.id || state.asyncStatus !== 'interviewing' || state.lastInterview?.status !== 'running') return state;
+      const message = 'Interview cancelled. No testimony was recorded.';
+      return {
+        ...state,
+        asyncStatus: 'idle',
+        activeOperationId: null,
+        lastInterview: null,
+        toast: { type: 'info', text: message },
+        announcement: message,
       };
     }
 

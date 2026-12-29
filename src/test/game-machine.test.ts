@@ -140,6 +140,23 @@ describe('gameReducer finite state machine', () => {
     expect(gameReducer(s, { type: 'START_OPERATION', id: 2, request: { kind: 'retry' } })).toBe(s);
   });
 
+  it('accepts cancellation only for its active running interview and preserves the current notebook and draft', () => {
+    const notebook = sampleNotebook();
+    let s = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook });
+    s = gameReducer(s, { type: 'SET_QUESTION', question: 'Hello' });
+    s = gameReducer(s, { type: 'START_OPERATION', id: 7, request: { kind: 'interview', command: { mode: 'ask', id: 'arthur', stance: 'press', show: [], question: 'Hello', slot: '' } } });
+    expect(gameReducer(s, { type: 'OP_CANCELLED', id: 6 })).toBe(s);
+    const cancelled = gameReducer(s, { type: 'OP_CANCELLED', id: 7 });
+    expect(cancelled.questionRevision).toBe(s.questionRevision);
+    expect(cancelled.question).toBe(s.question);
+    expect(cancelled.notebook).toBe(s.notebook);
+    expect(cancelled.modelHealth).toBe(s.modelHealth);
+    expect(cancelled.toast?.type).toBe('info');
+    expect(gameReducer(cancelled, { type: 'OP_SUCCEEDED', id: 7, notebook: sampleNotebook() })).toBe(cancelled);
+    const searching = gameReducer(cancelled, { type: 'START_OPERATION', id: 8, request: { kind: 'search', leadId: 'security' } });
+    expect(gameReducer(searching, { type: 'OP_CANCELLED', id: 8 })).toBe(searching);
+  });
+
   it('handles Escape layering and clamps modes/mood when switching witnesses', () => {
     let s = gameReducer(createInitialState(false, 'static'), {
       type: 'ENGINE_READY',

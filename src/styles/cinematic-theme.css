@@ -166,6 +166,11 @@
   color: var(--case-red);
   background: #f4e2d5;
 }
+.case-shell .archival-alert-info {
+  border-left-color: var(--case-brass-text);
+  color: var(--case-text);
+  background: var(--case-leaf);
+}
 @media (max-width: 767px) {
   .case-shell .stage-grade {
     background: linear-gradient(180deg, rgb(18 23 17 / 0.19), transparent 22%, transparent 77%, rgb(14 17 12 / 0.23));

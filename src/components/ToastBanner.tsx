@@ -1,7 +1,7 @@
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import type { ToastState } from '@/types/game';
-import { CheckCircle, WarningCircle, X } from '@phosphor-icons/react';
+import { CheckCircle, Info, WarningCircle, X } from '@phosphor-icons/react';
 
 export interface ToastBannerProps {
   toast: ToastState | null;
@@ -11,6 +11,7 @@ export interface ToastBannerProps {
 export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
   if (!toast) return null;
   const isError = toast.type === 'error';
+  const Icon = isError ? WarningCircle : toast.type === 'info' ? Info : CheckCircle;
 
   return (
     <Alert
@@ -18,9 +19,9 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
       variant={isError ? 'destructive' : 'default'}
       role={isError ? 'alert' : 'status'}
       aria-live={isError ? 'assertive' : 'polite'}
-      className={isError ? 'archival-alert archival-alert-error' : 'archival-alert archival-alert-ok'}
+      className={`archival-alert archival-alert-${toast.type}`}
     >
-      {isError ? <WarningCircle className="toast-banner-icon" size={18} weight="regular" aria-hidden="true" /> : <CheckCircle className="toast-banner-icon" size={18} weight="regular" aria-hidden="true" />}
+      <Icon className="toast-banner-icon" size={18} weight="regular" aria-hidden="true" />
       <AlertDescription className="toast-banner-text text-inherit">
         {toast.text}
       </AlertDescription>

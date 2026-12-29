@@ -2,7 +2,7 @@ import type { BloodEngine } from '@/lib/blood-engine';
 import { isMinicoConnectivityError } from '@/lib/minico-client';
 import type { SoundName } from '@/lib/sound';
 import { playCueSafely, type CueSink } from '@/lib/game-audio-feedback';
-import type { InterviewCommand, Notebook, Report } from '@/types/game';
+import type { EngineState, InterviewCommand, Notebook, Report } from '@/types/game';
 import { selectDraftPlacements, type GameEvent, type GameMachineState, type OperationRequest } from './game-machine';
 
 type Dispatch = (event: GameEvent) => boolean;
@@ -17,18 +17,42 @@ interface Dependencies {
   play: CueSink;
 }
 
+interface ActiveOperation {
+  id: number;
+  abort: AbortController;
+  engine: BloodEngine;
+  interviewState: EngineState | null;
+}
+
 /** One admission and completion boundary for every operation that can change the notebook. */
 export function createGameOperations({ readState, dispatch, getEngine, interview, play }: Dependencies) {
   let sequence = 0;
-  let active: AbortController | null = null;
+  let active: ActiveOperation | null = null;
   let filedReport: Report | null = null;
   let pendingRefresh: { complete: Completion; sound: SoundName } | null = null;
 
   function reset() {
-    active?.abort();
+    const previous = active;
     active = null;
+    previous?.abort.abort();
     filedReport = null;
     pendingRefresh = null;
+  }
+
+  function canCancelInterview(id: number): boolean {
+    const state = readState();
+    return Boolean(active?.id === id && active.interviewState &&
+      state.activeOperationId === id && state.asyncStatus === 'interviewing' &&
+      getEngine() === active.engine && active.engine.getState() === active.interviewState);
+  }
+
+  function cancelInterview(id: number): boolean {
+    if (!active || !canCancelInterview(id)) return false;
+    const cancelled = active;
+    if (!dispatch({ type: 'OP_CANCELLED', id })) return false;
+    active = null;
+    cancelled.abort.abort();
+    return true;
   }
 
   async function execute(request: OperationRequest): Promise<boolean> {
@@ -42,9 +66,10 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
     if (!dispatch({ type: 'START_OPERATION', request, id })) return false;
 
     const abort = new AbortController();
-    active = abort;
-    const isCurrent = () => active === abort && !abort.signal.aborted && getEngine() === engine;
     const isInterview = request.kind === 'interview' || request.kind === 'retry';
+    const operation: ActiveOperation = { id, abort, engine, interviewState: isInterview ? engine.getState() : null };
+    active = operation;
+    const isCurrent = () => active === operation && !abort.signal.aborted && getEngine() === engine;
     let committed = false;
     let complete: Completion = () => ({});
     let preview: Report | null = null;
@@ -68,10 +93,6 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
           const command = request.kind === 'interview' ? request.command : before.lastInterview!.command;
           const submittedRevision = command.mode === 'ask' && before.witness === command.id &&
             before.question.trim() === command.question.trim() ? before.questionRevision : undefined;
-          playCueSafely(play, 'send');
-          await interview(engine, command, abort.signal);
-          committed = true;
-          if (!isCurrent()) return false;
           complete = notebook => ({
             clearQuestionRevision: readState().witness === command.id ? submittedRevision : undefined,
             toast: notebook.offered && command.id === 'june'
@@ -79,6 +100,10 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
               : null,
           });
           sound = command.mode === 'reconstruct' || command.mode === 'confront' ? 'token' : 'reply';
+          playCueSafely(play, 'send');
+          await interview(engine, command, abort.signal);
+          committed = true;
+          if (!isCurrent()) return false;
           break;
         }
         case 'search': {
@@ -164,6 +189,9 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
       return accepted;
     } catch (error) {
       if (!isCurrent()) return false;
+      // The engine replaces its state only after an accepted mutation, before saving its journal.
+      // An adapter failure after that point is a refresh recovery, never a cancel or a retry.
+      if (operation.interviewState && engine.getState() !== operation.interviewState) committed = true;
       if (committed) pendingRefresh = { complete, sound };
       const modelOffline = isInterview && !committed && isMinicoConnectivityError(error);
       const message = error instanceof Error ? error.message : String(error);
@@ -187,9 +215,9 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
       if (accepted) playCueSafely(play, 'error');
       return false;
     } finally {
-      if (active === abort) active = null;
+      if (active === operation) active = null;
     }
   }
 
-  return { execute, reset };
+  return { execute, reset, canCancelInterview, cancelInterview };
 }

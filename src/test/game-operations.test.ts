@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { BloodEngine } from '@/lib/blood-engine';
 import { createGameOperations } from '@/state/game-operations';
 import { canRetryInterview, canStartNewCase, createInitialState, gameReducer, isCaseClosed, isCurrentWitnessInterviewing, type GameEvent } from '@/state/game-machine';
-import type { InterviewCommand, Report } from '@/types/game';
+import type { EngineState, InterviewCommand, Report } from '@/types/game';
 import { sampleNotebook } from './notebook-fixture';
 
 const ask: InterviewCommand = {
@@ -23,8 +23,10 @@ function harness() {
   let state = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook });
   const report: Report = { headline: ['June Bell operated the panel.'], filed: false };
   const filed: Report = { headline: ['recovery [physically verified] — Capsule recovered.'], open: ['door', 'custody', 'motive'], filed: true };
+  let engineState: EngineState = {};
   notebook = { ...notebook, report };
   const engine = {
+    getState: vi.fn(() => engineState),
     getNotebook: vi.fn(() => notebook),
     search: vi.fn((): ReturnType<BloodEngine['search']> => ({ nextState: {}, addedIds: [], addedTitles: [], firstAddedId: null })),
     reconstruct: vi.fn(() => ({})),
@@ -53,7 +55,10 @@ function harness() {
   };
   let current: BloodEngine | null = engine as unknown as BloodEngine;
   const operations = createGameOperations({ readState: () => state, dispatch, getEngine: () => current, interview, play });
-  return { operations, engine, interview, play, dispatch, state: () => state, disconnect: () => { current = null; }, filed };
+  return {
+    operations, engine, interview, play, dispatch, state: () => state, disconnect: () => { current = null; }, filed,
+    recordInterview: () => { engineState = { ...engineState }; },
+  };
 }
 
 describe('operation admission and completion', () => {
@@ -236,6 +241,99 @@ describe('operation admission and completion', () => {
     q.resolve();
     expect(await run).toBe(false);
     expect(h.engine.getNotebook).not.toHaveBeenCalled();
+  });
+
+  it('cancels an admitted interview before its adapter starts, without clearing a draft or claiming it failed', async () => {
+    const h = harness();
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    h.dispatch({ type: 'SET_MODEL_HEALTH', health: 'online', message: 'Minico ready' });
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    const id = h.state().activeOperationId!;
+    expect(h.operations.canCancelInterview(id)).toBe(true);
+    expect(h.operations.cancelInterview(id + 1)).toBe(false);
+    expect(h.operations.cancelInterview(id)).toBe(true);
+    expect(h.operations.cancelInterview(id)).toBe(false);
+    expect(await run).toBe(false);
+    expect(h.interview).not.toHaveBeenCalled();
+    expect(h.play).not.toHaveBeenCalled();
+    expect(h.state()).toMatchObject({ asyncStatus: 'idle', activeOperationId: null, lastInterview: null, modelHealth: 'online', question: ask.question });
+    expect(h.state().toast).toEqual({ type: 'info', text: 'Interview cancelled. No testimony was recorded.' });
+    expect(canRetryInterview(h.state())).toBe(false);
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(true);
+  });
+
+  it.each(['resolve', 'reject'] as const)('aborts the exact in-flight witness and ignores an old adapter that later %s while a newer operation runs', async outcome => {
+    const h = harness();
+    const prior = deferred();
+    h.interview.mockReturnValueOnce(prior.promise);
+    const first = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    const priorId = h.state().activeOperationId!;
+    h.dispatch({ type: 'SELECT_WITNESS', witnessId: 'sato' });
+    h.dispatch({ type: 'NAVIGATE', route: 'evidence' });
+    h.dispatch({ type: 'SET_QUESTION', question: 'Do you remember the record?' });
+    expect(h.operations.cancelInterview(priorId)).toBe(true);
+    expect(h.interview.mock.calls[0][2].aborted).toBe(true);
+    expect(h.state().question).toBe('Do you remember the record?');
+    expect(h.state().witness).toBe('sato');
+    const next = deferred();
+    h.interview.mockReturnValueOnce(next.promise);
+    const ongoing = h.operations.execute({ kind: 'interview', command: { ...ask, id: 'sato', question: 'Do you remember the record?' } });
+    await Promise.resolve();
+    const nextId = h.state().activeOperationId;
+    expect(nextId).not.toBe(priorId);
+    if (outcome === 'resolve') prior.resolve();
+    else prior.reject(new Error('Late response dropped'));
+    expect(await first).toBe(false);
+    expect(h.state().activeOperationId).toBe(nextId);
+    expect(h.state().asyncStatus).toBe('interviewing');
+    expect(h.operations.cancelInterview(priorId)).toBe(false);
+    expect(h.interview.mock.calls[1][2].aborted).toBe(false);
+    expect(h.play).not.toHaveBeenCalledWith('error');
+    next.resolve();
+    expect(await ongoing).toBe(true);
+    expect(h.engine.getNotebook).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancels a retry without resurrecting it; refuses cancellation of searches', async () => {
+    const h = harness();
+    h.interview.mockRejectedValueOnce(new Error('Timeout'));
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    const retry = h.operations.execute({ kind: 'retry' });
+    expect(h.operations.cancelInterview(h.state().activeOperationId!)).toBe(true);
+    expect(await retry).toBe(false);
+    expect(canRetryInterview(h.state())).toBe(false);
+    expect(h.state().lastInterview).toBeNull();
+    const search = h.operations.execute({ kind: 'search', leadId: 'security' });
+    expect(h.operations.cancelInterview(h.state().activeOperationId!)).toBe(false);
+    expect(await search).toBe(true);
+  });
+
+  it.each(['resolve', 'reject'] as const)('refuses a cancel after the engine commits, and handles an adapter that then %s without repeating testimony', async outcome => {
+    const h = harness();
+    const result = deferred();
+    h.interview.mockImplementationOnce(() => { h.recordInterview(); return result.promise; });
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    const id = h.state().activeOperationId!;
+    expect(h.operations.canCancelInterview(id)).toBe(false);
+    expect(h.operations.cancelInterview(id)).toBe(false);
+    expect(h.interview.mock.calls[0][2].aborted).toBe(false);
+    if (outcome === 'resolve') {
+      result.resolve();
+      expect(await run).toBe(true);
+    } else {
+      result.reject(new Error('Post-commit adapter failure'));
+      expect(await run).toBe(false);
+      expect(h.state().toast?.text).toMatch(/Testimony was recorded/);
+      expect(h.state().notebookRefreshRequired).toBe(true);
+      expect(canRetryInterview(h.state())).toBe(false);
+      expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    }
+    expect(h.interview).toHaveBeenCalledTimes(1);
+    expect(h.state().lastInterview).toBeNull();
+    expect(h.state().notebookRefreshRequired).toBe(false);
+    expect(h.state().toast?.text ?? '').not.toMatch(/cancelled/);
   });
 
   it('clears a manual reconstruction draft on actual Arthur pass change', async () => {

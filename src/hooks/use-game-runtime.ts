@@ -1,23 +1,24 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
 import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
 import { CASE_SAVE_KEY, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
 import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
 import { createSound, type SoundEngine, type SoundName, type SoundScene } from '@/lib/sound';
 import { playCueSafely } from '@/lib/game-audio-feedback';
-import { makeStage, type StageController } from '@/lib/stage';
+import type { StagePresentation } from '@/lib/stage';
+import { createStageHost, preferredStageMode, type StageHost } from '@/lib/stage-host';
 import { createGameOperations } from '@/state/game-operations';
 import { selectActiveMood, selectSeatedWitness, type GameEvent, type GameMachineState } from '@/state/game-machine';
-import type { CastManifest, NavRoute, RenderMode } from '@/types/game';
+import type { NavRoute, RenderMode } from '@/types/game';
 
-function syncStage(stage: StageController, state: GameMachineState) {
+function presentationFor(state: GameMachineState): StagePresentation {
   const cast = state.route === 'cast';
   const hidden = state.route === 'establishing' && state.introStep !== null && state.introStep < 2;
-  void stage.updatePresentation({
+  return {
     route: state.route,
     character: cast ? state.selectedCast : hidden ? null : selectSeatedWitness(state),
     mood: cast ? 'neutral' : selectActiveMood(state),
     board: state.notebook?.board ?? {},
-  });
+  };
 }
 
 function audioScene(state: GameMachineState): SoundScene {
@@ -51,12 +52,10 @@ interface RuntimeProps {
 }
 
 export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef }: RuntimeProps) {
-  const stageRef = useRef<StageController | null>(null);
+  const stageRef = useRef<StageHost | null>(null);
   const engineRef = useRef<BloodEngine | null>(null);
-  const [manifestAttempt, setManifestAttempt] = useState(0);
-  const stageLoading = useRef(false);
   const requestedRenderMode = useRef<RenderMode | null>(null);
-  const lastLayout = useRef<{ stage: StageController; collapsed: boolean; sheetHeight: number } | null>(null);
+  const lastLayout = useRef<{ stage: StageHost; collapsed: boolean; sheetHeight: number } | null>(null);
 
   const play = useCallback((name: SoundName) => {
     const sound = soundRef.current;
@@ -169,48 +168,31 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
   }, [dispatch, stateRef]);
 
   useEffect(() => {
-    const abort = new AbortController();
-    stageLoading.current = true;
-    void (async () => {
-      try {
-        const response = await fetch('/cast/manifest.json', { signal: abort.signal });
-        if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
-        const manifest = await response.json() as CastManifest;
-        if (abort.signal.aborted || !stageElRef.current) return;
-        const stage = makeStage(stageElRef.current, manifest, {
-          onAnchor: id => navigate(id, true),
-          onHover: (label, x, y, changed) => {
-            dispatch({ type: 'SET_HOVER', tooltip: label ? { label, x, y } : null });
-            if (label && changed) play('hover');
-          },
-          onProgress: message => dispatch({ type: 'SET_PROGRESS', message }),
-          onMode: (mode, reason) => dispatch({ type: 'SET_RENDER_MODE', mode, reason }),
-        });
-        stageRef.current = stage;
-        syncStage(stage, stateRef.current);
-        notifyLayout();
-        if (requestedRenderMode.current !== null) stage.setRenderMode(requestedRenderMode.current);
-      } catch (error) {
-        if (!abort.signal.aborted) {
-          console.warn('Stage init failed:', error);
-          dispatch({ type: 'SET_RENDER_MODE', mode: 'static', reason: '3D room unavailable' });
-          dispatch({ type: 'SET_PROGRESS', message: '3D room unavailable. Choose 3D to retry.' });
-        }
-      } finally {
-        if (!abort.signal.aborted) stageLoading.current = false;
-      }
-    })();
+    const element = stageElRef.current;
+    if (!element) return;
+    const host = createStageHost(element, {
+      onAnchor: id => navigate(id, true),
+      onHover: (label, x, y, changed) => {
+        dispatch({ type: 'SET_HOVER', tooltip: label ? { label, x, y } : null });
+        if (label && changed) play('hover');
+      },
+      onProgress: message => dispatch({ type: 'SET_PROGRESS', message }),
+      onMode: (mode, reason) => dispatch({ type: 'SET_RENDER_MODE', mode, reason }),
+    }, {
+      initialMode: requestedRenderMode.current ?? preferredStageMode(location.search),
+      initialPresentation: presentationFor(stateRef.current),
+    });
+    stageRef.current = host;
+    notifyLayout();
     return () => {
-      abort.abort();
-      stageLoading.current = false;
-      stageRef.current?.dispose();
+      host.dispose();
       stageRef.current = null;
       lastLayout.current = null;
     };
-  }, [dispatch, navigate, notifyLayout, play, stageElRef, stateRef, manifestAttempt]);
+  }, [dispatch, navigate, notifyLayout, play, stageElRef, stateRef]);
 
   useEffect(() => {
-    if (stageRef.current) syncStage(stageRef.current, state);
+    void stageRef.current?.updatePresentation(presentationFor(state));
   }, [state.route, state.introStep, state.selectedCast, state.witness, state.stance, state.notebook]);
 
   useEffect(() => {
@@ -233,8 +215,7 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
 
   const setRenderMode = (mode: RenderMode) => {
     requestedRenderMode.current = mode;
-    if (stageRef.current) stageRef.current.setRenderMode(mode);
-    else if (mode === '3d' && !stageLoading.current) setManifestAttempt(attempt => attempt + 1);
+    stageRef.current?.setRenderMode(mode);
   };
 
   return { operations, setRenderMode, clearSavedCase };

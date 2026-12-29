@@ -19,6 +19,7 @@ export interface WorkbenchProps {
   onReopen: () => void;
   onToggleSheet: () => void;
   onDismissToast: () => void;
+  operationControl?: ReactNode;
   composer?: ReactNode;
   children: ReactNode;
 }
@@ -35,6 +36,7 @@ export function Workbench({
   onReopen,
   onToggleSheet,
   onDismissToast,
+  operationControl,
   composer,
   children,
 }: WorkbenchProps) {
@@ -42,6 +44,7 @@ export function Workbench({
   const reopenRef = useRef<HTMLButtonElement | null>(null);
   const collapsed = layout === 'collapsed';
   const expanded = layout === 'sheet_expanded';
+  const dockToast = !collapsed && toast?.type === 'info';
   const sectionKey = NAV_ITEMS.find((item) => item.id === route)?.key ?? '0';
 
   const alignTab = (nav: HTMLElement, tab: HTMLElement) => {
@@ -187,11 +190,14 @@ export function Workbench({
             {meta && <span className="archival-meta-badge">{meta}</span>}
             <h1 className="view-title">{VIEW_TITLES[route]}</h1>
           </div>
-          <ToastBanner toast={toast} onDismiss={onDismissToast} />
+          {toast?.type !== 'info' && <ToastBanner toast={toast} onDismiss={onDismissToast} />}
           {children}
         </main>
 
-        {composer && <div className="wb-composer-wrap">{composer}</div>}
+        {(operationControl || composer || dockToast) && <div className="wb-composer-wrap">
+          {dockToast && <ToastBanner toast={toast} onDismiss={onDismissToast} />}
+          {operationControl}{composer}
+        </div>}
       </aside>
     </>
   );
