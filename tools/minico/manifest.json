@@ -1,0 +1,47 @@
+{
+  "model": {
+    "id": "Mincofficial/Minico-M2.1-1.7B-GGUF",
+    "revision": "6be0a2d192e956ad2137a7c339e837c1c6c14c57",
+    "official_metadata_url": "https://huggingface.co/api/models/Mincofficial/Minico-M2.1-1.7B-GGUF?blobs=true",
+    "file": "Minico-M2.1-1.7B-Q4_K_M.gguf",
+    "size": 1099628736,
+    "sha256": "0e6f36d8107d553932ed56c4b5f8d045e5b0981dfc3f20b07569d136f04240db",
+    "url": "https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF/resolve/6be0a2d192e956ad2137a7c339e837c1c6c14c57/Minico-M2.1-1.7B-Q4_K_M.gguf?download=true",
+    "license": "LFM Open License v1.0 (see included official LICENSE and MODIFICATIONS.md)",
+    "author_sha256sums_agrees": true
+  },
+  "runtime": {
+    "repository": "https://github.com/ggml-org/llama.cpp",
+    "stable_release": "v1.2.0",
+    "release_link": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+    "binary_release": "b13368",
+    "release_api": "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13368",
+    "commit_reported_by_binary": "7b923e60a",
+    "asset_id": 890028896,
+    "archive": "llama-b13368-bin-ubuntu-x64.tar.gz",
+    "archive_bytes": 24501903,
+    "archive_sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83",
+    "archive_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz",
+    "llama_server_sha256": "83e9fb9dc312deff07f9fc13b8d1d1bba6c0f4831e0120f48ce020832ab2b006",
+    "version_stdout": "version: 1.2.0-dev (build 13368, commit 7b923e60a); built with GNU 11.4.0 for Linux x86_64"
+  },
+  "test": {
+    "os": "Debian GNU/Linux 13 (trixie) Linux x86_64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor (9 vCPU reported)",
+    "ram_gib": 9.7,
+    "gpu_layers": 0,
+    "threads": 4,
+    "threads_batch": 4,
+    "context_tokens": 8192,
+    "parallel_slots": 1,
+    "cache_ram_mib": 512,
+    "listen": "127.0.0.1:8080",
+    "native_health_http": 200,
+    "native_health_s": 3.533031962000223,
+    "native_completion_http": 200,
+    "native_completion_s": 7.068411035999816,
+    "peak_rss_kib": 2059136,
+    "game_turn_commit_successes": 3,
+    "game_turn_attempts": 3
+  }
+}

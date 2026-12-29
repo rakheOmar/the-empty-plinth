@@ -9,17 +9,21 @@ type FakeSource = {
   connect: Connection;
   start: ReturnType<typeof vi.fn>;
   stop: ReturnType<typeof vi.fn>;
+  disconnect: ReturnType<typeof vi.fn>;
+  onended: (() => void) | null;
   startedWith: Array<{ duration: number | undefined; connected: boolean }>;
 };
 
 const sources: FakeSource[] = [];
+const gains: Array<{ gain: { value: number; setValueAtTime: ReturnType<typeof vi.fn>; linearRampToValueAtTime: ReturnType<typeof vi.fn>; cancelScheduledValues: ReturnType<typeof vi.fn> }; connect: Connection; disconnect: ReturnType<typeof vi.fn> }> = [];
 const destinations = new Set<object>();
 const decode = vi.fn(async () => ({ duration: 20 }));
 const close = vi.fn(async () => {});
 const resume = vi.fn(async () => {});
-const fetchAudio = vi.fn(async (_url: string) => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) }));
+const fetchAudio = vi.fn(async (_url: string, _options?: RequestInit) => ({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) }));
 const storage = new Map<string, string>();
 let events: EventTarget;
+let page: EventTarget & { visibilityState: 'visible' | 'hidden' };
 
 class FakeAudioContext {
   state = 'running';
@@ -39,22 +43,28 @@ class FakeAudioContext {
         src.startedWith.push({ duration: src.buffer?.duration, connected: connectsToDestination(src) });
       }),
       stop: vi.fn(),
+      disconnect: vi.fn(),
+      onended: null,
       startedWith: [],
     };
     sources.push(src);
     return src;
   }
   createGain() {
-    return {
+    const value = {
       gain: { value: 0, setValueAtTime: vi.fn(), linearRampToValueAtTime: vi.fn(), cancelScheduledValues: vi.fn() },
       connect: vi.fn((target: object) => target),
+      disconnect: vi.fn(),
     };
+    gains.push(value);
+    return value;
   }
 }
 
 beforeEach(() => {
   vi.useFakeTimers();
   sources.length = 0;
+  gains.length = 0;
   destinations.clear();
   storage.clear();
   resume.mockReset().mockResolvedValue(undefined);
@@ -63,6 +73,9 @@ beforeEach(() => {
   decode.mockReset().mockImplementation(async () => ({ duration: 20 }));
   events = Object.assign(new EventTarget(), { AudioContext: FakeAudioContext, setTimeout, clearTimeout });
   vi.stubGlobal('window', events);
+  page = Object.assign(new EventTarget(), { visibilityState: 'visible' as const }) as typeof page;
+  vi.stubGlobal('document', page);
+  vi.stubGlobal('performance', { now: () => Date.now() });
   vi.stubGlobal('localStorage', {
     getItem: (key: string) => storage.get(key) ?? null,
     setItem: (key: string, value: string) => storage.set(key, value),
@@ -117,14 +130,19 @@ describe('lazy Web Audio delivery', () => {
     expect(sources.filter((src) => !src.loop)).toHaveLength(1);
     expectStartedAndConnected(2);
     await Promise.all(Array.from({ length: 100 }, () => engine.play('paper')));
-    expect(sources.filter((src) => !src.loop)).toHaveLength(101);
+    expect(sources.filter((src) => !src.loop)).toHaveLength(1);
+    const first = sources.find((src) => !src.loop)!;
+    first.onended?.();
+    await vi.advanceTimersByTimeAsync(120);
+    await engine.play('paper');
+    expect(sources.filter((src) => !src.loop)).toHaveLength(2);
     expect(sources.filter((src) => src.loop)).toHaveLength(1);
     expect(sources.find((src) => src.loop)?.loopEnd).toBe(20);
     await engine.play('hover');
     await engine.play('hover');
     expect(requested().filter((url) => url.includes('hover'))).toHaveLength(1);
-    expect(sources.filter((src) => !src.loop)).toHaveLength(102);
-    expectStartedAndConnected(103);
+    expect(sources.filter((src) => !src.loop)).toHaveLength(3);
+    expectStartedAndConnected(4);
     engine.dispose();
   });
 
@@ -251,6 +269,269 @@ describe('lazy Web Audio delivery', () => {
     expect(requested().filter((url) => url.includes('ambience'))).toHaveLength(2);
     expect(sources.filter((src) => src.loop)).toHaveLength(1);
     expectStartedAndConnected(2);
+    engine.dispose();
+  });
+
+  it('adjusts only the existing room loop for meaningful scene changes, without requests or new sources', async () => {
+    const engine = createSound();
+    engine.setScene('listening');
+    expect(requested()).toEqual([]);
+    gesture();
+    await engine.play('paper');
+    await settle();
+    const loop = sources.find(src => src.loop)!;
+    const room = loop.connect.mock.calls[0][0] as typeof gains[number];
+    expect(room.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0.16, 1.8);
+    const previous = room.gain.linearRampToValueAtTime.mock.calls.length;
+    engine.setScene('decision');
+    expect(room.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0.135, 0.75);
+    engine.setScene('room');
+    expect(room.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0.22, 0.75);
+    engine.setScene('room');
+    expect(room.gain.linearRampToValueAtTime.mock.calls.length).toBe(previous + 2);
+    expect(requested()).toEqual(['/audio/paper.mp3', '/audio/ambience.mp3']);
+    expectStartedAndConnected(2);
+    engine.dispose();
+  });
+
+  it('limits overlapping cues and lets a real filing cue supersede a lower-priority effect', async () => {
+    const engine = createSound();
+    gesture();
+    await engine.play('hover');
+    await engine.play('tab');
+    await engine.play('paper');
+    const effects = sources.filter(src => !src.loop);
+    expect(effects).toHaveLength(3);
+    await Promise.all(Array.from({ length: 100 }, () => engine.play('hover')));
+    expect(sources.filter(src => !src.loop)).toHaveLength(3);
+    await engine.play('stamp');
+    const after = sources.filter(src => !src.loop);
+    expect(after).toHaveLength(4);
+    expect(effects[0].stop).toHaveBeenCalledWith(0.012);
+    expect(after[3].start).toHaveBeenCalledWith(0.012);
+    effects[0].onended?.();
+    await engine.play('hover');
+    expect(sources.filter(src => !src.loop)).toHaveLength(4);
+    engine.setMuted(true);
+    expect(after.slice(1).every(src => src.stop.mock.calls.length === 1)).toBe(true);
+    engine.dispose();
+  });
+
+  it('does not play a stale loaded cue or restart muted and hidden sounds from an in-flight request', async () => {
+    const engine = createSound();
+    let finish!: (response: { ok: boolean; arrayBuffer: () => Promise<ArrayBuffer> }) => void;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    gesture();
+    const stale = engine.play('tab');
+    await vi.advanceTimersByTimeAsync(601);
+    finish({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    await stale;
+    expect(sources.filter(src => !src.loop)).toHaveLength(0);
+    await engine.play('tab');
+    expect(sources.filter(src => !src.loop)).toHaveLength(1);
+    expect(requested().filter(url => url.includes('/tab.'))).toHaveLength(1);
+
+    let late!: typeof finish;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { late = resolve; }));
+    const pending = engine.play('paper');
+    page.visibilityState = 'hidden';
+    page.dispatchEvent(new Event('visibilitychange'));
+    const count = sources.length;
+    expect(sources.every(src => src.stop.mock.calls.length > 0)).toBe(true);
+    page.visibilityState = 'visible';
+    page.dispatchEvent(new Event('visibilitychange'));
+    late({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    await pending;
+    expect(sources).toHaveLength(count);
+    await vi.advanceTimersByTimeAsync(150);
+    expect(sources.filter(src => src.loop)).toHaveLength(2);
+    const requests = requested().length;
+    engine.setMuted(true);
+    await engine.play('token');
+    expect(requested()).toHaveLength(requests);
+    engine.dispose();
+  });
+
+  it('never fetches score on room entry or a quick interview, and a sustained pending interview plays one quiet loop', async () => {
+    const engine = createSound();
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(requested()).toEqual([]);
+    gesture();
+    await engine.play('paper');
+    await vi.advanceTimersByTimeAsync(1199);
+    expect(requested()).toEqual(['/audio/paper.mp3', '/audio/ambience.mp3']);
+    engine.setScene('room');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(requested()).not.toContain('/audio/tension.mp3');
+
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    const scores = () => sources.filter(src => src.loop && src.loopEnd === 12);
+    expect(scores()).toHaveLength(1);
+    const score = scores()[0];
+    const scoreMix = score.connect.mock.calls[0][0] as typeof gains[number];
+    expect(scoreMix.gain.linearRampToValueAtTime).toHaveBeenCalledWith(0.095, 1.4);
+    expect(fetchAudio.mock.calls.find(([url]) => url.includes('tension'))?.[1]).toMatchObject({ priority: 'low' });
+    for (let i = 0; i < 100; i++) {
+      gesture();
+      engine.setScene('listening');
+    }
+    await vi.advanceTimersByTimeAsync(6000);
+    expect(requested().filter(url => url.includes('tension'))).toHaveLength(1);
+    expect(scores()).toHaveLength(1);
+
+    engine.setScene('room');
+    expect(scoreMix.gain.linearRampToValueAtTime).toHaveBeenLastCalledWith(0.0001, 0.8);
+    await vi.advanceTimersByTimeAsync(850);
+    expect(score.stop).toHaveBeenCalledTimes(1);
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(scores()).toHaveLength(2);
+    expect(requested().filter(url => url.includes('tension'))).toHaveLength(1);
+    engine.dispose();
+  });
+
+  it('cancels a stale score request, ignores its late response and allows the next real operation to load once', async () => {
+    const engine = createSound();
+    gesture();
+    await engine.play('paper');
+    await settle();
+    let finish!: (response: { ok: boolean; arrayBuffer: () => Promise<ArrayBuffer> }) => void;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    const signal = fetchAudio.mock.calls.at(-1)?.[1]?.signal;
+    expect(requested().at(-1)).toBe('/audio/tension.mp3');
+    expect(signal?.aborted).toBe(false);
+    engine.setScene('room');
+    expect(signal?.aborted).toBe(true);
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(requested().filter(url => url.includes('tension'))).toHaveLength(2);
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(1);
+    const decodeCount = decode.mock.calls.length;
+    finish({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    await settle();
+    expect(decode.mock.calls).toHaveLength(decodeCount);
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(1);
+    engine.dispose();
+  });
+
+  it('checks current authoritative interview state at the timer and decode boundaries', async () => {
+    let actualPending = true;
+    const engine = createSound(() => actualPending);
+    gesture();
+    await engine.play('paper');
+    await settle();
+    engine.setScene('listening');
+    actualPending = false;
+    await vi.advanceTimersByTimeAsync(1300);
+    expect(requested()).not.toContain('/audio/tension.mp3');
+    engine.setScene('room');
+
+    actualPending = true;
+    let finish!: (response: { ok: boolean; arrayBuffer: () => Promise<ArrayBuffer> }) => void;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    actualPending = false;
+    finish({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    await settle();
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(0);
+    engine.dispose();
+  });
+
+  it('keeps pending score silent on hidden/offline/mute/dispose, even when requests settle afterward', async () => {
+    const engine = createSound();
+    const scores = () => sources.filter(src => src.loopEnd === 12);
+    const scoreRequests = () => requested().filter(url => url.includes('tension')).length;
+    gesture();
+    await engine.play('paper');
+    await settle();
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(600);
+    page.visibilityState = 'hidden';
+    page.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(1300);
+    expect(scoreRequests()).toBe(0);
+    page.visibilityState = 'visible';
+    page.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(scores()).toHaveLength(1);
+    Object.assign(navigator, { onLine: false });
+    events.dispatchEvent(new Event('offline'));
+    expect(scores()[0].stop).toHaveBeenCalledTimes(1);
+    engine.setScene('room');
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(scores()).toHaveLength(1);
+    Object.assign(navigator, { onLine: true });
+    events.dispatchEvent(new Event('online'));
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(scores()).toHaveLength(2);
+    expect(scoreRequests()).toBe(1);
+    engine.setMuted(true);
+    expect(scores()[1].stop).toHaveBeenCalledTimes(1);
+    engine.setScene('room');
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(scores()).toHaveLength(2);
+    engine.setMuted(false);
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(scores()).toHaveLength(3);
+    engine.dispose();
+    expect(scores()[2].stop).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(['mute', 'hidden', 'offline', 'dispose'] as const)('aborts in-flight score immediately on %s without decoding or playing it', async (reason) => {
+    const engine = createSound();
+    gesture();
+    await engine.play('paper');
+    await settle();
+    let finish!: (response: { ok: boolean; arrayBuffer: () => Promise<ArrayBuffer> }) => void;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }));
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    const signal = fetchAudio.mock.calls.at(-1)?.[1]?.signal;
+    expect(signal?.aborted).toBe(false);
+    if (reason === 'mute') engine.setMuted(true);
+    if (reason === 'hidden') {
+      page.visibilityState = 'hidden';
+      page.dispatchEvent(new Event('visibilitychange'));
+    }
+    if (reason === 'offline') {
+      Object.assign(navigator, { onLine: false });
+      events.dispatchEvent(new Event('offline'));
+    }
+    if (reason === 'dispose') engine.dispose();
+    expect(signal?.aborted).toBe(true);
+    const decodeCount = decode.mock.calls.length;
+    finish({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    await settle();
+    expect(decode.mock.calls).toHaveLength(decodeCount);
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(0);
+    expect(requested().filter(url => url.includes('tension'))).toHaveLength(1);
+    engine.dispose();
+  });
+
+  it('does not hammer a failed score while the same interview remains pending', async () => {
+    const engine = createSound();
+    gesture();
+    await engine.play('paper');
+    await settle();
+    fetchAudio.mockImplementationOnce(async () => { throw new Error('network failure'); });
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    for (let i = 0; i < 100; i++) gesture();
+    await vi.advanceTimersByTimeAsync(4000);
+    expect(requested().filter(url => url.includes('tension'))).toHaveLength(1);
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(0);
+    engine.setScene('room');
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    expect(requested().filter(url => url.includes('tension'))).toHaveLength(2);
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(1);
     engine.dispose();
   });
 

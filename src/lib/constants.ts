@@ -71,19 +71,19 @@ export const FINDING_LABELS: Record<string, string> = {
 
 export const STARTER_QUESTIONS: Record<WitnessId, readonly string[]> = {
   arthur: [
-    'Did you stay at the desk all evening?',
-    'Who brought the carton to the west door?',
-    'Why was the buzzer held during your exit?',
+    'Tell me about your shift.',
+    'What happened at the front desk last evening?',
+    'Did you leave the desk at any point?',
   ],
   june: [
-    'Why did you sign out a locker key at 18:34?',
-    'Who else was in the corridor that evening?',
-    'Would you put your account on the private record?',
+    'What was your role in setting up the ceremony?',
+    'Who did you work with yesterday?',
+    'What did you see at the hall last evening?',
   ],
   sato: [
-    'When did you learn the capsule had moved?',
-    'Why did the bulletin go out at 08:16?',
-    'Was Edna Reyes’s reel part of the delay?',
+    'What do you know about the missing capsule?',
+    'What was planned for the ceremony?',
+    'When did you notice the empty shelf?',
   ],
 };
 

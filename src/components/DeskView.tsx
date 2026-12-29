@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import type { NavRoute, Notebook, RenderMode, WitnessId } from '@/types/game';
 import { CAST_ROSTER, FINDING_LABELS, WITNESS_NAME } from '@/lib/constants';
+import { getDeskGuidance } from '@/lib/investigation-guidance';
 import { CaretRight, Check } from '@/components/Icons';
 import { CaretDown, ChatCircleDots, Files, FolderOpen } from '@phosphor-icons/react';
 import '@/styles/polish-desk-cast.css';
@@ -37,7 +38,7 @@ const INTRO_BEATS = [
     heading: 'Arthur Bell',
     eyebrow: 'Witness introduction',
     role: 'Evening guard · Across the desk',
-    body: 'Arthur just sat down across from you. He worked the front desk from 18:00 to 20:00 last night and signed that he never left it. The west door logs tell a different story.',
+    body: 'Arthur just sat down across from you. He worked the front desk from 18:00 to 20:00 last night and signed that he never left it. Check his account against the records.',
     nextLabel: 'Begin investigation',
   },
 ] as const;
@@ -101,6 +102,7 @@ export function DeskView({
   const verified = findings.filter((finding) => Boolean(finding.available)).length;
   const cardsCount = notebook ? notebook.cards.length : '—';
   const leadsCount = notebook ? notebook.leads.length : '—';
+  const nextStep = getDeskGuidance(notebook);
 
   return (
     <section className="narrative-view narrative-desk">
@@ -122,6 +124,8 @@ export function DeskView({
           Talk to {seatedName.split(' ')[0]}
         </Button>
       </div>
+
+      {nextStep && <p className="opening-copy desk-next-step">{nextStep}</p>}
 
       <dl className="desk-cast-strip" aria-label="Who is at the desk">
         <div className="desk-cast-item">

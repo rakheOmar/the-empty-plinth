@@ -1,0 +1,39 @@
+{
+  "tension_duration_seconds": 12.0,
+  "bytes": 72620,
+  "master_rms_dbfs": -22.00026512145996,
+  "encoded_rms_dbfs": -22.445938110351562,
+  "encoded_peak_dbfs": -13.276156425476074,
+  "encoded_lufs_integrated": -23.9,
+  "decoded_master_correlation": 0.9999996264980382,
+  "seam_delta": 1.0964162356685847e-05,
+  "interior_delta_p99_9": 0.007334701716899872,
+  "first_last_100ms_rms_delta_db": 0.0838470458984375,
+  "scene-room-only": {
+    "peak_dbfs": -13.089186457319059,
+    "rms_dbfs": -40.58784617939442,
+    "seconds": 12.0,
+    "lufs_integrated": -36.8
+  },
+  "scene-with-original-tension": {
+    "peak_dbfs": -13.089186457319059,
+    "rms_dbfs": -40.119946242374326,
+    "seconds": 12.0,
+    "lufs_integrated": -36.5
+  },
+  "steady_wait_room_only": {
+    "peak_dbfs": -30.602899692293562,
+    "rms_dbfs": -43.185419624092845,
+    "seconds": 2.0
+  },
+  "steady_wait_score_only": {
+    "peak_dbfs": -37.55753536418379,
+    "rms_dbfs": -45.81519072801193,
+    "seconds": 2.0
+  },
+  "steady_wait_with_score": {
+    "peak_dbfs": -29.63564283945674,
+    "rms_dbfs": -41.30287013765294,
+    "seconds": 2.0
+  }
+}

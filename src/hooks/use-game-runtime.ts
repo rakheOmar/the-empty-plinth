@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
 import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
-import { createSound, type SoundEngine, type SoundName } from '@/lib/sound';
+import { createSound, type SoundEngine, type SoundName, type SoundScene } from '@/lib/sound';
 import { makeStage, type StageController } from '@/lib/stage';
 import { createGameOperations } from '@/state/game-operations';
 import { selectActiveMood, selectSeatedWitness, type GameEvent, type GameMachineState } from '@/state/game-machine';
@@ -16,6 +16,12 @@ function syncStage(stage: StageController, state: GameMachineState) {
     mood: cast ? 'neutral' : selectActiveMood(state),
     board: state.notebook?.board ?? {},
   });
+}
+
+function audioScene(state: GameMachineState): SoundScene {
+  const decision = state.confirmModal?.kind === 'file' || state.confirmModal?.kind === 'accept' || state.confirmModal?.kind === 'decline';
+  const listening = state.route === 'witness' && state.asyncStatus === 'interviewing' && state.lastInterview?.command.id === state.witness;
+  return decision ? 'decision' : listening ? 'listening' : 'room';
 }
 
 interface RuntimeProps {
@@ -57,14 +63,18 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
   }, [stateRef, workbenchRef]);
 
   useEffect(() => {
-    const sound = createSound();
+    const sound = createSound(() => audioScene(stateRef.current) === 'listening');
     soundRef.current = sound;
     dispatch({ type: 'SET_MUTED', muted: sound.isMuted() });
     return () => {
       sound.dispose();
       soundRef.current = null;
     };
-  }, [dispatch, soundRef]);
+  }, [dispatch, soundRef, stateRef]);
+
+  useEffect(() => {
+    soundRef.current?.setScene(audioScene(state));
+  }, [soundRef, state.route, state.witness, state.asyncStatus, state.lastInterview?.command.id, state.confirmModal?.kind]);
 
   useEffect(() => {
     let cancelled = false;

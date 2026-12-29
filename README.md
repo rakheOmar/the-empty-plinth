@@ -25,7 +25,7 @@ Open `http://127.0.0.1:5173`. Add `?render=static` to force offline Cycles still
 
 ## Live witness AI (Minico)
 
-Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline. For production reverse-proxy setup, environment variables, and error handling, see [Minico deployment](docs/refactor/services.md).
+Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline. For reproducible Linux local installation (pinned GGUF and llama.cpp checksums), see [verified Minico setup](tools/minico/README.md). For production reverse-proxy setup, environment variables, and error handling, see [Minico deployment](docs/refactor/services.md).
 
 ## Tests & build
 

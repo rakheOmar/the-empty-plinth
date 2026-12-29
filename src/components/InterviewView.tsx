@@ -2,8 +2,9 @@ import { Fragment, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import type { Notebook, WitnessId } from '@/types/game';
-import { STARTER_QUESTIONS, WITNESS_NAME } from '@/lib/constants';
+import type { ModelHealthState, Notebook, WitnessId } from '@/types/game';
+import { WITNESS_NAME } from '@/lib/constants';
+import { getInterviewSuggestions } from '@/lib/investigation-guidance';
 import { DitherAvatar } from '@/components/DitherAvatar';
 import { ArrowClockwise, CaretRight, Lock } from '@/components/Icons';
 import { Paperclip } from '@phosphor-icons/react';
@@ -14,8 +15,10 @@ export interface InterviewViewProps {
   busy: boolean;
   interviewBusy: boolean;
   canRetry: boolean;
+  modelHealth?: ModelHealthState;
+  onOpenLeads?: () => void;
   onSelectWitness: (id: WitnessId) => void;
-  onAskStarter: (question: string) => void;
+  onAskStarter: (question: string, cardIds: readonly string[]) => void;
   onRequestAccept: () => void;
   onRequestDecline: () => void;
   onRetry: () => void;
@@ -27,6 +30,8 @@ export function InterviewView({
   busy,
   interviewBusy,
   canRetry,
+  modelHealth,
+  onOpenLeads,
   onSelectWitness,
   onAskStarter,
   onRequestAccept,
@@ -35,7 +40,7 @@ export function InterviewView({
 }: InterviewViewProps) {
   const witnesses = notebook?.witnesses ?? [];
   const turns = notebook?.transcript[witness] ?? [];
-  const starters = STARTER_QUESTIONS[witness] ?? [];
+  const starters = getInterviewSuggestions(notebook, witness);
   const cardTitles = new Map((notebook?.cards ?? []).map((card) => [card.id, card.title]));
   const activeWitness = WITNESS_NAME[witness];
   const offerVisible = Boolean(notebook?.offered && witness === 'june');
@@ -95,7 +100,7 @@ export function InterviewView({
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
                   {w.id === 'june'
-                    ? 'Inspect the locker key register or ask Arthur first'
+                    ? 'Follow a lead that connects this witness to the investigation, or ask Arthur first'
                     : 'Collect the records needed to unlock this witness'}
                 </TooltipContent>
               </Tooltip>
@@ -133,6 +138,12 @@ export function InterviewView({
       <p className="interview-record-disclaimer">
         Testimony is not verified evidence.
       </p>
+      {modelHealth === 'offline' && !interviewBusy && (
+        <div className="interview-unavailable-note" role="note">
+          <p>The witness model is offline. You can keep investigating through the documents.</p>
+          {onOpenLeads && <Button type="button" size="sm" variant="secondary" onClick={onOpenLeads}>Search records <CaretRight size={13} aria-hidden="true" /></Button>}
+        </div>
+      )}
 
       {turns.length > 0 || interviewBusy ? (
         <div className="thread interview-record" role="log" aria-label={`${activeWitness} interview record`} aria-live="polite" aria-relevant="additions text">
@@ -204,26 +215,38 @@ export function InterviewView({
             </div>
           )}
         </div>
-      ) : (
+      ) : !notebook ? (
         <div className="interview-empty-record">
-          {!notebook && <div className="interview-empty-line">Preparing the case notebook…</div>}
-          <h3 className="interview-starter-title">Suggested questions</h3>
+          <div className="interview-empty-line">Preparing the case notebook…</div>
+        </div>
+      ) : null}
+
+      {starters.length > 0 && !interviewBusy && (
+        <section className="interview-empty-record" aria-label={turns.length > 0 ? 'Questions from collected records' : 'Suggested questions'}>
+          <h3 className="interview-starter-title">{turns.length > 0 ? 'Follow up on the record' : 'Suggested questions'}</h3>
           <div className="starter-list">
-            {starters.map((q) => (
+            {starters.map(({ question, cards }) => (
               <Button
-                key={q}
+                key={question}
                 type="button"
                 variant="ghost"
                 className="starter-q h-auto justify-between whitespace-normal"
                 disabled={busy || !notebook}
-                onClick={() => onAskStarter(q)}
+                onClick={() => onAskStarter(question, cards)}
               >
-                <span>{q}</span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span>{question}</span>
+                  {cards.length > 0 && (
+                    <span className="text-[11.5px] font-normal text-muted-foreground">
+                      Attach: {cards.map((id) => cardTitles.get(id) ?? id).join(' · ')}
+                    </span>
+                  )}
+                </span>
                 <CaretRight size={14} weight="regular" aria-hidden="true" />
               </Button>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       {canRetry && (

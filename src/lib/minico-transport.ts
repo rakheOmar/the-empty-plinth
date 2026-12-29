@@ -1,6 +1,7 @@
 import { isRecord, MinicoError, type MinicoOptions, type MinicoSampling } from '@/lib/minico-contract';
 
 type CompletionOptions = MinicoSampling & Pick<MinicoOptions, 'baseUrl' | 'endpoint' | 'timeoutMs' | 'signal'>;
+const UNAVAILABLE_HTTP = new Set([401, 403, 404, 405, 501, 502, 503, 504]);
 
 export function defaultMinicoBaseUrl(): string {
   const configured = (import.meta.env.VITE_MINICO_BASE_URL as string | undefined)?.trim() || '/minico';
@@ -115,8 +116,13 @@ export async function completeMinico(
       body: JSON.stringify(body),
     });
     if (!response.ok) {
-      const text = (await response.text()).slice(0, 300);
-      throw new MinicoError('http', `llama.cpp returned HTTP ${response.status}: ${text}`, response.status);
+      void response.body?.cancel().catch(() => {});
+      const message = UNAVAILABLE_HTTP.has(response.status)
+        ? 'Minico is unavailable. No testimony was recorded.'
+        : response.status === 429
+          ? 'Minico is busy. Try this interview action again shortly.'
+          : 'Minico could not complete the interview. No testimony was recorded.';
+      throw new MinicoError('http', message, response.status);
     }
     const output = await readJson(response);
     if (!isRecord(output)) {
@@ -135,6 +141,6 @@ export async function completeMinico(
 export function isMinicoConnectivityError(error: unknown): boolean {
   return error instanceof MinicoError && (
     error.kind === 'network' || error.kind === 'timeout' ||
-    (error.kind === 'http' && [502, 503, 504].includes(error.status ?? 0))
+    (error.kind === 'http' && UNAVAILABLE_HTTP.has(error.status ?? 0))
   );
 }

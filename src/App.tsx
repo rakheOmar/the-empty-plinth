@@ -248,7 +248,9 @@ export default function App() {
               notebook={state.notebook}
               draftBoard={state.draftBoard}
               confrontSlot={state.confrontSlot}
-              pinnedCount={state.pinned.length}
+              pinned={state.pinned}
+              onTogglePin={(cardId) => dispatch({ type: 'TOGGLE_PIN', cardId })}
+              onOpenLeads={() => navigate('leads', true)}
               busy={busy}
               onChangeSlot={(slot: SlotId, value: string) =>
                 dispatch({ type: 'SET_DRAFT_SLOT', slot, value })
@@ -287,19 +289,25 @@ export default function App() {
               busy={busy}
               interviewBusy={isCurrentWitnessInterviewing(state)}
               canRetry={canRetryInterview(state)}
+              modelHealth={modelDisplay.health}
+              onOpenLeads={() => navigate('leads', true)}
               onSelectWitness={(id: WitnessId) => {
                 playSound('tab');
                 dispatch({ type: 'SELECT_WITNESS', witnessId: id });
               }}
-              onAskStarter={(q) => {
-                if (!canStartAsync(stateRef.current)) return;
+              onAskStarter={(q, cardIds) => {
+                const current = stateRef.current;
+                if (!canStartAsync(current)) return;
+                const collected = cardIds.filter(id => current.notebook?.cards.some(card => card.id === id));
+                const show = [...new Set([...current.pinned, ...collected])];
+                if (collected.length) dispatch({ type: 'PIN_CARDS', cardIds: collected });
                 dispatch({ type: 'SET_MODE', mode: 'ask' });
                 dispatch({ type: 'SET_QUESTION', question: q });
                 void executeInterview({
                   mode: 'ask',
-                  id: state.witness,
-                  stance: state.stance,
-                  show: state.pinned,
+                  id: current.witness,
+                  stance: current.stance,
+                  show,
                   question: q,
                   slot: '',
                 });
@@ -346,6 +354,7 @@ export default function App() {
               selectedFindings={state.selectedFindings}
               archivedReport={state.archivedReport}
               onToggleFinding={(findingId) => dispatch({ type: 'TOGGLE_FINDING', findingId })}
+              onContinueInvestigation={() => navigate('leads', true)}
             />
           )}
           {state.route === 'cast' && (

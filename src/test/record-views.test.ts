@@ -26,6 +26,18 @@ const compare = (notebook: Notebook | null, witness: 'arthur' | 'june' = 'arthur
 }));
 
 describe('record notebook views', () => {
+  it('gives partial closure without implying unfiled findings or revealing a protected identity', () => {
+    const report = { filed: true, headline: ['door [Corroborated] — The shift sheet was inaccurate.'], open: ['recovery', 'custody', 'motive'], private_note: 'Confidential record.' };
+    const html = renderToStaticMarkup(createElement(ReportView, {
+      notebook: fixture({ report }), selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn(), onContinueInvestigation: vi.fn(),
+    }));
+    expect(html).toContain('Your findings are on record');
+    expect(html).not.toContain('Capsule recovery on record');
+    expect(html).toContain('not filed');
+    expect(html).toContain('The confidentiality promise remains in force.');
+    expect(html).toContain('Continue investigating');
+    expect(html).not.toContain('June Bell');
+  });
   it('shows supported findings and their proof without revealing unavailable finding text', () => {
     const notebook = fixture({ findings: [
       { id: 'recovery', title: 'A supported public finding', available: true, blocked: false, status: 'Physically verified', proof: 'Physically verified' },

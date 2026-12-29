@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/table';
 import type { BoardPlacements, Notebook, SlotId, WitnessId } from '@/types/game';
 import { Lock } from '@/components/Icons';
-import { Check, ChatCircleText, FileText, ArrowCounterClockwise } from '@phosphor-icons/react';
+import { Check, ChatCircleText, FileText, ArrowCounterClockwise, Plus, CaretRight } from '@phosphor-icons/react';
 import {
   ALL_SLOT_IDS,
   SLOT_COLS,
@@ -25,6 +25,8 @@ import {
   slotDescription,
   SLOT_ROWS,
 } from '@/lib/constants';
+
+import { challengeEvidence, draftBoardProblem } from '@/lib/board-proof';
 
 function formatSlotLabel(slot: SlotId): string {
   const { time, subject } = slotDescription(slot);
@@ -35,7 +37,9 @@ export interface BoardViewProps {
   notebook: Notebook | null;
   draftBoard: BoardPlacements;
   confrontSlot: SlotId;
-  pinnedCount: number;
+  pinned: string[];
+  onTogglePin: (cardId: string) => void;
+  onOpenLeads: () => void;
   busy: boolean;
   onChangeSlot: (slot: SlotId, value: string) => void;
   onChangeConfrontSlot: (slot: SlotId) => void;
@@ -49,7 +53,9 @@ export function BoardView({
   notebook,
   draftBoard,
   confrontSlot,
-  pinnedCount,
+  pinned,
+  onTogglePin,
+  onOpenLeads,
   busy,
   onChangeSlot,
   onChangeConfrontSlot,
@@ -63,6 +69,8 @@ export function BoardView({
   const locked = Object.keys(board).length > 0;
   const arthur = notebook?.witnesses.find((w) => w.id === 'arthur');
   const pass = arthur?.pass ?? 1;
+  const proof = locked && notebook ? challengeEvidence(notebook, confrontSlot, pinned) : null;
+  const draftProblem = !locked && notebook ? draftBoardProblem(notebook, draftBoard, pinned) : null;
 
   const filledCount = ALL_SLOT_IDS.filter((slot) => {
     const value = locked ? board[slot] : draftBoard[slot];
@@ -74,10 +82,10 @@ export function BoardView({
       <section className="reconstruction-sheet" data-locked={locked || undefined} aria-label="Timeline reconstruction">
         <div className="reconstruction-sheet-heading">
           <div>
-            <h2>Arthur's account</h2>
+            <h2>Door reconstruction</h2>
             <span className="reconstruction-status" data-locked={locked || undefined}>
               {locked && <Lock size={13} aria-hidden="true" />}
-              {locked ? 'On record' : 'Draft'} · Pass {pass}
+              {locked ? 'On record (not verified)' : 'Investigator sketch'} · Pass {pass}
             </span>
           </div>
           {!locked && (
@@ -96,7 +104,7 @@ export function BoardView({
             </div>
           )}
         </div>
-        <Table className="reconstruction-table" aria-label={locked ? 'Recorded placements; select a slot to challenge' : 'Draft board placements'}>
+        <Table className="reconstruction-table" aria-label={locked ? 'Recorded placements; select a slot to challenge' : 'Investigator sketch of the door incident'}>
           <TableHeader>
             <TableRow>
               <TableHead scope="col" className="reconstruction-time">Time</TableHead>
@@ -113,8 +121,9 @@ export function BoardView({
           <TableBody>
             {SLOT_ROWS.map((row) => (
               <TableRow key={row}>
-                <th scope="row" className="reconstruction-time">
+                <th scope="row" className="reconstruction-time" title={SLOT_TIMES[row].precise}>
                   {SLOT_TIMES[row].short}
+                  {row === '1844' && <span className="reconstruction-seconds">:30</span>}
                 </th>
                 {SLOT_COLS.map((col) => {
                   const key = `${row}-${col}` as SlotId;
@@ -171,7 +180,33 @@ export function BoardView({
             ))}
           </TableBody>
         </Table>
+        <p className="reconstruction-origin-note">{locked
+          ? 'A placement is a recorded account or hypothesis, not a verified fact.'
+          : 'Operator = whoever held the interior override. Sketch a theory, or ask Arthur to place the tokens.'}</p>
       </section>
+
+      {locked && (
+        <section className="reconstruction-proof-sheet" aria-label="Collected proof for the selected position">
+          {proof?.cards.length ? (
+            <details className="reconstruction-proof" open={!proof.ready}>
+              <summary><FileText size={15} aria-hidden="true" /> Related exhibits <span>{proof.cards.filter(card => pinned.includes(card.id)).length}/{proof.cards.length} attached</span></summary>
+              <ul>
+                {proof.cards.map(card => (
+                  <li key={card.id}>
+                    <Button type="button" variant="ghost" className="reconstruction-proof-choice" aria-pressed={pinned.includes(card.id)} aria-label={`${pinned.includes(card.id) ? 'Detach' : 'Attach'} ${card.title}`} disabled={busy} onClick={() => onTogglePin(card.id)}>
+                      <span>{card.title}</span>
+                      {pinned.includes(card.id) ? <Check size={15} weight="bold" aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+          {proof?.knownPosition && !proof.hasProof && (
+            <Button type="button" variant="ghost" className="reconstruction-open-leads" onClick={onOpenLeads}>Check leads <CaretRight size={14} aria-hidden="true" /></Button>
+          )}
+        </section>
+      )}
 
       <div className="reconstruction-action-dock" aria-label={locked ? 'Recorded account actions' : 'Draft board actions'}>
         {locked ? (
@@ -194,10 +229,14 @@ export function BoardView({
               </Select>
             </div>
             <p className="reconstruction-guidance" aria-live="polite">
-              {pinnedCount > 0 ? pinnedCount + ' attached exhibit' + (pinnedCount === 1 ? '' : 's') : 'No exhibits attached'} · Select a recorded cell, or revise in a second pass.
+              {!proof?.knownPosition ? 'This slot has no definite placement yet. Choose a recorded position.'
+                : proof.ready ? 'The attached records support a challenge.'
+                : proof.cards.some(card => !pinned.includes(card.id)) ? 'Compare this position with the related records. Attach the evidence you want to use.'
+                : proof.hasProof ? 'Your attached records do not establish a contradiction here.'
+                : 'You need direct evidence for this position. Check the open leads.'}
             </p>
             <div className="investigation-actions">
-              <Button type="button" disabled={busy} onClick={onConfront}>
+              <Button type="button" disabled={busy || !proof?.ready} onClick={onConfront}>
                 <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Confront Arthur
               </Button>
               <Button
@@ -212,13 +251,17 @@ export function BoardView({
           </>
         ) : (
           <>
-            <p className="reconstruction-guidance">Place tokens or ask Arthur for his account.</p>
+            <p className="reconstruction-guidance" role={draftProblem ? 'alert' : undefined}>
+              {draftProblem ?? (filledCount === 0
+                ? 'Set at least one position to record a theory, or ask Arthur.'
+                : 'Your sketch is not testimony or proof. Leave uncertain positions unset.')}
+            </p>
             <div className="investigation-actions">
               <Button type="button" variant={filledCount === 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={onAskArthurReconstruct}>
                 <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Ask Arthur
               </Button>
-              <Button type="button" variant={filledCount > 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={onSubmitBoard}>
-                <FileText size={16} weight="regular" aria-hidden="true" /> Submit board
+              <Button type="button" variant={filledCount > 0 ? 'default' : 'secondary'} disabled={busy || !notebook || filledCount === 0 || Boolean(draftProblem)} onClick={onSubmitBoard}>
+                <FileText size={16} weight="regular" aria-hidden="true" /> Record sketch
               </Button>
             </div>
           </>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  collectedGateSources,
   LEAD_GATES,
   getLeadDisplayTitle,
   resolveLeadStatus,
@@ -42,7 +43,7 @@ describe('lead-gates', () => {
 
   it('requires matching deduction answers and rejects wrong ones', () => {
     const nb = notebookWith({
-      cards: [{ id: 'transfer', title: 'Carbon #47', text: '17:40 leak', facts: [] }],
+      cards: ['door', 'accession', 'transfer', 'crates'].map(id => ({ id, title: id, text: 'Collected source', facts: [] })),
     });
 
     expect(LEAD_GATES.panel.validate('short', nb)).toBe(true);
@@ -56,6 +57,29 @@ describe('lead-gates', () => {
     expect(LEAD_GATES.clerk.validate('transfer', nb)).toBe(true);
     expect(LEAD_GATES.clerk.validate('bulletin', nb)).toBe(false);
     expect(LEAD_GATES.clerk.validate('accession', nb)).toBe(false);
+  });
+
+  it('cannot verify an answer by ID alone, and source review contains only collected exhibits', () => {
+    const initial = notebookWith();
+    for (const gate of Object.values(LEAD_GATES)) {
+      expect(gate.options.every(option => !gate.validate(option.id, initial))).toBe(true);
+      expect(collectedGateSources(gate, initial)).toEqual([]);
+    }
+    const nb = notebookWith({
+      cards: [{ id: 'transfer', title: 'Maintenance carbon #47', text: '17:40 leak transfer', facts: [] }],
+    });
+    expect(LEAD_GATES['crate-11'].validate('crate-11', nb)).toBe(false);
+    expect(collectedGateSources(LEAD_GATES['crate-11'], nb).map(card => card.id)).toEqual(['transfer']);
+    expect(LEAD_GATES.clerk.validate('transfer', nb)).toBe(true);
+    expect(LEAD_GATES.clerk.validate('bulletin', nb)).toBe(false);
+  });
+
+  it('varies the valid answer positions rather than rewarding always clicking the first option', () => {
+    const nb = notebookWith({
+      cards: [...new Set(Object.values(LEAD_GATES).flatMap(gate => gate.sourceIds))].map(id => ({ id, title: id, text: '', facts: [] })),
+    });
+    const firstOptionsCorrect = Object.values(LEAD_GATES).filter(gate => gate.validate(gate.options[0].id, nb)).length;
+    expect(firstOptionsCorrect).toBe(2);
   });
 
   it('bypasses gates when unlocked via a Minico witness tip or handoff card', () => {

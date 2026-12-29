@@ -1,0 +1,154 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { caseFile, openBloodWasm } from '@/lib/blood-engine';
+import { resolveLeadStatus, collectedGateSources } from '@/lib/lead-gates';
+import { challengeEvidence, draftBoardProblem } from '@/lib/board-proof';
+import { ALL_SLOT_IDS } from '@/lib/constants';
+import type { BoardPlacements, EngineListItem, EngineState, Notebook, Report } from '@/types/game';
+import { sampleNotebook } from './notebook-fixture';
+
+const bytes = () => {
+  const buf = readFileSync(fileURLToPath(new URL('../../engine/build/engine.wasm', import.meta.url)));
+  return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+};
+
+function makeNotebook(state: EngineState): Notebook {
+  return {
+    ...sampleNotebook(),
+    tips: state.tips ?? [],
+    cards: caseFile.cards.filter(card => state.evidence?.includes(card.id)).map(card => ({
+      id: card.id, title: card.title, text: card.text,
+      facts: Object.entries(card.facts ?? {}).map(([slot, value]) => slot + ': ' + value),
+    })),
+  };
+}
+
+describe('documentary recovery and verification', () => {
+  it('explores every reachable offline search state and every gate without a model or rewind', async () => {
+    const run = await openBloodWasm(bytes());
+    const send = <T>(state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<T>({ case_file: caseFile, state, command }, 'investigation\n');
+
+    const initial = send<EngineState>(undefined, { op: 'start' });
+    const queue: { state: EngineState; path: string[] }[] = [{ state: initial, path: [] }];
+    const key = (state: EngineState) => JSON.stringify([
+      [...(state.evidence ?? [])].sort(),
+      [...(state.leads ?? [])].sort(),
+    ]);
+    const seen = new Set([key(initial)]);
+    const shortest: Record<string, string[]> = {};
+    const terminal: string[][] = [];
+    let edges = 0;
+    let gatedEdges = 0;
+
+    for (let index = 0; index < queue.length; index++) {
+      const { state, path } = queue[index];
+      const open = send<EngineListItem[]>(state, { op: 'leads' });
+      const report = send<Report>(state, { op: 'preview' });
+      const notebook = makeNotebook(state);
+      const ready = report.available ?? [];
+      ready.forEach(id => { shortest[id] ??= path; });
+      if (open.length === 0) terminal.push(ready);
+      for (const lead of open) {
+        const { gate } = resolveLeadStatus(lead.id, notebook);
+        if (gate) {
+          gatedEdges++;
+          expect(gate.options.some(option => gate.validate(option.id, notebook)), lead.id + ' after ' + path.join(',')).toBe(true);
+          expect(collectedGateSources(gate, notebook).length).toBeGreaterThan(0);
+        }
+        const next = send<EngineState>(state, { op: 'search', id: lead.id });
+        expect(next.error).toBeUndefined();
+        edges++;
+        const id = key(next);
+        if (!seen.has(id)) {
+          seen.add(id);
+          queue.push({ state: next, path: [...path, lead.id] });
+        }
+      }
+    }
+
+    expect(seen.size).toBe(408);
+    expect(edges).toBe(1372);
+    expect(gatedEdges).toBeGreaterThan(0);
+    expect(terminal).toEqual([['recovery', 'door', 'public-june', 'custody', 'motive']]);
+    expect(shortest).toEqual({
+      custody: ['press', 'clerk'],
+      recovery: ['maintenance', 'annex', 'crate-11'],
+      door: ['security', 'panel', 'alley', 'coat-rack'],
+      motive: ['press', 'clerk', 'archive', 'donor'],
+      'public-june': ['security', 'panel', 'alley', 'roster', 'runner'],
+    });
+  }, 30000);
+
+  it('preserves witness tip shortcuts and the handoff-based Annex route', async () => {
+    const run = await openBloodWasm(bytes());
+    const send = (state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<EngineState>({ case_file: caseFile, state, command }, 'investigation\n');
+
+    const start = send(undefined, { op: 'start' });
+    const withDoor = send(start, { op: 'search', id: 'security' });
+    const withArthur = send(withDoor, { op: 'commit', id: 'arthur', mode: 'question', cards: ['door'], choice: 'trace-carton' });
+    expect(withArthur.error).toBeUndefined();
+    expect(resolveLeadStatus('coat-rack', makeNotebook(withArthur)).gate).toBeNull();
+    expect(send(withArthur, { op: 'search', id: 'coat-rack' }).evidence).toContain('urn');
+
+    const withPress = send(start, { op: 'search', id: 'press' });
+    const gate = resolveLeadStatus('clerk', makeNotebook(withPress)).gate!;
+    expect(gate.validate('bulletin', makeNotebook(withPress))).toBe(true);
+    expect(gate.validate('transfer', makeNotebook(withPress))).toBe(false);
+    const withHandoff = send(withPress, { op: 'search', id: 'clerk' });
+    expect(resolveLeadStatus('crate-11', makeNotebook(withHandoff)).gate).toBeNull();
+    expect(send(withHandoff, { op: 'search', id: 'crate-11' }).evidence).toContain('seal');
+  });
+});
+
+describe('board evidence guidance', () => {
+  it('requires the joint feeds, preserves unknown placements and agrees with the real Blood challenge check', async () => {
+    const run = await openBloodWasm(bytes());
+    const send = <T>(state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<T>({ case_file: caseFile, state, command }, 'investigation\n');
+
+    let state = send<EngineState>(undefined, { op: 'start' });
+    for (const id of ['security', 'alley', 'panel']) state = send<EngineState>(state, { op: 'search', id });
+    const slots = Object.fromEntries(ALL_SLOT_IDS.map(slot => [slot, 'unknown'])) as BoardPlacements;
+    let checked = 0;
+    for (const slot of ALL_SLOT_IDS) {
+      for (const value of caseFile.slots[slot]) {
+        const board = { ...slots, [slot]: value };
+        const recorded = send<EngineState>(state, {
+          op: 'commit', mode: 'reconstruct', id: 'arthur', choice: 'statement', cards: [], placements: board,
+        });
+        expect(recorded.error).toBeUndefined();
+        for (const pinned of [[], ['alley'], ['panel'], ['panel', 'alley']]) {
+          const notebook = { ...makeNotebook(recorded), board };
+          const proof = challengeEvidence(notebook, slot, pinned);
+          const ctx = send<{ challenge?: string; error?: string }>(recorded, {
+            op: 'context', id: 'arthur', mode: 'confront', slot, cards: pinned,
+          });
+          expect(proof.ready, JSON.stringify({ slot, value, pinned })).toBe(Boolean(ctx.challenge && !ctx.error));
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBe(164);
+  });
+
+  it('does not claim proof from an uncollected supporting card or attach it to the board', () => {
+    const notebook = makeNotebook({ evidence: ['alley'] });
+    notebook.board = { '1844-operator': 'Arthur' };
+    const proof = challengeEvidence(notebook, '1844-operator', ['alley']);
+    expect(proof.cards.map(card => card.id)).toEqual(['alley']);
+    expect(proof.hasProof).toBe(false);
+    expect(proof.ready).toBe(false);
+  });
+
+  it('explains impossible and contradicted drafts without inventing a witness statement', () => {
+    const notebook = makeNotebook({ evidence: ['alley', 'panel'] });
+    expect(draftBoardProblem(notebook, { '1844-arthur': 'alley', '1844-operator': 'Arthur' }, [])).toMatch(/cannot hold/);
+    const draft = { '1844-operator': 'Arthur' } as const;
+    expect(draftBoardProblem(notebook, draft, ['alley'])).toBeNull();
+    expect(draftBoardProblem(notebook, draft, ['alley', 'panel'])).toMatch(/Synchronized exterior footage/);
+    expect(draftBoardProblem(notebook, { '1844-operator': 'unknown' }, ['alley', 'panel'])).toBeNull();
+  });
+});

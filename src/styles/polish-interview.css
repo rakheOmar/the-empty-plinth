@@ -1126,3 +1126,28 @@
     transition: none !important;
   }
 }
+.interview-unavailable-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  margin: 8px 0 12px;
+  background: var(--case-leaf, #faf3e2);
+  border-left: 2px solid var(--case-brass-text, #796332);
+  color: var(--case-text, #28261f);
+}
+.interview-unavailable-note p {
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  flex: 1 1 170px;
+}
+.interview-unavailable-note button {
+  flex-shrink: 0;
+  min-height: 36px;
+}
+@media (max-width: 767px) {
+  .interview-unavailable-note button { min-height: 44px; }
+}

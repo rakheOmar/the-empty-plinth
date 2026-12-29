@@ -49,6 +49,12 @@ function record(overrides: Partial<InterviewViewProps> = {}) {
 }
 
 describe('interview presentation states', () => {
+  it('gives an offline novice a documentary route without removing the interview controls', () => {
+    const html = record({ modelHealth: 'offline', onOpenLeads: noop });
+    expect(html).toContain('You can keep investigating through the documents.');
+    expect(html).toContain('Search records');
+    expect(record({ modelHealth: 'online' })).not.toContain('The witness model is offline');
+  });
   it('keeps the normal composer quiet and labels its real controls', () => {
     const html = composer();
     expect(html).toContain('aria-label="Question for Arthur"');

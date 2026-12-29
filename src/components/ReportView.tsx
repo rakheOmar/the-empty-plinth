@@ -10,6 +10,30 @@ export interface ReportViewProps {
   selectedFindings: string[];
   archivedReport: Report | null;
   onToggleFinding: (findingId: string) => void;
+  onContinueInvestigation?: () => void;
+}
+
+function CaseCloseout({ report, onContinue }: { report: Report; onContinue?: () => void }) {
+  const published = new Set((report.headline ?? []).flatMap(line => {
+    const match = /^([^ ]+) \[[^\]]+\] — /u.exec(line);
+    return match && Object.hasOwn(FINDING_LABELS, match[1]) ? [match[1]] : [];
+  }));
+  const remaining = (report.open ?? []).filter(id => id !== 'public-june' && Object.hasOwn(FINDING_LABELS, id));
+  const recovered = published.has('recovery');
+  const privateRecord = Boolean(report.private_note);
+  return (
+    <section className="case-closeout" aria-label="Filed case outcome">
+      <div className="case-closeout-mark" aria-hidden="true"><Check size={19} weight="regular" /></div>
+      <span className="case-closeout-label">On the public record</span>
+      <h2>{recovered ? 'Capsule recovery on record' : 'Your findings are on record'}</h2>
+      <p>{recovered
+        ? 'Mara has filed the verified recovery of TC-1976. Its custody tie was intact.'
+        : 'Mara has filed what the evidence supports. The rest is not part of this public record.'}</p>
+      {published.size > 0 && <p className="case-closeout-count"><strong>{published.size}</strong> {published.size === 1 ? 'finding' : 'findings'} filed{remaining.length > 0 && <> · <strong>{remaining.length}</strong> not filed</>}</p>}
+      {privateRecord && <p className="case-closeout-private"><Lock size={15} aria-hidden="true" /> The confidentiality promise remains in force.</p>}
+      {onContinue && <Button type="button" variant="secondary" onClick={onContinue}>Continue investigating <CaretRight size={15} aria-hidden="true" /></Button>}
+    </section>
+  );
 }
 
 function ReportEntry({ line }: { line: string }) {
@@ -67,6 +91,7 @@ export function ReportView({
   selectedFindings,
   archivedReport,
   onToggleFinding,
+  onContinueInvestigation,
 }: ReportViewProps) {
   const findings = notebook?.findings ?? [];
   const available = findings.filter((finding) => finding.available);
@@ -79,6 +104,7 @@ export function ReportView({
 
   return (
     <section className="narrative-view narrative-report case-report" aria-label="Public report findings and document">
+      {report?.filed && <CaseCloseout report={report} onContinue={onContinueInvestigation} />}
       {hasReportBody && report && <ReportDocument report={report} />}
 
       <section className="narrative-paper case-report-index" aria-labelledby="case-findings-heading" aria-busy={!notebook}>

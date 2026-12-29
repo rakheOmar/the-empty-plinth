@@ -449,6 +449,10 @@ describe('Minico transport and interview orchestration', () => {
     const unavailable = await generateTestimony(baseCtx, { baseUrl: BASE_URL }).catch((error) => error);
     expect(unavailable).toMatchObject({ kind: 'http', status: 503 });
     expect(isMinicoConnectivityError(unavailable)).toBe(true);
+    fetcher.mockResolvedValueOnce(new Response('<!doctype html><html><h1>Unsupported method</h1></html>', { status: 501 }));
+    const unsupported = await generateTestimony(baseCtx, { baseUrl: BASE_URL }).catch((error) => error);
+    expect(unsupported).toMatchObject({ kind: 'http', status: 501, message: 'Minico is unavailable. No testimony was recorded.' });
+    expect(isMinicoConnectivityError(unsupported)).toBe(true);
     fetcher.mockResolvedValueOnce(new Response('limited', { status: 429 }));
     const limited = await generateTestimony(baseCtx, { baseUrl: BASE_URL }).catch((error) => error);
     expect(limited).toMatchObject({ kind: 'http', status: 429 });

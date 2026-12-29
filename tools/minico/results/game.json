@@ -1,0 +1,124 @@
+[
+  {
+    "name": "greeting",
+    "status": "committed",
+    "wallMs": 18375.182677999997,
+    "before": 0,
+    "after": 1,
+    "result": {
+      "option": "statement",
+      "placements": {},
+      "answer": "Good morning, Mara."
+    },
+    "board": {},
+    "captures": [
+      {
+        "wallMs": 18339.895385999997,
+        "http": 200,
+        "promptBytes": 907,
+        "nPredict": 160,
+        "content": "{\n  \"option\": \"statement\",\n  \"placements\": {\n    \t},\n    \"answer\": \"Good morning, Mara.\"\n  }",
+        "stop_type": "eos",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 216,
+          "prompt_ms": 5448.646,
+          "prompt_per_token_ms": 25.22521296296296,
+          "prompt_per_second": 39.642876413699845,
+          "predicted_n": 41,
+          "predicted_ms": 12874.727,
+          "predicted_per_token_ms": 321.868175,
+          "predicted_per_second": 3.1068619940446114
+        }
+      }
+    ]
+  },
+  {
+    "name": "starter",
+    "status": "committed",
+    "wallMs": 15714.359519999998,
+    "before": 1,
+    "after": 2,
+    "result": {
+      "option": "hold-line",
+      "placements": {},
+      "answer": "I was at the desk from 18:00 to 20:00, but I don't know whether I stayed the whole time."
+    },
+    "board": {},
+    "captures": [
+      {
+        "wallMs": 15705.622495,
+        "http": 200,
+        "promptBytes": 1289,
+        "nPredict": 160,
+        "content": "{\n  \"option\": \"hold-line\",\n  \"placements\": {},\n  \"answer\": \"I was at the desk from 18:00 to 20:00, but I don't know whether I stayed the whole time.\"\n}",
+        "stop_type": "eos",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 291,
+          "prompt_ms": 5839.869,
+          "prompt_per_token_ms": 20.068278350515463,
+          "prompt_per_second": 49.82988488269172,
+          "predicted_n": 54,
+          "predicted_ms": 9843.567,
+          "predicted_per_token_ms": 185.727679245283,
+          "predicted_per_second": 5.38422707947231
+        }
+      }
+    ]
+  },
+  {
+    "name": "reconstruct",
+    "status": "committed",
+    "wallMs": 16248.440762999999,
+    "before": 2,
+    "after": 3,
+    "result": {
+      "option": "statement",
+      "placements": {
+        "1842-arthur": "desk",
+        "1842-carton": "van",
+        "1842-operator": "inactive",
+        "1844-arthur": "panel",
+        "1844-carton": "van",
+        "1844-operator": "Arthur",
+        "1846-arthur": "desk",
+        "1846-carton": "van",
+        "1846-operator": "inactive"
+      },
+      "answer": ""
+    },
+    "board": {
+      "1842-arthur": "desk",
+      "1842-carton": "van",
+      "1842-operator": "inactive",
+      "1844-arthur": "panel",
+      "1844-carton": "van",
+      "1844-operator": "Arthur",
+      "1846-arthur": "desk",
+      "1846-carton": "van",
+      "1846-operator": "inactive"
+    },
+    "captures": [
+      {
+        "wallMs": 16234.305529000005,
+        "http": 200,
+        "promptBytes": 1790,
+        "nPredict": 350,
+        "content": "{\n  \"option\": \"statement\",\n  \"placements\": {\n    \"1842-arthur\": \"desk\",\n    \"1842-carton\": \"van\",\n    \"1842-operator\": \"inactive\",\n    \"1844-arthur\": \"panel\",\n    \"1844-carton\": \"van\",\n    \"1844-operator\": \"Arthur\",\n    \"1846-arthur\": \"desk\",\n    \"1846-carton\": \"van\",\n    \"1846-operator\": \"inactive\"\n  }\n}",
+        "stop_type": "eos",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 435,
+          "prompt_ms": 7455.026,
+          "prompt_per_token_ms": 17.137990804597703,
+          "prompt_per_second": 58.349897102974566,
+          "predicted_n": 111,
+          "predicted_ms": 8761.008,
+          "predicted_per_token_ms": 79.64552727272726,
+          "predicted_per_second": 12.555632867816124
+        }
+      }
+    ]
+  }
+]

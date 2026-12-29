@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import type { LeadDiscovery, Notebook } from '@/types/game';
 import { TIMELINE_HINTS } from '@/lib/constants';
 import {
+  collectedGateSources,
   LEAD_GROUP_LABELS,
   LEAD_GROUP_MAP,
   LEAD_GROUP_ORDER,
@@ -10,7 +11,7 @@ import {
   resolveLeadStatus,
 } from '@/lib/lead-gates';
 import { Lock, X } from '@/components/Icons';
-import { MagnifyingGlass, CaretRight, FolderOpen, FolderSimple } from '@phosphor-icons/react';
+import { MagnifyingGlass, CaretRight, FolderOpen, FolderSimple, FileText } from '@phosphor-icons/react';
 import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 
 export interface LeadsViewProps {
@@ -36,6 +37,7 @@ export function LeadsView({
 }: LeadsViewProps) {
   const [openGateId, setOpenGateId] = useState<string | null>(null);
   const [wrongOption, setWrongOption] = useState<string | null>(null);
+  const [reviewSources, setReviewSources] = useState(false);
   const [searchingLead, setSearchingLead] = useState<string | null>(null);
   const discoveryRef = useRef<HTMLElement>(null);
   const previousDiscovery = useRef(lastDiscovery);
@@ -85,22 +87,25 @@ export function LeadsView({
               <X size={15} weight="regular" aria-hidden="true" />
             </Button>
           </div>
-          <div className="discovery-records">
-            {lastDiscovery.cards.map((card) => {
-              const hint = TIMELINE_HINTS[card.id];
-              return (
-                <div key={card.id} className="discovery-record">
-                  <h3>
-                    <Button type="button" variant="ghost" className="discovery-record-link" onClick={() => onOpenEvidence(card.id)} aria-label={'Open exhibit: ' + card.title}>
-                      <span>{card.title}</span><CaretRight size={15} aria-hidden="true" />
-                    </Button>
-                  </h3>
-                  <p>{card.text}</p>
-                  {hint?.caveat && <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>}
-                </div>
-              );
-            })}
-          </div>
+          <details className="discovery-details">
+            <summary><span>{lastDiscovery.cards.length === 1 ? lastDiscovery.cards[0].title : 'Read ' + lastDiscovery.cards.length + ' new records'}</span><CaretRight size={15} aria-hidden="true" /></summary>
+            <div className="discovery-records">
+              {lastDiscovery.cards.map((card) => {
+                const hint = TIMELINE_HINTS[card.id];
+                return (
+                  <div key={card.id} className="discovery-record">
+                    <h3>
+                      <Button type="button" variant="ghost" className="discovery-record-link" onClick={() => onOpenEvidence(card.id)} aria-label={'Open exhibit: ' + card.title}>
+                        <span>{card.title}</span><CaretRight size={15} aria-hidden="true" />
+                      </Button>
+                    </h3>
+                    <p>{card.text}</p>
+                    {hint?.caveat && <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          </details>
           <div className="investigation-actions">
             <Button type="button" onClick={() => onOpenEvidence(lastDiscovery.cards[0].id)}>
               Open in Evidence
@@ -126,6 +131,7 @@ export function LeadsView({
         </div>
       ) : (
         <div className="lead-groups" aria-label="Open leads">
+          <p className="lead-progress-explainer">{rows.length} open {rows.length === 1 ? 'lead' : 'leads'}. Completed searches are filed in Evidence.</p>
           {grouped.map((group) => (
             <section key={group.key} className="lead-register-group" aria-label={group.label}>
               <div className="ledger-heading lead-folder-heading">
@@ -164,6 +170,7 @@ export function LeadsView({
                             onClick={() => {
                               setOpenGateId(isOpen ? null : lead.id);
                               setWrongOption(null);
+                              setReviewSources(false);
                             }}
                           >
                             {isOpen ? 'Close' : 'Verify'}
@@ -187,6 +194,30 @@ export function LeadsView({
                       {isOpen && status.gate && notebook && (
                         <div id={gateId} className="lead-verification">
                           <p id={`${gateId}-prompt`} className="lead-verification-prompt">{status.gate.prompt}</p>
+                          <div className="lead-verification-sources">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              className="lead-source-toggle"
+                              aria-expanded={reviewSources}
+                              aria-controls={gateId + '-sources'}
+                              onClick={() => setReviewSources(open => !open)}
+                            >
+                              <span><FileText size={16} aria-hidden="true" /> Review collected records</span>
+                              <CaretRight size={15} aria-hidden="true" />
+                            </Button>
+                            <div id={gateId + '-sources'} hidden={!reviewSources}>
+                              {collectedGateSources(status.gate, notebook).map((source) => (
+                                <article key={source.id} className="lead-source-record">
+                                  <h3>{source.title}</h3>
+                                  <p>{source.text}</p>
+                                </article>
+                              ))}
+                              {collectedGateSources(status.gate, notebook).length === 0 && (
+                                <p className="lead-source-missing">No supporting record in the notebook. Check the available leads first.</p>
+                              )}
+                            </div>
+                          </div>
                           <div className="lead-verification-options" role="group" aria-labelledby={`${gateId}-prompt`}>
                             {status.gate.options.map((opt) => (
                               <Button
@@ -205,6 +236,7 @@ export function LeadsView({
                                     searchLead(lead.id);
                                   } else {
                                     setWrongOption(opt.id);
+                                    setReviewSources(true);
                                     onGateMistake();
                                   }
                                 }}
@@ -213,7 +245,7 @@ export function LeadsView({
                               </Button>
                             ))}
                           </div>
-                          {err && <p className="lead-verification-error" id={gateId + '-error'} role="alert">That does not match your collected record. Check Evidence and try again.</p>}
+                          {err && <p className="lead-verification-error" id={gateId + '-error'} role="alert">{status.gate.reviewHint}</p>}
                         </div>
                       )}
                     </li>

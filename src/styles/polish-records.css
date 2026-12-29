@@ -583,3 +583,39 @@
   .case-unavailable-findings > summary > svg,
   .case-report .case-report-archive > summary > svg { transition: none; }
 }
+.case-closeout {
+  position: relative;
+  padding: 17px 16px 15px;
+  margin: 0 0 14px;
+  color: var(--case-paper, #f1ead8);
+  background: var(--case-cover, #242c25);
+  border: 1px solid var(--case-brass, #b99b59);
+  box-shadow: inset 0 0 0 3px #171c18;
+}
+.case-closeout-mark {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border: 1px solid var(--case-brass-light, #d4bd86);
+  color: var(--case-brass-light, #d4bd86);
+  margin-bottom: 9px;
+}
+.case-closeout-label {
+  color: var(--case-brass-light, #d4bd86);
+  font-size: 11px;
+  font-weight: 600;
+}
+.case-closeout h2 {
+  font: 550 25px/1.12 var(--reading-font, Georgia, serif);
+  letter-spacing: -.02em;
+  margin: 6px 0 8px;
+}
+.case-closeout p { font-size: 13px; line-height: 1.5; margin: 0 0 8px; }
+.case-closeout-count {
+  padding-top: 8px;
+  border-top: 1px solid #83744e;
+  color: var(--case-brass-light, #d4bd86);
+}
+.case-closeout-private { display:flex; align-items:center; gap:6px; }
+.case-closeout button { margin-top: 6px; min-height: 44px; }
