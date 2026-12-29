@@ -1,0 +1,468 @@
+namespace second_statement;
+
+@derive(std.Json)
+priv struct Evidence {
+    id: str,
+    title: str,
+    description: str,
+}
+
+@derive(std.Json)
+priv struct Claim {
+    id: str,
+    label: str,
+    initial: str,
+    values: Map<str, str>,
+    valueEvidence: Map<str, Vec<str>> = Map.new(),
+    blockedByEvidence: Map<str, Vec<str>> = Map.new(),
+}
+
+@derive(std.Json)
+priv struct WitnessContextBrief {
+    name: str,
+    brief: str,
+}
+
+@derive(std.Json)
+priv struct Disclosure {
+    required: Vec<str>,
+    detail: str,
+}
+
+@derive(std.Json)
+priv struct Witness {
+    name: str,
+    brief: str,
+    disclosures: Vec<Disclosure> = [],
+}
+
+@derive(std.Json)
+priv struct Verdict {
+    correct: str,
+    requiredEvidence: Vec<str>,
+    explanation: str,
+}
+
+@derive(std.Json)
+priv struct LeadClaim {
+    claim_id: str,
+    value_ids: Vec<str>,
+}
+
+@derive(std.Json)
+priv struct Lead {
+    id: str,
+    title: str,
+    contrast: LeadClaim,
+    testimony: LeadClaim,
+    evidence_id: str,
+}
+
+@derive(std.Json)
+priv struct CaseFile {
+    evidence: Vec<Evidence>,
+    claims: Vec<Claim>,
+    witness: Witness,
+    verdict: Verdict,
+    leads: Vec<Lead> = [],
+}
+
+@derive(std.Json)
+priv struct Edit {
+    claim_id: str,
+    new_value_id: str,
+}
+
+@derive(std.Json)
+priv struct Revision {
+    claim_id: str,
+    before: str,
+    after: str,
+    new_value_id: str,
+}
+
+@derive(std.Json)
+priv struct Reveal {
+    evidence_id: str,
+    reply: str,
+    changes: Vec<Revision>,
+}
+
+@derive(std.Json)
+priv struct State {
+    first: Vec<Reveal>,
+    second: Vec<Reveal>,
+    rewound: bool,
+    discovered: Vec<str> = [],
+}
+
+@derive(std.Json)
+priv struct Command {
+    op: str,
+    evidence_id: str = "",
+    reply: str = "",
+    edits: Vec<Edit> = [],
+    choice: str = "",
+    pins: Vec<str> = [],
+    lead_id: str = "",
+}
+
+@derive(std.Json)
+priv struct Request {
+    case_file: CaseFile,
+    state: State,
+    command: Command,
+}
+
+@derive(std.Json)
+priv struct ClaimContext {
+    id: str,
+    label: str,
+    valueId: str,
+    currentText: str,
+    values: Map<str, str>,
+}
+
+@derive(std.Json)
+priv struct WitnessContext {
+    witness: WitnessContextBrief,
+    claims: Vec<ClaimContext>,
+    evidence: Vec<Evidence>,
+    priorReplies: Vec<str>,
+}
+
+@derive(std.Json)
+priv struct Score {
+    solved: bool,
+    explanation: str,
+}
+
+@derive(std.Json)
+priv struct AvailableLead {
+    id: str,
+    title: str,
+}
+
+@derive(std.Json)
+priv struct Rejection {
+    error: str,
+}
+
+priv fn rejection(message: str) -> str {
+    std.json.encode(Rejection { error: message.clone() })
+}
+
+priv fn latest_value(claim: Claim, timeline: Vec<Reveal>) -> str {
+    let current = claim.initial.clone()
+    for turn in timeline {
+        for change in turn.changes {
+            if change.claim_id == claim.id {
+                current = change.new_value_id.clone()
+            }
+        }
+    }
+    current
+}
+
+priv fn evidence_by_id(case_file: CaseFile, id: str) -> Option<Evidence> {
+    for card in case_file.evidence {
+        if card.id == id {
+            return .Some(Evidence { id: card.id.clone(), title: card.title.clone(), description: card.description.clone() })
+        }
+    }
+    .None
+}
+
+priv fn reveal_error(case_file: CaseFile, timeline: Vec<Reveal>, id: str) -> str {
+    if evidence_by_id(case_file, id).is_none() {
+        return "Unknown evidence card."
+    }
+    if timeline.len() >= 3 {
+        return "This interview has used all three reveals."
+    }
+    for turn in timeline {
+        if turn.evidence_id == id {
+            return "This card was already shown in this interview."
+        }
+    }
+    ""
+}
+
+priv fn witness_context(case_file: CaseFile, timeline: Vec<Reveal>, id: str) -> str {
+    let seen: Vec<Evidence> = []
+    let replies: Vec<str> = []
+    let claims: Vec<ClaimContext> = []
+    for turn in timeline {
+        if evidence_by_id(case_file, turn.evidence_id) is .Some(card) {
+            seen.push(move card)
+        }
+        replies.push(turn.reply.clone())
+    }
+    if evidence_by_id(case_file, id) is .Some(card) {
+        seen.push(move card)
+    }
+    for claim in case_file.claims {
+        let current = latest_value(claim, timeline)
+        let allowed: Map<str, str> = Map.new()
+        for value_id in claim.values.keys_view() {
+            if value_unlocked(claim, value_id, timeline, id) {
+                if claim.values.lookup(value_id) is .Some(sentence) {
+                    allowed.insert(value_id.clone(), move sentence)
+                }
+            }
+        }
+        claims.push(ClaimContext {
+            id: claim.id.clone(),
+            label: claim.label.clone(),
+            currentText: claim.values.lookup(current) ?? "",
+            valueId: move current,
+            values: move allowed,
+        })
+    }
+    let brief = case_file.witness.brief.clone()
+    for disclosure in case_file.witness.disclosures {
+        if requirements_met(disclosure.required, timeline, id) {
+            brief.push("\n\n")
+            brief.push(disclosure.detail)
+        }
+    }
+    std.json.encode(WitnessContext {
+        witness: WitnessContextBrief { name: case_file.witness.name.clone(), brief: move brief },
+        claims: move claims,
+        evidence: move seen,
+        priorReplies: move replies,
+    })
+}
+
+priv fn value_unlocked(claim: Claim, value_id: str, timeline: Vec<Reveal>, newest: str) -> bool {
+    if claim.blockedByEvidence.lookup(value_id) is .Some(blockers) {
+        for blocker in blockers {
+            if evidence_seen(timeline, newest, blocker) { return false }
+        }
+    }
+    if claim.valueEvidence.lookup(value_id) is .Some(required) {
+        return requirements_met(required, timeline, newest)
+    }
+    true
+}
+
+priv fn requirements_met(required: Vec<str>, timeline: Vec<Reveal>, newest: str) -> bool {
+    for id in required {
+        if !evidence_seen(timeline, newest, id) { return false }
+    }
+    true
+}
+
+priv fn evidence_seen(timeline: Vec<Reveal>, newest: str, id: str) -> bool {
+    if id == newest { return true }
+    for turn in timeline {
+        if turn.evidence_id == id { return true }
+    }
+    false
+}
+
+priv fn validate_edits(case_file: CaseFile, timeline: Vec<Reveal>, command: Command) -> Option<Vec<Revision>> {
+    let changes: Vec<Revision> = []
+    let edited: Vec<str> = []
+    for edit in command.edits {
+        if edited.contains(edit.claim_id) {
+            return .None
+        }
+        edited.push(edit.claim_id.clone())
+        let known = false
+        for claim in case_file.claims {
+            if claim.id == edit.claim_id {
+                if !value_unlocked(claim, edit.new_value_id, timeline, command.evidence_id) {
+                    return .None
+                }
+                let previous = latest_value(claim, timeline)
+                let .Some(before) = claim.values.lookup(previous) else { return .None }
+                let .Some(after) = claim.values.lookup(edit.new_value_id) else { return .None }
+                if previous != edit.new_value_id {
+                    changes.push(Revision { claim_id: edit.claim_id.clone(), before: move before, after: move after, new_value_id: edit.new_value_id.clone() })
+                }
+                known = true
+            }
+        }
+        if !known {
+            return .None
+        }
+    }
+    for claim in case_file.claims {
+        if !edited.contains(claim.id) && !value_unlocked(claim, latest_value(claim, timeline), timeline, command.evidence_id) {
+            return .None
+        }
+    }
+    .Some(move changes)
+}
+
+priv fn has_claim(timeline: Vec<Reveal>, requirement: LeadClaim) -> bool {
+    for turn in timeline {
+        for revision in turn.changes {
+            if revision.claim_id == requirement.claim_id && requirement.value_ids.contains(revision.new_value_id) {
+                return true
+            }
+        }
+    }
+    false
+}
+
+priv fn supports_lead(state: State, lead: Lead) -> bool {
+    let first_contrast = has_claim(state.first, lead.contrast)
+    let second_contrast = has_claim(state.second, lead.contrast)
+    if first_contrast == second_contrast { return false }
+    if first_contrast { has_claim(state.second, lead.testimony) }
+    else { has_claim(state.first, lead.testimony) }
+}
+
+priv fn evidence_available(case_file: CaseFile, state: State, id: str) -> bool {
+    for lead in case_file.leads {
+        if lead.evidence_id == id { return state.discovered.contains(id) }
+    }
+    true
+}
+
+priv fn available_leads(case_file: CaseFile, state: State) -> str {
+    let leads: Vec<AvailableLead> = []
+    for lead in case_file.leads {
+        if supports_lead(state, lead) {
+            leads.push(AvailableLead { id: lead.id.clone(), title: lead.title.clone() })
+        }
+    }
+    std.json.encode(leads)
+}
+
+priv fn score(case_file: CaseFile, state: State, command: Command) -> str {
+    for pin in command.pins {
+        if evidence_by_id(case_file, pin).is_none() {
+            return rejection("Unknown evidence pin.")
+        }
+        if !evidence_available(case_file, state, pin) {
+            return rejection("You have not found that evidence. Compare the interviews and investigate a lead first.")
+        }
+    }
+    let solved = command.choice == case_file.verdict.correct
+    for id in case_file.verdict.requiredEvidence {
+        if !command.pins.contains(id) {
+            solved = false
+        }
+    }
+    let explanation = if solved {
+        case_file.verdict.explanation.clone()
+    } else {
+        "The explanation or its supporting evidence is incomplete."
+    }
+    std.json.encode(Score { solved: solved, explanation: move explanation })
+}
+
+priv fn dispatch(move request: Request) -> str {
+    let command = move request.command
+    let case_file = move request.case_file
+    let state = move request.state
+    if command.op == "cards" {
+        let cards: Vec<AvailableLead> = []
+        for card in case_file.evidence {
+            if evidence_available(case_file, state, card.id) {
+                cards.push(AvailableLead { id: card.id.clone(), title: card.title.clone() })
+            }
+        }
+        return std.json.encode(cards)
+    }
+    if command.op == "leads" {
+        return available_leads(case_file, state)
+    }
+    if command.op == "investigate" {
+        for lead in case_file.leads {
+            if lead.id == command.lead_id && supports_lead(state, lead) {
+                if !state.discovered.contains(lead.evidence_id) {
+                    state.discovered.push(lead.evidence_id.clone())
+                }
+                return std.json.encode(state)
+            }
+        }
+        return rejection("That lead needs support from both interviews. Compare a latch-check account with an admission about the delivery.")
+    }
+    if command.op == "inspect" || command.op == "context" || command.op == "reveal" {
+        if !evidence_available(case_file, state, command.evidence_id) {
+            return rejection("You have not found that evidence yet. Compare the interviews and investigate a lead.")
+        }
+        if command.op == "inspect" {
+            let .Some(card) = evidence_by_id(case_file, command.evidence_id) else {
+                return rejection("Choose a card ID from the cards list.")
+            }
+            return std.json.encode(card)
+        }
+    }
+    if command.op == "rewind" {
+        if state.rewound || state.first.is_empty() {
+            return rejection("Rewind is available once, after the first reveal.")
+        }
+        state.rewound = true
+        return std.json.encode(state)
+    }
+    if command.op == "verdict" {
+        if state.second.is_empty() {
+            return rejection("Make a reveal in each interview before filing your verdict.")
+        }
+        return score(case_file, state, command)
+    }
+    if command.op != "context" && command.op != "reveal" {
+        return rejection("Unknown engine command.")
+    }
+    let timeline = if state.rewound { state.second } else { state.first }
+    let problem = reveal_error(case_file, timeline, command.evidence_id)
+    if !problem.is_empty() {
+        return rejection(problem)
+    }
+    if command.op == "context" {
+        return witness_context(case_file, timeline, command.evidence_id)
+    }
+    if command.reply.trim().is_empty() || command.reply.len() > 1024 {
+        return rejection("Invalid witness reply.")
+    }
+    let .Some(changes) = validate_edits(case_file, timeline, command) else {
+        return rejection("Invalid claim revisions.")
+    }
+    let turn = Reveal {
+        evidence_id: command.evidence_id.clone(),
+        reply: command.reply.clone(),
+        changes: move changes,
+    }
+    if state.rewound {
+        state.second.push(move turn)
+    } else {
+        state.first.push(move turn)
+    }
+    std.json.encode(state)
+}
+
+priv fn process(text: str) -> str {
+    if text.starts_with("investigation\n") {
+        return second_statement.investigation.process(text[14..text.len()])
+    }
+    let request = std.json.decode<Request>(text) catch {
+        std.json.Bad { .. } => { return rejection("Invalid engine request JSON.") }
+    }
+    dispatch(move request)
+}
+
+@export("dispatch_json")
+pub fn dispatch_json(input: [u8], mut output: [u8]) -> u32 {
+    let text = std.text.from_utf8_slice(input) catch {
+        std.Malformed { .. } => { return 0u32 }
+    }
+    let result = process(text)
+    let bytes = std.bytes.of_str(result)
+    if bytes.len() > output.len { return 0u32 }
+    for index in 0..bytes.len() {
+        output[index] = bytes[index]
+    }
+    bytes.len().to_u32()
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Stdio.read_all_bytes(262144)?.to_str()?
+        std.sys.Stdio.write_out(process(text))?
+    }
+}

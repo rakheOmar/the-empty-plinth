@@ -1,0 +1,8 @@
+# Character factory asset provenance
+- MakeHuman hm08 base.obj, default.mhskel, default_weights.mhw, macrodetails/facial/expression target files, high-poly eye mesh/proxy/material: MakeHuman Community, official repository https://github.com/makehumancommunity/makehuman/tree/master/makehuman/data (CC0 1.0 Universal).
+- Natural skin diffuse maps: official MakeHuman system assets CC0 pack, https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html and https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip . Maps were converted from original PNG to JPEG for compact game export; original per-asset MHmat metadata retained.
+- Official license https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md differentiates graphical assets (CC0) from software logic (AGPL). This factory uses original custom Blender Python logic and CC0 graphical data, not MakeHuman application code.
+
+The final eye mesh is an original metric-radius curved globe with an explicit UV fit to the CC0 MakeHuman brown-eye atlas. The downloaded high-poly eye mesh/proxy was used as reference for fit testing, but is not used at runtime because its transparent cornea layer led to inconsistent opaque results on glTF import. The final single-surface mesh and atlas mapping were tested through native Blender and re-imported GLB.
+
+The graded skin and eye maps in skins/graded are derivative color grades of the same CC0 diffuse textures. They preserve original UV placement, color and facial-detail variation, without introducing labels or externally sourced material. Recreate using characters/skin_grade.py.

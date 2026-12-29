@@ -1,0 +1,4 @@
+Package {
+    name: "second_statement",
+    ffi: Ffi { symbols: ["dispatch_json"] },
+}

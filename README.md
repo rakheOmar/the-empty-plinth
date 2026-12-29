@@ -1,0 +1,45 @@
+<img src="public/assets/icon.svg" width="56" height="56" alt="The Empty Plinth">
+
+# The Empty Plinth
+
+An interactive civic-hall mystery pairing a deterministic **Blood** WebAssembly rules engine with **Minico M2.1** live witness inference, a **Three.js** 3D desk & 10-character cast, **earshot** sound effects, and a **React + TypeScript + shadcn/ui** interface driven by an explicit finite state machine.
+
+## Project layout
+
+```text
+engine/     Blood source (.blood) and compiled artifacts (build/engine.exe, engine.wasm)
+src/        React + TypeScript app, case data (src/data/), FSM (src/state/), bridges (src/lib/), Vitest tests (src/test/)
+public/     Static runtime assets served verbatim by Vite (assets/, cast/, fallback/, audio/)
+docs/       Design notes, screenplay, and 3D production prompt
+```
+
+## Run the web app
+
+```powershell
+npm install
+npm run dev
+```
+
+Open `http://127.0.0.1:5173`. Add `?render=static` to force offline Cycles stills.
+
+## Live witness AI (Minico)
+
+Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline.
+
+## Tests & build
+
+```powershell
+npm run typecheck   # TypeScript strict check
+npm test            # Vitest (FSM, Minico client, Blood Native + WASM)
+npm run build       # Production Vite build → dist/
+```
+
+## Rebuild the Blood engine
+
+With [Blood 0.0.26](https://github.com/anomalyco/blood/releases/tag/v0.0.26), LLVM/Clang/LLD, and Windows SDK installed:
+
+```powershell
+cd engine
+blood build second_statement.main -o build/engine.exe
+blood build second_statement --emit cdylib --target wasm32 -o build/engine.wasm
+```

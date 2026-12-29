@@ -1,0 +1,513 @@
+namespace second_statement.investigation;
+
+@derive(std.Json)
+priv struct Card {
+    id: str,
+    title: str,
+    text: str,
+    facts: Map<str, str> = Map.new(),
+    factNeeds: Map<str, Vec<str>> = Map.new(),
+}
+
+@derive(std.Json)
+priv struct Lead {
+    id: str,
+    label: str,
+    needs: Vec<str> = [],
+    any: Vec<str> = [],
+    cards: Vec<str>,
+}
+
+@derive(std.Json)
+priv struct Tactic {
+    id: str,
+    description: str,
+    line: str,
+    needs: Vec<str> = [],
+    triggers: Vec<str> = [],
+    mustShow: Vec<str> = [],
+    grants: Vec<str> = [],
+    offer: bool = false,
+    signed: bool = false,
+}
+
+@derive(std.Json)
+priv struct Witness {
+    id: str,
+    name: str,
+    brief: str,
+    responses: Vec<Tactic>,
+}
+
+@derive(std.Json)
+priv struct Finding {
+    id: str,
+    text: str,
+    proof: str,
+    needs: Vec<str>,
+    any: Vec<str> = [],
+}
+
+@derive(std.Json)
+priv struct CaseFile {
+    title: str,
+    opening: str,
+    initial: Vec<str>,
+    cards: Vec<Card>,
+    leads: Vec<Lead>,
+    witnesses: Vec<Witness>,
+    findings: Vec<Finding>,
+    slots: Map<str, Vec<str>>,
+}
+
+@derive(std.Json)
+priv struct Testimony {
+    option: str,
+    line: str,
+    board: Map<str, str>,
+    shown: Vec<str>,
+    pass: u64,
+    question: str = "",
+    answer: str = "",
+}
+
+@derive(std.Json)
+priv struct Notebook {
+    evidence: Vec<str>,
+    leads: Vec<str> = [],
+    tips: Vec<str> = [],
+    statements: Map<str, Vec<Testimony>> = Map.new(),
+    second: Vec<str> = [],
+    signed: Vec<str> = [],
+    offered: bool = false,
+    protected: bool = false,
+    filed: bool = false,
+}
+
+@derive(std.Json)
+priv struct Command {
+    op: str,
+    id: str = "",
+    mode: str = "",
+    stance: str = "press",
+    cards: Vec<str> = [],
+    slot: str = "",
+    choice: str = "",
+    findings: Vec<str> = [],
+    placements: Map<str, str> = Map.new(),
+    question: str = "",
+    answer: str = "",
+}
+
+@derive(std.Json)
+priv struct Request {
+    case_file: CaseFile,
+    state: Notebook = Notebook { evidence: [] },
+    command: Command,
+}
+
+@derive(std.Json)
+priv struct Label {
+    id: str,
+    label: str,
+}
+
+@derive(std.Json)
+priv struct OptionView {
+    id: str,
+    description: str,
+}
+
+@derive(std.Json)
+priv struct Prompt {
+    witness: str,
+    brief: str,
+    mode: str,
+    stance: str,
+    challenge: str,
+    existing: Vec<str>,
+    recent_dialogue: Vec<str>,
+    evidence: Vec<Card>,
+    options: Vec<OptionView>,
+    slots: Map<str, Vec<str>>,
+    board: Map<str, str>,
+    question: str,
+    required_slot: str,
+}
+
+@derive(std.Json)
+priv struct Report {
+    headline: Vec<str>,
+    private_note: str,
+    open: Vec<str>,
+    filed: bool,
+    available: Vec<str>,
+}
+
+@derive(std.Json)
+priv struct Error {
+    error: str,
+}
+
+priv fn reject(message: str) -> str {
+    std.json.encode(Error { error: message.clone() })
+}
+
+priv fn has(state: Notebook, id: str) -> bool {
+    state.evidence.contains(id) || state.tips.contains(id)
+}
+
+priv fn all(state: Notebook, ids: Vec<str>) -> bool {
+    for id in ids {
+        if !has(state, id) { return false }
+    }
+    true
+}
+
+priv fn any(state: Notebook, ids: Vec<str>) -> bool {
+    if ids.is_empty() { return true }
+    for id in ids {
+        if has(state, id) { return true }
+    }
+    false
+}
+
+priv fn is_open(state: Notebook, lead: Lead) -> bool {
+    all(state, lead.needs) && any(state, lead.any)
+}
+
+priv fn list_locations(case_file: CaseFile, state: Notebook) -> str {
+    let items: Vec<Label> = []
+    for lead in case_file.leads {
+        if is_open(state, lead) && !state.leads.contains(lead.id) {
+            items.push(Label { id: lead.id.clone(), label: lead.label.clone() })
+        }
+    }
+    std.json.encode(items)
+}
+
+priv fn cards_known(case_file: CaseFile, state: Notebook) -> str {
+    let items: Vec<Label> = []
+    for card in case_file.cards {
+        if state.evidence.contains(card.id) {
+            items.push(Label { id: card.id.clone(), label: card.title.clone() })
+        }
+    }
+    std.json.encode(items)
+}
+
+priv fn pass_number(state: Notebook, id: str) -> u64 {
+    if state.second.contains(id) { 2u64 } else { 1u64 }
+}
+
+priv fn current_board(history: Vec<Testimony>, pass: u64) -> Map<str, str> {
+    let board: Map<str, str> = Map.new()
+    for turn in history {
+        if turn.pass == pass && !turn.board.is_empty() {
+            board = turn.board.clone()
+        }
+    }
+    board
+}
+
+priv fn contradiction(case_file: CaseFile, state: Notebook, command: Command, history: Vec<Testimony>) -> str {
+    let board = current_board(history, pass_number(state, command.id))
+    let .Some(position) = board.lookup(command.slot) else { return "" }
+    if position == "unknown" { return "" }
+    for card in case_file.cards {
+        if command.cards.contains(card.id) {
+            if card.factNeeds.lookup(command.slot) is .Some(required) {
+                let present = true
+                for id in required {
+                    if !command.cards.contains(id) { present = false }
+                }
+                if !present { continue }
+            }
+            if card.facts.lookup(command.slot) is .Some(observed) {
+                if observed != position {
+                    return "The witness placed ${command.slot} at ${position}. ${card.title} establishes $observed."
+                }
+            }
+        }
+    }
+    ""
+}
+
+priv fn allowed(state: Notebook, command: Command, history: Vec<Testimony>, tactic: Tactic) -> bool {
+    if !all(state, tactic.needs) { return false }
+    for id in tactic.mustShow {
+        if !command.cards.contains(id) { return false }
+    }
+    if tactic.offer && (state.protected || state.offered) { return false }
+    let trigger = tactic.triggers.is_empty()
+    for id in tactic.triggers {
+        if command.cards.contains(id) || command.slot == id { trigger = true }
+    }
+    if !trigger { return false }
+    if command.mode != "reconstruct" {
+        for turn in history {
+            if turn.pass == pass_number(state, command.id) && turn.option == tactic.id { return false }
+        }
+    }
+    true
+}
+
+priv fn board_update(
+    current: Map<str, str>, choices: Map<str, Vec<str>>, updates: Map<str, str>, required: bool,
+) -> Option<Map<str, str>> {
+    if !required && updates.is_empty() { return .Some(Map.new()) }
+    let result = current.clone()
+    for slot in updates.keys_view() {
+        let .Some(legal) = choices.lookup(slot) else { return .None }
+        let .Some(value) = updates.lookup(slot) else { return .None }
+        if !legal.contains(value) { return .None }
+        result.insert(slot.clone(), move value)
+    }
+    if required && result.len() != choices.len() { return .None }
+    let operator = result.lookup("1844-operator") ?? "unknown"
+    let arthur = result.lookup("1844-arthur") ?? "unknown"
+    if operator == "Arthur" && arthur != "panel" && arthur != "unknown" { return .None }
+    .Some(move result)
+}
+
+priv fn shown(history: Vec<Testimony>, pass: u64, cards: Vec<str>, id: str) -> bool {
+    if cards.contains(id) { return true }
+    for turn in history {
+        if turn.pass == pass && turn.shown.contains(id) { return true }
+    }
+    false
+}
+
+priv fn available_slots(case_file: CaseFile, history: Vec<Testimony>, pass: u64, command: Command) -> Map<str, Vec<str>> {
+    let slots = case_file.slots.clone()
+    for card in case_file.cards {
+        if !shown(history, pass, command.cards, card.id) { continue }
+        for slot in card.facts.keys_view() {
+            let supported = true
+            if card.factNeeds.lookup(slot) is .Some(required) {
+                for id in required {
+                    if !shown(history, pass, command.cards, id) { supported = false }
+                }
+            }
+            if supported {
+                if card.facts.lookup(slot) is .Some(value) {
+                    slots.insert(slot.clone(), [move value, "unknown"])
+                }
+            }
+        }
+    }
+    slots
+}
+
+priv fn record(
+    mut state: Notebook, mut history: Vec<Testimony>, command: Command, line: str, move board: Map<str, str>,
+) -> str {
+    if command.answer.len() > 480 { return reject("The answer was too long. Nothing was recorded.") }
+    history.push(Testimony {
+        option: command.choice.clone(), line: line.clone(), board: move board,
+        shown: command.cards.clone(), pass: pass_number(state, command.id),
+        question: command.question.clone(), answer: command.answer.clone(),
+    })
+    state.statements.insert(command.id.clone(), history.clone())
+    std.json.encode(state)
+}
+
+priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -> str {
+    if command.stance != "press" && command.stance != "reassure" && command.stance != "cite-policy" {
+        return reject("Use the stance press, reassure, or cite-policy.")
+    }
+    for id in command.cards {
+        if !state.evidence.contains(id) { return reject("Collect each exhibit before presenting it.") }
+    }
+    if command.id == "june" && !has(state, "apprentice-key") && !has(state, "ask-june") {
+        return reject("Locate June through the setup roster or Arthur's testimony first.")
+    }
+    if command.mode != "reconstruct" && command.mode != "question" && command.mode != "ask" && command.mode != "confront" && command.mode != "reply" {
+        return reject("Unknown interview action.")
+    }
+    let history = state.statements.lookup(command.id) ?? []
+    let pass = pass_number(state, command.id)
+    let board = current_board(history, pass)
+    if command.mode == "ask" && (command.question.trim().is_empty() || command.question.len() > 500) {
+        return reject("Ask one question of up to 500 bytes.")
+    }
+    if command.mode == "reconstruct" && command.id != "arthur" { return reject("Only Arthur reconstructs the door incident.") }
+    let slots: Map<str, Vec<str>> = if command.id == "arthur" && (command.mode == "reconstruct" || !board.is_empty()) {
+        available_slots(case_file, history, pass, command)
+    } else {
+        Map.new()
+    }
+    let updated: Option<Map<str, str>> = if command.op == "commit" {
+        board_update(board, slots, command.placements, command.mode == "reconstruct")
+    } else { .Some(Map.new()) }
+    let .Some(next_board) = updated else {
+        return reject("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.")
+    }
+    let challenge = ""
+    if command.mode == "confront" {
+        challenge = contradiction(case_file, state, command, history)
+        if challenge.is_empty() { return reject("That exhibit doesn't contradict a recorded placement in this pass.") }
+        if command.op == "commit" && !command.placements.contains(command.slot) {
+            return reject("The witness must revise or withdraw the challenged placement.")
+        }
+    }
+    if command.mode == "reply" {
+        if command.id != "sato" || !has(state, "handoff") || !has(state, "bulletin") {
+            return reject("Right of reply requires the custody acknowledgment and the bulletin.")
+        }
+        challenge = "Public draft: You signed for the crate before telling the press it disappeared during Arthur's shift. Reply only to the public finding."
+    }
+    for witness in case_file.witnesses {
+        if witness.id != command.id { continue }
+        if command.mode == "reconstruct" && !board.is_empty() {
+            return reject("This pass already has a reconstruction. Challenge it or start a second pass.")
+        }
+        let result: Vec<OptionView> = []
+        let evidence: Vec<Card> = []
+        let existing: Vec<str> = []
+        let dialogue: Vec<str> = []
+        for turn in history {
+            if turn.pass == pass && !turn.line.is_empty() { existing.push(turn.line.clone()) }
+            if turn.pass == pass && !turn.question.is_empty() && !turn.answer.is_empty() {
+                dialogue.push("Q: ${turn.question}\nA: ${turn.answer}")
+            }
+        }
+        for card in case_file.cards {
+            if shown(history, pass, command.cards, card.id) {
+                evidence.push(Card { id: card.id.clone(), title: card.title.clone(), text: card.text.clone() })
+            }
+        }
+        if command.mode == "reconstruct" || command.mode == "ask" {
+            if command.op == "commit" && command.choice == "statement" {
+                return record(mut state, mut history, command, "", move next_board)
+            }
+            result.push(OptionView { id: "statement", description: "Answer or update the account without offering a deal or formally signing an admission." })
+        }
+        if command.mode != "reconstruct" { for tactic in witness.responses {
+            if !allowed(state, command, history, tactic) { continue }
+            result.push(OptionView { id: tactic.id.clone(), description: tactic.description.clone() })
+            if command.op == "commit" && command.choice == tactic.id {
+                for grant in tactic.grants {
+                    if !state.tips.contains(grant) { state.tips.push(grant.clone()) }
+                }
+                if tactic.offer { state.offered = true }
+                if tactic.signed && !state.signed.contains(command.id) { state.signed.push(command.id.clone()) }
+                return record(mut state, mut history, command, tactic.line, move next_board)
+            }
+        } }
+        if command.op == "commit" { return reject("Minico selected an unavailable action. No testimony was recorded.") }
+        if result.is_empty() { return reject("No new testimony is available. Try another exhibit or pursue a documentary lead.") }
+        let recent = if dialogue.len() > 3 { dialogue.slice(dialogue.len() - 3, dialogue.len()) } else { dialogue.clone() }
+        return std.json.encode(Prompt {
+            witness: witness.name.clone(), brief: witness.brief.clone(), mode: command.mode.clone(),
+            stance: command.stance.clone(), challenge: move challenge, existing: move existing, recent_dialogue: move recent,
+            evidence: move evidence, options: move result, slots: move slots, board: move board,
+            question: command.question.clone(), required_slot: if command.mode == "confront" { command.slot.clone() } else { "" },
+        })
+    }
+    reject("Unknown witness. Choose arthur, june, or sato.")
+}
+
+priv fn report(case_file: CaseFile, state: Notebook, command: Command) -> str {
+    let headline: Vec<str> = []
+    let available: Vec<str> = []
+    let unresolved: Vec<str> = []
+    let private_note = ""
+    let filing = command.op == "file"
+    if filing && command.findings.is_empty() { return reject("Choose at least one verified finding to file.") }
+    for id in command.findings {
+        let found = false
+        for finding in case_file.findings {
+            if finding.id == id { found = true }
+        }
+        if !found { return reject("Unknown finding. Run preview to see the available findings.") }
+    }
+    for finding in case_file.findings {
+        let selected = command.findings.contains(finding.id)
+        let ready = all(state, finding.needs) && any(state, finding.any)
+        let confidential = finding.id == "public-june" && state.protected
+        if filing && selected && confidential { return reject("Your promise bars naming June in the public report.") }
+        if filing && selected && !ready { return reject("The evidence does not establish ${finding.id}.") }
+        if ready && !confidential { available.push(finding.id.clone()) }
+        if ready && !confidential && (!filing || selected) {
+            headline.push("${finding.id} [${finding.proof}] — ${finding.text}")
+        } else if finding.id != "public-june" {
+            unresolved.push(finding.id.clone())
+        }
+    }
+    if state.protected && has(state, "correction") {
+        private_note = "June Bell's signed correction identifies the panel operator. Retain it in the private shift record; the public confidentiality promise still applies."
+    }
+    if has(state, "sato-admission") && (!filing || command.findings.contains("custody")) {
+        headline.push("Signed admission: Sato acknowledged she knew the crate's location before sending the bulletin.")
+    }
+    if has(state, "arthur-admission") && (!filing || command.findings.contains("door")) {
+        headline.push("Signed admission: Arthur corrected his earlier claim that he stayed at the lobby desk.")
+    }
+    std.json.encode(Report { headline: move headline, private_note: move private_note, open: move unresolved, filed: filing, available: move available })
+}
+
+priv fn dispatch(move input: Request) -> str {
+    let state = move input.state
+    let case_file = move input.case_file
+    let command = move input.command
+    match command.op {
+        "start" => {
+            return std.json.encode(Notebook { evidence: case_file.initial.clone() })
+        },
+        "cards" => { return cards_known(case_file, state) },
+        "leads" => { return list_locations(case_file, state) },
+        "inspect" => {
+            if !state.evidence.contains(command.id) { return reject("That exhibit is not in your notebook.") }
+            for card in case_file.cards {
+                if card.id == command.id { return std.json.encode(card) }
+            }
+            return reject("Unknown exhibit.")
+        },
+        "search" => {
+            for lead in case_file.leads {
+                if lead.id == command.id && is_open(state, lead) {
+                    if !state.leads.contains(lead.id) { state.leads.push(lead.id.clone()) }
+                    for id in lead.cards {
+                        if !state.evidence.contains(id) { state.evidence.push(id.clone()) }
+                    }
+                    return std.json.encode(state)
+                }
+            }
+            return reject("That location is not an active lead. Run leads to see where you can look.")
+        },
+        "context" => { return interview(move state, case_file, command) },
+        "commit" => { return interview(move state, case_file, command) },
+        "rewind" => {
+            let history = state.statements.lookup(command.id) ?? []
+            if history.is_empty() || state.second.contains(command.id) { return reject("A second pass is available once after questioning a witness.") }
+            if state.signed.contains(command.id) { return reject("A signed statement or accepted bargain prevents another pass.") }
+            state.second.push(command.id.clone())
+            if command.id == "june" { state.offered = false }
+            return std.json.encode(state)
+        },
+        "accept" => {
+            if !state.offered || state.protected { return reject("June has no pending confidentiality offer.") }
+            state.offered = false
+            state.protected = true
+            state.signed.push("june")
+            if !state.evidence.contains("correction") { state.evidence.push("correction") }
+            return std.json.encode(state)
+        },
+        "decline" => {
+            if !state.offered { return reject("There is no pending offer to decline.") }
+            state.offered = false
+            return std.json.encode(state)
+        },
+        "preview" => { return report(case_file, state, command) },
+        "file" => { return report(case_file, state, command) },
+        _ => { return reject("Unknown investigation command.") },
+    }
+}
+
+pub fn process(text: str) -> str {
+    let request = std.json.decode<Request>(text) catch {
+        std.json.Bad { .. } => { return reject("Invalid investigation request.") }
+    }
+    dispatch(move request)
+}

@@ -1,0 +1,686 @@
+{
+  "assetCount": 13,
+  "propCount": 1,
+  "allCharacterBudgetChecksPassed": true,
+  "validatorTotalErrors": 0,
+  "threeRevision": 188,
+  "characterAssets": [
+    {
+      "path": "runtime/witness-arthur.glb",
+      "character": "arthur",
+      "tier": "desktop",
+      "sha256": "9424f0ff56cee2f781d90cb7d1bc4ad971b0aad738af54780c82f4f4121f29f1",
+      "bytes": 4445828,
+      "triangles": 33860,
+      "drawPrimitives": 6,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Listening",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 12,
+      "maxTextureEdge": 1536,
+      "animations": [
+        {
+          "name": "Arthur • quiet seated breath",
+          "durationSeconds": 5.041666507720947,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Arthur • quiet seated breath",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 11,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "limits": {
+        "triangles": 34000,
+        "draws": 6,
+        "joints": 58,
+        "bytes": 4500000,
+        "textureMax": 2048
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-clerk.glb",
+      "character": "clerk",
+      "tier": "desktop",
+      "sha256": "12d7e5402f0c8ca659cb1983cb07a21cedac34a12f06a256a49848937bef97cb",
+      "bytes": 2364244,
+      "triangles": 23470,
+      "drawPrimitives": 9,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Civic Hall Clerk | Authored attentive pause",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        },
+        {
+          "name": "Civic Hall Clerk | Authored listening stance",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Civic Hall Clerk | Authored attentive pause",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 12,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "UNUSED_OBJECT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-daria.glb",
+      "character": "daria",
+      "tier": "desktop",
+      "sha256": "528a8a765e581b82c5be9c375c3ce18050fb2c65e0c68a37c71ca9e74d6a8d8c",
+      "bytes": 2301328,
+      "triangles": 22703,
+      "drawPrimitives": 8,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Daria Kowalski | Authored attentive pause",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        },
+        {
+          "name": "Daria Kowalski | Authored listening stance",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Daria Kowalski | Authored attentive pause",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 8,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "UNUSED_OBJECT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-edna.glb",
+      "character": "edna",
+      "tier": "desktop",
+      "sha256": "8d5757a9d8a9ff931ebbf8b66538bf7f6b2e0e72de163f56c06fb666c07e7d0a",
+      "bytes": 2129524,
+      "triangles": 22730,
+      "drawPrimitives": 5,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Edna Reyes | Authored attentive pause",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        },
+        {
+          "name": "Edna Reyes | Authored listening stance",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Edna Reyes | Authored attentive pause",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 2,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/witness-june.glb",
+      "character": "june",
+      "tier": "desktop",
+      "sha256": "31d84784bee0736815e8de2b0eef2179b1d5bfa0d27dd87003bdf5139ad64ef3",
+      "bytes": 3878088,
+      "triangles": 33584,
+      "drawPrimitives": 6,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Open",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 6,
+      "maxTextureEdge": 1536,
+      "animations": [
+        {
+          "name": "June seated quiet breathing",
+          "durationSeconds": 6.041666507720947,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "June seated quiet breathing",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 8,
+        "infos": 7,
+        "hints": 0,
+        "codes": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "limits": {
+        "triangles": 34000,
+        "draws": 6,
+        "joints": 58,
+        "bytes": 4500000,
+        "textureMax": 2048
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-mara.glb",
+      "character": "mara",
+      "tier": "desktop",
+      "sha256": "943eaf18161e5f68e73285bd3e7fddd742034e26d44b0588165d7f122dbc437e",
+      "bytes": 2534480,
+      "triangles": 23725,
+      "drawPrimitives": 9,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Mara | notebook contact hold",
+          "durationSeconds": 1,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Mara | notebook contact hold",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 12,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "UNUSED_OBJECT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-reporter.glb",
+      "character": "reporter",
+      "tier": "desktop",
+      "sha256": "2559af826269afedf080a185b828c713e75646c627554cab6655fa4cf4221dca",
+      "bytes": 2598776,
+      "triangles": 22705,
+      "drawPrimitives": 10,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Local Reporter | Authored attentive pause",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        },
+        {
+          "name": "Local Reporter | Authored listening stance",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Local Reporter | Authored attentive pause",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 12,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "UNUSED_OBJECT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-runner.glb",
+      "character": "runner",
+      "tier": "desktop",
+      "sha256": "41009388d2ff7d37d81587b3d4158bd90d8ab205b2a8f16773c4d780b6776e12",
+      "bytes": 2261948,
+      "triangles": 23857,
+      "drawPrimitives": 19,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Setup Runner | Authored attentive pause",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        },
+        {
+          "name": "Setup Runner | Authored listening stance",
+          "durationSeconds": 0.0416666679084301,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Setup Runner | Authored attentive pause",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 17,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "UNUSED_OBJECT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/witness-sato.glb",
+      "character": "sato",
+      "tier": "desktop",
+      "sha256": "7d71a79bf9714564ef84df6122343b58bb2816facf1ea444ac80cebe26b50cff",
+      "bytes": 4178212,
+      "triangles": 28471,
+      "drawPrimitives": 5,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Sato_Composed_Idle",
+          "durationSeconds": 6.0333333015441895,
+          "tracks": 156
+        },
+        {
+          "name": "Sato_Blink",
+          "durationSeconds": 6.0333333015441895,
+          "tracks": 1
+        }
+      ],
+      "defaultPoseMatchesClip": "Sato_Composed_Idle",
+      "defaultVertexMaxDelta_mm": 9e-05,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 6,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "UNUSED_OBJECT"
+        ]
+      },
+      "limits": {
+        "triangles": 34000,
+        "draws": 6,
+        "joints": 58,
+        "bytes": 4500000,
+        "textureMax": 2048
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/character-tom.glb",
+      "character": "tom",
+      "tier": "desktop",
+      "sha256": "49b8d0f5ed7b65a82857bec60b945b29d7b6f7465db5c78cc5dd00fab8d63ead",
+      "bytes": 2640148,
+      "triangles": 22569,
+      "drawPrimitives": 12,
+      "jointCount": 52,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Tom | carton contact hold",
+          "durationSeconds": 1,
+          "tracks": 156
+        }
+      ],
+      "defaultPoseMatchesClip": "Tom | carton contact hold",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 5,
+        "infos": 15,
+        "hints": 0,
+        "codes": [
+          "UNUSED_MESH_TANGENT",
+          "UNUSED_OBJECT",
+          "NODE_SKINNED_MESH_NON_ROOT"
+        ]
+      },
+      "limits": {
+        "triangles": 24000,
+        "draws": null,
+        "joints": 55,
+        "bytes": 3000000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/witness-arthur-mobile.glb",
+      "character": "arthur",
+      "tier": "mobile",
+      "sha256": "1860076e0a31133adbd580b3a0ebafea7d86981832d4da4d45140be95675b6f4",
+      "bytes": 2193356,
+      "triangles": 17550,
+      "drawPrimitives": 4,
+      "jointCount": 42,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Listening",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 12,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Arthur • quiet seated breath",
+          "durationSeconds": 5.041666507720947,
+          "tracks": 126
+        }
+      ],
+      "defaultPoseMatchesClip": "Arthur • quiet seated breath",
+      "defaultVertexMaxDelta_mm": 0,
+      "validator": {
+        "errors": 0,
+        "warnings": 4,
+        "infos": 3,
+        "hints": 12,
+        "codes": [
+          "BUFFER_VIEW_TARGET_MISSING",
+          "UNUSED_MESH_TANGENT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "limits": {
+        "triangles": 18000,
+        "draws": 4,
+        "joints": 42,
+        "bytes": 2200000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/witness-june-mobile.glb",
+      "character": "june",
+      "tier": "mobile",
+      "sha256": "72729c75d01d2c1e87c524b6aaf14afdd60bff5105531f33c5383130c7c346f4",
+      "bytes": 1819612,
+      "triangles": 17498,
+      "drawPrimitives": 4,
+      "jointCount": 42,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Open",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 6,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "June seated quiet breathing",
+          "durationSeconds": 6.041666507720947,
+          "tracks": 126
+        }
+      ],
+      "defaultPoseMatchesClip": "June seated quiet breathing",
+      "defaultVertexMaxDelta_mm": 0.00062,
+      "validator": {
+        "errors": 0,
+        "warnings": 6,
+        "infos": 1,
+        "hints": 6,
+        "codes": [
+          "MESH_PRIMITIVE_GENERATED_TANGENT_SPACE",
+          "BUFFER_VIEW_TARGET_MISSING",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "limits": {
+        "triangles": 18000,
+        "draws": 4,
+        "joints": 42,
+        "bytes": 2200000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    },
+    {
+      "path": "runtime/witness-sato-mobile.glb",
+      "character": "sato",
+      "tier": "mobile",
+      "sha256": "fe7d479a9a1e32c7ab6e600e340cdaea0daa3e6dc89b3971505c98cd5c502f53",
+      "bytes": 1470940,
+      "triangles": 17343,
+      "drawPrimitives": 4,
+      "jointCount": 42,
+      "skinCount": 1,
+      "uniqueMorphNames": [
+        "Blink.L",
+        "Blink.R",
+        "Concession",
+        "Guarded",
+        "Polite"
+      ],
+      "totalMeshMorphSlots": 5,
+      "maxTextureEdge": 1024,
+      "animations": [
+        {
+          "name": "Sato_Composed_Idle",
+          "durationSeconds": 6.0333333015441895,
+          "tracks": 126
+        },
+        {
+          "name": "Sato_Blink",
+          "durationSeconds": 6.0333333015441895,
+          "tracks": 1
+        }
+      ],
+      "defaultPoseMatchesClip": "Sato_Composed_Idle",
+      "defaultVertexMaxDelta_mm": 6e-05,
+      "validator": {
+        "errors": 0,
+        "warnings": 4,
+        "infos": 4,
+        "hints": 5,
+        "codes": [
+          "BUFFER_VIEW_TARGET_MISSING",
+          "UNUSED_MESH_TANGENT",
+          "NODE_SKINNED_MESH_NON_ROOT",
+          "IMAGE_NPOT_DIMENSIONS"
+        ]
+      },
+      "limits": {
+        "triangles": 18000,
+        "draws": 4,
+        "joints": 42,
+        "bytes": 2200000,
+        "textureMax": 1024
+      },
+      "budgetPass": true
+    }
+  ],
+  "separateProp": {
+    "path": "runtime/arthur-mug-anchor.glb",
+    "sha256": "1cf9e526f9e76d9258f0386c6b88f4f12faa6ed91a2943e63fc19481813604f7",
+    "bytes": 30104,
+    "triangles": 868,
+    "drawPrimitives": 1,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  }
+}
