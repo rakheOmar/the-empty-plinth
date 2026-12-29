@@ -1,0 +1,56 @@
+src/App.tsx: @/components/ui/tooltip, @/components/ui/button, @/types/game, @/lib/sound, @/lib/constants, @/state/game-machine, @/state/use-game-state, @/hooks/use-game-runtime, @/hooks/use-notebook-navigation, @/components/CanvasHud, @/components/DeskTooltip, @/components/Workbench, @/components/DeskView, @/components/LeadsView, @/components/EvidenceView, @/components/BoardView, @/components/InterviewView, @/components/InterviewComposer, @/components/CompareView, @/components/TimelineView, @/components/ReportView, @/components/CastView, @/components/ConfirmDialog
+src/components/BoardView.tsx: @/components/ui/button, @/components/ui/select, @/components/ui/table, @/types/game, @/components/Icons, @/lib/constants
+src/components/CanvasHud.tsx: @/components/ui/button, @/components/ui/badge, @/components/ui/toggle-group, @/components/ui/tooltip, @/types/game, @/components/Icons
+src/components/CastView.tsx: @/components/ui/toggle-group, @/types/game, @/lib/constants, @/components/DitherAvatar, @/components/Icons
+src/components/CompareView.tsx: @/components/ui/button, @/components/ui/table, @/types/game, @/lib/constants, @/components/Icons
+src/components/ConfirmDialog.tsx: @/components/ui/button, @/components/ui/dialog, @/types/game
+src/components/DeskTooltip.tsx: @/types/game
+src/components/DeskView.tsx: @/components/ui/button, @/types/game, @/lib/constants, @/components/DitherAvatar, @/components/Icons
+src/components/DitherAvatar.tsx: @/types/game
+src/components/EvidenceView.tsx: @/components/ui/button, @/types/game, @/lib/constants, @/components/ephemera/receipt, @/components/ephemera/rubber-stamp, @/components/Icons
+src/components/Icons.tsx: @/types/game
+src/components/InterviewComposer.tsx: @/components/ui/badge, @/components/ui/button, @/components/ui/checkbox, @/components/ui/popover, @/components/ui/scroll-area, @/components/ui/select, @/types/game, @/lib/constants, @/components/Icons
+src/components/InterviewView.tsx: @/components/ui/button, @/components/ui/toggle-group, @/components/ui/tooltip, @/types/game, @/lib/constants, @/components/DitherAvatar, @/components/Icons
+src/components/LeadsView.tsx: @/components/ui/button, @/types/game, @/lib/constants, @/lib/lead-gates, @/components/Icons
+src/components/ReportView.tsx: @/components/ui/button, @/components/ui/checkbox, @/components/ephemera/rubber-stamp, @/lib/constants, @/types/game
+src/components/TimelineView.tsx: @/components/ui/button, @/types/game, @/lib/constants
+src/components/ToastBanner.tsx: @/components/ui/alert, @/components/ui/button, @/types/game
+src/components/Workbench.tsx: @/components/ui/badge, @/components/ui/button, @/components/ui/tooltip, @/types/game, @/lib/constants, @/components/Icons, @/components/ToastBanner
+src/components/ephemera/receipt.tsx: 
+src/components/ephemera/rubber-stamp.tsx: 
+src/components/ui/alert.tsx: @/lib/utils
+src/components/ui/badge.tsx: @/lib/utils
+src/components/ui/button.tsx: @/lib/utils
+src/components/ui/card.tsx: @/lib/utils
+src/components/ui/checkbox.tsx: @/lib/utils
+src/components/ui/dialog.tsx: @/lib/utils, @/components/ui/button
+src/components/ui/empty.tsx: @/lib/utils
+src/components/ui/popover.tsx: @/lib/utils
+src/components/ui/scroll-area.tsx: @/lib/utils
+src/components/ui/select.tsx: @/lib/utils
+src/components/ui/separator.tsx: @/lib/utils
+src/components/ui/table.tsx: @/lib/utils
+src/components/ui/textarea.tsx: @/lib/utils
+src/components/ui/toggle-group.tsx: @/lib/utils, @/components/ui/toggle
+src/components/ui/toggle.tsx: @/lib/utils
+src/components/ui/tooltip.tsx: @/lib/utils
+src/hooks/use-game-runtime.ts: @/lib/blood-engine, @/lib/minico-client, @/lib/sound, @/lib/stage, @/state/game-operations, @/state/game-machine, @/types/game
+src/hooks/use-notebook-navigation.ts: @/lib/constants, @/lib/sound, @/state/game-machine, @/types/game
+src/lib/blood-engine.ts: @/data/empty-plinth.json, ../../engine/build/engine.wasm?url, @/types/game, @/lib/constants
+src/lib/constants.ts: @/types/game
+src/lib/lead-gates.ts: @/types/game
+src/lib/minico-client.ts: @/types/game, @/lib/blood-engine, @/lib/minico-transport, @/lib/minico-contract, @/lib/testimony-policy, @/lib/minico-transport, @/lib/minico-contract, @/lib/testimony-policy
+src/lib/minico-contract.ts: 
+src/lib/minico-transport.ts: @/lib/minico-contract
+src/lib/sound.ts: 
+src/lib/stage-animations.ts: 
+src/lib/stage-assets.ts: @/types/game, @/lib/constants
+src/lib/stage-resources.ts: 
+src/lib/stage.ts: @/types/game, @/lib/constants, @/lib/stage-assets, @/lib/stage-animations, @/lib/stage-resources
+src/lib/testimony-policy.ts: @/types/game, @/lib/minico-contract
+src/lib/utils.ts: 
+src/main.tsx: ./index.css, ./styles/polish-shell.css, ./styles/polish-narrative.css, ./styles/polish-investigation.css, ./styles/polish-interview.css, ./App
+src/state/game-machine.ts: @/types/game, @/lib/constants
+src/state/game-operations.ts: @/lib/blood-engine, @/lib/minico-client, @/lib/sound, @/types/game, ./game-machine
+src/state/use-game-state.ts: @/lib/sound, ./game-machine
+src/types/game.ts: 

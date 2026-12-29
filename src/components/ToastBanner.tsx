@@ -1,7 +1,7 @@
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import type { ToastState } from '@/types/game';
-import { X } from '@/components/Icons';
+import { CheckCircle, WarningCircle, X } from '@phosphor-icons/react';
 
 export interface ToastBannerProps {
   toast: ToastState | null;
@@ -14,20 +14,22 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
 
   return (
     <Alert
+      key={`${toast.type}:${toast.text}`}
       variant={isError ? 'destructive' : 'default'}
       role={isError ? 'alert' : 'status'}
       aria-live={isError ? 'assertive' : 'polite'}
       className={isError ? 'archival-alert archival-alert-error' : 'archival-alert archival-alert-ok'}
     >
-      <AlertDescription className="text-[12.5px] leading-[1.4] text-inherit">
+      {isError ? <WarningCircle className="toast-banner-icon" size={18} weight="regular" aria-hidden="true" /> : <CheckCircle className="toast-banner-icon" size={18} weight="regular" aria-hidden="true" />}
+      <AlertDescription className="toast-banner-text text-inherit">
         {toast.text}
       </AlertDescription>
-      <AlertAction className="top-1.5 right-1.5">
+      <AlertAction className="toast-banner-action">
         <Button
           type="button"
           variant="ghost"
           size="icon-sm"
-          className="size-6 text-current opacity-75 hover:opacity-100"
+          className="toast-banner-dismiss text-current"
           aria-label="Dismiss message"
           onClick={onDismiss}
         >

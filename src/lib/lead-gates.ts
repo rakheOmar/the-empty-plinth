@@ -10,11 +10,8 @@ export interface LeadGateOption {
 export interface LeadGate {
   prompt: string;
   options: readonly LeadGateOption[];
-  /** Returns true when the chosen option matches what the collected exhibits support. */
   validate: (optionId: string, notebook: Notebook) => boolean;
-  /** Optional witness tip(s) that bypass this deduction check. */
   bypassTip?: { id: string; label: string };
-  /** Optional collected exhibit(s) that make this lead directly searchable. */
   bypassCards?: readonly string[];
 }
 
@@ -26,122 +23,154 @@ export const LEAD_GROUP_LABELS: Record<LeadGroupKey, string> = {
 
 export const LEAD_GROUP_ORDER: readonly LeadGroupKey[] = ['door', 'capsule', 'custody'];
 
-export const LEAD_GROUP_MAP: Record<string, LeadGroupKey> = {
-  security: 'door',
-  panel: 'door',
-  alley: 'door',
-  'coat-rack': 'door',
-  roster: 'door',
-  runner: 'door',
-  'runner-tip': 'door',
-  maintenance: 'capsule',
-  annex: 'capsule',
-  'crate-11': 'capsule',
-  press: 'custody',
-  clerk: 'custody',
-  archive: 'custody',
-  donor: 'custody',
+interface LeadPresentation {
+  group: LeadGroupKey;
+  title?: string;
+  gate?: LeadGate;
+  bypassLabel?: string;
+}
+
+type GateDefinition = Omit<LeadGate, 'validate'> & {
+  answers: Record<string, readonly string[]>;
 };
 
-/** Non-spoiler display overrides for leads whose engine label gives away the answer. */
-export const LEAD_TITLE_OVERRIDES: Record<string, string> = {
-  'crate-11': 'Inspect the matching Annex crate.',
-  'coat-rack': 'Trace the marked carton seen outside.',
-  clerk: 'Request the clerk’s single-item custody copy.',
-};
+function defineGate({ answers, ...view }: GateDefinition): LeadGate {
+  return {
+    ...view,
+    validate: (optionId, notebook) =>
+      Object.hasOwn(answers, optionId) &&
+      answers[optionId].every((cardId) => notebook.cards.some((card) => card.id === cardId)),
+  };
+}
 
-export const LEAD_GATES: Record<string, LeadGate> = {
+const LEAD_PRESENTATION: Record<string, LeadPresentation> = {
+  security: { group: 'door' },
+  alley: { group: 'door' },
+  'runner-tip': { group: 'door', bypassLabel: 'Tip from June' },
+  maintenance: { group: 'capsule' },
+  press: { group: 'custody' },
+  donor: { group: 'custody' },
   panel: {
-    prompt: 'According to the west door log, how long was the override held?',
-    options: [
-      { id: 'short', label: '18:44:02–18:45:01' },
-      { id: 'full', label: '18:42:00–18:46:00' },
-      { id: 'overnight', label: '20:00–07:30' },
-    ],
-    validate: (id) => id === 'short',
+    group: 'door',
+    gate: defineGate({
+      prompt: 'According to the west door log, how long was the override held?',
+      options: [
+        { id: 'short', label: '18:44:02–18:45:01' },
+        { id: 'full', label: '18:42:00–18:46:00' },
+        { id: 'overnight', label: '20:00–07:30' },
+      ],
+      answers: { 'short': [] },
+    }),
   },
   'coat-rack': {
-    prompt: 'Which marking lets you match the carton from the exterior footage?',
-    options: [
-      { id: 'yellow-tape', label: 'Double yellow tape' },
-      { id: 'red-tag', label: 'Red Annex tag' },
-      { id: 'tc-1976', label: 'Brass stencil TC-1976' },
-    ],
-    validate: (id) => id === 'yellow-tape',
-    bypassTip: { id: 'ask-tom', label: 'Tip from Arthur' },
+    group: 'door',
+    title: 'Trace the marked carton seen outside.',
+    gate: defineGate({
+      prompt: 'Which marking lets you match the carton from the exterior footage?',
+      options: [
+        { id: 'yellow-tape', label: 'Double yellow tape' },
+        { id: 'red-tag', label: 'Red Annex tag' },
+        { id: 'tc-1976', label: 'Brass stencil TC-1976' },
+      ],
+      answers: { 'yellow-tape': [] },
+      bypassTip: { id: 'ask-tom', label: 'Tip from Arthur' },
+    }),
   },
   roster: {
-    prompt: 'What does the interior override footage actually narrow down?',
-    options: [
-      { id: 'cuff', label: 'An apprentice cuff, no face' },
-      { id: 'badge', label: 'The owner of Badge #04' },
-      { id: 'receipt', label: 'A coffee urn receipt' },
-    ],
-    validate: (id) => id === 'cuff',
-    bypassTip: { id: 'ask-june', label: 'Tip from Arthur' },
+    group: 'door',
+    gate: defineGate({
+      prompt: 'What does the interior override footage actually narrow down?',
+      options: [
+        { id: 'cuff', label: 'An apprentice cuff, no face' },
+        { id: 'badge', label: 'The owner of Badge #04' },
+        { id: 'receipt', label: 'A coffee urn receipt' },
+      ],
+      answers: { 'cuff': [] },
+      bypassTip: { id: 'ask-june', label: 'Tip from Arthur' },
+    }),
   },
   runner: {
-    prompt: 'When did the locker key register show the key was out?',
-    options: [
-      { id: '1834', label: '18:34 to 19:01' },
-      { id: '1800', label: '18:00 to 20:00' },
-      { id: '0740', label: '07:40 to 07:42' },
-    ],
-    validate: (id) => id === '1834',
-    bypassTip: { id: 'runner-tip', label: 'Tip from June' },
+    group: 'door',
+    gate: defineGate({
+      prompt: 'When did the locker key register show the key was out?',
+      options: [
+        { id: '1834', label: '18:34 to 19:01' },
+        { id: '1800', label: '18:00 to 20:00' },
+        { id: '0740', label: '07:40 to 07:42' },
+      ],
+      answers: { '1834': [] },
+      bypassTip: { id: 'runner-tip', label: 'Tip from June' },
+    }),
   },
   annex: {
-    prompt: 'Where did Daria’s 17:40 work order say the capsule went?',
-    options: [
-      { id: 'red-annex', label: 'A dry, red-tagged Annex crate' },
-      { id: 'basement', label: 'Basement crate #19' },
-      { id: 'coat-rack', label: 'Behind the lobby coat rack' },
-    ],
-    validate: (id) => id === 'red-annex',
+    group: 'capsule',
+    gate: defineGate({
+      prompt: 'Where did Daria’s 17:40 work order say the capsule went?',
+      options: [
+        { id: 'red-annex', label: 'A dry, red-tagged Annex crate' },
+        { id: 'basement', label: 'Basement crate #19' },
+        { id: 'coat-rack', label: 'Behind the lobby coat rack' },
+      ],
+      answers: { 'red-annex': [] },
+    }),
   },
   'crate-11': {
-    prompt: 'Which crate matches TC-1976’s 8.4 kg weight and red tag?',
-    options: [
-      { id: 'crate-11', label: 'Annex A-1 #11 (red tag, 8.4 kg)' },
-      { id: 'crate-14', label: 'Annex #14 (red tag, 4.1 kg)' },
-      { id: 'crate-19', label: 'Basement #19 (no red tag, 8.4 kg)' },
-    ],
-    validate: (id) => id === 'crate-11',
-    bypassCards: ['handoff'],
+    group: 'capsule',
+    title: 'Inspect the matching Annex crate.',
+    gate: defineGate({
+      prompt: 'Which crate matches TC-1976’s 8.4 kg weight and red tag?',
+      options: [
+        { id: 'crate-11', label: 'Annex A-1 #11 (red tag, 8.4 kg)' },
+        { id: 'crate-14', label: 'Annex #14 (red tag, 4.1 kg)' },
+        { id: 'crate-19', label: 'Basement #19 (no red tag, 8.4 kg)' },
+      ],
+      answers: { 'crate-11': [] },
+      bypassCards: ['handoff'],
+    }),
   },
   clerk: {
-    prompt: 'Which record in your notebook entitles you to the custody copy?',
-    options: [
-      { id: 'transfer', label: 'Maintenance carbon #47' },
-      { id: 'bulletin', label: 'Reporter’s bulletin copy' },
-      { id: 'accession', label: 'Accession card' },
-    ],
-    validate: (id, notebook) => {
-      const hasCard = (cardId: string) => notebook.cards.some((c) => c.id === cardId);
-      return (id === 'transfer' && hasCard('transfer')) || (id === 'bulletin' && hasCard('bulletin'));
-    },
-    bypassTip: { id: 'ask-clerk', label: 'Tip from Sato' },
+    group: 'custody',
+    title: 'Request the clerk’s single-item custody copy.',
+    gate: defineGate({
+      prompt: 'Which record in your notebook entitles you to the custody copy?',
+      options: [
+        { id: 'transfer', label: 'Maintenance carbon #47' },
+        { id: 'bulletin', label: 'Reporter’s bulletin copy' },
+        { id: 'accession', label: 'Accession card' },
+      ],
+      answers: { transfer: ['transfer'], bulletin: ['bulletin'] },
+      bypassTip: { id: 'ask-clerk', label: 'Tip from Sato' },
+    }),
   },
   archive: {
-    prompt: 'Which reel on the running order follows the donor tribute?',
-    options: [
-      { id: 'reyes', label: 'R-1976-04' },
-      { id: 'receipt', label: 'M-418' },
-      { id: 'tie', label: 'S-441' },
-    ],
-    validate: (id) => id === 'reyes',
+    group: 'custody',
+    gate: defineGate({
+      prompt: 'Which reel on the running order follows the donor tribute?',
+      options: [
+        { id: 'reyes', label: 'R-1976-04' },
+        { id: 'receipt', label: 'M-418' },
+        { id: 'tie', label: 'S-441' },
+      ],
+      answers: { 'reyes': [] },
+    }),
   },
 };
+
+export const LEAD_GROUP_MAP = Object.fromEntries(
+  Object.entries(LEAD_PRESENTATION).map(([id, entry]) => [id, entry.group]),
+) as Record<string, LeadGroupKey>;
+
+export const LEAD_GATES = Object.fromEntries(
+  Object.entries(LEAD_PRESENTATION).flatMap(([id, entry]) => entry.gate ? [[id, entry.gate]] : []),
+) as Record<string, LeadGate>;
 
 export function resolveLeadStatus(
   leadId: string,
   notebook: Notebook,
 ): { gate: LeadGate | null; bypassLabel: string | null } {
-  const gate = LEAD_GATES[leadId];
-  if (!gate) {
-    if (leadId === 'runner-tip') return { gate: null, bypassLabel: 'Tip from June' };
-    return { gate: null, bypassLabel: null };
-  }
+  const presentation = LEAD_PRESENTATION[leadId];
+  const gate = presentation?.gate;
+  if (!gate) return { gate: null, bypassLabel: presentation?.bypassLabel ?? null };
   if (gate.bypassTip && notebook.tips.includes(gate.bypassTip.id)) {
     return { gate: null, bypassLabel: gate.bypassTip.label };
   }
@@ -152,5 +181,5 @@ export function resolveLeadStatus(
 }
 
 export function getLeadDisplayTitle(lead: { id: string; title: string }): string {
-  return LEAD_TITLE_OVERRIDES[lead.id] ?? lead.title;
+  return LEAD_PRESENTATION[lead.id]?.title ?? lead.title;
 }

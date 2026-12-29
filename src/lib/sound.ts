@@ -1,5 +1,6 @@
-// Lightweight Web Audio SFX + seamless looping ambience (earshot WAV assets).
 const STORAGE_KEY = 'empty-plinth-muted';
+const RETRY_MS = 1000;
+const AMBIENCE_DELAY_MS = 120;
 
 export type SoundName =
   | 'tab'
@@ -12,17 +13,19 @@ export type SoundName =
   | 'error'
   | 'stamp';
 
-const SOUNDS: Record<SoundName, { url: string; gain: number }> = {
-  tab: { url: '/audio/tab.wav', gain: 0.22 },
-  hover: { url: '/audio/hover.wav', gain: 0.06 },
-  paper: { url: '/audio/paper.wav', gain: 0.26 },
-  discover: { url: '/audio/discover.wav', gain: 0.24 },
-  token: { url: '/audio/token.wav', gain: 0.28 },
-  send: { url: '/audio/send.wav', gain: 0.26 },
-  reply: { url: '/audio/reply.wav', gain: 0.24 },
-  error: { url: '/audio/error.wav', gain: 0.22 },
-  stamp: { url: '/audio/stamp.wav', gain: 0.34 },
+const SOUNDS: Record<SoundName, number> = {
+  tab: 0.22,
+  hover: 0.06,
+  paper: 0.26,
+  discover: 0.24,
+  token: 0.28,
+  send: 0.26,
+  reply: 0.24,
+  error: 0.22,
+  stamp: 0.34,
 };
+
+type AssetName = SoundName | 'ambience';
 
 export interface SoundEngine {
   play(name: SoundName): Promise<void>;
@@ -31,78 +34,124 @@ export interface SoundEngine {
   dispose(): void;
 }
 
+export function getStoredMute(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function createSound(): SoundEngine {
   let ctx: AudioContext | null = null;
-  let muted = false;
+  let unlocked = false;
+  let disposed = false;
+  let muted = getStoredMute();
+  let resuming = false;
   let ambientNode: AudioBufferSourceNode | null = null;
   let ambientGain: GainNode | null = null;
   let ambientLoading = false;
-  let lastHoverAt = 0;
-  const buffers = new Map<string, AudioBuffer>();
-  const loading = new Map<string, Promise<AudioBuffer | null>>();
+  let retryAmbienceOnSettle = false;
+  let ambientTimer: number | null = null;
+  let fadeTimer: number | null = null;
+  let lastHoverAt = -Infinity;
+  const buffers = new Map<AssetName, AudioBuffer>();
+  const loading = new Map<AssetName, Promise<AudioBuffer | null>>();
+  const retryAfter = new Map<AssetName, number>();
+  const abort = typeof AbortController === 'undefined' ? null : new AbortController();
 
-  try {
-    muted = localStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    muted = false;
-  }
 
-  const ensureCtx = (): AudioContext | null => {
+  const ensureCtx = (activation = false): AudioContext | null => {
+    if (disposed || !unlocked || muted) return null;
     if (!ctx) {
       const AC =
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) return null;
-      ctx = new AC();
+      try {
+        ctx = new AC();
+      } catch {
+        return null;
+      }
     }
-    if (ctx.state === 'suspended') {
-      void ctx.resume().catch(() => {});
+    if (ctx.state === 'suspended' && (!resuming || activation)) {
+      resuming = true;
+      try {
+        void Promise.resolve(ctx.resume()).then(() => { resuming = false; }, () => { resuming = false; });
+      } catch {
+        resuming = false;
+      }
     }
     return ctx;
   };
 
-  const loadBuffer = (name: string, urlOverride?: string): Promise<AudioBuffer | null> => {
+  const loadBuffer = (name: AssetName): Promise<AudioBuffer | null> => {
     const existing = buffers.get(name);
     if (existing) return Promise.resolve(existing);
     const pending = loading.get(name);
     if (pending) return pending;
+    const ac = ensureCtx();
+    if (!ac || navigator.onLine === false || (retryAfter.get(name) ?? 0) > performance.now()) {
+      return Promise.resolve(null);
+    }
 
-    const url = urlOverride ?? SOUNDS[name as SoundName]?.url;
-    if (!url) return Promise.resolve(null);
-
-    const promise = fetch(url)
-      .then((res) => (res.ok ? res.arrayBuffer() : null))
-      .then((ab) => {
-        if (!ab) return null;
-        const ac = ensureCtx();
-        if (!ac) return null;
-        return ac.decodeAudioData(ab.slice(0));
+    const promise = fetch(`/audio/${name}.mp3`, {
+      signal: abort?.signal,
+      priority: name === 'ambience' ? 'low' : 'high',
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error(`Audio request failed: ${res.status}`);
+        return res.arrayBuffer();
       })
+      .then((ab) => disposed ? null : new Promise<AudioBuffer>((resolve, reject) => {
+        const decoded = ac.decodeAudioData(ab, resolve, reject);
+        if (decoded) void decoded.then(resolve, reject);
+      }))
       .then((buf) => {
-        if (buf) buffers.set(name, buf);
-        loading.delete(name);
-        return buf;
+        if (buf && !disposed) {
+          buffers.set(name, buf);
+          retryAfter.delete(name);
+          return buf;
+        }
+        return null;
       })
       .catch(() => {
-        loading.delete(name);
+        if (!disposed) retryAfter.set(name, performance.now() + RETRY_MS);
         return null;
-      });
+      })
+      .finally(() => { loading.delete(name); });
 
     loading.set(name, promise);
     return promise;
   };
 
+  const rampAmbience = (): void => {
+    if (!ambientGain || !ctx) return;
+    ambientGain.gain.cancelScheduledValues(ctx.currentTime);
+    ambientGain.gain.setValueAtTime(Math.max(0.0001, ambientGain.gain.value), ctx.currentTime);
+    ambientGain.gain.linearRampToValueAtTime(0.075, ctx.currentTime + 1.8);
+  };
+
   const startAmbience = async (): Promise<void> => {
-    if (muted || ambientNode || ambientLoading) return;
+    if (disposed || muted || !unlocked || ambientLoading) return;
+    if (ambientNode) {
+      if (fadeTimer !== null) {
+        window.clearTimeout(fadeTimer);
+        fadeTimer = null;
+        try { rampAmbience(); } catch {}
+      }
+      return;
+    }
     ambientLoading = true;
     try {
-      const buf = await loadBuffer('ambience', '/audio/ambience.wav');
-      if (!buf || muted || ambientNode) return;
+      const buf = await loadBuffer('ambience');
+      if (!buf || muted || ambientNode || disposed) return;
       const ac = ensureCtx();
       if (!ac) return;
       const src = ac.createBufferSource();
       src.buffer = buf;
       src.loop = true;
+      src.loopEnd = Math.min(buf.duration, 20);
       const gain = ac.createGain();
       gain.gain.setValueAtTime(0.0001, ac.currentTime);
       gain.gain.linearRampToValueAtTime(0.075, ac.currentTime + 1.8);
@@ -111,42 +160,72 @@ export function createSound(): SoundEngine {
       src.start();
       ambientNode = src;
       ambientGain = gain;
+    } catch {
     } finally {
       ambientLoading = false;
+      if (retryAmbienceOnSettle) {
+        retryAmbienceOnSettle = false;
+        if (!ambientNode) {
+          retryAfter.delete('ambience');
+          scheduleAmbience();
+        }
+      }
     }
   };
 
+  const scheduleAmbience = (): void => {
+    if (disposed || muted || !unlocked || ambientLoading || ambientTimer !== null) return;
+    if (ambientNode) {
+      if (fadeTimer !== null) void startAmbience();
+      return;
+    }
+    ambientTimer = window.setTimeout(() => {
+      ambientTimer = null;
+      void startAmbience();
+    }, AMBIENCE_DELAY_MS);
+  };
+
   const stopAmbience = (): void => {
-    if (!ambientNode || !ctx || !ambientGain) return;
+    if (ambientTimer !== null) {
+      window.clearTimeout(ambientTimer);
+      ambientTimer = null;
+    }
+    if (!ambientNode || !ctx || !ambientGain || fadeTimer !== null) return;
+    const old = ambientNode;
     try {
       ambientGain.gain.cancelScheduledValues(ctx.currentTime);
       ambientGain.gain.setValueAtTime(Math.max(0.0001, ambientGain.gain.value), ctx.currentTime);
       ambientGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-      const old = ambientNode;
-      ambientNode = null;
-      ambientGain = null;
-      window.setTimeout(() => {
-        try {
-          old.stop();
-        } catch {
-          // already stopped
-        }
+      fadeTimer = window.setTimeout(() => {
+        try { old.stop(); } catch {}
+        ambientNode = null;
+        ambientGain = null;
+        fadeTimer = null;
       }, 400);
     } catch {
+      try { old.stop(); } catch {}
       ambientNode = null;
       ambientGain = null;
     }
   };
 
-  const preload = (): void => {
+  const unlock = (event: Event): void => {
+    if (disposed) return;
+    unlocked = true;
     if (muted) return;
-    ensureCtx();
-    for (const name of Object.keys(SOUNDS)) void loadBuffer(name);
-    void startAmbience();
+    ensureCtx(event.type !== 'pointerdown' || navigator.userActivation?.isActive === true);
+    scheduleAmbience();
+  };
+
+  const reconnect = (): void => {
+    retryAfter.clear();
+    if (ambientLoading) retryAmbienceOnSettle = true;
+    else scheduleAmbience();
   };
 
   const play = async (name: SoundName): Promise<void> => {
-    if (muted || !SOUNDS[name]) return;
+    if (muted || !unlocked || disposed || !Object.prototype.hasOwnProperty.call(SOUNDS, name)) return;
+    if (!buffers.has(name) && loading.has(name)) return;
     if (name === 'hover') {
       const now = performance.now();
       if (now - lastHoverAt < 90) return;
@@ -154,45 +233,61 @@ export function createSound(): SoundEngine {
     }
     const ac = ensureCtx();
     if (!ac) return;
-    const buf = buffers.get(name) ?? (await loadBuffer(name));
-    if (!buf || muted) return;
+    const pending = loadBuffer(name);
+    if (ambientTimer !== null) {
+      window.clearTimeout(ambientTimer);
+      ambientTimer = null;
+      void startAmbience();
+    }
+    const buf = await pending;
+    if (!buf || muted || disposed) return;
     try {
       const src = ac.createBufferSource();
       const gain = ac.createGain();
       src.buffer = buf;
-      gain.gain.value = SOUNDS[name].gain;
+      gain.gain.value = SOUNDS[name];
       src.connect(gain);
       gain.connect(ac.destination);
       src.start();
-    } catch {
-      // ignore playback race
-    }
+    } catch {}
   };
 
   const setMuted = (next: boolean): void => {
+    if (disposed) return;
     muted = Boolean(next);
     try {
       localStorage.setItem(STORAGE_KEY, muted ? '1' : '0');
-    } catch {
-      // ignore storage failure
-    }
+    } catch {}
     if (muted) stopAmbience();
-    else preload();
+    else if (unlocked) {
+      ensureCtx();
+      scheduleAmbience();
+    }
   };
 
-  window.addEventListener('pointerdown', preload, { once: true, passive: true });
-  window.addEventListener('keydown', preload, { once: true, passive: true });
+  const gestureEvents = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const;
+  for (const event of gestureEvents) window.addEventListener(event, unlock, { passive: true, capture: true });
+  window.addEventListener('online', reconnect);
 
   return {
     play,
     setMuted,
     isMuted: () => muted,
     dispose() {
-      stopAmbience();
-      window.removeEventListener('pointerdown', preload);
-      window.removeEventListener('keydown', preload);
+      if (disposed) return;
+      disposed = true;
+      abort?.abort();
+      for (const event of gestureEvents) window.removeEventListener(event, unlock, { capture: true });
+      window.removeEventListener('online', reconnect);
+      if (ambientTimer !== null) window.clearTimeout(ambientTimer);
+      if (fadeTimer !== null) window.clearTimeout(fadeTimer);
+      try { ambientNode?.stop(); } catch {}
+      ambientNode = null;
+      ambientGain = null;
+      buffers.clear();
+      loading.clear();
       if (ctx) {
-        void ctx.close().catch(() => {});
+        try { void Promise.resolve(ctx.close()).catch(() => {}); } catch {}
         ctx = null;
       }
     },

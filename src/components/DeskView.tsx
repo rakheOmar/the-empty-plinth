@@ -1,13 +1,15 @@
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import type { NavRoute, Notebook } from '@/types/game';
-import { FINDING_LABELS } from '@/lib/constants';
-import { DitherAvatar } from '@/components/DitherAvatar';
-import { Check } from '@/components/Icons';
+import type { NavRoute, Notebook, RenderMode, WitnessId } from '@/types/game';
+import { CAST_ROSTER, FINDING_LABELS, WITNESS_NAME } from '@/lib/constants';
+import { CaretRight, Check } from '@/components/Icons';
+import { CaretDown, ChatCircleDots, Files, FolderOpen } from '@phosphor-icons/react';
+import '@/styles/polish-desk-cast.css';
 
 export interface DeskViewProps {
   notebook: Notebook | null;
   introStep: 0 | 1 | 2 | null;
+  seatedWitness: WitnessId;
+  renderMode: RenderMode;
   onIntroNext: () => void;
   onIntroSkip: () => void;
   onNavigate: (route: NavRoute) => void;
@@ -16,8 +18,8 @@ export interface DeskViewProps {
 const INTRO_BEATS = [
   {
     id: 'scene' as const,
-    heading: '08:15 — The empty plinth',
-    avatar: null,
+    heading: 'The empty plinth',
+    eyebrow: '08:15 · Alderbrook Civic Hall',
     role: '',
     body: 'A cold pipe drips onto Shelf B-2 inside Alderbrook Civic Hall. The 1976 time capsule, TC-1976, should be sitting there for this morning’s ceremony. Instead, only a rectangle in the dust remains.',
     nextLabel: 'Next',
@@ -25,7 +27,7 @@ const INTRO_BEATS = [
   {
     id: 'mara' as const,
     heading: 'Mara Vale',
-    avatar: 'mara' as const,
+    eyebrow: 'Investigator introduction',
     role: 'Compliance investigator · You',
     body: 'You are here to verify what happened before the press arrives. Curator Mina Sato already asked whether Edna Reyes’s sealed reel can wait until after lunch. Put only what you can prove on the public record.',
     nextLabel: 'Seat witness',
@@ -33,7 +35,7 @@ const INTRO_BEATS = [
   {
     id: 'arthur' as const,
     heading: 'Arthur Bell',
-    avatar: 'arthur' as const,
+    eyebrow: 'Witness introduction',
     role: 'Evening guard · Across the desk',
     body: 'Arthur just sat down across from you. He worked the front desk from 18:00 to 20:00 last night and signed that he never left it. The west door logs tell a different story.',
     nextLabel: 'Begin investigation',
@@ -43,6 +45,8 @@ const INTRO_BEATS = [
 export function DeskView({
   notebook,
   introStep,
+  seatedWitness,
+  renderMode,
   onIntroNext,
   onIntroSkip,
   onNavigate,
@@ -50,31 +54,31 @@ export function DeskView({
   if (introStep !== null) {
     const beat = INTRO_BEATS[introStep];
     return (
-      <div className="cold-open" aria-label={`Introduction step ${introStep + 1} of 3`}>
-        <Card size="sm" className="archival-surface-card mb-3 ring-0">
-          <CardContent className="p-3.5">
-            <div className="cold-open-head">
-              {beat.avatar ? (
-                <DitherAvatar id={beat.avatar} size={36} />
-              ) : (
-                <img className="cold-open-mark" src="/assets/icon.svg" alt="" />
-              )}
-              <div className="cold-open-title-wrap">
-                <h2 className="cold-open-heading">{beat.heading}</h2>
-                {beat.role && <span className="cold-open-role">{beat.role}</span>}
-              </div>
+      <section className="narrative-view cold-open case-dossier-intro" aria-label={`Introduction step ${introStep + 1} of 3`}>
+        <article key={beat.id} className="narrative-paper narrative-intro-sheet">
+          <header className="cold-open-head">
+            <div className="dossier-kicker">
+              <span>{beat.eyebrow}</span>
+              <span className="dossier-index" aria-hidden="true">{String(introStep + 1).padStart(2, '0')}</span>
             </div>
-            <p className="cold-open-copy">{beat.body}</p>
-          </CardContent>
-        </Card>
+            <h2 className="cold-open-heading">{beat.heading}</h2>
+            {beat.role && <p className="cold-open-role">{beat.role}</p>}
+          </header>
+          <p className="cold-open-copy">{beat.body}</p>
+          <div className="narrative-intro-footer">
+            <span className="narrative-folio-number">Introduction · {introStep + 1} of {INTRO_BEATS.length}</span>
+            <div className="narrative-intro-progress" aria-hidden="true">
+              {INTRO_BEATS.map((b, i) => (
+                <span
+                  key={b.id}
+                  data-progress={i === introStep ? 'current' : i < introStep ? 'complete' : 'pending'}
+                />
+              ))}
+            </div>
+          </div>
+        </article>
 
-        <div className="cold-open-dots" aria-hidden="true">
-          {INTRO_BEATS.map((b, i) => (
-            <span key={b.id} className={i === introStep ? 'active' : undefined} />
-          ))}
-        </div>
-
-        <div className="btn-row">
+        <div className="btn-row narrative-actions">
           <Button type="button" onClick={onIntroNext}>
             {beat.nextLabel}
           </Button>
@@ -85,79 +89,110 @@ export function DeskView({
           )}
         </div>
         <p className="view-meta desk-hint">
-          {introStep === 2
-            ? 'Enter to begin · Esc to skip'
-            : 'Enter to continue · Esc to skip'}
+          <kbd>Enter</kbd> {introStep === 2 ? 'to begin' : 'to continue'} · <kbd>Esc</kbd> to skip
         </p>
-      </div>
+      </section>
     );
   }
 
+  const seatedName = WITNESS_NAME[seatedWitness];
+  const seatedRole = CAST_ROSTER.find((member) => member.id === seatedWitness)?.role ?? 'Witness';
   const findings = (notebook?.findings ?? []).filter((f) => f.id !== 'public-june');
+  const verified = findings.filter((finding) => Boolean(finding.available)).length;
   const cardsCount = notebook ? notebook.cards.length : '—';
   const leadsCount = notebook ? notebook.leads.length : '—';
 
   return (
-    <>
-      <div className="desk-cast-strip" aria-label="Who is at the desk">
-        <div className="desk-cast-item">
-          <DitherAvatar id="mara" size={28} />
-          <div className="desk-cast-meta">
-            <span className="desk-cast-name">Mara Vale</span>
-            <span className="desk-cast-role">Investigator · You</span>
-          </div>
+    <section className="narrative-view narrative-desk">
+      <header className="desk-dossier-heading">
+        <div className="dossier-kicker">
+          <span>Case briefing</span>
         </div>
-        <div className="desk-cast-item">
-          <DitherAvatar id="arthur" size={28} />
-          <div className="desk-cast-meta">
-            <span className="desk-cast-name">Arthur Bell</span>
-            <span className="desk-cast-role">Evening guard · Seated</span>
-          </div>
-        </div>
+        <h2 className="dossier-title">The missing time capsule</h2>
+      </header>
+
+      <div className="btn-row narrative-actions desk-action-line" aria-label="Continue investigation">
+        <Button type="button" onClick={() => onNavigate('leads')}>
+          <FolderOpen size={17} aria-hidden="true" />
+          Check leads ({leadsCount})
+          <CaretRight size={13} className="dossier-action-arrow" aria-hidden="true" />
+        </Button>
+        <Button type="button" variant="secondary" onClick={() => onNavigate('witness')}>
+          <ChatCircleDots size={17} aria-hidden="true" />
+          Talk to {seatedName.split(' ')[0]}
+        </Button>
       </div>
 
-      <p className="opening-copy">{notebook?.opening ?? 'Loading case file…'}</p>
-      <p className="desk-lead-hint">
-        Arthur Bell is waiting across the desk. Start with the open leads, or speak with him directly.
-      </p>
+      <dl className="desk-cast-strip" aria-label="Who is at the desk">
+        <div className="desk-cast-item">
+          <dt className="desk-cast-role">Investigator · You</dt>
+          <dd className="desk-cast-name">Mara Vale</dd>
+        </div>
+        <div className="desk-cast-item">
+          <dt className="desk-cast-role">Seated · {seatedRole}</dt>
+          <dd className="desk-cast-name">{seatedName}</dd>
+        </div>
+      </dl>
 
-      <Card size="sm" className="archival-surface-card mb-4 ring-0" aria-label="Case progress">
-        <CardContent className="p-1.5 flex flex-col gap-0.5">
+      <details className="narrative-ledger desk-progress-ledger">
+        <summary className="desk-progress-summary">
+          <span className="desk-progress-title">Case progress</span>
+          <span className="desk-progress-count" aria-live="polite">
+            {notebook ? <><strong>{verified}</strong> of {findings.length} verified</> : 'Opening notebook…'}
+          </span>
+          <CaretDown size={16} className="desk-progress-caret" aria-hidden="true" />
+          {findings.length > 0 && (
+            <span className="desk-progress-meter" aria-hidden="true">
+              {findings.map((finding) => (
+                <span key={finding.id} data-verified={Boolean(finding.available)} />
+              ))}
+            </span>
+          )}
+        </summary>
+        <ul className="narrative-checklist">
           {findings.length > 0 ? (
-            findings.map((f) => {
-              const done = Boolean(f.available);
-              const label = FINDING_LABELS[f.id] ?? f.id;
+            findings.map((finding) => {
+              const done = Boolean(finding.available);
+              const label = FINDING_LABELS[finding.id] ?? finding.id;
               return (
-                <div key={f.id} className={done ? 'check-item done' : 'check-item'}>
+                <li key={finding.id} className={done ? 'check-item done' : 'check-item'}>
                   <span className="check-ring" aria-hidden="true">
                     {done && <Check size={10} weight="bold" aria-hidden="true" />}
                   </span>
                   <span>{label}</span>
                   <span className="check-status">{done ? 'Verified' : 'Open'}</span>
-                </div>
+                </li>
               );
             })
           ) : (
-            <div className="check-item">
+            <li className="check-item">
               <span className="check-ring" aria-hidden="true" />
               <span>Opening notebook…</span>
-            </div>
+            </li>
           )}
-        </CardContent>
-      </Card>
-      <div className="btn-row">
-        <Button type="button" onClick={() => onNavigate('leads')}>
-          Check leads ({leadsCount})
-        </Button>
-        <Button type="button" variant="secondary" onClick={() => onNavigate('witness')}>
-          Talk to Arthur
-        </Button>
-      </div>
+        </ul>
+      </details>
+
+      <article className="desk-brief" aria-labelledby="desk-brief-title">
+        <h3 id="desk-brief-title">Opening record</h3>
+        <p className="opening-copy">{notebook?.opening ?? 'Loading case file…'}</p>
+      </article>
+
       {notebook && (
-        <p className="view-meta desk-hint">
-          {cardsCount} exhibits on file · click any object on the desk
-        </p>
+        <div className="desk-record-footer">
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => onNavigate('evidence')}
+            className="desk-record-link"
+          >
+            <Files size={17} aria-hidden="true" />
+            <span>{cardsCount} {notebook.cards.length === 1 ? 'exhibit' : 'exhibits'} on file</span>
+            <CaretRight size={15} aria-hidden="true" />
+          </Button>
+          {renderMode === '3d' && <p className="desk-hint">Select an object on the desk to open its view.</p>}
+        </div>
       )}
-    </>
+    </section>
   );
 }

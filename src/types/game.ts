@@ -117,6 +117,7 @@ export interface RawStatementTurn {
 
 export interface EngineState {
   evidence?: string[];
+  leads?: string[];
   tips?: string[];
   second?: string[];
   signed?: string[];
@@ -140,6 +141,7 @@ export interface EngineContextEvidence {
 
 export interface EngineInterviewContext {
   witness: string;
+  witness_id?: WitnessId;
   brief: string;
   mode: InterviewMode;
   stance: Stance;
@@ -151,6 +153,7 @@ export interface EngineInterviewContext {
   required_slot?: SlotId | '';
   question: string;
   recent_dialogue: string[];
+  recent_turns?: Array<{ question: string; answer: string }>;
   options: EngineContextOption[];
   feedback?: string;
 }
@@ -277,6 +280,7 @@ export interface TestimonyModelResult {
 export interface PendingInterview {
   command: InterviewCommand;
   retried: boolean;
+  status: 'running' | 'failed';
 }
 
 export interface ToastState {

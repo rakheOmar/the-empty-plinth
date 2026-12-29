@@ -1,10 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Card as CaseCardView, CastId, Notebook } from '@/types/game';
 import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS } from '@/lib/constants';
 import { Receipt, type ReceiptLine, type ReceiptMetaRow } from '@/components/ephemera/receipt';
 import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 import { CaretRight } from '@/components/Icons';
+import { CaretDown, CaretLeft, ListBullets, FileText } from '@phosphor-icons/react';
 
 export interface EvidenceViewProps {
   notebook: Notebook | null;
@@ -126,99 +127,171 @@ export function EvidenceView({
   onViewCast,
 }: EvidenceViewProps) {
   const rows = notebook?.cards ?? [];
-  const chosen = rows.find((c) => c.id === selectedCard) ?? rows[0];
+  const chosen = rows.find((card) => card.id === selectedCard) ?? rows[0];
+  const ordinal = chosen ? rows.indexOf(chosen) + 1 : 0;
   const linked = chosen ? CARD_CHARACTER[chosen.id] : undefined;
-  const castObj = linked ? CAST_ROSTER.find((c) => c.id === linked) : undefined;
+  const castObj = linked ? CAST_ROSTER.find((member) => member.id === linked) : undefined;
   const receipt = chosen ? RECEIPT_SPECS[chosen.id] : undefined;
+  const artifact = receipt ? ['door', 'overnight', 'apprentice-key'].includes(chosen!.id) ? 'log' : 'receipt' : 'record';
   const stamp = chosen ? (receipt?.stamp ?? cardStamp(chosen)) : null;
   const hint = chosen ? TIMELINE_HINTS[chosen.id] : undefined;
+  const exhibitIndex = useRef<HTMLOListElement>(null);
+  const registerTrigger = useRef<HTMLButtonElement>(null);
+  const [browsing, setBrowsing] = useState(false);
+
+  useEffect(() => {
+    if (!browsing) return;
+    const index = exhibitIndex.current;
+    const selected = index?.querySelector('[aria-pressed="true"]');
+    if (!index || !selected) return;
+    const container = index.getBoundingClientRect();
+    const row = selected.getBoundingClientRect();
+    if (row.top < container.top) index.scrollTop -= container.top - row.top;
+    else if (row.bottom > container.bottom) index.scrollTop += row.bottom - container.bottom;
+  }, [browsing, chosen?.id, rows.length]);
+
+  function selectFromRegister(cardId: string) {
+    onSelectCard(cardId);
+    setBrowsing(false);
+    registerTrigger.current?.focus({ preventScroll: true });
+  }
 
   return (
-    <>
-      <div className="row-list">
-        {rows.map((card) => (
-          <Button
-            key={card.id}
-            type="button"
-            variant="ghost"
-            className="list-row h-auto justify-between"
-            aria-pressed={chosen?.id === card.id}
-            onClick={() => onSelectCard(card.id)}
-          >
-            <span className="list-row-text whitespace-normal text-left">{card.title}</span>
-            <CaretRight size={14} weight="regular" aria-hidden="true" />
-          </Button>
-        ))}
-      </div>
-
-      {chosen && receipt ? (
-        <div key={chosen.id} className="relative mt-3 msg-enter">
-          <Receipt
-            title={receipt.title}
-            subtitle={receipt.subtitle}
-            meta={receipt.meta}
-            lines={receipt.lines}
-            footer={receipt.footer}
-            barcode={receipt.barcode}
-          />
-          {stamp && (
-            <div className="pointer-events-none absolute right-3 top-3">
-              <RubberStamp size="sm" ink={stamp.ink} sub={stamp.sub} rotate={-7}>
-                {stamp.label}
-              </RubberStamp>
-            </div>
-          )}
-          {hint?.caveat && <p className="caveat px-1 pt-2">{hint.caveat}</p>}
-          {castObj && (
-            <div className="btn-row" style={{ marginTop: 10 }}>
+    <div className="investigation-view evidence-ledger">
+      {chosen ? (
+        <section className="exhibit-register" aria-label="Collected exhibits">
+          <div className="exhibit-navigation">
+            <Button
+              ref={registerTrigger}
+              type="button"
+              variant="ghost"
+              className="exhibit-register-trigger"
+              aria-expanded={browsing}
+              aria-label="Browse exhibit register"
+              aria-controls="exhibit-register-list"
+              onClick={() => setBrowsing(open => !open)}
+            >
+              <ListBullets size={18} weight="regular" aria-hidden="true" />
+              <span>Register</span>
+              <CaretDown size={14} weight="regular" aria-hidden="true" className="exhibit-register-caret" />
+            </Button>
+            <div className="exhibit-pager" aria-label="Exhibit pagination">
               <Button
                 type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => onViewCast(castObj.id)}
+                variant="ghost"
+                size="icon"
+                className="exhibit-pager-button"
+                disabled={ordinal <= 1}
+                aria-label="Previous exhibit"
+                onClick={() => onSelectCard(rows[ordinal - 2].id)}
               >
-                View {castObj.name}
+                <CaretLeft size={18} weight="regular" aria-hidden="true" />
+              </Button>
+              <span className="exhibit-page-number" aria-label={'Exhibit ' + ordinal + ' of ' + rows.length} aria-live="polite">
+                <strong>{ordinal}</strong><span aria-hidden="true"> / {rows.length}</span>
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="exhibit-pager-button"
+                disabled={ordinal >= rows.length}
+                aria-label="Next exhibit"
+                onClick={() => onSelectCard(rows[ordinal].id)}
+              >
+                <CaretRight size={18} weight="regular" aria-hidden="true" />
               </Button>
             </div>
-          )}
+          </div>
+          <div className="exhibit-register-drawer" id="exhibit-register-list" hidden={!browsing}>
+            <ol className="exhibit-index" ref={exhibitIndex}>
+              {rows.map((card, index) => (
+                <li key={card.id}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="exhibit-index-row"
+                    aria-pressed={chosen.id === card.id}
+                    aria-controls="selected-exhibit"
+                    onClick={() => selectFromRegister(card.id)}
+                  >
+                    <span className="exhibit-folio" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="exhibit-index-title">{card.title}</span>
+                    <CaretRight size={14} weight="regular" aria-hidden="true" />
+                  </Button>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      ) : (
+        <div className="investigation-empty evidence-empty" role="status">
+          <FileText size={22} weight="light" aria-hidden="true" />
+          <div>
+            <h2>{notebook ? 'No exhibits yet' : 'Preparing the register'}</h2>
+            <p>{notebook ? 'Search open leads to collect your first exhibit.' : 'The case records are being prepared.'}</p>
+          </div>
         </div>
-      ) : chosen ? (
-        <Card key={chosen.id} size="sm" className="relative archival-surface-card mt-2.5 ring-0 msg-enter">
-          <CardHeader className="px-3.5 pt-3 pb-1 flex! flex-row! items-start justify-between gap-2 space-y-0">
-            <CardTitle className="font-[family-name:var(--reading-font)] text-[17px] font-medium leading-[1.25] text-[#171716]">
-              {chosen.title}
-            </CardTitle>
+      )}
+
+      {chosen && (
+        <article id="selected-exhibit" className="exhibit-document" data-artifact={artifact} key={chosen.id} aria-labelledby="exhibit-document-title">
+          <span className="exhibit-paper-clip" aria-hidden="true" />
+          <div className="exhibit-document-header">
+            <div className="exhibit-document-title">
+              <h2 id="exhibit-document-title">{chosen.title}</h2>
+              <p className="exhibit-document-caption">Exhibit {String(ordinal).padStart(2, '0')}</p>
+            </div>
             {stamp && (
-              <RubberStamp size="sm" ink={stamp.ink} sub={stamp.sub} rotate={-6} className="shrink-0">
+              <RubberStamp size="sm" ink={stamp.ink} sub={stamp.sub} rotate={-5} animate={false}>
                 {stamp.label}
               </RubberStamp>
             )}
-          </CardHeader>
-          <CardContent className="px-3.5 pb-3.5 pt-0">
-            <p className="m-0 text-[13px] leading-[1.55] text-[#494845]">{chosen.text}</p>
-            {hint?.caveat && <p className="caveat">{hint.caveat}</p>}
-            {chosen.facts.length > 0 && (
-              <ul className="card-facts">
-                {chosen.facts.map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
+          </div>
+
+          {receipt && (
+            <Receipt
+              className="exhibit-artifact-receipt"
+              title={receipt.title}
+              subtitle={receipt.subtitle}
+              meta={receipt.meta}
+              lines={receipt.lines}
+              footer={receipt.footer}
+              barcode={receipt.barcode}
+              print={false}
+            />
+          )}
+
+          <div className={receipt ? 'exhibit-record exhibit-record-summary' : 'exhibit-record'}>
+            {receipt && <h3>Record note</h3>}
+            <p>{chosen.text}</p>
+            {hint?.caveat && (
+              <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>
             )}
-            {castObj && (
-              <div className="btn-row" style={{ marginTop: 12 }}>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => onViewCast(castObj.id)}
-                >
-                  View {castObj.name}
-                </Button>
+            {chosen.facts.length > 0 && (
+              <div className="exhibit-facts">
+                <h3>Recorded facts</h3>
+                <ul>
+                  {chosen.facts.map((fact) => <li key={fact}>{fact}</li>)}
+                </ul>
               </div>
             )}
-          </CardContent>
-        </Card>
-      ) : null}
-    </>
+          </div>
+          {castObj && (
+            <Button
+              type="button"
+              variant="secondary"
+              className="exhibit-person-button"
+              onClick={() => onViewCast(castObj.id)}
+            >
+              View {castObj.name}
+              <CaretRight size={13} aria-hidden="true" />
+            </Button>
+          )}
+        </article>
+      )}
+    </div>
   );
 }

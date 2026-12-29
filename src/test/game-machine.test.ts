@@ -9,94 +9,24 @@ import {
   selectModelDisplay,
   selectSeatedWitness,
 } from '@/state/game-machine';
-import type { Notebook } from '@/types/game';
-
-function sampleNotebook(): Notebook {
-  return {
-    title: 'The Empty Plinth',
-    opening: 'Opening text.',
-    leads: [{ id: 'security', title: 'Check door records' }],
-    cards: [{ id: 'accession', title: 'Accession card', text: 'TC-1976', facts: [] }],
-    witnesses: [
-      {
-        id: 'arthur',
-        title: 'Arthur Bell',
-        available: true,
-        modes: ['ask', 'reconstruct', 'confront', 'question'],
-        pass: 1,
-        canRewind: false,
-        signed: false,
-      },
-      {
-        id: 'june',
-        title: 'June Bell',
-        available: false,
-        modes: ['ask', 'question'],
-        pass: 1,
-        canRewind: false,
-        signed: false,
-      },
-      {
-        id: 'sato',
-        title: 'Mina Sato',
-        available: true,
-        modes: ['ask', 'question'],
-        pass: 1,
-        canRewind: false,
-        signed: false,
-      },
-    ],
-    board: {},
-    slotOptions: {
-      '1842-arthur': ['unknown'],
-      '1842-carton': ['unknown'],
-      '1842-operator': ['unknown'],
-      '1844-arthur': ['unknown'],
-      '1844-carton': ['unknown'],
-      '1844-operator': ['unknown'],
-      '1846-arthur': ['unknown'],
-      '1846-carton': ['unknown'],
-      '1846-operator': ['unknown'],
-    },
-    passes: [],
-    transcript: { arthur: [], june: [], sato: [] },
-    timeline: [],
-    findings: [
-      {
-        id: 'recovery',
-        title: 'Recovered',
-        proof: 'physically verified',
-        available: true,
-        blocked: false,
-        status: 'physically verified',
-      },
-      {
-        id: 'door',
-        title: 'Door',
-        proof: 'documented',
-        available: false,
-        blocked: false,
-        status: 'Open',
-      },
-    ],
-    pass: 1,
-    canRewind: false,
-    hasReconstruction: false,
-    offered: false,
-    protected: false,
-    signed: [],
-    tips: [],
-    filed: false,
-    report: null,
-  };
-}
+import { sampleNotebook } from './notebook-fixture';
 
 describe('gameReducer finite state machine', () => {
+  it('preserves the renderer reason while showing a recoverable still and clears it on live recovery', () => {
+    const failed = gameReducer(createInitialState(), {
+      type: 'SET_RENDER_MODE', mode: 'static', reason: 'Room loading timed out',
+    });
+    expect(failed.renderMode).toBe('static');
+    expect(failed.renderReason).toBe('Room loading timed out');
+    const recovered = gameReducer(failed, { type: 'SET_RENDER_MODE', mode: '3d', reason: '3D ready' });
+    expect(recovered.renderMode).toBe('3d');
+    expect(recovered.renderReason).toBe('3D ready');
+  });
   it('blocks async actions while booting and transitions cleanly to ready', () => {
     let s = createInitialState(false, 'static');
     expect(s.engineLifecycle).toBe('booting');
     expect(s.asyncStatus).toBe('idle');
-    expect(gameReducer(s, { type: 'START_SEARCH' })).toBe(s);
+    expect(gameReducer(s, { type: 'START_OPERATION', id: 1, request: { kind: 'search', leadId: 'security' } })).toBe(s);
 
     const nb = sampleNotebook();
     s = gameReducer(s, { type: 'ENGINE_READY', notebook: nb });
@@ -127,7 +57,7 @@ describe('gameReducer finite state machine', () => {
       modal: { kind: 'file', findings: ['recovery'], title: 'File?', message: 'Msg', okLabel: 'File' },
     });
     expect(s.asyncStatus).toBe('confirming');
-    expect(gameReducer(s, { type: 'START_SEARCH' })).toBe(s);
+    expect(gameReducer(s, { type: 'START_OPERATION', id: 1, request: { kind: 'search', leadId: 'security' } })).toBe(s);
     expect(
       gameReducer(s, {
         type: 'REQUEST_CONFIRM',
@@ -149,11 +79,12 @@ describe('gameReducer finite state machine', () => {
       type: 'REQUEST_CONFIRM',
       modal: { kind: 'file', findings: ['recovery'], title: 'File?', message: 'Msg', okLabel: 'File' },
     });
-    s = gameReducer(s, { type: 'BEGIN_CONFIRM_ACTION' });
+    s = gameReducer(s, { type: 'START_OPERATION', id: 1, request: { kind: 'confirm' } });
     expect(s.asyncStatus).toBe('filing');
     expect(s.confirmModal).toBeNull();
     s = gameReducer(s, {
       type: 'OP_SUCCEEDED',
+      id: 1,
       notebook: sampleNotebook(),
       toast: { type: 'ok', text: 'Report filed.' },
     });
@@ -173,22 +104,22 @@ describe('gameReducer finite state machine', () => {
     expect(canSendInterview(s)).toBe(true);
 
     const cmd = { mode: 'ask' as const, id: 'arthur' as const, stance: 'press' as const, show: [], question: 'Hello', slot: '' as const };
-    s = gameReducer(s, { type: 'START_INTERVIEW', command: cmd });
+    s = gameReducer(s, { type: 'START_OPERATION', id: 1, request: { kind: 'interview', command: cmd } });
     expect(s.asyncStatus).toBe('interviewing');
     expect(selectModelDisplay(s)).toEqual({ health: 'busy', message: 'Thinking…' });
-    expect(gameReducer(s, { type: 'START_INTERVIEW', command: cmd })).toBe(s);
+    expect(gameReducer(s, { type: 'START_OPERATION', id: 1, request: { kind: 'interview', command: cmd } })).toBe(s);
 
-    s = gameReducer(s, { type: 'OP_FAILED', error: 'timeout', modelOffline: true });
+    s = gameReducer(s, { type: 'OP_FAILED', id: 1, error: 'timeout', retryableInterview: true, modelOffline: true });
     expect(s.modelHealth).toBe('offline');
     expect(canRetryInterview(s)).toBe(true);
 
-    s = gameReducer(s, { type: 'RETRY_INTERVIEW' });
+    s = gameReducer(s, { type: 'START_OPERATION', id: 2, request: { kind: 'retry' } });
     expect(s.asyncStatus).toBe('interviewing');
     expect(s.lastInterview?.retried).toBe(true);
 
-    s = gameReducer(s, { type: 'OP_FAILED', error: 'still offline', modelOffline: true });
+    s = gameReducer(s, { type: 'OP_FAILED', id: 2, error: 'still offline', retryableInterview: true, modelOffline: true });
     expect(canRetryInterview(s)).toBe(false);
-    expect(gameReducer(s, { type: 'RETRY_INTERVIEW' })).toBe(s);
+    expect(gameReducer(s, { type: 'START_OPERATION', id: 2, request: { kind: 'retry' } })).toBe(s);
   });
 
   it('handles Escape layering and clamps modes/mood when switching witnesses', () => {

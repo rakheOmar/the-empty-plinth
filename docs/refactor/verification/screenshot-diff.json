@@ -1,0 +1,74 @@
+[
+  {
+    "file": "1440-board.png",
+    "different_pixel_percentage": 0.0
+  },
+  {
+    "file": "1440-cast.png",
+    "different_pixel_percentage": 3.7692
+  },
+  {
+    "file": "1440-compare.png",
+    "different_pixel_percentage": 5.9319
+  },
+  {
+    "file": "1440-desk.png",
+    "different_pixel_percentage": 7.3521
+  },
+  {
+    "file": "1440-evidence.png",
+    "different_pixel_percentage": 0.0
+  },
+  {
+    "file": "1440-interview.png",
+    "different_pixel_percentage": 0.0
+  },
+  {
+    "file": "1440-leads.png",
+    "different_pixel_percentage": 0.0
+  },
+  {
+    "file": "1440-report.png",
+    "different_pixel_percentage": 2.7824
+  },
+  {
+    "file": "1440-timeline.png",
+    "different_pixel_percentage": 3.814
+  },
+  {
+    "file": "390-board.png",
+    "different_pixel_percentage": 0.2315
+  },
+  {
+    "file": "390-cast.png",
+    "different_pixel_percentage": 9.3572
+  },
+  {
+    "file": "390-compare.png",
+    "different_pixel_percentage": 12.5848
+  },
+  {
+    "file": "390-desk.png",
+    "different_pixel_percentage": 14.4729
+  },
+  {
+    "file": "390-evidence.png",
+    "different_pixel_percentage": 0.2315
+  },
+  {
+    "file": "390-interview.png",
+    "different_pixel_percentage": 0.3005
+  },
+  {
+    "file": "390-leads.png",
+    "different_pixel_percentage": 0.6179
+  },
+  {
+    "file": "390-report.png",
+    "different_pixel_percentage": 7.2928
+  },
+  {
+    "file": "390-timeline.png",
+    "different_pixel_percentage": 4.8554
+  }
+]

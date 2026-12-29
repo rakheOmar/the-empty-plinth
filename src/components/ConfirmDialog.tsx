@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -6,6 +7,14 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import type { ConfirmModalState } from '@/types/game';
+import { ArrowCounterClockwise, FileText, ShieldCheck, ShieldWarning } from '@phosphor-icons/react';
+
+const confirmationIcons = {
+  rewind: ArrowCounterClockwise,
+  accept: ShieldCheck,
+  decline: ShieldWarning,
+  file: FileText,
+} as const;
 
 export interface ConfirmDialogProps {
   modal: ConfirmModalState | null;
@@ -14,6 +23,8 @@ export interface ConfirmDialogProps {
 }
 
 export function ConfirmDialog({ modal, onCancel, onConfirm }: ConfirmDialogProps) {
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const ModalIcon = modal && confirmationIcons[modal.kind];
   return (
     <Dialog
       open={modal !== null}
@@ -21,12 +32,30 @@ export function ConfirmDialog({ modal, onCancel, onConfirm }: ConfirmDialogProps
         if (!open) onCancel();
       }}
     >
-      <DialogContent showCloseButton={false} className="confirm-dialog-content">
+      <DialogContent
+        showCloseButton={false}
+        className="confirm-dialog-content"
+        data-confirm-kind={modal?.kind}
+        onOpenAutoFocus={() => {
+          if (document.activeElement instanceof HTMLElement) triggerRef.current = document.activeElement;
+        }}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          const trigger = triggerRef.current;
+          if (trigger?.isConnected && trigger !== document.body && !trigger.matches(':disabled') && !trigger.closest('[inert]')) {
+            trigger.focus({ preventScroll: true });
+          } else {
+            document.querySelector<HTMLElement>('.nav-tab[aria-current="page"]')?.focus({ preventScroll: true });
+          }
+          triggerRef.current = null;
+        }}
+      >
+        {ModalIcon && <span className="confirm-record-mark" aria-hidden="true"><ModalIcon size={22} weight="regular" /></span>}
         <DialogTitle className="confirm-dialog-title">{modal?.title ?? ''}</DialogTitle>
         <DialogDescription className="confirm-dialog-desc">
           {modal?.message ?? ''}
         </DialogDescription>
-        <div className="btn-row" style={{ marginTop: 16 }}>
+        <div className="btn-row confirm-dialog-actions">
           <Button type="button" variant="secondary" onClick={onCancel}>
             Cancel
           </Button>

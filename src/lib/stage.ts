@@ -7,36 +7,14 @@ import type {
   CastId,
   CastManifest,
   CharacterMood,
+  NavRoute,
   RenderMode,
 } from '@/types/game';
 import { SLOT_COLS, SLOT_ROWS } from '@/lib/constants';
 
-export const ANCHORS: Record<AnchorId, string> = {
-  establishing: 'Desk',
-  leads: 'Leads',
-  evidence: 'Evidence',
-  board: 'Board',
-  witness: 'Interview',
-  compare: 'Compare',
-  timeline: 'Timeline',
-  report: 'Report',
-};
-
-const ANCHOR_LABELS: Partial<Record<AnchorId, string>> = {
-  leads: 'File tray · Leads',
-  evidence: 'Evidence tray',
-  board: 'Reconstruction board',
-  witness: 'Witness chair · Interview',
-  compare: 'Binder · Compare',
-  timeline: 'Log device · Timeline',
-  report: 'Clipboard · Report',
-};
-
-const ANCHOR_NAMES = Object.keys(ANCHORS) as AnchorId[];
-const ANCHOR_ALIASES: Record<string, AnchorId> = {
-  plunger: 'timeline',
-  witness_chair: 'witness',
-};
+import { ANCHOR_LABELS, ANCHOR_NAMES, assetURL, isAnchorId, parseAnchorName } from '@/lib/stage-assets';
+import { createCharacterAnimation, type CharacterAnimation } from '@/lib/stage-animations';
+import { discard } from '@/lib/stage-resources';
 
 const REDUCED = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,47 +46,21 @@ export interface StageCallbacks {
   onHover?: (label: string | null, x: number, y: number, changed?: boolean) => void;
 }
 
+export interface StagePresentation {
+  route: NavRoute;
+  character: CastId | null;
+  mood: CharacterMood;
+  board: BoardPlacements;
+}
+
 export interface StageController {
+  updatePresentation(presentation: StagePresentation): Promise<void>;
   select(id: string): void;
   showCharacters(ids: CastId[], mode?: 'desk' | 'cast', mood?: CharacterMood): Promise<void>;
-  setMood(mood: CharacterMood): void;
   setLayout(layout: { collapsed?: boolean; sheetHeight?: number }): void;
   syncBoard(board: BoardPlacements): void;
   setRenderMode(target: RenderMode): void;
-  toggle(): void;
   dispose(): void;
-}
-
-function assetURL(path: string): string {
-  return '/cast/' + path.replace(/^runtime\//, '');
-}
-
-function parseAnchorName(name = ''): AnchorId | null {
-  const n = name.toLowerCase();
-  for (const id of ['witness_chair', 'plunger', ...ANCHOR_NAMES]) {
-    if (n === 'anchor_' + id || n.startsWith('anchor_' + id + '.') || n.startsWith('anchor_' + id + '_')) {
-      return ANCHOR_ALIASES[id] ?? (id as AnchorId);
-    }
-  }
-  return null;
-}
-
-function discard(group: THREE.Object3D | null): void {
-  if (!group) return;
-  group.traverse((node) => {
-    const mesh = node as THREE.Mesh & { skeleton?: THREE.Skeleton };
-    if (!mesh.isMesh) return;
-    mesh.geometry?.dispose();
-    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-    for (const material of materials) {
-      if (!material) continue;
-      for (const value of Object.values(material)) {
-        if ((value as THREE.Texture | null)?.isTexture) (value as THREE.Texture).dispose();
-      }
-      material.dispose();
-    }
-    mesh.skeleton?.dispose();
-  });
 }
 
 function createStudioTexture(): THREE.CanvasTexture {
@@ -188,10 +140,12 @@ export function makeStage(
   let activeAnchor: AnchorId = 'establishing';
   let viewMode: 'desk' | 'cast' = 'desk';
   let staticMode = true;
-  let ready = false;
-  let loading = false;
-  let disposed = false;
-  let forcedStatic = new URLSearchParams(location.search).get('render') === 'static';
+  let phase: 'idle' | 'loading' | 'room-ready' | 'ready' | 'disposed' = 'idle';
+  let preferredMode: RenderMode = new URLSearchParams(location.search).get('render') === 'static' ? 'static' : '3d';
+  let contextLost = false;
+  let animationLoopRunning = false;
+  const roomReady = () => phase === 'room-ready' || phase === 'ready';
+  const isDisposed = () => phase === 'disposed';
   let panelCollapsed = false;
   let sheetOffsetPx = 0;
   let lastHoverId: AnchorId | null = null;
@@ -211,8 +165,17 @@ export function makeStage(
   let studioLights: THREE.Light[] = [];
   let studioBgTex: THREE.CanvasTexture | null = null;
   let activeCharacter: THREE.Group | null = null;
+  const characterBounds = new THREE.Box3();
+  let boundedCharacter: THREE.Group | null = null;
+  let characterOnScreen = true;
+  let cullingValid = false;
+  const characterFrustum = new THREE.Frustum();
+  const cameraClipMatrix = new THREE.Matrix4();
+  const characterAnimations = new WeakMap<THREE.Object3D, CharacterAnimation>();
   let activeCharacterIds: CastId[] = [];
   let activeCharacterKey = '';
+  let pendingCharacterLoad: Promise<void> | null = null;
+  let anchorAbort: AbortController | null = null;
   let characterMood: CharacterMood = 'neutral';
   let characterRequestId = 0;
   let transition: {
@@ -230,6 +193,9 @@ export function makeStage(
   let dragStartYaw = 0;
   let slowFrames = 0;
   let lastTick = performance.now();
+  let baseCameraFov = 27.1;
+  let renderWidth = 0;
+  let renderHeight = 0;
 
   const parallaxTarget = new THREE.Vector2(0, 0);
   const parallaxCurrent = new THREE.Vector2(0, 0);
@@ -250,7 +216,7 @@ export function makeStage(
   const roomFog = new THREE.FogExp2(0xd6cfc2, 0.018);
 
   const showImage = (id: AnchorId, instant = false) => {
-    if (images.length < 2) return;
+    if (images.length < 2 || isDisposed()) return;
     const fallbackId: AnchorId = ANCHOR_NAMES.includes(id) ? id : 'establishing';
     const oldImg = images[imageIndex];
     const nextIndex = 1 - imageIndex;
@@ -261,7 +227,7 @@ export function makeStage(
       const currentFallback: AnchorId = ANCHOR_NAMES.includes(activeAnchor)
         ? activeAnchor
         : 'establishing';
-      if (currentFallback !== fallbackId) return;
+      if (isDisposed() || currentFallback !== fallbackId) return;
       nextImg.classList.toggle('instant', instant || REDUCED());
       nextImg.classList.add('visible');
       oldImg.classList.remove('visible');
@@ -269,7 +235,7 @@ export function makeStage(
     };
     nextImg.onload = activate;
     nextImg.onerror = () => {
-      if (fallbackId !== 'establishing') {
+      if (!isDisposed() && fallbackId !== 'establishing') {
         nextImg.onerror = null;
         nextImg.src = '/fallback/establishing.webp';
       }
@@ -278,8 +244,22 @@ export function makeStage(
     if (nextImg.complete && nextImg.naturalWidth) activate();
   };
 
+  function stopAnimationLoop() {
+    if (!animationLoopRunning) return;
+    renderer?.setAnimationLoop(null);
+    animationLoopRunning = false;
+  }
+
+  function startAnimationLoop() {
+    if (animationLoopRunning || !renderer || phase !== 'ready' || staticMode || contextLost) return;
+    lastTick = performance.now();
+    animationLoopRunning = true;
+    renderer.setAnimationLoop(tick);
+  }
+
   const enterStatic = (reason: string) => {
     staticMode = true;
+    stopAnimationLoop();
     stageEl.classList.remove('webgl-active');
     stageEl.classList.add('static-active');
     onHover(null, 0, 0);
@@ -288,11 +268,14 @@ export function makeStage(
   };
 
   const enterLive = (reason = '3D ready') => {
+    if (phase !== 'ready' || contextLost) return;
     staticMode = false;
     stageEl.classList.add('webgl-active');
     stageEl.classList.remove('static-active');
     onMode('3d', reason);
     dirty = true;
+    slowFrames = 0;
+    startAnimationLoop();
   };
 
   const applyResponsiveProjection = (baseFov: number) => {
@@ -343,29 +326,37 @@ export function makeStage(
       camera.position.copy(baseCamPos);
       camera.lookAt(focus.x, focus.y + height * 0.04, focus.z);
       baseCamQuat.copy(camera.quaternion);
-      applyResponsiveProjection(aspect < 0.9 ? 34 : 29);
+      baseCameraFov = aspect < 0.9 ? 34 : 29;
+      applyResponsiveProjection(baseCameraFov);
       transition = null;
       dirty = true;
     }
   };
 
-  const resize = () => {
+  const resize = (force = false) => {
     if (!renderer || !camera) return;
     const w = stageEl.clientWidth;
     const h = stageEl.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false);
+    const sizeChanged = w !== renderWidth || h !== renderHeight;
+    if (!sizeChanged && !force) return;
+    if (sizeChanged) {
+      renderer.setSize(w, h, false);
+      renderWidth = w;
+      renderHeight = h;
+    }
     if (viewMode === 'cast') {
       frameCast();
     } else {
-      const dest = cams.get(activeAnchor) ?? cams.get('establishing');
-      applyResponsiveProjection(dest?.fov ?? camera.fov);
+      applyResponsiveProjection(baseCameraFov);
     }
     dirty = true;
   };
 
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(stageEl);
+  const onViewportResize = () => resize();
+  const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(onViewportResize) : null;
+  if (resizeObserver) resizeObserver.observe(stageEl);
+  else window.addEventListener('resize', onViewportResize);
 
   const setCamera = (id: AnchorId, instant = false) => {
     if (!camera || viewMode === 'cast') return;
@@ -377,14 +368,15 @@ export function makeStage(
       baseCamQuat.copy(dest.quaternion);
       camera.position.copy(baseCamPos);
       camera.quaternion.copy(baseCamQuat);
-      applyResponsiveProjection(dest.fov);
+      baseCameraFov = dest.fov;
+      applyResponsiveProjection(baseCameraFov);
       transition = null;
     } else {
       transition = {
         start: performance.now(),
         pos: baseCamPos.clone(),
         quat: baseCamQuat.clone(),
-        fov: camera.fov,
+        fov: baseCameraFov,
         dest,
       };
     }
@@ -417,15 +409,29 @@ export function makeStage(
         activeCharacter.position.copy(FALLBACK_SEAT_POS);
         activeCharacter.rotation.set(0, 0, 0);
       }
+      activeCharacter.parent?.updateWorldMatrix(true, false);
       activeCharacter.updateMatrixWorld(true);
+      if (isCast) boundedCharacter = null;
+      else if (lowPower && boundedCharacter !== activeCharacter) {
+        // Authored mobile witness clips move only millimeters; the cached world bound includes a conservative pose margin.
+        characterBounds.setFromObject(activeCharacter, true).expandByScalar(0.25);
+        boundedCharacter = activeCharacter;
+      }
     }
+    characterOnScreen = true;
+    cullingValid = false;
     dirty = true;
   };
 
-  const syncBoard = (board: BoardPlacements = {}) => {
-    boardState = board ?? {};
+  const syncBoard = (board: BoardPlacements = {}, force = false) => {
+    const next = board ?? {};
+    if (!force && SLOT_ROWS.every(row => SLOT_COLS.every(col => {
+      const slot = `${row}-${col}` as keyof BoardPlacements;
+      return boardState[slot] === next[slot];
+    }))) return;
+    boardState = { ...next };
     dirty = true;
-    if (!ready || !scene) return;
+    if (!roomReady() || !scene) return;
     for (const [ri, row] of SLOT_ROWS.entries()) {
       for (const [ci, type] of SLOT_COLS.entries()) {
         const key = `${row}-${type}` as keyof BoardPlacements;
@@ -461,6 +467,16 @@ export function makeStage(
     }
   };
 
+  const discardCharacter = (group: THREE.Object3D | null) => {
+    group?.traverse(node => {
+      const animation = characterAnimations.get(node);
+      if (!animation) return;
+      animation.dispose();
+      characterAnimations.delete(node);
+    });
+    discard(group);
+  };
+
   async function loadCharacterModel(id: CastId, tier: 'desktop' | 'mobile'): Promise<THREE.Group> {
     const entry = modelByTier.get(`${id}:${tier}`) ?? modelByTier.get(`${id}:desktop`);
     if (!entry) throw new Error(`Missing model for ${id}`);
@@ -477,11 +493,8 @@ export function makeStage(
       }
     });
 
-    const mixer = new THREE.AnimationMixer(gltf.scene);
-    group.userData.mixer = mixer;
-    if (gltf.animations[0]) mixer.clipAction(gltf.animations[0]).play();
-    const blink = THREE.AnimationClip.findByName(gltf.animations, 'Sato_Blink');
-    if (blink) mixer.clipAction(blink).play();
+    const animation = createCharacterAnimation(gltf.scene, gltf.animations);
+    if (animation) characterAnimations.set(group, animation);
 
     // Seat-local mug prop for Arthur in both Desk and Cast modes
     if (id === 'arthur' && manifest.separateProp?.path) {
@@ -501,7 +514,6 @@ export function makeStage(
       }
     }
 
-    applyExpression(gltf.scene, characterMood);
     return group;
   }
 
@@ -511,80 +523,111 @@ export function makeStage(
     mood: CharacterMood = 'neutral',
   ) => {
     activeCharacterIds = ids;
+    const moodChanged = characterMood !== mood;
     characterMood = mood;
     const prevMode = viewMode;
     viewMode = mode;
-    if (!ready || !scene || !camera) return;
+    if (!roomReady() || !scene || !camera) return;
 
     const tier: 'desktop' | 'mobile' = lowPower ? 'mobile' : 'desktop';
-    const key = `${mode}:${tier}:${ids.join(',')}`;
+    const key = `${tier}:${ids.join(',')}`;
 
+    if (mode === 'cast' && (prevMode !== 'cast' || key !== activeCharacterKey)) castYaw = 0;
+    if (key === activeCharacterKey && !ids.length && prevMode === mode) return;
     if (key === activeCharacterKey && activeCharacter) {
-      applyExpression(activeCharacter, mood);
-      applyVisibility();
-      if (mode === 'cast') frameCast();
-      else if (prevMode === 'cast') setCamera(activeAnchor, true);
-      if (!staticMode) renderer?.render(scene, camera);
+      if (moodChanged) {
+        applyExpression(activeCharacter, mood);
+        dirty = true;
+      }
+      if (prevMode !== mode) {
+        applyVisibility();
+        if (mode === 'cast') frameCast();
+        else setCamera(activeAnchor, true);
+      }
       return;
+    }
+
+    if (key === activeCharacterKey && pendingCharacterLoad) {
+      if (prevMode !== mode) {
+        applyVisibility();
+        if (mode === 'desk') setCamera(activeAnchor, true);
+        onProgress(mode === 'cast' ? 'Loading model…' : '');
+      }
+      return pendingCharacterLoad;
     }
 
     activeCharacterKey = key;
     const req = ++characterRequestId;
+    pendingCharacterLoad = null;
     if (activeCharacter) {
       activeCharacter.parent?.remove(activeCharacter);
-      discard(activeCharacter);
+      discardCharacter(activeCharacter);
       activeCharacter = null;
+      boundedCharacter = null;
     }
     applyVisibility();
     if (mode === 'desk' && prevMode === 'cast') setCamera(activeAnchor, true);
-    if (!ids.length) return;
+    if (!ids.length) {
+      onProgress('');
+      return;
+    }
 
     onProgress(mode === 'cast' ? 'Loading model…' : '');
     const container = new THREE.Group();
-    try {
-      const results = await Promise.all(ids.map((id) => loadCharacterModel(id, tier)));
-      if (req !== characterRequestId || disposed) {
-        results.forEach(discard);
-        return;
-      }
-      results.forEach((child, idx) => {
-        if (results.length > 1) child.position.x = (idx - (results.length - 1) / 2) * 0.78;
-        container.add(child);
-      });
-      activeCharacter = container;
-      if (mode === 'cast') castYaw = 0;
-      applyVisibility();
-      if (mode === 'cast') frameCast();
-      else if (prevMode === 'cast') setCamera(activeAnchor, true);
-      if (!staticMode) renderer?.render(scene, camera);
-      onProgress('');
-    } catch (err) {
-      discard(container);
-      if (req === characterRequestId) {
-        activeCharacterKey = '';
+    const load = async () => {
+      try {
+        const settled = await Promise.allSettled(ids.map((id) => loadCharacterModel(id, tier)));
+        const results = settled.flatMap((result) => result.status === 'fulfilled' ? [result.value] : []);
+        if (req !== characterRequestId || isDisposed()) {
+          results.forEach(discardCharacter);
+          return;
+        }
+        const failure = settled.find((result) => result.status === 'rejected');
+        if (failure) {
+          results.forEach(discardCharacter);
+          throw failure.reason;
+        }
+        results.forEach((child, idx) => {
+          if (results.length > 1) child.position.x = (idx - (results.length - 1) / 2) * 0.78;
+          container.add(child);
+        });
+        activeCharacter = container;
+        applyExpression(container, characterMood);
+        applyVisibility();
+        if (viewMode === 'cast') frameCast();
         onProgress('');
-        console.warn('Character model failed to load', err);
+      } catch (err) {
+        if (activeCharacter === container) {
+          container.parent?.remove(container);
+          activeCharacter = null;
+          boundedCharacter = null;
+          cullingValid = false;
+        }
+        discardCharacter(container);
+        if (req === characterRequestId && !isDisposed()) {
+          activeCharacterKey = '';
+          onProgress('');
+          console.warn('Character model failed to load', err);
+        }
+      } finally {
+        if (req === characterRequestId) pendingCharacterLoad = null;
       }
-    }
-  };
-
-  const setMood = (mood: CharacterMood) => {
-    characterMood = mood;
-    if (activeCharacter && viewMode === 'desk') {
-      applyExpression(activeCharacter, mood);
-      dirty = true;
-    }
+    };
+    pendingCharacterLoad = load();
+    return pendingCharacterLoad;
   };
 
   const setLayout = ({ collapsed = false, sheetHeight = 0 } = {}) => {
+    if (panelCollapsed === collapsed && sheetOffsetPx === sheetHeight) return;
     panelCollapsed = collapsed;
     sheetOffsetPx = sheetHeight;
-    if (ready) resize();
+    if (roomReady()) resize(true);
   };
 
   const select = (id: string) => {
-    if (!ANCHOR_NAMES.includes(id as AnchorId)) return;
-    const anchor = id as AnchorId;
+    if (!isAnchorId(id)) return;
+    const anchor = id;
+    if (activeAnchor === anchor && viewMode === 'desk') return;
     activeAnchor = anchor;
     const switchingFromCast = viewMode === 'cast';
     if (switchingFromCast) {
@@ -592,11 +635,17 @@ export function makeStage(
       applyVisibility();
     }
     showImage(anchor);
-    if (ready) setCamera(anchor, switchingFromCast || REDUCED());
+    if (roomReady()) setCamera(anchor, switchingFromCast || REDUCED());
+  };
+
+  const updatePresentation = async ({ route, character, mood, board }: StagePresentation) => {
+    syncBoard(board);
+    if (route !== 'cast') select(route);
+    await showCharacters(character ? [character] : [], route === 'cast' ? 'cast' : 'desk', mood);
   };
 
   const pick = (event: PointerEvent | MouseEvent): AnchorId | null => {
-    if (!canvas || !camera || staticMode || !ready || viewMode !== 'desk' || !roomGroup) return null;
+    if (!canvas || !camera || staticMode || !roomReady() || viewMode !== 'desk' || !roomGroup) return null;
     const rect = canvas.getBoundingClientRect();
     pointer.set(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
@@ -624,7 +673,7 @@ export function makeStage(
   };
 
   const onCanvasPointerDown = (e: PointerEvent) => {
-    if (!canvas || viewMode !== 'cast' || staticMode || !ready) return;
+    if (!canvas || viewMode !== 'cast' || staticMode || !roomReady()) return;
     dragStartX = e.clientX;
     dragStartYaw = castYaw;
     canvas.setPointerCapture?.(e.pointerId);
@@ -675,11 +724,13 @@ export function makeStage(
 
   const onContextLost = (e: Event) => {
     e.preventDefault();
+    contextLost = true;
     enterStatic('WebGL context lost');
   };
 
   const onContextRestored = () => {
-    if (!forcedStatic && ready) enterLive('3D restored');
+    contextLost = false;
+    if (preferredMode === '3d' && phase === 'ready') enterLive('3D restored');
   };
 
   window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
@@ -693,28 +744,19 @@ export function makeStage(
   canvas?.addEventListener('webglcontextrestored', onContextRestored);
 
   const tick = (time: number) => {
-    if (disposed || staticMode || !ready || !renderer || !scene || !camera) return;
+    if (phase !== 'ready' || staticMode || !renderer || !scene || !camera) return;
     const dt = Math.min((time - lastTick) / 1000, 0.05);
     const rawDt = time - lastTick;
     lastTick = time;
 
-    let animating = false;
-    if (!REDUCED() && activeCharacter) {
-      for (const child of activeCharacter.children) {
-        const mixer = child.userData.mixer as THREE.AnimationMixer | undefined;
-        if (mixer) {
-          mixer.update(dt);
-          animating = true;
-        }
-      }
-    }
-
+    const wasTransitioning = transition !== null;
     if (transition) {
       const t = Math.min(1, (time - transition.start) / 480);
       const s = t * t * (3 - 2 * t);
       baseCamPos.lerpVectors(transition.pos, transition.dest.position, s);
       baseCamQuat.slerpQuaternions(transition.quat, transition.dest.quaternion, s);
-      applyResponsiveProjection(THREE.MathUtils.lerp(transition.fov, transition.dest.fov, s));
+      baseCameraFov = THREE.MathUtils.lerp(transition.fov, transition.dest.fov, s);
+      applyResponsiveProjection(baseCameraFov);
       if (t >= 1) transition = null;
       dirty = true;
     }
@@ -734,9 +776,37 @@ export function makeStage(
         .addScaledVector(parallaxRight, parallaxCurrent.x * scale)
         .addScaledVector(parallaxUp, -parallaxCurrent.y * scale * 0.55);
       camera.quaternion.copy(baseCamQuat);
-    } else if (transition) {
+    } else if (wasTransitioning) {
       camera.position.copy(baseCamPos);
       camera.quaternion.copy(baseCamQuat);
+    }
+
+    let animating = false;
+    if (dirty) cullingValid = false;
+    if (!REDUCED() && activeCharacter) {
+      // Offscreen animation is safe to pause only when it cannot still cast visible shadows.
+      const canCull = lowPower && !renderer.shadowMap.enabled && viewMode === 'desk'
+        && !wasTransitioning && dragStartX === null
+        && boundedCharacter === activeCharacter && !characterBounds.isEmpty();
+      if (!canCull) {
+        characterOnScreen = true;
+        cullingValid = false;
+      } else if (dirty || !cullingValid) {
+        camera.updateMatrixWorld(true);
+        cameraClipMatrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+        characterFrustum.setFromProjectionMatrix(cameraClipMatrix);
+        characterOnScreen = characterFrustum.intersectsBox(characterBounds);
+        cullingValid = true;
+      }
+      if (characterOnScreen) {
+        for (const child of activeCharacter.children) {
+          const animation = characterAnimations.get(child);
+          if (animation?.animated) {
+            animation.mixer.update(dt);
+            animating = true;
+          }
+        }
+      }
     }
 
     if (!dirty && !animating) return;
@@ -748,9 +818,46 @@ export function makeStage(
     if (lowPower && slowFrames > 140) enterStatic('Static view');
   };
 
+  const releaseGraphics = () => {
+    if (!isDisposed()) phase = 'idle';
+    characterRequestId++;
+    pendingCharacterLoad = null;
+    stopAnimationLoop();
+    anchorAbort?.abort();
+    anchorAbort = null;
+    activeCharacter?.parent?.remove(activeCharacter);
+    discardCharacter(activeCharacter);
+    discard(roomGroup);
+    discard(castBackdrop);
+    studioBgTex?.dispose();
+    environmentTarget?.dispose();
+    renderer?.dispose();
+    renderer = null;
+    scene = null;
+    camera = null;
+    environmentTarget = null;
+    roomGroup = null;
+    seatAnchor = null;
+    castBackdrop = null;
+    studioBgTex = null;
+    activeCharacter = null;
+    boundedCharacter = null;
+    cullingValid = false;
+    activeCharacterKey = '';
+    roomLights = [];
+    studioLights = [];
+    transition = null;
+    cams.clear();
+    tokenTemplates.clear();
+    tokenClones.clear();
+    slowFrames = 0;
+    renderWidth = 0;
+    renderHeight = 0;
+  };
+
   async function load(): Promise<void> {
-    if (!canvas || renderer || loading || disposed) return;
-    loading = true;
+    if (!canvas || renderer || phase !== 'idle') return;
+    phase = 'loading';
     onProgress('Loading room…');
     try {
       const context = canvas.getContext('webgl2', {
@@ -773,19 +880,23 @@ export function makeStage(
       scene.background = roomBg;
       scene.fog = roomFog;
 
+      let roomEnv: RoomEnvironment | null = null;
+      let pmrem: THREE.PMREMGenerator | null = null;
       try {
-        const roomEnv = new RoomEnvironment();
-        const pmrem = new THREE.PMREMGenerator(renderer);
+        roomEnv = new RoomEnvironment();
+        pmrem = new THREE.PMREMGenerator(renderer);
         environmentTarget = pmrem.fromScene(roomEnv, 0.04, 0.1, 100, { size: lowPower ? 64 : 128 });
         scene.environment = environmentTarget.texture;
         scene.environmentIntensity = 0.36;
-        roomEnv.dispose();
-        pmrem.dispose();
       } catch {
         // optional IBL fallback
+      } finally {
+        roomEnv?.dispose();
+        pmrem?.dispose();
       }
 
-      camera = new THREE.PerspectiveCamera(27.1, 1, 0.025, 80);
+      baseCameraFov = 27.1;
+      camera = new THREE.PerspectiveCamera(baseCameraFov, 1, 0.025, 80);
       baseCamPos.set(3.25, 2.8, 4.9);
       camera.position.copy(baseCamPos);
       camera.lookAt(0.32, 1.08, -0.5);
@@ -808,17 +919,26 @@ export function makeStage(
       scene.add(castBackdrop);
 
       const deskPath = `/assets/desk-${lowPower ? 'mobile' : 'desktop'}.glb`;
+      let timedOut = false;
+      let timeoutId = 0;
+      const roomLoad = loader.loadAsync(deskPath, (event) => {
+        if (event.total && !timedOut && !isDisposed()) {
+          onProgress(`Loading room · ${Math.min(99, Math.round((event.loaded / event.total) * 100))}%`);
+        }
+      }).then((result) => {
+        if (timedOut || isDisposed()) discard(result.scene);
+        return result;
+      });
       const gltf = await Promise.race([
-        loader.loadAsync(deskPath, (event) => {
-          if (event.total) {
-            onProgress(`Loading room · ${Math.min(99, Math.round((event.loaded / event.total) * 100))}%`);
-          }
+        roomLoad,
+        new Promise<never>((_, reject) => {
+          timeoutId = window.setTimeout(() => {
+            timedOut = true;
+            reject(new Error('Room loading timed out'));
+          }, 20000);
         }),
-        new Promise<never>((_, reject) =>
-          window.setTimeout(() => reject(new Error('Room loading timed out')), 20000),
-        ),
-      ]);
-      if (disposed) return;
+      ]).finally(() => window.clearTimeout(timeoutId));
+      if (isDisposed()) return;
 
       roomGroup = gltf.scene;
       scene.add(roomGroup);
@@ -851,8 +971,11 @@ export function makeStage(
       boardMeta = (roomGroup.getObjectByName('anchor_board')?.userData as BoardMeta) ?? {};
 
       // Keep every desk view aligned front-facing across the desk (overrides angled GLB cameras).
+      const anchorsController = new AbortController();
+      anchorAbort = anchorsController;
+      const anchorsTimeout = window.setTimeout(() => anchorsController.abort(), 5000);
       try {
-        const response = await fetch('/assets/anchors.json');
+        const response = await fetch('/assets/anchors.json', { signal: anchorsController.signal });
         if (response.ok) {
           const raw = (await response.json()) as AnchorsJson;
           const values = (raw.anchors ?? raw) as Record<
@@ -870,13 +993,17 @@ export function makeStage(
         }
       } catch {
         // anchors.json optional if GLB carries cameras
+      } finally {
+        window.clearTimeout(anchorsTimeout);
+        if (anchorAbort === anchorsController) anchorAbort = null;
       }
 
+      if (isDisposed()) return;
       if (!cams.has('establishing')) {
         cams.set('establishing', {
           position: camera.position.clone(),
           quaternion: camera.quaternion.clone(),
-          fov: camera.fov,
+          fov: baseCameraFov,
         });
       }
 
@@ -928,8 +1055,8 @@ export function makeStage(
       scene.add(stKey, stFill, stRim, stHemi);
       studioLights = [stKey, stFill, stRim, stHemi];
 
-      ready = true;
-      syncBoard(boardState);
+      phase = 'room-ready';
+      syncBoard(boardState, true);
       applyVisibility();
       if (viewMode === 'desk') setCamera(activeAnchor, true);
 
@@ -937,15 +1064,17 @@ export function makeStage(
         await showCharacters(activeCharacterIds, viewMode, characterMood);
       }
 
-      renderer.compile(scene, camera);
-      renderer.render(scene, camera);
-      loading = false;
+      if (isDisposed() || !renderer || !scene || !camera) return;
+      if (!contextLost) {
+        renderer.compile(scene, camera);
+        renderer.render(scene, camera);
+      }
+      phase = 'ready';
       onProgress('');
-      if (!forcedStatic) enterLive('3D ready');
-      lastTick = performance.now();
-      renderer.setAnimationLoop(tick);
+      if (preferredMode === '3d' && !contextLost) enterLive('3D ready');
     } catch (err) {
-      loading = false;
+      if (isDisposed()) return;
+      releaseGraphics();
       onProgress('');
       const msg = err instanceof Error ? err.message : 'Unable to load 3D room';
       enterStatic(msg);
@@ -954,30 +1083,31 @@ export function makeStage(
   }
 
   const setRenderMode = (target: RenderMode) => {
+    if (isDisposed()) return;
+    preferredMode = target;
     if (target === 'static') {
-      forcedStatic = true;
       enterStatic('Still view');
       return;
     }
-    forcedStatic = false;
-    if (ready && scene && camera) {
+    if (phase === 'ready' && scene && camera) {
+      if (contextLost) return;
       enterLive('3D ready');
       applyVisibility();
       if (viewMode === 'desk') setCamera(activeAnchor, true);
       if (activeCharacterIds.length && !activeCharacter) {
         void showCharacters(activeCharacterIds, viewMode, characterMood);
       }
-      renderer?.render(scene, camera);
-    } else {
+    } else if (phase === 'idle') {
       void load();
     }
   };
 
-  const toggle = () => setRenderMode(staticMode ? '3d' : 'static');
-
   const dispose = () => {
-    disposed = true;
-    renderer?.setAnimationLoop(null);
+    phase = 'disposed';
+    for (const image of images) {
+      image.onload = null;
+      image.onerror = null;
+    }
     window.removeEventListener('pointermove', onWindowPointerMove);
     canvas?.removeEventListener('pointerdown', onCanvasPointerDown);
     canvas?.removeEventListener('pointermove', onCanvasPointerMove);
@@ -987,17 +1117,15 @@ export function makeStage(
     canvas?.removeEventListener('click', onCanvasClick);
     canvas?.removeEventListener('webglcontextlost', onContextLost);
     canvas?.removeEventListener('webglcontextrestored', onContextRestored);
-    discard(activeCharacter);
-    discard(roomGroup);
-    studioBgTex?.dispose();
-    environmentTarget?.dispose();
-    renderer?.dispose();
-    resizeObserver.disconnect();
+    releaseGraphics();
+    resizeObserver?.disconnect();
+    if (!resizeObserver) window.removeEventListener('resize', onViewportResize);
   };
 
   showImage('establishing', true);
-  if (forcedStatic) enterStatic('Still view');
+  if (preferredMode === 'static') enterStatic('Still view');
   else void load();
 
-  return { select, showCharacters, setMood, setLayout, syncBoard, setRenderMode, toggle, dispose };
+  return { updatePresentation, select, showCharacters, setLayout, syncBoard, setRenderMode, dispose };
 }
+

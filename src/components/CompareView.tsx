@@ -1,100 +1,121 @@
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Empty, EmptyDescription, EmptyHeader } from '@/components/ui/empty';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
-import type { Notebook, SlotId, WitnessId } from '@/types/game';
-import { WITNESS_NAME } from '@/lib/constants';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import type { Notebook, WitnessId } from '@/types/game';
+import { ALL_SLOT_IDS, SLOT_ROWS, SLOT_TIMES, slotDescription, WITNESS_NAME } from '@/lib/constants';
+import { ArrowClockwise, Lock } from '@/components/Icons';
+import '@/styles/polish-records.css';
 
 export interface CompareViewProps {
   notebook: Notebook | null;
   witness: WitnessId;
   busy: boolean;
+  onOpenBoard: () => void;
   onRequestRewind: (witnessId: WitnessId) => void;
 }
 
-export function CompareView({ notebook, witness, busy, onRequestRewind }: CompareViewProps) {
+export function CompareView({ notebook, witness, busy, onOpenBoard, onRequestRewind }: CompareViewProps) {
   const passes = notebook?.passes ?? [];
   const p1 = passes.find((p) => p.pass === 1);
   const p2 = passes.find((p) => p.pass === 2);
-  const keys = [
-    ...new Set([
-      ...Object.keys(p1?.board ?? {}),
-      ...Object.keys(p2?.board ?? {}),
-    ]),
-  ] as SlotId[];
+  const keys = ALL_SLOT_IDS.filter((key) => p1?.board[key] !== undefined || p2?.board[key] !== undefined);
   const currentW = notebook?.witnesses.find((w) => w.id === witness);
-  const firstName = WITNESS_NAME[witness].split(' ')[0];
+  const witnessName = WITNESS_NAME[witness];
+  const firstName = witnessName.split(' ')[0];
+  const comparable = Boolean(p1 && p2);
+  const changed = comparable ? keys.filter((key) => p1?.board[key] !== p2?.board[key]).length : 0;
+  const passStatus = comparable ? `${changed} of ${keys.length} changed` : 'One pass recorded';
+  const canRewind = Boolean(currentW?.canRewind);
+  const rewindLockedReason = currentW?.signed
+    ? 'A signed statement or binding agreement prevents another pass.'
+    : currentW?.pass === 2 ? 'This witness has already started their second pass.' : null;
 
   return (
-    <>
+    <section className="narrative-view narrative-compare case-compare" aria-label="Compare witness statements">
       {keys.length > 0 ? (
-        <Table className="grid-table">
-          <TableHeader>
-            <TableRow className="border-0 hover:bg-transparent">
-              <TableHead scope="col" className="h-auto px-1 py-1.5 text-left text-[11.5px] font-medium text-[#5f5e5a]">
-                Slot
-              </TableHead>
-              <TableHead scope="col" className="h-auto px-1 py-1.5 text-center text-[11.5px] font-medium text-[#5f5e5a]">
-                Pass 1
-              </TableHead>
-              <TableHead scope="col" className="h-auto px-1 py-1.5 text-center text-[11.5px] font-medium text-[#5f5e5a]">
-                Pass 2
-              </TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {keys.map((key) => {
-              const a = p1?.board[key] ?? '—';
-              const b = p2?.board[key] ?? '—';
-              const diff = Boolean(p2 && a !== b);
+        <div className="narrative-paper case-pass-folio">
+          <header className="case-record-heading">
+            <h2>Recorded door placements</h2>
+            <span className="case-record-count">{passStatus}</span>
+          </header>
+          <Table className="case-pass-table" aria-label="Recorded door placements by time and pass">
+            <TableHeader>
+              <TableRow>
+                <TableHead scope="col">Subject</TableHead>
+                <TableHead scope="col">Pass 1{!p1 && <span className="case-pass-not-recorded">Not recorded</span>}</TableHead>
+                <TableHead scope="col">Pass 2{!p2 && <span className="case-pass-not-recorded">Not recorded</span>}</TableHead>
+              </TableRow>
+            </TableHeader>
+            {SLOT_ROWS.map((row) => {
+              const slots = keys.filter((key) => key.startsWith(`${row}-`));
+              if (slots.length === 0) return null;
               return (
-                <TableRow key={key} className="border-[rgb(0_0_0/0.085)] hover:bg-transparent">
-                  <th scope="row" className="px-1 py-1.5 text-left text-[11.5px] font-medium text-[#5f5e5a]">
-                    {key}
-                  </th>
-                  <TableCell className="px-1 py-1.5 text-center text-[12px] text-[#171716]">
-                    {a}
-                  </TableCell>
-                  <TableCell className="px-1 py-1.5 text-center text-[12px] text-[#171716]">
-                    {diff ? (
-                      <Badge variant="secondary" className="rounded-[5px] bg-[#eceae2] font-semibold text-[#171716]">
-                        {b}
-                      </Badge>
-                    ) : (
-                      b
-                    )}
-                  </TableCell>
-                </TableRow>
+                <TableBody key={row}>
+                  <TableRow className="case-pass-time">
+                    <th colSpan={3} scope="rowgroup">{SLOT_TIMES[row].precise}</th>
+                  </TableRow>
+                  {slots.map((key) => {
+                    const a = p1?.board[key];
+                    const b = p2?.board[key];
+                    const diff = comparable && a !== b;
+                    const contradiction = diff && a !== undefined && b !== undefined && a !== 'unknown' && b !== 'unknown';
+                    const { subject } = slotDescription(key);
+                    return (
+                      <TableRow key={key} className="case-pass-row" data-changed={diff} data-contradiction={contradiction}>
+                        <th scope="row">{subject.label}</th>
+                        <TableCell className={a === undefined ? 'case-pass-missing' : undefined}>
+                          {a ?? '—'}
+                        </TableCell>
+                        <TableCell className={b === undefined ? 'case-pass-missing' : undefined}>
+                          <span>{b ?? '—'}</span>
+                          {diff && <span className="case-pass-change">{contradiction ? 'Conflicting values' : 'Changed'}</span>}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
               );
             })}
-          </TableBody>
-        </Table>
+          </Table>
+          <div className="case-pass-footer">
+            <p>Recorded placements are hypotheses or witness accounts, not proof on their own.</p>
+            <Button type="button" variant="secondary" onClick={onOpenBoard}>Open board</Button>
+          </div>
+        </div>
       ) : (
-        <Empty className="archival-empty">
-          <EmptyHeader>
-            <EmptyDescription>
-              Record a reconstruction first to compare passes.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <div className="narrative-paper case-pass-folio" aria-busy={!notebook}>
+          <header className="case-record-heading">
+            <h2>Recorded door placements</h2>
+            {notebook && <span className="case-record-count">No placements recorded</span>}
+          </header>
+          {notebook && (
+            <div className="case-pass-register" aria-label="Available reconstruction passes">
+              <div><strong>Pass 1</strong><span>{p1 ? 'No placements' : 'Not recorded'}</span></div>
+              <div><strong>Pass 2</strong><span>{p2 ? 'No placements' : 'Not recorded'}</span></div>
+            </div>
+          )}
+          <div className="case-record-empty">
+            <h3>{notebook ? 'No reconstruction recorded' : 'Opening notebook…'}</h3>
+            <p>{notebook ? 'Record a reconstruction on the board, then return to compare the passes.' : 'Recorded reconstructions will appear here.'}</p>
+            {notebook && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenBoard}>Open reconstruction board</Button>}
+          </div>
+        </div>
       )}
-      <div className="btn-row" style={{ marginTop: 12 }}>
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={busy || !currentW?.canRewind}
-          onClick={() => onRequestRewind(witness)}
-        >
-          Start second pass for {firstName}
-        </Button>
-      </div>
-    </>
+      {canRewind ? (
+        <div className="case-rewind-panel" data-status="available">
+          <div className="case-rewind-info">
+            <h3>Second pass: {witnessName}</h3>
+            <p>Unverified placements reset; collected exhibits and signed statements stay.</p>
+          </div>
+          <Button type="button" variant="secondary" disabled={busy} onClick={() => onRequestRewind(witness)}>
+            <ArrowClockwise size={15} aria-hidden="true" /> Start second pass for {firstName}
+          </Button>
+        </div>
+      ) : rewindLockedReason && (
+        <div className="case-rewind-panel case-rewind-locked" data-status={currentW?.signed ? 'signed' : 'second-pass'}>
+          <Lock size={16} aria-hidden="true" />
+          <div className="case-rewind-info"><h3>Second pass: {witnessName}</h3><p>{rewindLockedReason}</p></div>
+        </div>
+      )}
+    </section>
   );
 }

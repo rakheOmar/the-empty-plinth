@@ -15,18 +15,20 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import type { BoardPlacements, Notebook, SlotId, WitnessId } from '@/types/game';
+import { Lock } from '@/components/Icons';
+import { Check, ChatCircleText, FileText, ArrowCounterClockwise } from '@phosphor-icons/react';
 import {
   ALL_SLOT_IDS,
   SLOT_COLS,
-  SLOT_ROW_LABELS,
+  SLOT_TIMES,
+  SLOT_SUBJECTS,
+  slotDescription,
   SLOT_ROWS,
 } from '@/lib/constants';
 
 function formatSlotLabel(slot: SlotId): string {
-  const [row, col] = slot.split('-');
-  const time = row.length === 4 ? `${row.slice(0, 2)}:${row.slice(2)}` : row;
-  const label = col ? col[0].toUpperCase() + col.slice(1) : '';
-  return `${time} · ${label}`;
+  const { time, subject } = slotDescription(slot);
+  return `${time.short} · ${subject.label}`;
 }
 
 export interface BoardViewProps {
@@ -35,7 +37,6 @@ export interface BoardViewProps {
   confrontSlot: SlotId;
   pinnedCount: number;
   busy: boolean;
-  interviewBusy: boolean;
   onChangeSlot: (slot: SlotId, value: string) => void;
   onChangeConfrontSlot: (slot: SlotId) => void;
   onConfront: () => void;
@@ -50,7 +51,6 @@ export function BoardView({
   confrontSlot,
   pinnedCount,
   busy,
-  interviewBusy,
   onChangeSlot,
   onChangeConfrontSlot,
   onConfront,
@@ -64,141 +64,167 @@ export function BoardView({
   const arthur = notebook?.witnesses.find((w) => w.id === 'arthur');
   const pass = arthur?.pass ?? 1;
 
-  return (
-    <>
-      <Table className="grid-table">
-        <TableHeader>
-          <TableRow className="border-0 hover:bg-transparent">
-            <TableHead scope="col" className="h-auto w-12 px-1 py-1.5 text-left text-[11.5px] font-medium text-[#5f5e5a]">
-              Time
-            </TableHead>
-            {SLOT_COLS.map((col) => (
-              <TableHead
-                key={col}
-                scope="col"
-                className="h-auto px-1 py-1.5 text-center text-[11.5px] font-medium text-[#5f5e5a]"
-              >
-                <span className="col-head">
-                  <i className={`col-dot ${col}`} aria-hidden="true" />
-                  {col[0].toUpperCase() + col.slice(1)}
-                </span>
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {SLOT_ROWS.map((row, rowIndex) => (
-            <TableRow key={row} className="border-[rgb(0_0_0/0.085)] hover:bg-transparent">
-              <th scope="row" className="px-1 py-1.5 text-left text-[11.5px] font-medium text-[#5f5e5a]">
-                {SLOT_ROW_LABELS[rowIndex]}
-              </th>
-              {SLOT_COLS.map((col) => {
-                const key = `${row}-${col}` as SlotId;
-                const val = locked ? (board[key] ?? 'unknown') : (draftBoard[key] ?? 'unknown');
-                const choices = opts?.[key] ?? ['unknown'];
-                return (
-                  <TableCell key={key} className="px-[3px] py-1 text-center align-middle">
-                    <Select
-                      value={val}
-                      onValueChange={(next) => onChangeSlot(key, next)}
-                      disabled={!notebook || locked}
-                    >
-                      <SelectTrigger
-                        size="sm"
-                        className="slot-select w-full justify-between px-2 border-0 shadow-none"
-                        aria-label={`${SLOT_ROW_LABELS[rowIndex]} ${col}`}
-                      >
-                        <SelectValue>
-                          {val === 'unknown' ? '—' : val}
-                        </SelectValue>
-                      </SelectTrigger>
-                      <SelectContent position="popper" className="archival-popover">
-                        {choices.map((option) => (
-                          <SelectItem key={option} value={option} className="text-xs">
-                            {option === 'unknown' ? '—' : option}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </TableCell>
-                );
-              })}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+  const filledCount = ALL_SLOT_IDS.filter((slot) => {
+    const value = locked ? board[slot] : draftBoard[slot];
+    return typeof value === 'string' && value !== '' && value !== 'unknown';
+  }).length;
 
-      {locked ? (
-        <>
-          <p className="board-note">
-            Pass {pass} is locked on record. Challenge a slot using exhibits attached in Interview
-            {pinnedCount > 0 ? ` (${pinnedCount} attached)` : ' (none attached yet)'}, or start a
-            second pass to revise it.
-          </p>
-          <label className="field-lbl" htmlFor="confront-slot">
-            Challenge slot
-          </label>
-          <Select
-            value={confrontSlot}
-            onValueChange={(next) => onChangeConfrontSlot(next as SlotId)}
-          >
-            <SelectTrigger
-              id="confront-slot"
-              className="inline-select w-full border-0 shadow-none"
-              aria-label="Challenge slot"
-            >
-              <SelectValue>{formatSlotLabel(confrontSlot)}</SelectValue>
-            </SelectTrigger>
-            <SelectContent position="popper" className="archival-popover">
-              {ALL_SLOT_IDS.map((slot) => (
-                <SelectItem key={slot} value={slot} className="text-xs">
-                  {formatSlotLabel(slot)}
-                </SelectItem>
+  return (
+    <div className="investigation-view reconstruction-ledger">
+      <section className="reconstruction-sheet" data-locked={locked || undefined} aria-label="Timeline reconstruction">
+        <div className="reconstruction-sheet-heading">
+          <div>
+            <h2>Arthur's account</h2>
+            <span className="reconstruction-status" data-locked={locked || undefined}>
+              {locked && <Lock size={13} aria-hidden="true" />}
+              {locked ? 'On record' : 'Draft'} · Pass {pass}
+            </span>
+          </div>
+          {!locked && (
+            <div className="reconstruction-completion">
+              <span aria-live="polite"><strong>{filledCount}</strong> / {ALL_SLOT_IDS.length} set</span>
+              <div
+                className="reconstruction-tally"
+                role="progressbar"
+                aria-label="Board placements set"
+                aria-valuemin={0}
+                aria-valuemax={ALL_SLOT_IDS.length}
+                aria-valuenow={filledCount}
+              >
+                {ALL_SLOT_IDS.map((slot, i) => <span key={slot} data-set={i < filledCount || undefined} aria-hidden="true" />)}
+              </div>
+            </div>
+          )}
+        </div>
+        <Table className="reconstruction-table" aria-label={locked ? 'Recorded placements; select a slot to challenge' : 'Draft board placements'}>
+          <TableHeader>
+            <TableRow>
+              <TableHead scope="col" className="reconstruction-time">Time</TableHead>
+              {SLOT_COLS.map((col) => (
+                <TableHead key={col} scope="col">
+                  <span className="reconstruction-column">
+                    <i className={`col-dot ${col}`} aria-hidden="true" />
+                    {SLOT_SUBJECTS[col].label}
+                  </span>
+                </TableHead>
               ))}
-            </SelectContent>
-          </Select>
-          <div className="btn-row">
-            <Button
-              type="button"
-              disabled={interviewBusy || busy}
-              onClick={onConfront}
-            >
-              Confront Arthur
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={interviewBusy || busy || !arthur?.canRewind}
-              onClick={() => onRequestRewind('arthur')}
-            >
-              Second pass
-            </Button>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="board-note">
-            Fill the slots yourself and submit, or ask Arthur to fill his account for pass {pass}.
-          </p>
-          <div className="btn-row">
-            <Button
-              type="button"
-              disabled={interviewBusy || busy || !notebook}
-              onClick={onAskArthurReconstruct}
-            >
-              Ask Arthur
-            </Button>
-            <Button
-              type="button"
-              variant="secondary"
-              disabled={busy || interviewBusy || !notebook}
-              onClick={onSubmitBoard}
-            >
-              Submit board
-            </Button>
-          </div>
-        </>
-      )}
-    </>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {SLOT_ROWS.map((row) => (
+              <TableRow key={row}>
+                <th scope="row" className="reconstruction-time">
+                  {SLOT_TIMES[row].short}
+                </th>
+                {SLOT_COLS.map((col) => {
+                  const key = `${row}-${col}` as SlotId;
+                  const val = locked ? (board[key] ?? 'unknown') : (draftBoard[key] ?? 'unknown');
+                  const choices = opts?.[key] ?? ['unknown'];
+                  const valueLabel = val === 'unknown' ? (locked ? 'Unknown' : 'Not set') : val;
+                  return (
+                    <TableCell key={key} className="reconstruction-cell">
+                      {locked ? (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          className="reconstruction-token"
+                          data-subject={col}
+                          data-unknown={val === 'unknown' || undefined}
+                          aria-label={`Challenge ${formatSlotLabel(key)}: ${valueLabel}`}
+                          aria-pressed={confrontSlot === key}
+                          disabled={busy}
+                          onClick={() => onChangeConfrontSlot(key)}
+                        >
+                          <span className="reconstruction-piece" aria-hidden="true" />
+                          <span>{valueLabel}</span>
+                          {confrontSlot === key && <Check size={12} weight="bold" aria-hidden="true" className="reconstruction-selected-mark" />}
+                        </Button>
+                      ) : (
+                        <Select
+                          value={val}
+                          onValueChange={(next) => onChangeSlot(key, next)}
+                          disabled={busy || !notebook}
+                        >
+                          <SelectTrigger
+                            size="sm"
+                            className="reconstruction-token"
+                            data-subject={col}
+                            data-unknown={val === 'unknown' || undefined}
+                            aria-label={`${SLOT_TIMES[row].short} ${col}`}
+                          >
+                            <span className="reconstruction-piece" aria-hidden="true" />
+                            <SelectValue>{valueLabel}</SelectValue>
+                          </SelectTrigger>
+                          <SelectContent position="popper" className="archival-popover reconstruction-options">
+                            {choices.map((option) => (
+                              <SelectItem key={option} value={option}>
+                                {option === 'unknown' ? 'Not set' : option}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      )}
+                    </TableCell>
+                  );
+                })}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </section>
+
+      <div className="reconstruction-action-dock" aria-label={locked ? 'Recorded account actions' : 'Draft board actions'}>
+        {locked ? (
+          <>
+            <div className="reconstruction-challenge">
+              <label htmlFor="confront-slot">Challenge slot</label>
+              <Select
+                value={confrontSlot}
+                onValueChange={(next) => onChangeConfrontSlot(next as SlotId)}
+                disabled={busy}
+              >
+                <SelectTrigger id="confront-slot" className="reconstruction-target" aria-label="Challenge slot">
+                  <SelectValue>{formatSlotLabel(confrontSlot)}</SelectValue>
+                </SelectTrigger>
+                <SelectContent position="popper" className="archival-popover reconstruction-options">
+                  {ALL_SLOT_IDS.map((slot) => (
+                    <SelectItem key={slot} value={slot}>{formatSlotLabel(slot)}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <p className="reconstruction-guidance" aria-live="polite">
+              {pinnedCount > 0 ? pinnedCount + ' attached exhibit' + (pinnedCount === 1 ? '' : 's') : 'No exhibits attached'} · Select a recorded cell, or revise in a second pass.
+            </p>
+            <div className="investigation-actions">
+              <Button type="button" disabled={busy} onClick={onConfront}>
+                <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Confront Arthur
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                disabled={busy || !arthur?.canRewind}
+                onClick={() => onRequestRewind('arthur')}
+              >
+                <ArrowCounterClockwise size={16} weight="regular" aria-hidden="true" /> Second pass
+              </Button>
+            </div>
+          </>
+        ) : (
+          <>
+            <p className="reconstruction-guidance">Place tokens or ask Arthur for his account.</p>
+            <div className="investigation-actions">
+              <Button type="button" variant={filledCount === 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={onAskArthurReconstruct}>
+                <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Ask Arthur
+              </Button>
+              <Button type="button" variant={filledCount > 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={onSubmitBoard}>
+                <FileText size={16} weight="regular" aria-hidden="true" /> Submit board
+              </Button>
+            </div>
+          </>
+        )}
+        {busy && <p className="reconstruction-busy" role="status">Updating case record…</p>}
+      </div>
+    </div>
   );
 }

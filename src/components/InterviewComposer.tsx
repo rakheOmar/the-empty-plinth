@@ -1,0 +1,264 @@
+import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import type { InterviewMode, Notebook, SlotId, Stance, WitnessId } from '@/types/game';
+import { MAX_QUESTION_BYTES, questionByteLength, slotDescription, WITNESS_NAME } from '@/lib/constants';
+import { ArrowUp, Plus, X } from '@/components/Icons';
+import { Clock } from '@phosphor-icons/react';
+
+export interface InterviewComposerProps {
+  notebook: Notebook | null;
+  witness: WitnessId;
+  mode: InterviewMode;
+  stance: Stance;
+  question: string;
+  confrontSlot: SlotId;
+  pinned: string[];
+  pinOpen: boolean;
+  canSend: boolean;
+  interviewBusy: boolean;
+  onChangeQuestion: (value: string) => void;
+  onChangeMode: (mode: InterviewMode) => void;
+  onChangeStance: (stance: Stance) => void;
+  onSetPinOpen: (open: boolean) => void;
+  onTogglePin: (cardId: string) => void;
+  onUnpin: (cardId: string) => void;
+  onSend: () => void;
+}
+
+const MODE_LABELS: Record<InterviewMode, string> = {
+  ask: 'Ask',
+  reconstruct: 'Reconstruct',
+  confront: 'Confront',
+  question: 'Question',
+  reply: 'Reply',
+};
+
+const STANCE_LABELS: Record<Stance, string> = {
+  press: 'Press',
+  reassure: 'Reassure',
+  'cite-policy': 'Cite policy',
+};
+
+function describeAction(mode: InterviewMode, slot: SlotId): string {
+  if (mode !== 'confront') return `${MODE_LABELS[mode]} with attached exhibits`;
+  const { time, subject } = slotDescription(slot);
+  return `Confront ${time.short} · ${subject.spoken}`;
+}
+
+export function InterviewComposer({
+  notebook,
+  witness,
+  mode,
+  stance,
+  question,
+  confrontSlot,
+  pinned,
+  pinOpen,
+  canSend,
+  interviewBusy,
+  onChangeQuestion,
+  onChangeMode,
+  onChangeStance,
+  onSetPinOpen,
+  onTogglePin,
+  onUnpin,
+  onSend,
+}: InterviewComposerProps) {
+  const currentW = notebook?.witnesses.find((w) => w.id === witness);
+  const modes: InterviewMode[] = currentW?.modes.length ? currentW.modes : ['ask', 'question'];
+  const cards = notebook?.cards ?? [];
+  const pinChips = pinned
+    .map((id) => cards.find((c) => c.id === id))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const firstName = WITNESS_NAME[witness].split(' ')[0];
+  const attachRef = useRef<HTMLButtonElement>(null);
+  const previous = useRef({ witness, mode, stance, pinned });
+  const sameWitness = previous.current.witness === witness;
+  const modeChanged = sameWitness && previous.current.mode !== mode;
+  const stanceChanged = sameWitness && previous.current.stance !== stance;
+  const questionBytes = mode === 'ask' ? questionByteLength(question) : 0;
+  const showBudget = mode === 'ask' && questionBytes >= MAX_QUESTION_BYTES - 80;
+  const overBudget = questionBytes > MAX_QUESTION_BYTES;
+
+  useEffect(() => {
+    previous.current = { witness, mode, stance, pinned };
+  }, [witness, mode, stance, pinned]);
+
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      if (canSend) onSend();
+    }
+  };
+
+  return (
+    <div className="interview-composer" role="region" aria-label={`Interview actions for ${firstName}`} aria-busy={interviewBusy}>
+      {pinChips.length > 0 && (
+        <div className="floating-pin-chips" aria-label="Attached exhibits">
+          {pinChips.map((chip) => (
+            <Badge
+              key={chip.id}
+              variant="secondary"
+              asChild
+              className="floating-chip"
+              data-added={(sameWitness && !previous.current.pinned.includes(chip.id)) || undefined}
+            >
+              <button
+                type="button"
+                aria-label={`Detach ${chip.title}`}
+                title={chip.title}
+                onClick={(e) => {
+                  const focused = document.activeElement === e.currentTarget;
+                  onUnpin(chip.id);
+                  if (focused) attachRef.current?.focus({ preventScroll: true });
+                }}
+              >
+                <span>{chip.title}</span>
+                <X size={11} weight="bold" aria-hidden="true" />
+              </button>
+            </Badge>
+          ))}
+        </div>
+      )}
+
+      <div className="interview-composer-tools">
+        <Select value={mode} onValueChange={(next) => onChangeMode(next as InterviewMode)}>
+          <SelectTrigger className="interview-tool-select tool-select" aria-label="Interview mode" title={MODE_LABELS[mode]}>
+            <span className="interview-control-stack">
+              <span className="interview-control-label">Mode</span>
+              <SelectValue data-changing={modeChanged || undefined}>{MODE_LABELS[mode]}</SelectValue>
+            </span>
+          </SelectTrigger>
+          <SelectContent side="top" align="start" position="popper" className="archival-popover interview-select-popover">
+            {modes.map((m) => (
+              <SelectItem key={m} value={m} className="interview-select-item">
+                {MODE_LABELS[m]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select value={stance} onValueChange={(next) => onChangeStance(next as Stance)}>
+          <SelectTrigger className="interview-tool-select tool-select" aria-label="Interview stance" title={STANCE_LABELS[stance]}>
+            <span className="interview-control-stack">
+              <span className="interview-control-label">Stance</span>
+              <SelectValue data-changing={stanceChanged || undefined}>{STANCE_LABELS[stance]}</SelectValue>
+            </span>
+          </SelectTrigger>
+          <SelectContent side="top" align="start" position="popper" className="archival-popover interview-select-popover">
+            {(Object.keys(STANCE_LABELS) as Stance[]).map((s) => (
+              <SelectItem key={s} value={s} className="interview-select-item">
+                {STANCE_LABELS[s]}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Popover open={pinOpen} onOpenChange={onSetPinOpen}>
+          <PopoverTrigger asChild>
+            <button
+              type="button"
+              ref={attachRef}
+              className="interview-attach-button"
+              data-active={pinOpen || pinChips.length > 0}
+              aria-label={`Attach exhibits (${pinChips.length} attached)`}
+              aria-expanded={pinOpen}
+            >
+              <Plus size={15} weight="regular" aria-hidden="true" />
+              <span className="interview-attach-label">
+                <span>Exhibits</span>
+                {pinChips.length > 0 && <span className="interview-attach-count">{pinChips.length}</span>}
+              </span>
+            </button>
+          </PopoverTrigger>
+          <PopoverContent
+            side="top"
+            align="end"
+            sideOffset={8}
+            collisionPadding={12}
+            className="archival-popover pill-popover-content interview-exhibit-popover"
+            aria-label="Attach collected exhibits"
+          >
+            <header className="interview-exhibit-header">
+              <h2>Collected exhibits</h2>
+              <span>{pinChips.length} attached</span>
+            </header>
+            {cards.length > 0 ? (
+              <ScrollArea className="interview-exhibit-scroll">
+                <div className="pin-popover-list">
+                  {cards.map((card) => {
+                    const id = `pin-${card.id}`;
+                    return (
+                      <label key={card.id} htmlFor={id} className="check-row" data-checked={pinned.includes(card.id)}>
+                        <Checkbox
+                          id={id}
+                          checked={pinned.includes(card.id)}
+                          onCheckedChange={() => onTogglePin(card.id)}
+                        />
+                        <span>{card.title}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </ScrollArea>
+            ) : (
+              <p className="interview-no-exhibits">No exhibits collected yet.</p>
+            )}
+            <Button type="button" variant="secondary" size="sm" className="interview-exhibit-done" onClick={() => onSetPinOpen(false)}>
+              Done
+            </Button>
+          </PopoverContent>
+        </Popover>
+      </div>
+
+      <div className="composer-pill" data-over-budget={overBudget || undefined}>
+        {mode === 'ask' ? (
+          <input
+            id="question"
+            type="text"
+            className="pill-input"
+            aria-label={`Question for ${firstName}`}
+            aria-describedby={showBudget ? 'question-budget' : undefined}
+            aria-invalid={overBudget || undefined}
+            placeholder={`Ask ${firstName}…`}
+            value={question}
+            onChange={(e) => onChangeQuestion(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+        ) : (
+          <div className="interview-composer-action" aria-label="Selected interview action" title={describeAction(mode, confrontSlot)}>
+            {describeAction(mode, confrontSlot)}
+          </div>
+        )}
+        {showBudget && (
+          <span className="question-budget" id="question-budget">
+            <span aria-hidden="true">{questionBytes}/{MAX_QUESTION_BYTES}</span>
+            <span className="sr-only">
+              {questionBytes} of {MAX_QUESTION_BYTES} bytes used.{overBudget ? ' Shorten the question.' : ''}
+            </span>
+          </span>
+        )}
+        <button
+          type="button"
+          className={canSend ? 'pill-send-btn ready' : 'pill-send-btn'}
+          data-pending={interviewBusy || undefined}
+          aria-label={interviewBusy ? 'Interview action in progress' : mode === 'ask' ? 'Send question' : `Send ${MODE_LABELS[mode].toLowerCase()} action`}
+          disabled={!canSend}
+          onClick={onSend}
+        >
+          <span className="composer-send-label" aria-hidden="true">
+            Send <ArrowUp size={14} weight="bold" />
+          </span>
+          <span className="composer-send-label composer-working-label" aria-hidden="true">
+            Working <Clock size={14} weight="regular" />
+          </span>
+        </button>
+      </div>
+    </div>
+  );
+}

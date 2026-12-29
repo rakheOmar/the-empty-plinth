@@ -37,27 +37,49 @@ interface BloodExports {
 
 export type WasmDispatch = <T>(request: Record<string, unknown>, prefix?: string) => T;
 
+export class BloodValidationError extends Error {
+  readonly code?: string;
+
+  constructor(message: string, code?: string) {
+    super(message);
+    this.name = 'BloodValidationError';
+    this.code = code;
+  }
+}
+
+type FiledReport = Report & { state_delta: { filed: true } };
+
 export async function openBloodWasm(wasmBytes: ArrayBuffer): Promise<WasmDispatch> {
   const { instance } = await WebAssembly.instantiate(wasmBytes);
   const exports = instance.exports as unknown as BloodExports;
   const { memory, blood_alloc: allocate, blood_free: free, dispatch_json: dispatch } = exports;
-  const outputSize = 65536;
+  const initialOutputSize = 65536;
+  const maxOutputSize = 1048576;
 
   return <T>(request: Record<string, unknown>, prefix = ''): T => {
     const input = encoder.encode(prefix + JSON.stringify(request));
     const inputPointer = allocate(input.length, 1) >>> 0;
     if (!inputPointer) throw new Error('Unable to allocate the engine input buffer.');
     try {
-      const outputPointer = allocate(outputSize, 1) >>> 0;
-      if (!outputPointer) throw new Error('Unable to allocate the engine output buffer.');
-      try {
-        new Uint8Array(memory.buffer, inputPointer, input.length).set(input);
-        const size = dispatch(inputPointer, input.length, outputPointer, outputSize);
-        if (!size || size > outputSize) throw new Error('The engine did not return a valid response.');
-        return JSON.parse(decoder.decode(new Uint8Array(memory.buffer, outputPointer, size))) as T;
-      } finally {
-        free(outputPointer, outputSize);
+      new Uint8Array(memory.buffer, inputPointer, input.length).set(input);
+      let capacity = initialOutputSize;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const outputSize = capacity;
+        const outputPointer = allocate(outputSize, 1) >>> 0;
+        if (!outputPointer) throw new Error('Unable to allocate the engine output buffer.');
+        try {
+          const size = dispatch(inputPointer, input.length, outputPointer, outputSize) >>> 0;
+          if (!size) throw new Error('The engine did not return a valid response.');
+          if (size > maxOutputSize) throw new Error('The engine response exceeds the 1 MiB limit.');
+          if (size <= outputSize) {
+            return JSON.parse(decoder.decode(new Uint8Array(memory.buffer, outputPointer, size))) as T;
+          }
+          capacity = size;
+        } finally {
+          free(outputPointer, outputSize);
+        }
       }
+      throw new Error('The engine did not return a stable response size.');
     } finally {
       free(inputPointer, input.length);
     }
@@ -128,39 +150,63 @@ export async function createBloodEngine(): Promise<BloodEngine> {
   if (initialRaw?.error) throw new Error(initialRaw.error);
   let state: EngineState = initialRaw;
 
-  const exec = <T>(command: Record<string, unknown>): T => {
-    const res = run<T & { error?: string }>({ case_file: caseFile, state, command }, 'investigation\n');
+  const exec = <T>(
+    command: Record<string, unknown>,
+    requestCase: object = caseFile,
+    requestState: EngineState = state,
+  ): T => {
+    const res = run<T & { error?: string; code?: string }>({ case_file: requestCase, state: requestState, command }, 'investigation\n');
     if (res && typeof res === 'object' && 'error' in res && res.error) {
-      throw new Error(res.error);
+      throw new BloodValidationError(res.error, res.code);
     }
     return res;
   };
 
+  // Only these read-only queries may omit the transcript; Blood still decides eligibility.
+  const notebookQuery = <T>(op: 'leads' | 'cards' | 'preview'): T =>
+    exec<T>({ op }, {
+      title: '',
+      opening: '',
+      initial: [],
+      cards: op === 'cards' ? caseFile.cards.map(({ id, title }) => ({ id, title, text: '' })) : [],
+      leads: op === 'leads' ? caseFile.leads : [],
+      witnesses: [],
+      findings: op === 'preview' ? caseFile.findings : [],
+      slots: {},
+    }, {
+      evidence: state.evidence,
+      ...(op === 'leads' ? { tips: state.tips, leads: state.leads } : {}),
+      ...(op === 'preview' ? { tips: state.tips, protected: state.protected } : {}),
+    });
+
   const getNotebook = (activeWitness: WitnessId, lastReport: Report | null): Notebook => {
-    const leads = asArray(exec<EngineListItem[]>({ op: 'leads' })).map((item) => ({
+    const ev = asArray(state.evidence);
+    const collected = new Set(ev);
+    const leads = asArray(notebookQuery<EngineListItem[]>('leads')).map((item) => ({
       id: item.id,
       title: item.label,
     }));
 
-    const cards = asArray(exec<EngineListItem[]>({ op: 'cards' })).map((item) => {
+    const cards = asArray(notebookQuery<EngineListItem[]>('cards')).map((item) => {
       const card = caseFile.cards.find((c) => c.id === item.id);
       return {
         id: item.id,
         title: item.label,
         text: card?.text ?? '',
-        facts: Object.entries(card?.facts ?? {}).map(([k, v]) => `${k}: ${v}`),
+        facts: Object.entries(card?.facts ?? {})
+          .filter(([key]) => (card?.factNeeds?.[key] ?? []).every(id => collected.has(id)))
+          .map(([key, value]) => `${key}: ${value}`),
       };
     });
 
     const arthurPass = activePass(state, 'arthur');
-    const board = latestBoard(state, 'arthur', arthurPass);
     const arthurPass1 = latestBoard(state, 'arthur', 1);
     const arthurPass2 = latestBoard(state, 'arthur', 2);
+    const board = arthurPass === 2 ? arthurPass2 : arthurPass1;
     const passes: BoardPass[] = [];
     if (Object.keys(arthurPass1).length > 0) passes.push({ pass: 1, board: arthurPass1 });
     if (Object.keys(arthurPass2).length > 0) passes.push({ pass: 2, board: arthurPass2 });
 
-    const ev = asArray(state.evidence);
     const witnesses = caseFile.witnesses.map((w) => {
       const unlocked = witnessUnlocked(state, w.id);
       const modes: InterviewMode[] =
@@ -218,7 +264,7 @@ export async function createBloodEngine(): Promise<BloodEngine> {
       }));
 
     // Note: Blood omits `available` when empty on `preview`
-    const preview = exec<Report>({ op: 'preview' }) ?? {};
+    const preview = notebookQuery<Report>('preview') ?? {};
     const availableFindings = asArray(preview.available);
     const findings: Finding[] = caseFile.findings.map((f) => {
       const confidential = f.id === 'public-june' && Boolean(state.protected);
@@ -259,7 +305,8 @@ export async function createBloodEngine(): Promise<BloodEngine> {
       signed: asArray(state.signed),
       tips: asArray(state.tips),
       filed: Boolean(state.filed),
-      report: lastReport ?? preview,
+      // A filed report is historical; an unfiled report must reflect current evidence and promises.
+      report: lastReport?.filed === true ? lastReport : preview,
     };
   };
 
@@ -297,8 +344,11 @@ export async function createBloodEngine(): Promise<BloodEngine> {
       return exec<Report>({ op: 'preview', findings });
     },
     file(findings) {
-      const report = exec<Report>({ op: 'file', findings });
-      state = { ...state, filed: true };
+      const { state_delta, ...report } = exec<FiledReport>({ op: 'file', findings });
+      if (state_delta?.filed !== true || report.filed !== true) {
+        throw new Error('Blood did not return a valid filing transition.');
+      }
+      state = { ...state, filed: state_delta.filed };
       return { nextState: state, report };
     },
     reconstruct({ id, placements, cards, stance }) {
@@ -325,6 +375,7 @@ export async function createBloodEngine(): Promise<BloodEngine> {
       });
       return {
         witness: raw.witness ?? id,
+        witness_id: id,
         brief: raw.brief ?? '',
         mode,
         stance,
@@ -336,6 +387,7 @@ export async function createBloodEngine(): Promise<BloodEngine> {
         required_slot: raw.required_slot,
         question: raw.question ?? question,
         recent_dialogue: asArray(raw.recent_dialogue),
+        recent_turns: asArray(raw.recent_turns),
         options: asArray(raw.options),
         feedback: raw.feedback,
       };

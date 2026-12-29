@@ -1,0 +1,26 @@
+{
+  "source": "Reconstructed faithfully from retained pre-reset tool outputs and progress messages; original raw jsonl files were lost when cloud workspace reset.",
+  "baselineGitRef": "b8327c32f3e2a9042829a2eac13dc026980e3f76",
+  "originalStageBlob": "89ac6fe65d7d1dc160db1984d21b144360260727",
+  "patchedStageBlob": "ba34e16b9e6948bf7525a1723c471f186814d4ab",
+  "fixture": {"viewport":[390,844], "deviceScaleFactor":1,"cpuAffinity":"0,1","renderer":"Chromium SwiftShader software WebGL2","route":"Evidence / Exhibit register","reducedMotion":"no-preference during all measured windows","realDevice":false},
+  "baseline": [
+    {"durationMs":10031.80000000028,"callbacks":3,"draw":57,"triangles":129228,"clears":3,"draws":3,"live":true,"callbackRate":0.299049024103343,"rafP50Ms":2.099999999627471,"rafP95Ms":3.8000000002793968,"taskMs":155.49499999999838,"scriptMs":7.757999999999932,"heapMB":7.845588684082031},
+    {"durationMs":10116.5,"callbacks":3,"draw":57,"triangles":129228,"clears":3,"draws":3,"live":true,"callbackRate":0.296545247862403,"rafP50Ms":2,"rafP95Ms":2.5,"taskMs":133.7210000000013,"scriptMs":6.2670000000000226,"heapMB":7.850704193115234},
+    {"durationMs":10056,"callbacks":3,"draw":57,"triangles":129228,"clears":3,"draws":3,"live":true,"callbackRate":0.29832935560859186,"rafP50Ms":1.7000000001862645,"rafP95Ms":42.8000000002794,"taskMs":54.97300000000038,"scriptMs":49.31400000000008,"heapMB":8.159317016601562}
+  ],
+  "patched":[
+    {"durationMs":10009.200000000186,"callbacks":521,"draw":0,"triangles":0,"clears":0,"draws":0,"live":true,"callbackRate":52.05211205690668,"rafP50Ms":0.10000000009313226,"rafP95Ms":0.6000000000931323,"taskMs":1046.45,"scriptMs":604.292,"heapMB":10.59585952758789},
+    {"durationMs":10349.80000000028,"callbacks":586,"draw":0,"triangles":0,"clears":0,"draws":0,"live":true,"callbackRate":56.619451583603954,"rafP50Ms":0.10000000009313226,"rafP95Ms":0.7999999998137355,"taskMs":781.5570000000012,"scriptMs":205.1529999999999,"heapMB":7.480113983154297}
+  ],
+  "poseBounds": [
+    {"id":"arthur","samples":122,"moods":4,"clipDurationSec":5.041666507720947,"extensionM":0.00019301485069345148,"paddingM":0.25,"contained":true},
+    {"id":"june","samples":146,"moods":4,"clipDurationSec":6.041666507720947,"extensionM":0.001656774189772836,"paddingM":0.25,"contained":true},
+    {"id":"sato","samples":146,"moods":4,"clipDurationSec":6.0333333015441895,"extensionM":0.000033184977351830014,"paddingM":0.25,"contained":true}
+  ],
+  "frustumOffline": {"viewportAndSheetShifts":"390x844 and 360x640: 0,300,600 px; 3 witnesses","evidence":"0/9 intersect","leads":"0/9 intersect","otherDeskAnchors":"9/9 intersect per anchor","wide768x440And844x390":"9/9 intersect at every desk anchor","wide900x600":"Evidence 3/9 intersect; all other anchors 9/9","includesArthurMug":true},
+  "drop": {"baseline":{"failedTransferRequests":1,"afterReconnect":"static-active; no retry request"},"patched":{"requests":2,"first":"static-active","afterRestoration":"webgl-active"}},
+  "slowTransfer":{"downloadKiBps":160,"latencyMs":400,"fallbackAfterMs":21627,"retryAfterRestoreMs":3437,"modeBefore":"static-active","modeAfter":"webgl-active","screenshot":"timed out"},
+  "desktopBaselineOnly":{"viewport":[780,440],"evidence":{"durationMs":10210.3,"draws":1,"draw":72,"triangles":159818},"interview":{"durationMs":10058.2,"draws":1,"draw":68,"triangles":159298}},
+  "verification":{"typecheck":"pass","unitTests":22,"unitTestsPassed":22,"productionBuild":"pass","patchedThirdWindow":"interrupted by VM reset","patchedScreenshotComparison":"not completed","patchedDesktopActualComparison":"not completed","patchedVisibleTransitionActual":"not completed","sourceCommit":"not committed before reset"}
+}

@@ -15,43 +15,36 @@ import type {
   PanelLayout,
   PendingInterview,
   RenderMode,
+  Report,
   SlotId,
   Stance,
   ToastState,
   WitnessId,
 } from '@/types/game';
-import { ALL_SLOT_IDS, asArray, isNavRoute } from '@/lib/constants';
+import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
-/**
- * Explicit Finite State Machine for The Empty Plinth.
- *
- * State transition summary (illegal transitions return state unchanged):
- *
- * | From (engine / async)        | Event                  | Guard                                              | To (engine / async)       |
- * |------------------------------|------------------------|----------------------------------------------------|---------------------------|
- * | booting / *                  | ENGINE_READY           | —                                                  | ready / idle              |
- * | booting / *                  | ENGINE_FAILED          | —                                                  | fatal_error / idle        |
- * | ready / idle                 | START_SEARCH           | —                                                  | ready / searching         |
- * | ready / idle                 | START_RECONSTRUCT      | —                                                  | ready / reconstructing    |
- * | ready / idle                 | START_INTERVIEW        | witness available & (mode!=='ask' \|\| question)   | ready / interviewing      |
- * | ready / idle                 | RETRY_INTERVIEW        | lastInterview !== null && !lastInterview.retried   | ready / interviewing      |
- * | ready / idle                 | REQUEST_CONFIRM        | if kind==='file', findings.length > 0              | ready / confirming        |
- * | ready / confirming           | CANCEL_CONFIRM         | confirmModal !== null                              | ready / idle              |
- * | ready / confirming           | BEGIN_CONFIRM_ACTION   | confirmModal !== null                              | ready / filing (or recon) |
- * | ready / <async op>           | OP_SUCCEEDED           | asyncStatus !== 'idle'                             | ready / idle              |
- * | ready / <async op>           | OP_FAILED              | asyncStatus !== 'idle'                             | ready / idle              |
- * | any                          | NAVIGATE               | valid route                                        | same (closes pin/toast)   |
- * | any                          | ESCAPE_PRESSED         | if modal open: ignore (Radix Dialog handles it)    | closes pin else -> Desk   |
- */
+/** UI state transitions. Engine operations enter through START_OPERATION and complete only with the matching ID. */
+export type OperationRequest =
+  | { kind: 'search'; leadId: string }
+  | { kind: 'reconstruct' }
+  | { kind: 'preview' }
+  | { kind: 'refresh' }
+  | { kind: 'interview'; command: InterviewCommand }
+  | { kind: 'retry' }
+  | { kind: 'confirm' };
 
 export interface GameMachineState {
   engineLifecycle: EngineLifecycle;
   fatalError: string | null;
   asyncStatus: AsyncStatus;
+  activeOperationId: number | null;
+  notebookRefreshRequired: boolean;
   confirmModal: ConfirmModalState | null;
   modelHealth: ModelHealthState;
+  modelHealthRevision: number;
   modelMessage: string;
   renderMode: RenderMode;
+  renderReason: string;
   panelLayout: PanelLayout;
   route: NavRoute;
   introStep: 0 | 1 | 2 | null;
@@ -67,6 +60,7 @@ export interface GameMachineState {
   selectedCast: CastId;
   selectedFindings: string[];
   question: string;
+  questionRevision: number;
   lastInterview: PendingInterview | null;
   toast: ToastState | null;
   hoverTooltip: HoverTooltipState | null;
@@ -74,13 +68,13 @@ export interface GameMachineState {
   muted: boolean;
   announcement: string;
   notebook: Notebook | null;
+  archivedReport: Report | null;
   scrollResetToken: number;
 }
 
 export type GameEvent =
   | { type: 'ENGINE_READY'; notebook: Notebook }
   | { type: 'ENGINE_FAILED'; error: string }
-  | { type: 'SYNC_NOTEBOOK'; notebook: Notebook }
   | { type: 'SET_MODEL_HEALTH'; health: ModelHealthState; message: string }
   | { type: 'SET_RENDER_MODE'; mode: RenderMode; reason?: string }
   | { type: 'SET_PANEL_LAYOUT'; layout: PanelLayout }
@@ -92,7 +86,7 @@ export type GameEvent =
   | { type: 'SELECT_CARD'; cardId: string }
   | { type: 'DISMISS_DISCOVERY' }
   | { type: 'PIN_CARDS'; cardIds: string[] }
-  | { type: 'SELECT_CAST'; castId: CastId; openCastView?: boolean }
+  | { type: 'SELECT_CAST'; castId: CastId }
   | { type: 'SELECT_WITNESS'; witnessId: WitnessId }
   | { type: 'SET_MODE'; mode: InterviewMode }
   | { type: 'SET_STANCE'; stance: Stance }
@@ -103,38 +97,39 @@ export type GameEvent =
   | { type: 'UNPIN'; cardId: string }
   | { type: 'SET_DRAFT_SLOT'; slot: SlotId; value: string }
   | { type: 'TOGGLE_FINDING'; findingId: string }
-  | { type: 'START_SEARCH' }
-  | { type: 'START_RECONSTRUCT' }
-  | { type: 'START_INTERVIEW'; command: InterviewCommand }
-  | { type: 'RETRY_INTERVIEW' }
+  | { type: 'START_OPERATION'; id: number; request: OperationRequest }
   | { type: 'REQUEST_CONFIRM'; modal: ConfirmModalState }
   | { type: 'CANCEL_CONFIRM' }
-  | { type: 'BEGIN_CONFIRM_ACTION'; status?: Extract<AsyncStatus, 'filing' | 'reconstructing'> }
   | {
       type: 'OP_SUCCEEDED';
+      id: number;
       notebook: Notebook;
       toast?: ToastState | null;
       selectedCard?: string;
       discovery?: LeadDiscovery | null;
-      clearQuestion?: boolean;
+      archivedReport?: Report;
+      clearQuestionRevision?: number;
     }
-  | { type: 'OP_FAILED'; error: string; modelOffline?: boolean }
+  | { type: 'OP_FAILED'; id: number; error: string; retryableInterview?: boolean; modelOffline?: boolean; notebookRefreshRequired?: boolean; interviewRecorded?: boolean }
   | { type: 'DISMISS_TOAST' }
   | { type: 'SET_TOAST'; toast: ToastState }
   | { type: 'SET_HOVER'; tooltip: HoverTooltipState | null }
   | { type: 'SET_PROGRESS'; message: string }
-  | { type: 'SET_MUTED'; muted: boolean }
-  | { type: 'ANNOUNCE'; text: string };
+  | { type: 'SET_MUTED'; muted: boolean };
 
 export function createInitialState(muted = false, renderMode: RenderMode = 'static'): GameMachineState {
   return {
     engineLifecycle: 'booting',
     fatalError: null,
     asyncStatus: 'idle',
+    activeOperationId: null,
+    notebookRefreshRequired: false,
     confirmModal: null,
     modelHealth: 'checking',
+    modelHealthRevision: 0,
     modelMessage: 'Checking Minico',
     renderMode,
+    renderReason: '',
     panelLayout: 'open',
     route: 'establishing',
     introStep: 0,
@@ -150,6 +145,7 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     selectedCast: 'arthur',
     selectedFindings: [],
     question: '',
+    questionRevision: 0,
     lastInterview: null,
     toast: null,
     hoverTooltip: null,
@@ -157,6 +153,7 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     muted,
     announcement: '',
     notebook: null,
+    archivedReport: null,
     scrollResetToken: 0,
   };
 }
@@ -168,24 +165,35 @@ function clampModeForWitness(notebook: Notebook | null, witnessId: WitnessId, cu
 }
 
 export function canStartAsync(state: GameMachineState): boolean {
-  return state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.confirmModal === null;
+  return state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
+}
+
+export function canRefreshNotebook(state: GameMachineState): boolean {
+  return state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.notebookRefreshRequired;
+}
+
+export function isCurrentWitnessInterviewing(state: GameMachineState): boolean {
+  return state.asyncStatus === 'interviewing' && state.lastInterview?.command.id === state.witness;
+}
+
+export function canExecuteInterview(state: GameMachineState, command: InterviewCommand): boolean {
+  const witness = state.notebook?.witnesses.find((w) => w.id === command.id);
+  if (!witness?.available || !witness.modes.includes(command.mode)) return false;
+  return command.mode !== 'ask' || Boolean(command.question.trim()) && questionByteLength(command.question) <= MAX_QUESTION_BYTES;
 }
 
 export function canSendInterview(state: GameMachineState): boolean {
   if (!canStartAsync(state)) return false;
-  const currentW = state.notebook?.witnesses.find((w) => w.id === state.witness);
-  if (!currentW?.available) return false;
-  if (state.mode === 'ask' && !state.question.trim()) return false;
-  return true;
+  const witness = state.notebook?.witnesses.find(w => w.id === state.witness);
+  // Keep the send control available for nonblank oversized input so the UI can explain the limit.
+  return Boolean(witness?.available && witness.modes.includes(state.mode) &&
+    (state.mode !== 'ask' || state.question.trim()));
 }
 
 export function canRetryInterview(state: GameMachineState): boolean {
-  return (
-    canStartAsync(state) &&
-    state.lastInterview !== null &&
-    !state.lastInterview.retried &&
-    state.toast?.type === 'error'
-  );
+  const pending = state.lastInterview;
+  return canStartAsync(state) && pending?.status === 'failed' && !pending.retried &&
+    pending.command.id === state.witness && canExecuteInterview(state, pending.command);
 }
 
 export function canFileReport(state: GameMachineState): boolean {
@@ -234,6 +242,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         engineLifecycle: 'ready',
         fatalError: null,
         asyncStatus: 'idle',
+        activeOperationId: null,
         notebook: event.notebook,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
       };
@@ -245,16 +254,9 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         engineLifecycle: 'fatal_error',
         fatalError: event.error,
         asyncStatus: 'idle',
+        activeOperationId: null,
         toast: { type: 'error', text: `Engine error: ${event.error}` },
         announcement: event.error,
-      };
-    }
-
-    case 'SYNC_NOTEBOOK': {
-      return {
-        ...state,
-        notebook: event.notebook,
-        mode: clampModeForWitness(event.notebook, state.witness, state.mode),
       };
     }
 
@@ -262,6 +264,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return {
         ...state,
         modelHealth: event.health,
+        modelHealthRevision: state.modelHealthRevision + 1,
         modelMessage: event.message,
       };
     }
@@ -270,6 +273,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return {
         ...state,
         renderMode: event.mode,
+        renderReason: event.reason ?? '',
         hoverTooltip: event.mode === 'static' ? null : state.hoverTooltip,
         announcement: event.reason ?? state.announcement,
       };
@@ -351,14 +355,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'SELECT_CAST': {
-      return {
-        ...state,
-        selectedCast: event.castId,
-        route: event.openCastView ? 'cast' : state.route,
-        pinOpen: event.openCastView ? false : state.pinOpen,
-        toast: event.openCastView ? null : state.toast,
-        scrollResetToken: event.openCastView ? state.scrollResetToken + 1 : state.scrollResetToken,
-      };
+      return { ...state, selectedCast: event.castId };
     }
 
     case 'SELECT_WITNESS': {
@@ -388,7 +385,8 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'SET_QUESTION': {
-      return { ...state, question: event.question };
+      if (event.question === state.question) return state;
+      return { ...state, question: event.question, questionRevision: state.questionRevision + 1 };
     }
 
     case 'SET_PIN_OPEN': {
@@ -428,46 +426,41 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       };
     }
 
-    case 'START_SEARCH': {
+    case 'START_OPERATION': {
+      const request = event.request;
+      if (request.kind === 'confirm') {
+        if (state.engineLifecycle !== 'ready' || state.asyncStatus !== 'confirming' || !state.confirmModal) return state;
+        return {
+          ...state,
+          activeOperationId: event.id,
+          asyncStatus: state.confirmModal.kind === 'file' ? 'filing' : 'reconstructing',
+          confirmModal: null,
+          toast: null,
+        };
+      }
+      if (request.kind === 'refresh') {
+        if (!canRefreshNotebook(state)) return state;
+        return { ...state, activeOperationId: event.id, asyncStatus: 'searching', toast: null };
+      }
       if (!canStartAsync(state)) return state;
+      if (request.kind === 'interview' || request.kind === 'retry') {
+        const command = request.kind === 'retry' ? state.lastInterview?.command : request.command;
+        if (!command || !canExecuteInterview(state, command)) return state;
+        if (request.kind === 'retry' && !canRetryInterview(state)) return state;
+        return {
+          ...state,
+          activeOperationId: event.id,
+          asyncStatus: 'interviewing',
+          pinOpen: false,
+          toast: null,
+          lastInterview: { command, retried: request.kind === 'retry', status: 'running' },
+        };
+      }
       return {
         ...state,
-        asyncStatus: 'searching',
+        activeOperationId: event.id,
+        asyncStatus: request.kind === 'reconstruct' ? 'reconstructing' : 'searching',
         toast: null,
-      };
-    }
-
-    case 'START_RECONSTRUCT': {
-      if (!canStartAsync(state)) return state;
-      return {
-        ...state,
-        asyncStatus: 'reconstructing',
-        toast: null,
-      };
-    }
-
-    case 'START_INTERVIEW': {
-      if (!canStartAsync(state)) return state;
-      const target = state.notebook?.witnesses.find((w) => w.id === event.command.id);
-      if (!target?.available) return state;
-      if (event.command.mode === 'ask' && !event.command.question.trim()) return state;
-      return {
-        ...state,
-        asyncStatus: 'interviewing',
-        pinOpen: false,
-        toast: null,
-        lastInterview: { command: event.command, retried: false },
-      };
-    }
-
-    case 'RETRY_INTERVIEW': {
-      if (!canRetryInterview(state) || !state.lastInterview) return state;
-      return {
-        ...state,
-        asyncStatus: 'interviewing',
-        pinOpen: false,
-        toast: null,
-        lastInterview: { ...state.lastInterview, retried: true },
       };
     }
 
@@ -490,48 +483,54 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       };
     }
 
-    case 'BEGIN_CONFIRM_ACTION': {
-      if (state.asyncStatus !== 'confirming' || state.confirmModal === null) return state;
-      const nextStatus: AsyncStatus =
-        event.status ?? (state.confirmModal.kind === 'file' ? 'filing' : 'reconstructing');
-      return {
-        ...state,
-        asyncStatus: nextStatus,
-        confirmModal: null,
-        toast: null,
-      };
-    }
-
     case 'OP_SUCCEEDED': {
-      if (state.asyncStatus === 'idle') return state;
+      if (state.activeOperationId !== event.id) return state;
       const validFindingIds = new Set(
         event.notebook.findings.filter((f) => f.available).map((f) => f.id),
       );
+      const arthurPass = (notebook: Notebook | null) => notebook?.witnesses.find((w) => w.id === 'arthur')?.pass;
+      const clearQuestion = event.clearQuestionRevision === state.questionRevision;
       return {
         ...state,
         asyncStatus: 'idle',
+        activeOperationId: null,
+        notebookRefreshRequired: false,
         notebook: event.notebook,
+        archivedReport: event.archivedReport ?? state.archivedReport,
+        draftBoard: arthurPass(state.notebook) !== arthurPass(event.notebook) ? {} : state.draftBoard,
+        lastInterview: state.asyncStatus === 'interviewing' ? null : state.lastInterview,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
         selectedCard: event.selectedCard ?? state.selectedCard,
         lastDiscovery: event.discovery !== undefined ? event.discovery : state.lastDiscovery,
         selectedFindings: state.selectedFindings.filter((id) => validFindingIds.has(id)),
-        question: event.clearQuestion ? '' : state.question,
+        question: clearQuestion ? '' : state.question,
+        questionRevision: clearQuestion ? state.questionRevision + 1 : state.questionRevision,
         toast: event.toast !== undefined ? event.toast : state.toast,
         announcement: event.toast?.text ?? state.announcement,
         modelHealth: state.asyncStatus === 'interviewing' ? 'online' : state.modelHealth,
+        modelHealthRevision: state.modelHealthRevision + Number(state.asyncStatus === 'interviewing'),
         modelMessage: state.asyncStatus === 'interviewing' ? 'Minico ready' : state.modelMessage,
       };
     }
 
     case 'OP_FAILED': {
-      if (state.asyncStatus === 'idle') return state;
+      if (state.activeOperationId !== event.id) return state;
+      const lastInterview = state.asyncStatus !== 'interviewing'
+        ? state.lastInterview
+        : event.retryableInterview && state.lastInterview
+          ? { ...state.lastInterview, status: 'failed' as const }
+          : null;
       return {
         ...state,
         asyncStatus: 'idle',
+        activeOperationId: null,
+        notebookRefreshRequired: state.notebookRefreshRequired || Boolean(event.notebookRefreshRequired),
+        lastInterview,
         toast: { type: 'error', text: event.error },
         announcement: event.error,
-        modelHealth: event.modelOffline ? 'offline' : state.modelHealth,
-        modelMessage: event.modelOffline ? 'Minico offline' : state.modelMessage,
+        modelHealth: event.interviewRecorded ? 'online' : event.modelOffline ? 'offline' : state.modelHealth,
+        modelHealthRevision: state.modelHealthRevision + Number(state.asyncStatus === 'interviewing'),
+        modelMessage: event.interviewRecorded ? 'Minico ready' : event.modelOffline ? 'Minico offline' : state.modelMessage,
       };
     }
 
@@ -553,10 +552,6 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
 
     case 'SET_MUTED': {
       return { ...state, muted: event.muted };
-    }
-
-    case 'ANNOUNCE': {
-      return { ...state, announcement: event.text };
     }
 
     default: {

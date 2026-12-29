@@ -1,0 +1,13 @@
+{
+  "roomAttempts": 2,
+  "offscreenIdleDraws": 0,
+  "staticCastIdleDraws": 0,
+  "glbs": [
+    "desk-mobile.glb",
+    "witness-arthur-mobile.glb",
+    "arthur-mug-anchor.glb",
+    "character-tom.glb"
+  ],
+  "errors": [],
+  "live": 1
+}

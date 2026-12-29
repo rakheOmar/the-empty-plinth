@@ -1,0 +1,188 @@
+import type { BloodEngine } from '@/lib/blood-engine';
+import { isMinicoConnectivityError } from '@/lib/minico-client';
+import type { SoundName } from '@/lib/sound';
+import type { InterviewCommand, Notebook, Report } from '@/types/game';
+import { selectDraftPlacements, type GameEvent, type GameMachineState, type OperationRequest } from './game-machine';
+
+type Dispatch = (event: GameEvent) => boolean;
+type Success = Omit<Extract<GameEvent, { type: 'OP_SUCCEEDED' }>, 'type' | 'id' | 'notebook'>;
+type Completion = (notebook: Notebook) => Success;
+
+interface Dependencies {
+  readState: () => GameMachineState;
+  dispatch: Dispatch;
+  getEngine: () => BloodEngine | null;
+  interview: (engine: BloodEngine, command: InterviewCommand, signal: AbortSignal) => Promise<unknown>;
+  play: (name: SoundName) => void;
+}
+
+/** One admission and completion boundary for every operation that can change the notebook. */
+export function createGameOperations({ readState, dispatch, getEngine, interview, play }: Dependencies) {
+  let sequence = 0;
+  let active: AbortController | null = null;
+  let filedReport: Report | null = null;
+  let filedUnderProtection = false;
+  let pendingRefresh: Completion | null = null;
+
+  function reset() {
+    active?.abort();
+    active = null;
+    filedReport = null;
+    filedUnderProtection = false;
+    pendingRefresh = null;
+  }
+
+  async function execute(request: OperationRequest): Promise<boolean> {
+    const engine = getEngine();
+    const before = readState();
+    if (!engine || active) return false;
+    if (request.kind === 'interview') {
+      request = { ...request, command: { ...request.command, show: [...request.command.show] } };
+    }
+    const id = ++sequence;
+    if (!dispatch({ type: 'START_OPERATION', request, id })) return false;
+
+    const abort = new AbortController();
+    active = abort;
+    const isCurrent = () => active === abort && !abort.signal.aborted && getEngine() === engine;
+    const isInterview = request.kind === 'interview' || request.kind === 'retry';
+    let committed = false;
+    let complete: Completion = () => ({});
+    let preview: Report | null = null;
+    let sound: SoundName = 'paper';
+
+    const refresh = () => {
+      const current = engine.getNotebook(readState().witness, null);
+      if (preview !== null) return { ...current, report: preview };
+      // An earlier public document is archival, never the current draft after a confidentiality promise.
+      return filedReport && (!current.protected || filedUnderProtection)
+        ? { ...current, report: filedReport }
+        : current;
+    };
+
+    try {
+      // Keep same-event-loop duplicate commands behind admission, including synchronous Blood operations.
+      await Promise.resolve();
+      if (!isCurrent()) return false;
+      switch (request.kind) {
+        case 'interview':
+        case 'retry': {
+          const command = request.kind === 'interview' ? request.command : before.lastInterview!.command;
+          const submittedRevision = command.mode === 'ask' && before.witness === command.id &&
+            before.question.trim() === command.question.trim() ? before.questionRevision : undefined;
+          play('send');
+          await interview(engine, command, abort.signal);
+          committed = true;
+          if (!isCurrent()) return false;
+          complete = notebook => ({
+            clearQuestionRevision: readState().witness === command.id ? submittedRevision : undefined,
+            toast: notebook.offered && command.id === 'june'
+              ? { type: 'ok', text: 'Confidentiality offer available.' }
+              : null,
+          });
+          sound = command.mode === 'reconstruct' || command.mode === 'confront' ? 'token' : 'reply';
+          break;
+        }
+        case 'search': {
+          const { addedIds, firstAddedId } = engine.search(request.leadId);
+          committed = true;
+          const leadId = request.leadId;
+          complete = notebook => {
+            const cards = addedIds.flatMap(cardId => notebook.cards.filter(card => card.id === cardId));
+            return {
+              selectedCard: firstAddedId ?? undefined,
+              discovery: cards.length ? { leadId, cards } : null,
+              toast: null,
+            };
+          };
+          sound = addedIds.length > 0 ? 'discover' : 'paper';
+          break;
+        }
+        case 'reconstruct':
+          engine.reconstruct({
+            id: 'arthur',
+            placements: selectDraftPlacements(before),
+            cards: before.pinned,
+            stance: before.stance,
+          });
+          committed = true;
+          complete = () => ({ toast: { type: 'ok', text: 'Reconstruction saved.' } });
+          sound = 'token';
+          break;
+        case 'preview':
+          preview = engine.preview(before.selectedFindings);
+          break;
+        case 'refresh':
+          complete = pendingRefresh ?? (() => ({}));
+          break;
+        case 'confirm': {
+          const modal = before.confirmModal!;
+          let text: string;
+          switch (modal.kind) {
+            case 'rewind':
+              engine.rewind(modal.witnessId);
+              text = 'Second pass started.';
+              break;
+            case 'accept':
+              engine.accept();
+              text = 'Confidentiality promise recorded.';
+              sound = 'discover';
+              break;
+            case 'decline':
+              engine.decline();
+              text = 'Offer declined.';
+              break;
+            case 'file': {
+              const filing = engine.file(modal.findings);
+              filedReport = filing.report;
+              filedUnderProtection = Boolean(filing.nextState.protected);
+              text = 'Report filed.';
+              sound = 'stamp';
+              break;
+            }
+          }
+          committed = true;
+          const archive = modal.kind === 'file' ? filedReport ?? undefined : undefined;
+          complete = () => ({ toast: { type: 'ok', text }, archivedReport: archive });
+          break;
+        }
+      }
+
+      if (!isCurrent()) return false;
+      const notebook = refresh();
+      const accepted = dispatch({ type: 'OP_SUCCEEDED', id, notebook, ...complete(notebook) });
+      if (accepted) {
+        pendingRefresh = null;
+        play(sound);
+      }
+      return accepted;
+    } catch (error) {
+      if (!isCurrent()) return false;
+      if (committed) pendingRefresh = complete;
+      const modelOffline = isInterview && !committed && isMinicoConnectivityError(error);
+      const message = error instanceof Error ? error.message : String(error);
+      const refreshRequired = committed || request.kind === 'refresh';
+      const accepted = dispatch({
+        type: 'OP_FAILED',
+        id,
+        error: committed
+          ? `${isInterview ? 'Testimony' : 'Your action'} was recorded, but the notebook could not refresh. Refresh the notebook instead of repeating the action.`
+          : request.kind === 'refresh'
+            ? 'The notebook could not refresh. Your recorded action is preserved. Try refreshing again.'
+            : modelOffline
+              ? 'Minico is offline. No testimony was recorded. Check Leads to continue the investigation, or retry once when it reconnects.'
+              : message,
+        retryableInterview: isInterview && !committed,
+        interviewRecorded: isInterview && committed,
+        notebookRefreshRequired: refreshRequired,
+        modelOffline,
+      });
+      if (accepted) play('error');
+      return false;
+    } finally {
+      if (active === abort) active = null;
+    }
+  }
+
+  return { execute, reset };
+}

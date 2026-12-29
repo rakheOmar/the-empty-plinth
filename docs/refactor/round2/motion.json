@@ -1,0 +1,19 @@
+{
+  "reportDock": {
+    "x": 19,
+    "y": 782,
+    "width": 352,
+    "height": 44
+  },
+  "normal": [
+    {
+      "name": "testimony-recorded",
+      "className": "thread-turn interview-record-entry"
+    },
+    {
+      "name": "testimony-ink",
+      "className": "thread-turn interview-record-entry"
+    }
+  ],
+  "reduced": []
+}

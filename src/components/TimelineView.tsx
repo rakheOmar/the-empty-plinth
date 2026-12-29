@@ -1,40 +1,72 @@
-import { Empty, EmptyDescription, EmptyHeader } from '@/components/ui/empty';
-import { Separator } from '@/components/ui/separator';
-import type { Notebook } from '@/types/game';
+import { Button } from '@/components/ui/button';
+import type { Notebook, TimelineItem } from '@/types/game';
+import { TIMELINE_HINTS } from '@/lib/constants';
+import '@/styles/polish-records.css';
 
 export interface TimelineViewProps {
   notebook: Notebook | null;
+  onOpenLeads: () => void;
 }
 
-export function TimelineView({ notebook }: TimelineViewProps) {
-  const items = notebook?.timeline ?? [];
+const DAY_SECONDS = 24 * 60 * 60;
+const PERIODS = ['Previous evening & overnight', 'This morning', 'Unspecified time'] as const;
+type Period = (typeof PERIODS)[number];
+
+function timelinePeriod(item: TimelineItem): Period {
+  const chronology = TIMELINE_HINTS[item.id]?.chronology;
+  if (chronology === undefined) return 'Unspecified time';
+  return chronology < DAY_SECONDS ? 'Previous evening & overnight' : 'This morning';
+}
+
+export function TimelineView({ notebook, onOpenLeads }: TimelineViewProps) {
+  const items = [...(notebook?.timeline ?? [])].sort((a, b) => (TIMELINE_HINTS[a.id]?.chronology ?? Infinity) - (TIMELINE_HINTS[b.id]?.chronology ?? Infinity));
   if (items.length === 0) {
     return (
-      <Empty className="archival-empty">
-        <EmptyHeader>
-          <EmptyDescription>
-            Search leads to collect timestamped records.
-          </EmptyDescription>
-        </EmptyHeader>
-      </Empty>
+      <section className="narrative-view narrative-timeline case-timeline" aria-label="Timeline">
+        <div className="narrative-paper case-timeline-folio" aria-busy={!notebook}>
+          <header className="case-record-heading">
+            <h2>Chronological record</h2>
+            {notebook && <span className="case-record-count">0 records</span>}
+          </header>
+          <div className="case-record-empty">
+            <h3>{notebook ? 'No timestamped records yet' : 'Opening notebook…'}</h3>
+            <p>{notebook ? 'Search leads for records you can place in chronological order.' : 'Collected records will appear here.'}</p>
+            {notebook && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenLeads}>Check leads</Button>}
+          </div>
+        </div>
+      </section>
     );
   }
 
   return (
-    <div>
-      {items.map((item, idx) => (
-        <div key={item.id}>
-          {idx > 0 && <Separator className="bg-[rgb(0_0_0/0.085)]" />}
-          <div className="tl-item">
-            <span className="tl-time">{item.time}</span>
-            <div>
-              <div className="tl-title">{item.title}</div>
-              <p className="tl-text">{item.text}</p>
-              <p className="caveat">{item.caveat}</p>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
+    <section className="narrative-view narrative-timeline case-timeline" aria-label="Timestamped records">
+      <div className="narrative-paper case-timeline-folio">
+        <header className="case-record-heading">
+          <h2>Chronological record</h2>
+          <span className="case-record-count">{items.length} {items.length === 1 ? 'record' : 'records'}</span>
+        </header>
+        {PERIODS.map((period, index) => {
+          const group = items.filter((item) => timelinePeriod(item) === period);
+          if (group.length === 0) return null;
+          return (
+            <section key={period} className="case-timeline-period" aria-labelledby={`timeline-period-${index}`}>
+              <h3 id={`timeline-period-${index}`} className="case-timeline-period-heading">{period}</h3>
+              <ol className="case-timeline-list">
+                {group.map((item) => (
+                  <li key={item.id} className="case-timeline-item">
+                    <span className="case-timeline-time">{item.time}</span>
+                    <div className="case-timeline-record">
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                      {item.caveat && <p className="case-timeline-limit"><strong>Limit:</strong> {item.caveat}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          );
+        })}
+      </div>
+    </section>
   );
 }

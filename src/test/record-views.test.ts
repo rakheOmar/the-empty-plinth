@@ -1,0 +1,137 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it, vi } from 'vitest';
+import { CompareView } from '@/components/CompareView';
+import { ReportActions, ReportView } from '@/components/ReportView';
+import { TimelineView } from '@/components/TimelineView';
+import { ALL_SLOT_IDS } from '@/lib/constants';
+import type { Notebook, TimelineItem } from '@/types/game';
+
+function fixture(overrides: Partial<Notebook> = {}): Notebook {
+  return {
+    title: 'Case', opening: '', leads: [], cards: [],
+    witnesses: [
+      { id: 'arthur', title: 'Arthur Bell', available: true, modes: ['ask', 'reconstruct'], pass: 1, canRewind: false, signed: false },
+      { id: 'june', title: 'June Bell', available: true, modes: ['ask'], pass: 1, canRewind: true, signed: false },
+    ],
+    board: {}, slotOptions: Object.fromEntries(ALL_SLOT_IDS.map((slot) => [slot, ['unknown']])) as Notebook['slotOptions'],
+    passes: [], transcript: { arthur: [], june: [], sato: [] }, timeline: [], findings: [],
+    pass: 1, canRewind: false, hasReconstruction: false, offered: false, protected: false, signed: [], tips: [], filed: false, report: null,
+    ...overrides,
+  };
+}
+
+const compare = (notebook: Notebook | null, witness: 'arthur' | 'june' = 'arthur') => renderToStaticMarkup(createElement(CompareView, {
+  notebook, witness, busy: false, onOpenBoard: vi.fn(), onRequestRewind: vi.fn(),
+}));
+
+describe('record notebook views', () => {
+  it('shows supported findings and their proof without revealing unavailable finding text', () => {
+    const notebook = fixture({ findings: [
+      { id: 'recovery', title: 'A supported public finding', available: true, blocked: false, status: 'Physically verified', proof: 'Physically verified' },
+      { id: 'public-june', title: 'Hidden protected identity', available: false, blocked: true, status: 'Protected', proof: 'Corroborated' },
+      { id: 'motive', title: 'Hidden motive detail', available: false, blocked: false, status: 'Open', proof: 'Documented' },
+    ] });
+    const html = renderToStaticMarkup(createElement(ReportView, { notebook, selectedFindings: ['recovery'], archivedReport: null, onToggleFinding: vi.fn() }));
+    expect(html).toContain('A supported public finding');
+    expect(html).toContain('Physically verified');
+    expect(html).toContain('1 of 1 selected');
+    expect(html).toContain('Identify panel operator');
+    expect(html).toContain('Protected');
+    expect(html).not.toContain('Hidden protected identity');
+    expect(html).not.toContain('Hidden motive detail');
+    expect(html.match(/role="checkbox"/g)).toHaveLength(1);
+    expect(html).toContain('aria-labelledby="finding-recovery-title"');
+    expect(html).toContain('aria-describedby="finding-recovery-proof"');
+  });
+
+  it('keeps preview, archived public record, and private note distinct; disables stale actions when notebook missing', () => {
+    const notebook = fixture({ report: { headline: ['Draft content'], private_note: 'Private material', filed: false } });
+    const html = renderToStaticMarkup(createElement(ReportView, {
+      notebook, selectedFindings: [], archivedReport: { headline: ['Historical content'], filed: true }, onToggleFinding: vi.fn(),
+    }));
+    expect(html).toContain('Last draft preview');
+    expect(html).toContain('Draft content');
+    expect(html).toContain('Private addendum');
+    expect(html).toContain('Private material');
+    expect(html).toContain('Archived filed report');
+    expect(html).toContain('Historical content');
+    const dock = renderToStaticMarkup(createElement(ReportActions, { busy: false, hasNotebook: false, hasSelection: true, onPreview: vi.fn(), onRequestFile: vi.fn() }));
+    expect(dock.match(/ disabled=""/g)).toHaveLength(2);
+  });
+
+  it('sorts recorded slots by actual chronology and highlights only real differences between two passes', () => {
+    const p1 = { '1846-arthur': 'inside', '1842-arthur': 'desk', '1844-carton': 'unknown' } as const;
+    const p2 = { '1846-arthur': 'inside', '1842-arthur': 'alley', '1844-carton': 'unknown' } as const;
+    const html = compare(fixture({ passes: [{ pass: 1, board: p1 }, { pass: 2, board: p2 }] }));
+    expect(html).toContain('1 of 3 changed');
+    expect(html.match(/data-changed="true"/g)).toHaveLength(1);
+    expect(html.indexOf('18:42:00')).toBeLessThan(html.indexOf('18:44:30'));
+    expect(html.indexOf('18:44:30')).toBeLessThan(html.indexOf('18:46:00'));
+    expect(html).toContain('unknown');
+    const onePass = compare(fixture({ passes: [{ pass: 2, board: p2 }] }));
+    expect(onePass).toContain('One pass recorded');
+    expect(onePass).not.toContain('data-changed="true"');
+    expect(onePass).toContain('Not recorded');
+  });
+
+  it('distinguishes conflicting known accounts from unresolved or missing updates', () => {
+    const p1 = { '1842-arthur': 'desk', '1844-carton': 'unknown', '1846-arthur': 'inside' } as const;
+    const p2 = { '1842-arthur': 'alley', '1844-carton': 'tailgate' } as const;
+    const html = compare(fixture({ passes: [{ pass: 1, board: p1 }, { pass: 2, board: p2 }] }));
+    expect(html).toContain('3 of 3 changed');
+    expect(html.match(/data-contradiction="true"/g)).toHaveLength(1);
+    expect(html.match(/Conflicting values/g)).toHaveLength(1);
+    expect(html.match(/>Changed</g)).toHaveLength(2);
+  });
+
+  it('formats the authored public report without inventing a filed time or signed admission', () => {
+    const notebook = fixture({ report: {
+      filed: true,
+      headline: [
+        'recovery [Physically verified] — The capsule was recovered.',
+        'Signed admission: Arthur corrected his opening statement.',
+        'Unstructured source note.',
+      ],
+    } });
+    const html = renderToStaticMarkup(createElement(ReportView, { notebook, selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn() }));
+    expect(html).toContain('Official record');
+    expect(html).toContain('Filed public report');
+    expect(html).toContain('Physically verified');
+    expect(html).toContain('Locate the capsule');
+    expect(html).toContain('The capsule was recovered.');
+    expect(html).toContain('Signed admission');
+    expect(html).toContain('Arthur corrected his opening statement.');
+    expect(html).toContain('Unstructured source note.');
+    expect(html).not.toContain('09:00');
+    const draft = renderToStaticMarkup(createElement(ReportView, { notebook: fixture({ report: { filed: false, headline: ['Draft content.'] } }), selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn() }));
+    expect(draft).toContain('Draft — not filed');
+    expect(draft).not.toContain('Filed public report');
+    expect(draft).not.toContain('Signed admission');
+  });
+
+  it('offers the actual selected witness a second pass only when available, without a redundant disabled CTA', () => {
+    const empty = compare(fixture());
+    expect(empty).toContain('Open reconstruction board');
+    expect(empty).not.toContain('Start second pass for Arthur');
+    const june = compare(fixture(), 'june');
+    expect(june).toContain('Start second pass for June');
+    expect(june).toContain('Second pass: June Bell');
+  });
+
+  it('orders timeline records by authored chronology, groups the actual periods and preserves limitations', () => {
+    const items: TimelineItem[] = [
+      { id: 'bulletin', time: '07:55 → 08:16', title: 'Morning bulletin', text: 'Morning source', caveat: 'Publication time limit' },
+      { id: 'transfer', time: '17:40', title: 'Transfer order', text: 'Evening source', caveat: 'Destination not recorded' },
+      { id: 'door', time: '18:42–18:46', title: 'Door record', text: 'Door source', caveat: 'Badge does not identify bearer' },
+    ];
+    const html = renderToStaticMarkup(createElement(TimelineView, { notebook: fixture({ timeline: items }), onOpenLeads: vi.fn() }));
+    expect(html).toContain('Previous evening &amp; overnight');
+    expect(html).toContain('This morning');
+    expect(html.indexOf('Transfer order')).toBeLessThan(html.indexOf('Door record'));
+    expect(html.indexOf('Door record')).toBeLessThan(html.indexOf('Morning bulletin'));
+    expect(html).toContain('Badge does not identify bearer');
+    expect(html).not.toContain('Unspecified time');
+    expect(renderToStaticMarkup(createElement(TimelineView, { notebook: fixture(), onOpenLeads: vi.fn() }))).toContain('Check leads');
+  });
+});

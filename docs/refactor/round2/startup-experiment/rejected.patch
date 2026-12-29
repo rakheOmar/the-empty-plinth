@@ -1,0 +1,28 @@
+--- a/src/hooks/use-game-runtime.ts
++++ b/src/hooks/use-game-runtime.ts
+@@ -2,7 +2,7 @@
+ import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
+ import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
+ import { createSound, type SoundEngine, type SoundName } from '@/lib/sound';
+-import { makeStage, type StageController } from '@/lib/stage';
++import type { StageController } from '@/lib/stage';
+ import { createGameOperations } from '@/state/game-operations';
+ import { selectActiveMood, selectSeatedWitness, type GameEvent, type GameMachineState } from '@/state/game-machine';
+ import type { CastManifest, NavRoute, RenderMode } from '@/types/game';
+@@ -112,9 +112,13 @@
+     stageLoading.current = true;
+     void (async () => {
+       try {
+-        const response = await fetch('/cast/manifest.json', { signal: abort.signal });
+-        if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
+-        const manifest = await response.json() as CastManifest;
++        const [{ makeStage }, manifest] = await Promise.all([
++          import('@/lib/stage'),
++          fetch('/cast/manifest.json', { signal: abort.signal }).then(async response => {
++            if (!response.ok) throw new Error(`Manifest HTTP ${response.status}`);
++            return await response.json() as CastManifest;
++          }),
++        ]);
+         if (abort.signal.aborted || !stageElRef.current) return;
+         const stage = makeStage(stageElRef.current, manifest, {
+           onAnchor: id => navigate(id, true),

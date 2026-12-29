@@ -1,0 +1,393 @@
+import * as THREE from 'three';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { makeStage } from '@/lib/stage';
+import type { CastManifest } from '@/types/game';
+
+const state = vi.hoisted(() => ({
+  load: vi.fn(),
+  scene: null as any,
+  camera: null as THREE.Camera | null,
+  render: vi.fn(),
+  size: vi.fn(),
+  tick: null as ((time: number) => void) | null,
+  dispose: vi.fn(),
+  frameResize: null as (() => void) | null,
+  canvasEvents: new Map<string, (event: any) => void>(),
+  timeouts: new Map<number, () => void>(),
+  timeoutSeq: 0,
+}));
+vi.mock('three', async (importOriginal) => {
+  const real = await importOriginal<typeof THREE>();
+  return {
+    ...real,
+    WebGLRenderer: class {
+      shadowMap = {};
+      setPixelRatio() {}
+      setSize(...args: unknown[]) { state.size(...args); }
+      compile() {}
+      render(scene: THREE.Scene, camera: THREE.Camera) { state.scene = scene; state.camera = camera; state.render(); }
+      setAnimationLoop(callback: ((time: number) => void) | null) { state.tick = callback; }
+      dispose() { state.dispose(); }
+    },
+    PMREMGenerator: class { constructor() { throw new Error('No GPU'); } },
+  };
+});
+vi.mock('three/addons/loaders/GLTFLoader.js', () => ({
+  GLTFLoader: class { loadAsync(path: string) { return state.load(path); } },
+}));
+vi.mock('three/addons/environments/RoomEnvironment.js', () => ({
+  RoomEnvironment: class { dispose() {} },
+}));
+
+function room() {
+  const scene = new THREE.Group();
+  const seat = new THREE.Group();
+  seat.name = 'witness_seat_anchor';
+  scene.add(seat);
+  for (const [name, x] of [['establishing', 0], ['witness', 0], ['evidence', -1.8]] as const) {
+    const camera = new THREE.PerspectiveCamera(30, 1, .025, 80);
+    camera.name = `Camera_${name}`;
+    camera.position.set(0, .5, 3);
+    camera.lookAt(x, .5, 0);
+    scene.add(camera);
+  }
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial());
+  mesh.position.set(-5, -5, -5);
+  scene.add(mesh);
+  return { scene, mesh, animations: [] };
+}
+
+function model(name: string, animated = true) {
+  const scene = new THREE.Group();
+  scene.name = name;
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1, 0.5), new THREE.MeshBasicMaterial());
+  mesh.morphTargetDictionary = { Guarded: 0, Polite: 1 };
+  mesh.morphTargetInfluences = [0, 0];
+  scene.add(mesh);
+  const track = new THREE.NumberKeyframeTrack('.position[x]', [0, 1, 2], animated ? [0, .02, 0] : [0, 0, 0]);
+  return { scene, mesh, animations: [new THREE.AnimationClip('Idle', 2, [track])] };
+}
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (error: Error) => void;
+  const promise = new Promise<T>((ok, fail) => { resolve = ok; reject = fail; });
+  return { promise, resolve, reject };
+}
+
+const manifest: CastManifest = {
+  characterAssets: (['arthur', 'june', 'sato'] as const).flatMap(character =>
+    (['mobile', 'desktop'] as const).map(tier => ({ character, tier, path: `${character}-${tier}.glb` })),
+  ),
+  separateProp: { path: 'mug.glb' },
+};
+
+function setup(mobile = true, reduced = true) {
+  const viewport = { width: mobile ? 390 : 980, height: 840, reduced };
+  vi.stubGlobal('location', { search: '' });
+  vi.stubGlobal('navigator', { deviceMemory: 8 });
+  vi.stubGlobal('devicePixelRatio', 1);
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width') ? viewport.width <= 767 : viewport.reduced }));
+  vi.stubGlobal('window', { get innerWidth(){return viewport.width}, get innerHeight(){return viewport.height}, addEventListener() {}, removeEventListener() {}, setTimeout(cb: () => void) {const id=++state.timeoutSeq;state.timeouts.set(id,cb);return id}, clearTimeout(id:number) {state.timeouts.delete(id)} });
+  vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => null }) });
+  vi.stubGlobal('ResizeObserver', class { constructor(cb:()=>void) { state.frameResize=cb } observe() {} disconnect() {} });
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
+  const classes = new Set<string>();
+  const canvas = { getContext: () => ({}),style:{cursor:''}, addEventListener(name:string,handler:(event:any)=>void) {state.canvasEvents.set(name,handler)}, removeEventListener(name:string) {state.canvasEvents.delete(name)} };
+  const element = {
+    get clientWidth(){return viewport.width}, get clientHeight(){return viewport.height},
+    querySelector: () => canvas, querySelectorAll: () => [],
+    classList: { add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name) },
+  };
+  const live = deferred<void>();
+  const progress: string[] = [];
+  const modes: string[] = [];
+  const stage = makeStage(element as unknown as HTMLElement, manifest, {
+    onMode: mode => { modes.push(mode); if (mode === '3d') live.resolve(); },
+    onProgress: text => progress.push(text),
+  });
+  return { stage, progress, modes, live, viewport };
+}
+
+async function boot(mobile = true, reduced = true) {
+  const result=setup(mobile,reduced);
+  await result.live.promise;
+  return result;
+}
+
+const active = (id: string) => state.scene?.getObjectByName(`character_${id}`) as THREE.Group | undefined;
+const requests = (path: string) => state.load.mock.calls.filter(([arg]) => arg === path).length;
+
+beforeEach(() => {
+  state.scene = null;
+  state.camera = null;
+  state.tick = null;
+  state.render.mockClear();
+  state.size.mockClear();
+  state.dispose.mockClear();
+  state.timeouts.clear();
+  state.canvasEvents.clear();
+  state.load.mockReset();
+  state.load.mockImplementation(async (path: string) => path.includes('desk-') ? room() : model(path));
+});
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+describe('stage identity reuse', () => {
+  it.each([true, false])('preserves one group, mug, mixer, expressions and shadows over 30 mode changes (mobile=%s)', async mobile => {
+    const { stage } = await boot(mobile);
+    const clipAction = vi.spyOn(THREE.AnimationMixer.prototype, 'clipAction');
+    const uncacheRoot = vi.spyOn(THREE.AnimationMixer.prototype, 'uncacheRoot');
+    await stage.showCharacters(['arthur'], 'desk', 'guarded');
+    const group = active('arthur')!;
+    const mesh = group.children[0].children[0] as THREE.Mesh;
+    const clipActions = clipAction.mock.calls.length;
+    expect(clipActions).toBeGreaterThan(0);
+    const disposal = vi.spyOn(mesh.geometry, 'dispose');
+    const tier = mobile ? 'mobile' : 'desktop';
+    for (let i = 0; i < 30; i++) {
+      const cast = i % 2 === 0;
+      if (!cast) stage.select('witness');
+      await stage.showCharacters(['arthur'], cast ? 'cast' : 'desk', cast ? 'neutral' : 'guarded');
+      expect(active('arthur')).toBe(group);
+      expect(group.children).toHaveLength(2);
+      expect(clipAction.mock.calls).toHaveLength(clipActions);
+      expect(group.parent?.parent?.name).toBe(cast ? '' : 'witness_seat_anchor');
+      expect(group.parent?.rotation.y).toBe(0);
+      expect(mesh.morphTargetInfluences?.[0]).toBe(cast ? 0 : 0.6);
+      expect(mesh.castShadow).toBe(!mobile);
+      expect(active('june')).toBeUndefined();
+    }
+    expect(requests(`/cast/arthur-${tier}.glb`)).toBe(1);
+    expect(requests('/cast/mug.glb')).toBe(1);
+    expect(disposal).not.toHaveBeenCalled();
+    stage.dispose();
+    expect(disposal).toHaveBeenCalledTimes(1);
+    expect(uncacheRoot).toHaveBeenCalledTimes(1);
+  });
+
+  it('shares an in-flight model across same-ID switches and commits only latest desk mood', async () => {
+    const { stage, progress } = await boot();
+    const held = deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation((path: string) => path.includes('arthur-') ? held.promise : Promise.resolve(model(path)));
+    const requestsInFlight = [
+      stage.showCharacters(['arthur'], 'cast'),
+      stage.showCharacters(['arthur'], 'desk', 'guarded'),
+      stage.showCharacters(['arthur'], 'cast'),
+      stage.showCharacters(['arthur'], 'desk', 'polite'),
+    ];
+    const asset = model('arthur');
+    held.resolve(asset);
+    await Promise.all(requestsInFlight);
+    expect(requests('/cast/arthur-mobile.glb')).toBe(1);
+    expect(requests('/cast/mug.glb')).toBe(1);
+    expect(active('arthur')?.parent?.parent?.name).toBe('witness_seat_anchor');
+    expect(asset.mesh.morphTargetInfluences).toEqual([0, 0.55]);
+    expect(progress.at(-1)).toBe('');
+    stage.dispose();
+  });
+
+  it('disposes superseded model results and never attaches the stale identity', async () => {
+    const { stage } = await boot();
+    const held = deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation((path: string) => path.includes('june-') ? held.promise : Promise.resolve(model(path)));
+    const old = stage.showCharacters(['june'], 'cast');
+    await stage.showCharacters(['sato'], 'cast');
+    const current = active('sato');
+    expect(current).toBeDefined();
+    const stale = model('june');
+    const discarded = vi.spyOn(stale.mesh.geometry, 'dispose');
+    held.resolve(stale);
+    await old;
+    expect(discarded).toHaveBeenCalledTimes(1);
+    expect(active('june')).toBeUndefined();
+    expect(active('sato')).toBe(current);
+    expect([...state.scene.children].filter((node:THREE.Object3D) => node.getObjectByName('character_sato'))).toHaveLength(1);
+    stage.dispose();
+  });
+
+  it('clears a dropped load and permits a new attempt at the same identity', async () => {
+    const { stage, progress } = await boot();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const held = deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation((path: string) => path.includes('june-') ? held.promise : Promise.resolve(model(path)));
+    const pending = stage.showCharacters(['june'], 'cast');
+    held.reject(new Error('Connection lost'));
+    await pending;
+    expect(progress.at(-1)).toBe('');
+    expect(active('june')).toBeUndefined();
+    state.load.mockImplementation(async path => model(path));
+    await stage.showCharacters(['june'], 'cast');
+    expect(active('june')).toBeDefined();
+    expect(requests('/cast/june-mobile.glb')).toBe(2);
+    stage.dispose();
+  });
+
+  it('discards an in-flight model when the latest route requires no witness', async () => {
+    const { stage, progress } = await boot();
+    const held = deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation(() => held.promise);
+    const pending = stage.showCharacters(['june'], 'cast');
+    await stage.showCharacters([], 'desk');
+    const asset = model('june');
+    const discarded = vi.spyOn(asset.mesh.geometry, 'dispose');
+    held.resolve(asset);
+    await pending;
+    expect(active('june')).toBeUndefined();
+    expect(discarded).toHaveBeenCalledTimes(1);
+    expect(progress.at(-1)).toBe('');
+    stage.dispose();
+  });
+});
+
+describe('stage presentation and lifecycle', () => {
+  it('renders constant cast pose on change, not on every idle tick', async () => {
+    const { stage, viewport } = await boot(false, false);
+    state.load.mockImplementation(async path => model(path, false));
+    const presentation = { route: 'cast', character: 'arthur', mood: 'neutral', board: {} } as const;
+    await stage.updatePresentation(presentation);
+    const t = performance.now();
+    state.render.mockClear();
+    state.tick?.(t + 16);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    await stage.updatePresentation({ ...presentation, board: {} });
+    state.tick?.(t + 32);
+    state.tick?.(t + 48);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    state.canvasEvents.get('pointerdown')?.({ pointerId: 1, clientX: 0 });
+    state.canvasEvents.get('pointermove')?.({ clientX: 24 });
+    state.tick?.(t + 64);
+    expect(state.render).toHaveBeenCalledTimes(2);
+    viewport.width = 1100;
+    state.frameResize?.();
+    state.tick?.(t + 80);
+    expect(state.render).toHaveBeenCalledTimes(3);
+    expect(requests('/cast/arthur-desktop.glb')).toBe(1);
+    stage.dispose();
+  });
+
+  it('pauses only the offscreen low-power witness and resumes when the camera reveals it', async () => {
+    const { stage, viewport } = await boot(true, false);
+    await stage.updatePresentation({route:'evidence',character:'arthur',mood:'neutral',board:{}});
+    let t=performance.now()+500;
+    state.tick?.(t);
+    state.render.mockClear();
+    state.tick?.(t+=16);
+    state.tick?.(t+=16);
+    expect(state.render).not.toHaveBeenCalled();
+    viewport.width=1200;
+    viewport.height=600;
+    state.frameResize?.();
+    state.tick?.(t+=16);
+    state.render.mockClear();
+    state.tick?.(t+=16);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    viewport.width=390;
+    viewport.height=840;
+    state.frameResize?.();
+    await stage.updatePresentation({route:'witness',character:'arthur',mood:'neutral',board:{}});
+    t=Math.max(t+500,performance.now()+500);
+    state.tick?.(t);
+    state.render.mockClear();
+    state.tick?.(t+16);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    viewport.reduced=true;
+    state.render.mockClear();
+    state.tick?.(t+32);
+    expect(state.render).not.toHaveBeenCalled();
+    viewport.reduced=false;
+    state.tick?.(t+48);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    stage.dispose();
+  });
+
+  it('stops the renderer loop while still or context lost and honors the chosen mode on restore', async () => {
+    const { stage, modes }=await boot();
+    expect(state.tick).toBeTypeOf('function');
+    stage.setRenderMode('static');
+    expect(state.tick).toBeNull();
+    stage.setRenderMode('3d');
+    expect(state.tick).toBeTypeOf('function');
+    state.canvasEvents.get('webglcontextlost')?.({preventDefault() {}});
+    expect(state.tick).toBeNull();
+    expect(modes.at(-1)).toBe('static');
+    stage.setRenderMode('3d');
+    expect(state.tick).toBeNull();
+    state.canvasEvents.get('webglcontextrestored')?.({});
+    expect(state.tick).toBeTypeOf('function');
+    expect(modes.at(-1)).toBe('3d');
+    stage.setRenderMode('static');
+    state.canvasEvents.get('webglcontextlost')?.({preventDefault() {}});
+    state.canvasEvents.get('webglcontextrestored')?.({});
+    expect(state.tick).toBeNull();
+    stage.dispose();
+  });
+
+  it('releases the failed room renderer and retries without a page reload', async () => {
+    vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const dropped=deferred<ReturnType<typeof room>>();
+    state.load.mockImplementation(()=>dropped.promise);
+    const {stage,modes,live}=setup();
+    dropped.reject(new Error('connection dropped'));
+    await vi.waitFor(()=>expect(modes.at(-1)).toBe('static'));
+    expect(state.dispose).toHaveBeenCalledTimes(1);
+    state.load.mockImplementation(async()=>room());
+    stage.setRenderMode('3d');
+    await live.promise;
+    expect(modes.at(-1)).toBe('3d');
+    expect(requests('/assets/desk-mobile.glb')).toBe(2);
+    stage.dispose();
+  });
+
+  it('discards a late room result after timeout and preserves a newer successful retry', async () => {
+    vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const late=deferred<ReturnType<typeof room>>();
+    state.load.mockImplementation(()=>late.promise);
+    const {stage,modes,live}=setup();
+    expect(state.timeouts.size).toBe(1);
+    const timer=[...state.timeouts.values()][0];
+    timer();
+    await vi.waitFor(()=>expect(modes.at(-1)).toBe('static'));
+    const good=room();
+    state.load.mockImplementation(async()=>good);
+    stage.setRenderMode('3d');
+    await live.promise;
+    const stale=room();
+    const cleanup=vi.spyOn(stale.mesh.geometry,'dispose');
+    late.resolve(stale);
+    await vi.waitFor(()=>expect(cleanup).toHaveBeenCalledTimes(1));
+    expect(state.scene.getObjectById(good.scene.id)).toBe(good.scene);
+    expect(state.scene.getObjectById(stale.scene.id)).toBeUndefined();
+    stage.dispose();
+  });
+});
+
+describe('stage startup snapshots and shadow safety', () => {
+  it('retains the latest route and actor snapshot supplied while the room is still pending', async () => {
+    const held=deferred<ReturnType<typeof room>>();
+    state.load.mockImplementation(path=>path.includes('desk-')?held.promise:Promise.resolve(model(path)));
+    const {stage,live}=setup(true,false);
+    await stage.updatePresentation({route:'leads',character:'arthur',mood:'neutral',board:{}});
+    await stage.updatePresentation({route:'witness',character:'june',mood:'guarded',board:{}});
+    held.resolve(room());
+    await live.promise;
+    expect(active('arthur')).toBeUndefined();
+    const june=active('june');
+    expect(june).toBeDefined();
+    expect(requests('/cast/june-mobile.glb')).toBe(1);
+    const mesh=june!.children[0].children[0] as THREE.Mesh;
+    expect(mesh.morphTargetInfluences?.[0]).toBe(.6);
+    stage.dispose();
+  });
+
+  it('retains animated witness rendering on the shadow-enabled desktop tier', async () => {
+    const {stage}=await boot(false,false);
+    await stage.updatePresentation({route:'evidence',character:'arthur',mood:'neutral',board:{}});
+    const t=performance.now()+500;
+    state.tick?.(t);
+    state.render.mockClear();
+    state.tick?.(t+16);
+    state.tick?.(t+32);
+    expect(state.render).toHaveBeenCalledTimes(2);
+    stage.dispose();
+  });
+});

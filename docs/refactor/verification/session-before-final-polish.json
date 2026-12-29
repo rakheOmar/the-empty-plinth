@@ -1,0 +1,9 @@
+{
+  "events": [
+    "Dropped completion: retry offered, no success record",
+    "Navigation preserves failed request and one retry succeeds",
+    "New composer draft survives prior reply"
+  ],
+  "calls": 3,
+  "errors": []
+}

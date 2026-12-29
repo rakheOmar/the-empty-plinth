@@ -1,8 +1,5 @@
-import { useState } from 'react';
-import { Badge } from '@/components/ui/badge';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Empty, EmptyDescription, EmptyHeader } from '@/components/ui/empty';
 import type { LeadDiscovery, Notebook } from '@/types/game';
 import { TIMELINE_HINTS } from '@/lib/constants';
 import {
@@ -12,7 +9,9 @@ import {
   getLeadDisplayTitle,
   resolveLeadStatus,
 } from '@/lib/lead-gates';
-import { X } from '@/components/Icons';
+import { Lock, X } from '@/components/Icons';
+import { MagnifyingGlass, CaretRight, FolderOpen, FolderSimple } from '@phosphor-icons/react';
+import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 
 export interface LeadsViewProps {
   notebook: Notebook | null;
@@ -36,7 +35,10 @@ export function LeadsView({
   onAttachAndInterview,
 }: LeadsViewProps) {
   const [openGateId, setOpenGateId] = useState<string | null>(null);
-  const [wrongMsg, setWrongMsg] = useState<Record<string, string>>({});
+  const [wrongOption, setWrongOption] = useState<string | null>(null);
+  const [searchingLead, setSearchingLead] = useState<string | null>(null);
+  const discoveryRef = useRef<HTMLElement>(null);
+  const previousDiscovery = useRef(lastDiscovery);
 
   const rows = notebook?.leads ?? [];
   const grouped = LEAD_GROUP_ORDER.map((group) => ({
@@ -45,117 +47,123 @@ export function LeadsView({
     items: rows.filter((lead) => (LEAD_GROUP_MAP[lead.id] ?? 'door') === group),
   })).filter((g) => g.items.length > 0);
 
+  useEffect(() => {
+    if (!busy) setSearchingLead(null);
+  }, [busy]);
+
+  useEffect(() => {
+    if (lastDiscovery && lastDiscovery !== previousDiscovery.current && lastDiscovery.cards.length > 0) {
+      discoveryRef.current?.focus({ preventScroll: true });
+      discoveryRef.current?.scrollIntoView({ block: 'nearest' });
+    }
+    previousDiscovery.current = lastDiscovery;
+  }, [lastDiscovery]);
+
+  function searchLead(leadId: string) {
+    if (busy) return;
+    setSearchingLead(leadId);
+    onSearch(leadId);
+  }
+
   return (
-    <>
+    <div className="investigation-view lead-register">
       {lastDiscovery && lastDiscovery.cards.length > 0 && (
-        <Card size="sm" className="archival-surface-card mb-3.5 ring-0 msg-enter" aria-live="polite">
-          <CardHeader className="px-3.5 pt-3 pb-1.5 flex! flex-row! items-center justify-between gap-2 space-y-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <Badge variant="secondary" className="rounded-[5px] bg-[#e9e7df] text-[#171716]">
-                Found
-              </Badge>
-              <CardTitle className="text-[13px] font-medium text-[#5f5e5a] truncate">
-                {lastDiscovery.cards.length === 1
-                  ? '1 new exhibit'
-                  : `${lastDiscovery.cards.length} new exhibits`}
-              </CardTitle>
+        <section className="discovery-slip" key={lastDiscovery.leadId + lastDiscovery.cards.map(card => card.id).join(',')} ref={discoveryRef} tabIndex={-1} aria-live="polite" aria-label="New exhibits">
+          <div className="discovery-slip-head">
+            <div>
+              <h2 className="discovery-title">{lastDiscovery.cards.length === 1 ? '1 new exhibit' : lastDiscovery.cards.length + ' new exhibits'}</h2>
             </div>
+            <RubberStamp className="discovery-found-stamp" ink="green" size="sm" rotate={-8}>Found</RubberStamp>
             <Button
               type="button"
               variant="ghost"
               size="icon-sm"
-              className="shrink-0"
+              className="discovery-dismiss"
               aria-label="Dismiss found exhibit"
               onClick={onDismissDiscovery}
             >
-              <X size={13} weight="bold" aria-hidden="true" />
+              <X size={15} weight="regular" aria-hidden="true" />
             </Button>
-          </CardHeader>
-          <CardContent className="px-3.5 pb-3.5 pt-0 flex flex-col gap-2.5">
+          </div>
+          <div className="discovery-records">
             {lastDiscovery.cards.map((card) => {
               const hint = TIMELINE_HINTS[card.id];
               return (
-                <div key={card.id} className="discovery-item">
-                  <div className="discovery-title">{card.title}</div>
-                  <p className="discovery-text">{card.text}</p>
-                  {hint?.caveat && <p className="caveat">{hint.caveat}</p>}
+                <div key={card.id} className="discovery-record">
+                  <h3>
+                    <Button type="button" variant="ghost" className="discovery-record-link" onClick={() => onOpenEvidence(card.id)} aria-label={'Open exhibit: ' + card.title}>
+                      <span>{card.title}</span><CaretRight size={15} aria-hidden="true" />
+                    </Button>
+                  </h3>
+                  <p>{card.text}</p>
+                  {hint?.caveat && <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>}
                 </div>
               );
             })}
-            <div className="btn-row" style={{ marginTop: 2 }}>
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => onOpenEvidence(lastDiscovery.cards[0].id)}
-              >
-                Open in Evidence
-              </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => onAttachAndInterview(lastDiscovery.cards.map((c) => c.id))}
-              >
-                Attach &amp; ask
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="investigation-actions">
+            <Button type="button" onClick={() => onOpenEvidence(lastDiscovery.cards[0].id)}>
+              Open in Evidence
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => onAttachAndInterview(lastDiscovery.cards.map((card) => card.id))}
+            >
+              Attach &amp; ask
+            </Button>
+          </div>
+        </section>
       )}
 
       {rows.length === 0 ? (
-        <Empty className="archival-empty">
-          <EmptyHeader>
-            <EmptyDescription>
-              No open leads remain. Review your interviews or report findings.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <div className="investigation-empty leads-empty" role="status">
+          <FolderOpen size={22} weight="light" aria-hidden="true" />
+          <div>
+            <h2>{notebook ? 'No open leads' : 'Preparing search records'}</h2>
+            <p>{notebook ? 'Review your interviews or report findings.' : 'The case records are being prepared.'}</p>
+          </div>
+        </div>
       ) : (
-        <div className="lead-groups">
+        <div className="lead-groups" aria-label="Open leads">
           {grouped.map((group) => (
-            <section key={group.key} className="lead-group" aria-label={group.label}>
-              <h2 className="lead-group-title">{group.label}</h2>
-              <div className="row-list">
+            <section key={group.key} className="lead-register-group" aria-label={group.label}>
+              <div className="ledger-heading lead-folder-heading">
+                <h2><FolderSimple size={16} weight="regular" aria-hidden="true" /><span>{group.label}</span></h2>
+                <span>{group.items.length} open</span>
+              </div>
+              <ul className="lead-register-list">
                 {group.items.map((lead) => {
                   const status = notebook
                     ? resolveLeadStatus(lead.id, notebook)
                     : { gate: null, bypassLabel: null };
                   const displayTitle = getLeadDisplayTitle(lead);
                   const isOpen = openGateId === lead.id && Boolean(status.gate);
-                  const err = wrongMsg[lead.id];
+                  const err = isOpen && wrongOption !== null;
+                  const isSearching = busy && searchingLead === lead.id;
+                  const gateId = `verify-${lead.id}`;
 
                   return (
-                    <div key={lead.id} className={isOpen ? 'lead-item expanded' : 'lead-item'}>
-                      <div className="list-row lead-row">
+                    <li key={lead.id} className="lead-register-item" data-expanded={isOpen || undefined} data-verify={Boolean(status.gate) || undefined}>
+                      <div className="lead-register-row">
                         <div className="lead-row-main">
-                          <span className="list-row-text">{displayTitle}</span>
-                          {status.bypassLabel && (
-                            <Badge
-                              variant="secondary"
-                              className="lead-badge rounded-[5px] bg-[#eceae2] text-[#494845]"
-                            >
-                              {status.bypassLabel}
-                            </Badge>
-                          )}
-                          {status.gate && (
-                            <Badge
-                              variant="secondary"
-                              className="lead-badge rounded-[5px] bg-[#f1efe9] text-[#5f5e5a]"
-                            >
-                              Check first
-                            </Badge>
-                          )}
+                          <span className="lead-register-title">{displayTitle}</span>
+                          {status.bypassLabel && <span className="lead-register-status tip">{status.bypassLabel}</span>}
+                          {status.gate && <span className="lead-register-status"><Lock size={13} aria-hidden="true" /> Check the record</span>}
                         </div>
                         {status.gate ? (
                           <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
+                            className="lead-register-action"
+                            data-action="verify"
                             disabled={busy}
+                            aria-expanded={isOpen}
+                            aria-controls={isOpen ? gateId : undefined}
                             onClick={() => {
                               setOpenGateId(isOpen ? null : lead.id);
-                              setWrongMsg((prev) => ({ ...prev, [lead.id]: '' }));
+                              setWrongOption(null);
                             }}
                           >
                             {isOpen ? 'Close' : 'Verify'}
@@ -163,39 +171,40 @@ export function LeadsView({
                         ) : (
                           <Button
                             type="button"
-                            variant="secondary"
+                            variant="ghost"
                             size="sm"
+                            className="lead-register-action"
+                            data-action="search"
                             disabled={busy}
-                            onClick={() => onSearch(lead.id)}
+                            onClick={() => searchLead(lead.id)}
                           >
-                            Search
+                            <MagnifyingGlass size={16} aria-hidden="true" />
+                            {isSearching ? 'Searching…' : 'Search'}
                           </Button>
                         )}
                       </div>
 
                       {isOpen && status.gate && notebook && (
-                        <div className="lead-gate-panel">
-                          <p className="lead-gate-prompt">{status.gate.prompt}</p>
-                          <div className="lead-gate-options">
+                        <div id={gateId} className="lead-verification">
+                          <p id={`${gateId}-prompt`} className="lead-verification-prompt">{status.gate.prompt}</p>
+                          <div className="lead-verification-options" role="group" aria-labelledby={`${gateId}-prompt`}>
                             {status.gate.options.map((opt) => (
                               <Button
                                 key={opt.id}
                                 type="button"
                                 variant="ghost"
                                 size="sm"
-                                className="lead-gate-option h-auto justify-start whitespace-normal text-left"
+                                className="lead-verification-option"
+                                data-incorrect={wrongOption === opt.id || undefined}
+                                aria-describedby={wrongOption === opt.id ? gateId + '-error' : undefined}
                                 disabled={busy}
                                 onClick={() => {
                                   if (status.gate!.validate(opt.id, notebook)) {
                                     setOpenGateId(null);
-                                    setWrongMsg((prev) => ({ ...prev, [lead.id]: '' }));
-                                    onSearch(lead.id);
+                                    setWrongOption(null);
+                                    searchLead(lead.id);
                                   } else {
-                                    setWrongMsg((prev) => ({
-                                      ...prev,
-                                      [lead.id]:
-                                        'That does not match your collected record. Check Evidence and try again.',
-                                    }));
+                                    setWrongOption(opt.id);
                                     onGateMistake();
                                   }
                                 }}
@@ -204,21 +213,17 @@ export function LeadsView({
                               </Button>
                             ))}
                           </div>
-                          {err && (
-                            <p className="lead-gate-error" role="alert">
-                              {err}
-                            </p>
-                          )}
+                          {err && <p className="lead-verification-error" id={gateId + '-error'} role="alert">That does not match your collected record. Check Evidence and try again.</p>}
                         </div>
                       )}
-                    </div>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             </section>
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }

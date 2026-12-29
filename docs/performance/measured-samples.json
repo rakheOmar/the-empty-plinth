@@ -1,0 +1,45 @@
+{
+  "provenance": "Summaries recovered from witnessed pre-reset measurements; original raw CDP traces were lost in VM reset. Do not describe this as raw trace data.",
+  "baseline": "3c8fa40e5457e99dd385d18307aedf9850f0c5c7",
+  "fullApp": {
+    "device": "Chromium 390x844 static render, 4x CPU slowdown, 150ms CDP latency, CPU6, fresh contexts",
+    "2Mbps": {
+      "baselinePaperMs": [3920, 3807, 4498],
+      "patchPaperMs": [568, 360, 390],
+      "baselineAmbientMs": [32279, 32176, 34551],
+      "patchAmbientMs": [3091, 2214, 2149],
+      "baselineWireBytes": 7245978,
+      "patchWireBytes": 330706,
+      "baselineDecodedAssets": 10,
+      "patchDecodedAssets": 2
+    },
+    "4Mbps": {
+      "baselinePaperMs": [2764, 2257, 2060],
+      "patchPaperMs": [313, 367, 868],
+      "baselineAmbientMs": [16604, 17546, 17251],
+      "patchAmbientMs": [1535, 2312, 2521],
+      "baselineWireBytes": 7246128,
+      "patchWireBytes": 330706
+    },
+    "normalNoisy": {
+      "baselinePaperMs": [106, 8656, 268],
+      "patchPaperMs": [91, 9310, 98],
+      "baselineAmbientMs": [593, 10775, 643],
+      "patchAmbientMs": [287, 9448, 6861],
+      "comment": "Intermittent large decode/task scheduling delays in both variants; full-app fast ambient latency remains inconclusive. Do not omit these results."
+    }
+  },
+  "isolatedFastFinal": {
+    "device": "Actual Web Audio engine, same core6, five paired fresh contexts per arm, alternate order, no app boot or renderer",
+    "baselinePaperMs": [177.8, 104.9, 123.8, 98.8, 51.3],
+    "patchPaperMs": [50, 43.4, 31, 28.6, 33.6],
+    "baselineAmbientMs": [517.4, 509.3, 351.9, 960.6, 230.9],
+    "patchAmbientMs": [153, 250.4, 151.3, 154.1, 148.5],
+    "baselineWireBytes": 7245858,
+    "patchWireBytes": 330682,
+    "errors": 0
+  },
+  "size": {"wavBytesAll": 7244090, "mp3BytesAll": 412856, "paperMp3Bytes": 9260, "ambienceMp3Bytes": 321068},
+  "fidelity": {"identicalPcmFrameCountsAllTen": true, "ambientFramesPerChannel": 960000, "sourceSampleRate": 48000, "browserSampleRate": 44100, "browserAmbientDurationSeconds": 19.99997732426304, "browserPaperDurationSeconds": 0.5206349206349207, "maximumAbsoluteRmsDifferenceDb": 0.568, "maximumAbsolutePeakDifferenceDb": 0.651, "waveformCorrelationMin": 0.94273, "waveformCorrelationMax": 0.99988, "ambientCorrelation": 0.99146, "maxDecodedPeakDbFS": -0.63},
+  "tests": {"originalPassed": 22,"newAudioPassed": 7,"totalPassed": 29,"typecheckPassed": true,"productionBuildPassed": true,"preCoalescingBrowserNormalAndLegacyStressPassed": true,"finalCoalescingUnitStressPassed": true,"finalBrowserStressRerunInterruptedByVmReset": true}
+}

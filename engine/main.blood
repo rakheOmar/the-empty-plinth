@@ -453,7 +453,7 @@ pub fn dispatch_json(input: [u8], mut output: [u8]) -> u32 {
     }
     let result = process(text)
     let bytes = std.bytes.of_str(result)
-    if bytes.len() > output.len { return 0u32 }
+    if bytes.len() > output.len { return bytes.len().to_u32() }
     for index in 0..bytes.len() {
         output[index] = bytes[index]
     }

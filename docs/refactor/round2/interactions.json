@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Evidence stepper, register, one active document and selection focus",
+    "Board dock at {\"x\":21,\"y\":736,\"width\":338,\"height\":85}",
+    "Numeric route shortcut does not interrupt board select",
+    "Mocked witness reply and Unicode byte-limit feedback",
+    "Locked June stays locked; no extra interview action",
+    "Report actions stay visible, expanded notebook does not overlap HUD"
+  ],
+  "errors": []
+}

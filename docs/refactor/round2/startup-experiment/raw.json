@@ -1,0 +1,1004 @@
+[
+  {
+    "name": "baseline",
+    "trial": 0,
+    "mode": "stage static-active",
+    "stageTimeout": false,
+    "marks": {
+      "shell": 2845.0999999999767,
+      "notebook": 4181.700000000012,
+      "evidenceStill": 4629.400000000023
+    },
+    "resource": [
+      {
+        "path": "/assets/index-CTChouvt.js",
+        "start": 230.09999999997672,
+        "end": 1927.7000000000116,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/index-DKkTYlEI.css",
+        "start": 234.79999999998836,
+        "end": 601.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "start": 2566.2999999999884,
+        "end": 3289.7999999999884,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "start": 2570.2999999999884,
+        "end": 3451.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/engine-BOuY-s9j.wasm",
+        "start": 2784.2000000000116,
+        "end": 3967.9000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/minico/health",
+        "start": 2796.5999999999767,
+        "end": 2967.7000000000116,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/cast/manifest.json",
+        "start": 2800.4000000000233,
+        "end": 2996.4000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/establishing.webp",
+        "start": 2850.5999999999767,
+        "end": 4591.400000000023,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/icon.svg",
+        "start": 2853,
+        "end": 3145.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/evidence.webp",
+        "start": 3747.4000000000233,
+        "end": 4580.200000000012,
+        "transferBytes": 0,
+        "encoded": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 1997.2999999999884,
+        "duration": 115
+      },
+      {
+        "start": 2154.2999999999884,
+        "duration": 698
+      },
+      {
+        "start": 3484.7000000000116,
+        "duration": 78
+      },
+      {
+        "start": 3617.7999999999884,
+        "duration": 130
+      },
+      {
+        "start": 4040.4000000000233,
+        "duration": 128
+      },
+      {
+        "start": 4181.900000000023,
+        "duration": 108
+      }
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 660
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 3396
+      }
+    ],
+    "cardCount": 3,
+    "progress": "",
+    "route": "evidence",
+    "metrics": {
+      "Timestamp": 519.441162,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 317,
+      "LayoutObjects": 202,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 251,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 10,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 46,
+      "LayoutCount": 10,
+      "RecalcStyleCount": 21,
+      "LayoutDuration": 0.395701,
+      "RecalcStyleDuration": 0.145694,
+      "DevToolsCommandDuration": 0.269541,
+      "ScriptDuration": 0.752424,
+      "V8CompileDuration": 0,
+      "TaskDuration": 2.424066,
+      "TaskOtherDuration": 0.860706,
+      "ThreadTime": 3.924176,
+      "ProcessTime": 5.45,
+      "JSHeapUsedSize": 6674684,
+      "JSHeapTotalSize": 9846784,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 516.880287,
+      "NavigationStart": 514.773512
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "candidate",
+    "trial": 0,
+    "mode": "stage static-active",
+    "stageTimeout": false,
+    "marks": {
+      "shell": 3005.5,
+      "notebook": 4822.099999999977,
+      "evidenceStill": 5566.599999999977
+    },
+    "resource": [
+      {
+        "path": "/assets/index-C0_7kudl.js",
+        "start": 349,
+        "end": 1422.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/index-B3yb5Xnf.css",
+        "start": 369.9000000000233,
+        "end": 730.2999999999884,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "start": 2360.1999999999534,
+        "end": 2953.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "start": 2365,
+        "end": 3028.4000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/engine-BOuY-s9j.wasm",
+        "start": 2840.6999999999534,
+        "end": 3971.3000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/minico/health",
+        "start": 2855.1999999999534,
+        "end": 3022.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/cast/manifest.json",
+        "start": 2886.6999999999534,
+        "end": 3058.8000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/establishing.webp",
+        "start": 3005.6999999999534,
+        "end": 4749.400000000023,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/icon.svg",
+        "start": 3010.3000000000466,
+        "end": 3204.3000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/stage-Ckld9pHg.js",
+        "start": 3012,
+        "end": 4780.699999999953,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/evidence.webp",
+        "start": 4958.199999999953,
+        "end": 5554.800000000047,
+        "transferBytes": 0,
+        "encoded": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 1472.2000000000116,
+        "duration": 225
+      },
+      {
+        "start": 1734.2999999999884,
+        "duration": 1277
+      },
+      {
+        "start": 3208.0999999999767,
+        "duration": 123
+      },
+      {
+        "start": 3376.5999999999767,
+        "duration": 84
+      },
+      {
+        "start": 4060.6999999999534,
+        "duration": 312
+      },
+      {
+        "start": 4381,
+        "duration": 132
+      },
+      {
+        "start": 4534.099999999977,
+        "duration": 294
+      },
+      {
+        "start": 4895.699999999953,
+        "duration": 115
+      },
+      {
+        "start": 5037.5,
+        "duration": 104
+      },
+      {
+        "start": 5142.5,
+        "duration": 68
+      }
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 804
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 3224
+      }
+    ],
+    "cardCount": 3,
+    "progress": "",
+    "route": "evidence",
+    "metrics": {
+      "Timestamp": 528.203503,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 320,
+      "LayoutObjects": 200,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 249,
+      "Resources": 21,
+      "ContextLifecycleStateObservers": 10,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 42,
+      "LayoutCount": 9,
+      "RecalcStyleCount": 19,
+      "LayoutDuration": 0.60932,
+      "RecalcStyleDuration": 0.395684,
+      "DevToolsCommandDuration": 0.475302,
+      "ScriptDuration": 1.323428,
+      "V8CompileDuration": 0,
+      "TaskDuration": 3.938515,
+      "TaskOtherDuration": 1.134781,
+      "ThreadTime": 4.843956,
+      "ProcessTime": 7.55,
+      "JSHeapUsedSize": 6406644,
+      "JSHeapTotalSize": 9850880,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 524.248142,
+      "NavigationStart": 522.551057
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "candidate",
+    "trial": 1,
+    "mode": "stage static-active",
+    "stageTimeout": false,
+    "marks": {
+      "shell": 2249.29999999993,
+      "notebook": 3871.9000000000233,
+      "evidenceStill": 5046.79999999993
+    },
+    "resource": [
+      {
+        "path": "/assets/index-C0_7kudl.js",
+        "start": 260,
+        "end": 1354.1999999999534,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/index-B3yb5Xnf.css",
+        "start": 271.19999999995343,
+        "end": 704.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "start": 2033.1999999999534,
+        "end": 2871.29999999993,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "start": 2039.4000000000233,
+        "end": 3114,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/engine-BOuY-s9j.wasm",
+        "start": 2182.5,
+        "end": 3744.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/minico/health",
+        "start": 2190.29999999993,
+        "end": 2364.9000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/cast/manifest.json",
+        "start": 2194.79999999993,
+        "end": 2405.9000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/establishing.webp",
+        "start": 2252.79999999993,
+        "end": 4380.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/icon.svg",
+        "start": 2253.5,
+        "end": 2592.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/stage-Ckld9pHg.js",
+        "start": 2260.6999999999534,
+        "end": 4392.79999999993,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/evidence.webp",
+        "start": 4552,
+        "end": 5034.199999999953,
+        "transferBytes": 0,
+        "encoded": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 705.5,
+        "duration": 146
+      },
+      {
+        "start": 1425.7999999999302,
+        "duration": 163
+      },
+      {
+        "start": 1615.6999999999534,
+        "duration": 645
+      },
+      {
+        "start": 3031.4000000000233,
+        "duration": 184
+      },
+      {
+        "start": 3781.9000000000233,
+        "duration": 58
+      },
+      {
+        "start": 3872.0999999999767,
+        "duration": 95
+      },
+      {
+        "start": 4436.5,
+        "duration": 116
+      }
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 940
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 2320
+      }
+    ],
+    "cardCount": 3,
+    "progress": "",
+    "route": "evidence",
+    "metrics": {
+      "Timestamp": 535.499371,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 320,
+      "LayoutObjects": 202,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 251,
+      "Resources": 21,
+      "ContextLifecycleStateObservers": 10,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 42,
+      "LayoutCount": 15,
+      "RecalcStyleCount": 23,
+      "LayoutDuration": 0.368175,
+      "RecalcStyleDuration": 0.151754,
+      "DevToolsCommandDuration": 0.356399,
+      "ScriptDuration": 0.954571,
+      "V8CompileDuration": 0,
+      "TaskDuration": 2.997886,
+      "TaskOtherDuration": 1.166987,
+      "ThreadTime": 3.84819,
+      "ProcessTime": 5.85,
+      "JSHeapUsedSize": 6531308,
+      "JSHeapTotalSize": 9850880,
+      "FirstMeaningfulPaint": 532.742092,
+      "DomContentLoaded": 532.006747,
+      "NavigationStart": 530.425353
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "baseline",
+    "trial": 1,
+    "mode": "stage static-active",
+    "stageTimeout": false,
+    "marks": {
+      "shell": 2823.3000000000466,
+      "notebook": 3972,
+      "evidenceStill": 4584
+    },
+    "resource": [
+      {
+        "path": "/assets/index-CTChouvt.js",
+        "start": 222.90000000002328,
+        "end": 1923.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/index-DKkTYlEI.css",
+        "start": 223.59999999997672,
+        "end": 589.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "start": 2433.3000000000466,
+        "end": 3121.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "start": 2436.5999999999767,
+        "end": 3302.3000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/engine-BOuY-s9j.wasm",
+        "start": 2625.9000000000233,
+        "end": 3764.3000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/minico/health",
+        "start": 2633.5,
+        "end": 2804.8000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/cast/manifest.json",
+        "start": 2635.9000000000233,
+        "end": 2932.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/establishing.webp",
+        "start": 2824.3000000000466,
+        "end": 4335.099999999977,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/icon.svg",
+        "start": 2824.9000000000233,
+        "end": 3115.6999999999534,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/evidence.webp",
+        "start": 3819,
+        "end": 4490.800000000047,
+        "transferBytes": 0,
+        "encoded": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 1966.4000000000233,
+        "duration": 140
+      },
+      {
+        "start": 2115.9000000000233,
+        "duration": 709
+      },
+      {
+        "start": 2828,
+        "duration": 104
+      },
+      {
+        "start": 3695.9000000000233,
+        "duration": 128
+      }
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 624
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 2996
+      }
+    ],
+    "cardCount": 3,
+    "progress": "",
+    "route": "evidence",
+    "metrics": {
+      "Timestamp": 540.4944,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 317,
+      "LayoutObjects": 202,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 251,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 10,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 46,
+      "LayoutCount": 13,
+      "RecalcStyleCount": 21,
+      "LayoutDuration": 0.439801,
+      "RecalcStyleDuration": 0.160512,
+      "DevToolsCommandDuration": 0.263744,
+      "ScriptDuration": 0.851204,
+      "V8CompileDuration": 0,
+      "TaskDuration": 2.594267,
+      "TaskOtherDuration": 0.879006,
+      "ThreadTime": 3.839563,
+      "ProcessTime": 5.63,
+      "JSHeapUsedSize": 6680436,
+      "JSHeapTotalSize": 9846784,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 537.977774,
+      "NavigationStart": 535.8775
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "baseline",
+    "trial": 2,
+    "mode": "stage static-active",
+    "stageTimeout": false,
+    "marks": {
+      "shell": 2746,
+      "notebook": 4306.79999999993,
+      "evidenceStill": 4403
+    },
+    "resource": [
+      {
+        "path": "/assets/index-CTChouvt.js",
+        "start": 195.5,
+        "end": 1893.2999999999302,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/index-DKkTYlEI.css",
+        "start": 200.89999999990687,
+        "end": 569.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "start": 2471.5,
+        "end": 3179.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "start": 2473.79999999993,
+        "end": 3353.6999999999534,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/engine-BOuY-s9j.wasm",
+        "start": 2699.399999999907,
+        "end": 4103.899999999907,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/minico/health",
+        "start": 2702.399999999907,
+        "end": 2880,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/cast/manifest.json",
+        "start": 2702.6999999999534,
+        "end": 2909.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/icon.svg",
+        "start": 2748,
+        "end": 3054.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/evidence.webp",
+        "start": 3202.79999999993,
+        "end": 4271,
+        "transferBytes": 0,
+        "encoded": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 1983.6999999999534,
+        "duration": 148
+      },
+      {
+        "start": 2146.5999999999767,
+        "duration": 602
+      },
+      {
+        "start": 3131.79999999993,
+        "duration": 73
+      },
+      {
+        "start": 4133,
+        "duration": 109
+      },
+      {
+        "start": 4255.099999999977,
+        "duration": 51
+      },
+      {
+        "start": 4319.29999999993,
+        "duration": 73
+      }
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 604
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 2816
+      }
+    ],
+    "cardCount": 3,
+    "progress": "",
+    "route": "evidence",
+    "metrics": {
+      "Timestamp": 545.569922,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 317,
+      "LayoutObjects": 202,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 251,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 10,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 46,
+      "LayoutCount": 12,
+      "RecalcStyleCount": 21,
+      "LayoutDuration": 0.239522,
+      "RecalcStyleDuration": 0.107803,
+      "DevToolsCommandDuration": 0.220791,
+      "ScriptDuration": 0.720675,
+      "V8CompileDuration": 0,
+      "TaskDuration": 1.984982,
+      "TaskOtherDuration": 0.696191,
+      "ThreadTime": 3.712424,
+      "ProcessTime": 5.07,
+      "JSHeapUsedSize": 6658032,
+      "JSHeapTotalSize": 10108928,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 543.243439,
+      "NavigationStart": 541.112799
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "name": "candidate",
+    "trial": 2,
+    "mode": "stage static-active",
+    "stageTimeout": false,
+    "marks": {
+      "shell": 1830.2000000000698,
+      "notebook": 3518.8000000000466,
+      "evidenceStill": 4659.599999999977
+    },
+    "resource": [
+      {
+        "path": "/assets/index-C0_7kudl.js",
+        "start": 203.70000000006985,
+        "end": 1263.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/index-B3yb5Xnf.css",
+        "start": 204.90000000002328,
+        "end": 573.3000000000466,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "start": 1654.7000000000698,
+        "end": 2541,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "start": 1656.8000000000466,
+        "end": 2768.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/engine-BOuY-s9j.wasm",
+        "start": 1779.5999999999767,
+        "end": 3369.5999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/minico/health",
+        "start": 1786.5999999999767,
+        "end": 1959.5,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/cast/manifest.json",
+        "start": 1790.7000000000698,
+        "end": 1994.7000000000698,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/establishing.webp",
+        "start": 1831.2000000000698,
+        "end": 3992.9000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/icon.svg",
+        "start": 1833.2000000000698,
+        "end": 2174.9000000000233,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/assets/stage-Ckld9pHg.js",
+        "start": 1838.4000000000233,
+        "end": 4013.0999999999767,
+        "transferBytes": 0,
+        "encoded": 0
+      },
+      {
+        "path": "/fallback/evidence.webp",
+        "start": 4135,
+        "end": 4617,
+        "transferBytes": 0,
+        "encoded": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "start": 1319.5,
+        "duration": 93
+      },
+      {
+        "start": 1425,
+        "duration": 414
+      },
+      {
+        "start": 2121.0999999999767,
+        "duration": 118
+      },
+      {
+        "start": 3395.9000000000233,
+        "duration": 63
+      },
+      {
+        "start": 3461.70000000007,
+        "duration": 57
+      },
+      {
+        "start": 3521.20000000007,
+        "duration": 72
+      },
+      {
+        "start": 4066.5999999999767,
+        "duration": 68
+      }
+    ],
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 608
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1896
+      }
+    ],
+    "cardCount": 3,
+    "progress": "",
+    "route": "evidence",
+    "metrics": {
+      "Timestamp": 550.946765,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 320,
+      "LayoutObjects": 202,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 251,
+      "Resources": 21,
+      "ContextLifecycleStateObservers": 10,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 42,
+      "LayoutCount": 15,
+      "RecalcStyleCount": 21,
+      "LayoutDuration": 0.220991,
+      "RecalcStyleDuration": 0.094763,
+      "DevToolsCommandDuration": 0.264615,
+      "ScriptDuration": 0.645181,
+      "V8CompileDuration": 0,
+      "TaskDuration": 2.242142,
+      "TaskOtherDuration": 1.016592,
+      "ThreadTime": 4.043886,
+      "ProcessTime": 5.7,
+      "JSHeapUsedSize": 6555480,
+      "JSHeapTotalSize": 10637312,
+      "FirstMeaningfulPaint": 548.106048,
+      "DomContentLoaded": 547.62338,
+      "NavigationStart": 546.21301
+    },
+    "errors": [],
+    "failed": []
+  }
+]

@@ -1,0 +1,245 @@
+import { describe, expect, it, vi } from 'vitest';
+import type { BloodEngine } from '@/lib/blood-engine';
+import { createGameOperations } from '@/state/game-operations';
+import { canRetryInterview, createInitialState, gameReducer, isCurrentWitnessInterviewing, type GameEvent } from '@/state/game-machine';
+import type { InterviewCommand, Report } from '@/types/game';
+import { sampleNotebook } from './notebook-fixture';
+
+const ask: InterviewCommand = {
+  mode: 'ask', id: 'arthur', stance: 'press', show: [], question: 'Where was the carton?', slot: '',
+};
+const fileModal = {
+  kind: 'file' as const, findings: ['recovery'], title: 'File?', message: 'File report', okLabel: 'File',
+};
+function deferred() {
+  let resolve!: (value?: unknown) => void;
+  let reject!: (error: unknown) => void;
+  const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+  return { promise, resolve, reject };
+}
+
+function harness() {
+  let notebook = sampleNotebook();
+  let state = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook });
+  const report: Report = { headline: ['June Bell operated the panel.'], filed: false };
+  const filed: Report = { ...report, filed: true };
+  notebook = { ...notebook, report };
+  const engine = {
+    getNotebook: vi.fn(() => notebook),
+    search: vi.fn(() => ({ nextState: {}, addedIds: [], addedTitles: [], firstAddedId: null })),
+    reconstruct: vi.fn(() => ({})),
+    rewind: vi.fn(() => {
+      notebook = { ...notebook, witnesses: notebook.witnesses.map(w => w.id === 'arthur' ? { ...w, pass: 2 } : w) };
+      return {};
+    }),
+    accept: vi.fn(() => {
+      notebook = { ...notebook, protected: true, report: { headline: ['Confidential finding omitted.'], filed: false } };
+      return {};
+    }),
+    decline: vi.fn(() => ({})),
+    preview: vi.fn(() => report),
+    file: vi.fn(() => ({ nextState: { filed: true }, report: filed })),
+  };
+  const interview = vi.fn(async (_engine: BloodEngine, _command: InterviewCommand, _signal: AbortSignal): Promise<unknown> => {});
+  const play = vi.fn();
+  const dispatch = (event: GameEvent) => {
+    const next = gameReducer(state, event);
+    if (next === state) return false;
+    state = next;
+    return true;
+  };
+  let current: BloodEngine | null = engine as unknown as BloodEngine;
+  const operations = createGameOperations({ readState: () => state, dispatch, getEngine: () => current, interview, play });
+  return { operations, engine, interview, play, dispatch, state: () => state, disconnect: () => { current = null; }, filed };
+}
+
+describe('operation admission and completion', () => {
+  it('does not execute rejected commands and admits only one same-tick request', async () => {
+    const h = harness();
+    expect(await h.operations.execute({ kind: 'interview', command: { ...ask, id: 'june' } })).toBe(false);
+    expect(await h.operations.execute({ kind: 'interview', command: { ...ask, question: '' } })).toBe(false);
+    expect(await h.operations.execute({ kind: 'interview', command: { ...ask, question: '😀'.repeat(126) } })).toBe(false);
+    expect(h.interview).not.toHaveBeenCalled();
+
+    const q = deferred();
+    h.interview.mockReturnValueOnce(q.promise);
+    const first = h.operations.execute({ kind: 'interview', command: ask });
+    const duplicate = h.operations.execute({ kind: 'interview', command: ask });
+    expect(await duplicate).toBe(false);
+    expect(h.interview).toHaveBeenCalledTimes(1);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    q.resolve();
+    expect(await first).toBe(true);
+    expect(h.state().asyncStatus).toBe('idle');
+
+    const search = h.operations.execute({ kind: 'search', leadId: 'security' });
+    const secondSearch = h.operations.execute({ kind: 'search', leadId: 'security' });
+    expect(await secondSearch).toBe(false);
+    expect(await search).toBe(true);
+    expect(h.engine.search).toHaveBeenCalledTimes(1);
+  });
+
+  it('preserves newer draft edits and clears only an unchanged submitted question', async () => {
+    const h = harness();
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    const q = deferred();
+    h.interview.mockReturnValueOnce(q.promise);
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    h.dispatch({ type: 'SET_QUESTION', question: 'next draft' });
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    q.resolve();
+    await run;
+    expect(h.state().question).toBe(ask.question);
+    await h.operations.execute({ kind: 'interview', command: ask });
+    expect(h.state().question).toBe('');
+
+    const pending = deferred();
+    h.interview.mockReturnValueOnce(pending.promise);
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    const another = h.operations.execute({ kind: 'interview', command: ask });
+    h.dispatch({ type: 'SELECT_WITNESS', witnessId: 'sato' });
+    h.dispatch({ type: 'SET_QUESTION', question: 'Question for Sato' });
+    pending.resolve();
+    await another;
+    expect(h.state().question).toBe('Question for Sato');
+    expect(h.interview.mock.calls.at(-1)?.[1].id).toBe('arthur');
+  });
+
+  it('retries one failed interview despite navigation, never a successful command after unrelated failure', async () => {
+    const h = harness();
+    h.interview.mockRejectedValueOnce(new Error('timeout'));
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    expect(canRetryInterview(h.state())).toBe(true);
+    h.dispatch({ type: 'NAVIGATE', route: 'leads' });
+    expect(h.state().toast).toBeNull();
+    expect(canRetryInterview(h.state())).toBe(true);
+    expect(await h.operations.execute({ kind: 'retry' })).toBe(true);
+    expect(h.state().lastInterview).toBeNull();
+
+    h.engine.search.mockImplementationOnce(() => { throw new Error('unrelated search error'); });
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(canRetryInterview(h.state())).toBe(false);
+    expect(await h.operations.execute({ kind: 'retry' })).toBe(false);
+    expect(h.interview).toHaveBeenCalledTimes(2);
+
+    h.interview.mockRejectedValueOnce(new Error('timeout')).mockRejectedValueOnce(new Error('timeout'));
+    await h.operations.execute({ kind: 'interview', command: ask });
+    await h.operations.execute({ kind: 'retry' });
+    expect(canRetryInterview(h.state())).toBe(false);
+  });
+
+  it('does not display a pending or retryable Arthur interview under Sato', async () => {
+    const h = harness();
+    const q = deferred();
+    h.interview.mockReturnValueOnce(q.promise);
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    expect(isCurrentWitnessInterviewing(h.state())).toBe(true);
+    h.dispatch({ type: 'SELECT_WITNESS', witnessId: 'sato' });
+    expect(isCurrentWitnessInterviewing(h.state())).toBe(false);
+    expect(h.state().asyncStatus).toBe('interviewing');
+    await Promise.resolve();
+    q.reject(new Error('connection dropped'));
+    expect(await run).toBe(false);
+    expect(canRetryInterview(h.state())).toBe(false);
+    expect(await h.operations.execute({ kind: 'retry' })).toBe(false);
+    expect(h.interview).toHaveBeenCalledTimes(1);
+    h.dispatch({ type: 'SELECT_WITNESS', witnessId: 'arthur' });
+    expect(canRetryInterview(h.state())).toBe(true);
+    expect(await h.operations.execute({ kind: 'retry' })).toBe(true);
+    expect(h.interview.mock.calls.at(-1)?.[1].id).toBe('arthur');
+  });
+
+  it('recovers a successful synchronous mutation without repeating or losing its completion', async () => {
+    const h = harness();
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(h.state().toast?.text).toMatch(/was recorded.*Refresh the notebook/);
+    expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    expect(h.engine.search).toHaveBeenCalledTimes(1);
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection still failed'); });
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(false);
+    expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    expect(h.state().notebookRefreshRequired).toBe(false);
+    expect(h.engine.search).toHaveBeenCalledTimes(1);
+  });
+
+  it('retains the filed snapshot and privacy state when confirmation committed before view refresh failed', async () => {
+    const h = harness();
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    expect(h.engine.file).toHaveBeenCalledTimes(1);
+    expect(h.state().archivedReport).toEqual(h.filed);
+
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } });
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    expect(h.engine.accept).toHaveBeenCalledTimes(1);
+    expect(h.state().notebook?.protected).toBe(true);
+    expect(h.state().notebook?.report?.headline).toEqual(['Confidential finding omitted.']);
+    expect(h.state().archivedReport).toEqual(h.filed);
+  });
+
+  it('does not retry an already-recorded interview when notebook refresh fails', async () => {
+    const h = harness();
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('broken notebook'); });
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    expect(h.state().toast?.text).toMatch(/was recorded/);
+    expect(canRetryInterview(h.state())).toBe(false);
+    expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    expect(h.state().notebookRefreshRequired).toBe(false);
+    expect(h.interview).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects stale completion and ignores a late cancelled service response', async () => {
+    const h = harness();
+    const q = deferred();
+    h.interview.mockReturnValueOnce(q.promise);
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    const id = h.state().activeOperationId!;
+    expect(h.dispatch({ type: 'OP_SUCCEEDED', id: id - 1, notebook: sampleNotebook() })).toBe(false);
+    expect(h.state().activeOperationId).toBe(id);
+    h.operations.reset();
+    h.disconnect();
+    expect(h.interview.mock.calls[0][2].aborted).toBe(true);
+    q.resolve();
+    expect(await run).toBe(false);
+    expect(h.engine.getNotebook).not.toHaveBeenCalled();
+  });
+
+  it('clears a manual reconstruction draft on actual Arthur pass change', async () => {
+    const h = harness();
+    h.dispatch({ type: 'SET_DRAFT_SLOT', slot: '1842-arthur', value: 'desk' });
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'rewind', witnessId: 'arthur', title: 'Rewind?', message: '', okLabel: 'Rewind' } });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
+    expect(h.engine.rewind).toHaveBeenCalledWith('arthur');
+    expect(h.state().draftBoard).toEqual({});
+  });
+
+  it('does not carry a stale draft across mutations and separates historical filing after confidentiality', async () => {
+    const h = harness();
+    await h.operations.execute({ kind: 'preview' });
+    expect(h.state().notebook?.report?.headline).toEqual(['June Bell operated the panel.']);
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+    await h.operations.execute({ kind: 'confirm' });
+    expect(h.state().archivedReport).toEqual(h.filed);
+    expect(h.state().notebook?.report).toEqual(h.filed);
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } });
+    await h.operations.execute({ kind: 'confirm' });
+    expect(h.state().archivedReport).toEqual(h.filed);
+    expect(h.state().notebook?.report?.headline).toEqual(['Confidential finding omitted.']);
+    expect(h.state().notebook?.report?.filed).toBe(false);
+    expect(h.engine.getNotebook.mock.calls.every((args: unknown[]) => args[1] === null)).toBe(true);
+  });
+});
