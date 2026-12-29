@@ -1,0 +1,473 @@
+{
+  "commit": "8be04c4f59d81336886659a8d894752db639f790",
+  "wasmHash": "a57a21972131777ac402f8ad108c4553aa4d1fdb3efd721f7d8d621d683d2bf1",
+  "caseHash": "3a36c6215fec1251c2989588f279f3f18aaa994209553534d33ca7d19e061b23",
+  "baselineSourceHash": "d9f0bc6c235bcefa406335edf55d26e9b16e3ca636feaa1de5a2fcfcf1b881ce",
+  "candidateSourceHash": "59e1e839017ed0754cebbdab4dcfd94f21e218a32d66c2bc0f6fbeeef873d518",
+  "gamePolicyHash": "d9f0bc6c235bcefa406335edf55d26e9b16e3ca636feaa1de5a2fcfcf1b881ce",
+  "model": "Minico M2.1-1.7B Q4_K_M",
+  "modelSha": "0e6f36d8107d553932ed56c4b5f8d045e5b0981dfc3f20b07569d136f04240db",
+  "threads": 4,
+  "context": 8192,
+  "method": "Alternating actual paired native requests, equal contexts and seed, cache_prompt false both, raw grammar response and actual Blood outcome. Compare tokens/wall only on matched formal choices and note all changed choices.",
+  "rows": [
+    {
+      "id": "carton",
+      "variant": "baseline",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "674d83785f19359d5bda194f54c9ce1c11812970a4f85446e0f262457a07d809",
+      "promptHash": "74bf2ba31c4cfd9c324f43bf29f7ff7f9f633725320e4bb7deacb1e6bf3b8977",
+      "schemaHash": "276aeb5fbdd4ee12cb0a6c2932fa941d479217e9e48591ae67ce453a0699f3f0",
+      "promptBytes": 1551,
+      "allowed": [
+        "statement",
+        "trace-carton"
+      ],
+      "preferred": "trace-carton",
+      "http": 200,
+      "status": "committed",
+      "option": "trace-carton",
+      "formal": true,
+      "generatedAnswerLength": 61,
+      "recorded": {
+        "option": "trace-carton",
+        "line": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "board": {},
+        "shown": [
+          "alley"
+        ],
+        "pass": 1,
+        "question": "Who brought the carton to the west door?",
+        "answer": "Tom left a carton for this morning. Look behind the lobby coat rack."
+      },
+      "board": {},
+      "tips": [
+        "ask-tom"
+      ],
+      "signed": [],
+      "offered": false,
+      "stateHash": "b7d39f1c81c3e2061e5bbb292c5edc4e58b9d5ba81c9b04f9279e078367bd143",
+      "preferredMet": true,
+      "wallMs": 10646.17305,
+      "native": {
+        "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {\n    \t},\n    \"answer\": \"Tom handed me the carton, so I'll check behind the coat rack.\"\n  }",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 361,
+          "prompt_ms": 6477.653,
+          "prompt_per_token_ms": 17.943637119113575,
+          "prompt_per_second": 55.730061489863694,
+          "predicted_n": 44,
+          "predicted_ms": 4159.884,
+          "predicted_per_token_ms": 96.74148837209303,
+          "predicted_per_second": 10.336826699975287
+        },
+        "tokens_evaluated": 361,
+        "tokens_predicted": 44,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "carton",
+      "variant": "candidate",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "674d83785f19359d5bda194f54c9ce1c11812970a4f85446e0f262457a07d809",
+      "promptHash": "a7a9dfe20fb74a143abd3068269cb7c547a6483b87a613eeaf953c29fe90d902",
+      "schemaHash": "cdc51792a1b144ec2d055f1374e29975573b3472fa2e71a488f6f51af3b7b87c",
+      "promptBytes": 1668,
+      "allowed": [
+        "statement",
+        "trace-carton"
+      ],
+      "preferred": "trace-carton",
+      "http": 200,
+      "status": "committed",
+      "option": "trace-carton",
+      "formal": true,
+      "generatedAnswerLength": 0,
+      "recorded": {
+        "option": "trace-carton",
+        "line": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "board": {},
+        "shown": [
+          "alley"
+        ],
+        "pass": 1,
+        "question": "Who brought the carton to the west door?",
+        "answer": "Tom left a carton for this morning. Look behind the lobby coat rack."
+      },
+      "board": {},
+      "tips": [
+        "ask-tom"
+      ],
+      "signed": [],
+      "offered": false,
+      "stateHash": "b7d39f1c81c3e2061e5bbb292c5edc4e58b9d5ba81c9b04f9279e078367bd143",
+      "preferredMet": true,
+      "wallMs": 11989.07538,
+      "native": {
+        "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"\" }",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 383,
+          "prompt_ms": 9668.246,
+          "prompt_per_token_ms": 25.243462140992165,
+          "prompt_per_second": 39.614217511635516,
+          "predicted_n": 25,
+          "predicted_ms": 2312.801,
+          "predicted_per_token_ms": 96.36670833333334,
+          "predicted_per_second": 10.377027682018472
+        },
+        "tokens_evaluated": 383,
+        "tokens_predicted": 25,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "shift",
+      "variant": "candidate",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "1e88320adc9635daba798430175b5f1f605eb242752e9009ac2a2c06378181b0",
+      "promptHash": "0d96633cf638de5c66e53d5a4bcd3215b1e343deabd2aa321b270966944f28c7",
+      "schemaHash": "c0adb98479a258a144d584e2002bdf7e55e988b1385fe0a33900021cee1aded4",
+      "promptBytes": 1560,
+      "allowed": [
+        "statement",
+        "hold-line"
+      ],
+      "preferred": "hold-line",
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "formal": false,
+      "generatedAnswerLength": 29,
+      "recorded": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [],
+        "pass": 1,
+        "question": "Tell me about your shift.",
+        "answer": "I stayed from 18:00 to 20:00."
+      },
+      "board": {},
+      "tips": [],
+      "signed": [],
+      "offered": false,
+      "stateHash": "9ccc52ae25957d987e9291699113506e30f85cc2e3be9bc7fc72a40dbb6745fe",
+      "preferredMet": false,
+      "wallMs": 6645.688291000002,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"I stayed from 18:00 to 20:00.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 335,
+          "prompt_ms": 4748.48,
+          "prompt_per_token_ms": 14.174567164179104,
+          "prompt_per_second": 70.54889143473281,
+          "predicted_n": 32,
+          "predicted_ms": 1885.804,
+          "predicted_per_token_ms": 60.8323870967742,
+          "predicted_per_second": 16.438611859981204
+        },
+        "tokens_evaluated": 335,
+        "tokens_predicted": 32,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "shift",
+      "variant": "baseline",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "1e88320adc9635daba798430175b5f1f605eb242752e9009ac2a2c06378181b0",
+      "promptHash": "ae111dd442910b67110cf147b26523a426cf3b377098d7cfda76da37a67a5c4d",
+      "schemaHash": "3741a5a1f47ccba8bf2543982fb473eac14000d5b9e4009abe025ec5ff4ad359",
+      "promptBytes": 1443,
+      "allowed": [
+        "statement",
+        "hold-line"
+      ],
+      "preferred": "hold-line",
+      "http": 200,
+      "status": "committed",
+      "option": "hold-line",
+      "formal": true,
+      "generatedAnswerLength": 41,
+      "recorded": {
+        "option": "hold-line",
+        "line": "I stayed at the desk from six until eight. That's what I signed.",
+        "board": {},
+        "shown": [],
+        "pass": 1,
+        "question": "Tell me about your shift.",
+        "answer": "I stayed at the desk from six until eight. That's what I signed."
+      },
+      "board": {},
+      "tips": [],
+      "signed": [],
+      "offered": false,
+      "stateHash": "ecd22c64088477a800762ee953e0b2e3ede869d6b3f6d182ce51166adbfdcb01",
+      "preferredMet": true,
+      "wallMs": 7539.0736179999985,
+      "native": {
+        "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"I stayed at the desk from 18:00 to 20:00.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 313,
+          "prompt_ms": 4754.64,
+          "prompt_per_token_ms": 15.190543130990417,
+          "prompt_per_second": 65.83043090538925,
+          "predicted_n": 35,
+          "predicted_ms": 2780.597,
+          "predicted_per_token_ms": 81.78226470588235,
+          "predicted_per_second": 12.227589974383198
+        },
+        "tokens_evaluated": 313,
+        "tokens_predicted": 35,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "custody",
+      "variant": "baseline",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "2ebd34c7e4aedf3511146568a94026f0724b779cd968b199cb52083444a16de5",
+      "promptHash": "6f148974817bcfa7fea3055b42f4bd5efdb940f537445973a8719ebe7cee6997",
+      "schemaHash": "b743022eb97043d10782d5174a84a74b8ff172077bdd67082253f41239f956ab",
+      "promptBytes": 1914,
+      "allowed": [
+        "statement",
+        "dispute-custody",
+        "sign-custody",
+        "delay-only",
+        "hold-program"
+      ],
+      "preferred": "sign-custody",
+      "http": 200,
+      "status": "committed",
+      "option": "sign-custody",
+      "formal": true,
+      "generatedAnswerLength": 94,
+      "recorded": {
+        "option": "sign-custody",
+        "line": "I signed for the crate before I sent the bulletin. I'll put that correction in writing.",
+        "board": {},
+        "shown": [
+          "handoff",
+          "bulletin"
+        ],
+        "pass": 1,
+        "question": "Did you know the capsule had moved when you sent the bulletin?",
+        "answer": "I signed for the crate before I sent the bulletin. I'll put that correction in writing."
+      },
+      "board": {},
+      "tips": [
+        "sato-admission"
+      ],
+      "signed": [
+        "sato"
+      ],
+      "offered": false,
+      "stateHash": "c1f32fa45aa278a5b56ddeb8034d8a8ca18abbbed589b99c68cccc33cfc81160",
+      "preferredMet": true,
+      "wallMs": 19403.364385,
+      "native": {
+        "content": "{\"option\": \"sign-custody\", \"placements\": {}, \"answer\": \"Yes, I signed a correction acknowledging I knew the crate's location when I sent the bulletin.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 414,
+          "prompt_ms": 11447.062,
+          "prompt_per_token_ms": 27.649908212560387,
+          "prompt_per_second": 36.16648533920756,
+          "predicted_n": 44,
+          "predicted_ms": 7946.704,
+          "predicted_per_token_ms": 184.80706976744185,
+          "predicted_per_second": 5.411048404470583
+        },
+        "tokens_evaluated": 414,
+        "tokens_predicted": 44,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "custody",
+      "variant": "candidate",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "2ebd34c7e4aedf3511146568a94026f0724b779cd968b199cb52083444a16de5",
+      "promptHash": "fedd1b379949c65448182b7f0e47f58cd9a08dbe1e6d54f90aec479d1e5895a2",
+      "schemaHash": "febfa4eb157d735353f6d2d88fc30f2bb3b6d619a05a515b3ea2a8eaab91db45",
+      "promptBytes": 2031,
+      "allowed": [
+        "statement",
+        "dispute-custody",
+        "sign-custody",
+        "delay-only",
+        "hold-program"
+      ],
+      "preferred": "sign-custody",
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "formal": false,
+      "generatedAnswerLength": 22,
+      "recorded": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [
+          "handoff",
+          "bulletin"
+        ],
+        "pass": 1,
+        "question": "Did you know the capsule had moved when you sent the bulletin?",
+        "answer": "No, I did not move it."
+      },
+      "board": {},
+      "tips": [],
+      "signed": [],
+      "offered": false,
+      "stateHash": "6cbbb0ef1d09e3bbd7c051835ed0708978dde0dc9cddcb6a7f8b8fab60f11cdb",
+      "preferredMet": false,
+      "wallMs": 14746.49338,
+      "native": {
+        "content": "{\n \"option\": \"statement\",\n \"placements\": {},\n \"answer\": \"No, I did not move it.\"\n}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 436,
+          "prompt_ms": 8879.673,
+          "prompt_per_token_ms": 20.366222477064223,
+          "prompt_per_second": 49.1009072068307,
+          "predicted_n": 28,
+          "predicted_ms": 5841.113,
+          "predicted_per_token_ms": 216.33751851851852,
+          "predicted_per_second": 4.622406722828337
+        },
+        "tokens_evaluated": 436,
+        "tokens_predicted": 28,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "badge-control",
+      "variant": "candidate",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "6c92bec848c332283a8f341d8f465e59f28601b5cd4185911b00c5374211072a",
+      "promptHash": "30441d8bccfd25eee58c6a434e6e470a8be5bb999aa89c0de9874f9941f6691a",
+      "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+      "promptBytes": 1471,
+      "allowed": [
+        "statement"
+      ],
+      "preferred": null,
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "formal": false,
+      "generatedAnswerLength": 45,
+      "recorded": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [
+          "door"
+        ],
+        "pass": 1,
+        "question": "Can you account for the badge entries at 18:42 and 18:46?",
+        "answer": "The badge log alone does not name its bearer."
+      },
+      "board": {},
+      "tips": [],
+      "signed": [],
+      "offered": false,
+      "stateHash": "5f3f35505b689fe499b61ce05625139dcfa48cd672b78b148f498089507bba26",
+      "preferredMet": null,
+      "wallMs": 24498.186627000003,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"The badge log alone does not name its bearer.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 366,
+          "prompt_ms": 16107.657,
+          "prompt_per_token_ms": 44.00999180327869,
+          "prompt_per_second": 22.72211284359979,
+          "predicted_n": 31,
+          "predicted_ms": 8374.196,
+          "predicted_per_token_ms": 279.13986666666665,
+          "predicted_per_second": 3.582433465851528
+        },
+        "tokens_evaluated": 366,
+        "tokens_predicted": 31,
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "badge-control",
+      "variant": "baseline",
+      "rep": 0,
+      "seed": 42,
+      "cache": false,
+      "contextHash": "6c92bec848c332283a8f341d8f465e59f28601b5cd4185911b00c5374211072a",
+      "promptHash": "30441d8bccfd25eee58c6a434e6e470a8be5bb999aa89c0de9874f9941f6691a",
+      "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+      "promptBytes": 1471,
+      "allowed": [
+        "statement"
+      ],
+      "preferred": null,
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "formal": false,
+      "generatedAnswerLength": 45,
+      "recorded": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [
+          "door"
+        ],
+        "pass": 1,
+        "question": "Can you account for the badge entries at 18:42 and 18:46?",
+        "answer": "The badge log alone does not name its bearer."
+      },
+      "board": {},
+      "tips": [],
+      "signed": [],
+      "offered": false,
+      "stateHash": "5f3f35505b689fe499b61ce05625139dcfa48cd672b78b148f498089507bba26",
+      "preferredMet": null,
+      "wallMs": 12745.465190999996,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"The badge log alone does not name its bearer.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 366,
+          "prompt_ms": 8309.916,
+          "prompt_per_token_ms": 22.70468852459016,
+          "prompt_per_second": 44.04376650738708,
+          "predicted_n": 31,
+          "predicted_ms": 4426.379,
+          "predicted_per_token_ms": 147.54596666666666,
+          "predicted_per_second": 6.777548872340123
+        },
+        "tokens_evaluated": 366,
+        "tokens_predicted": 31,
+        "stop_type": "eos"
+      }
+    }
+  ]
+}

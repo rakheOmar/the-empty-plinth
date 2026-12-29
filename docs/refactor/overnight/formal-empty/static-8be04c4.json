@@ -1,0 +1,94 @@
+{
+  "commit": "8be04c4f59d81336886659a8d894752db639f790",
+  "wasmHash": "a57a21972131777ac402f8ad108c4553aa4d1fdb3efd721f7d8d621d683d2bf1",
+  "caseHash": "3a36c6215fec1251c2989588f279f3f18aaa994209553534d33ca7d19e061b23",
+  "baselineSourceHash": "d9f0bc6c235bcefa406335edf55d26e9b16e3ca636feaa1de5a2fcfcf1b881ce",
+  "candidateSourceHash": "59e1e839017ed0754cebbdab4dcfd94f21e218a32d66c2bc0f6fbeeef873d518",
+  "gamePolicyHash": "d9f0bc6c235bcefa406335edf55d26e9b16e3ca636feaa1de5a2fcfcf1b881ce",
+  "model": "Minico M2.1-1.7B Q4_K_M",
+  "modelSha": "0e6f36d8107d553932ed56c4b5f8d045e5b0981dfc3f20b07569d136f04240db",
+  "threads": 4,
+  "context": 8192,
+  "kind": "static schema and real Blood commits; no model grammar compatibility claim",
+  "rows": [
+    {
+      "id": "carton",
+      "actualContextHash": "674d83785f19359d5bda194f54c9ce1c11812970a4f85446e0f262457a07d809",
+      "beforePromptBytes": 1551,
+      "afterPromptBytes": 1668,
+      "beforeSchemaBytes": 299,
+      "afterSchemaBytes": 550,
+      "options": [
+        "statement",
+        "trace-carton"
+      ],
+      "promptExact": false,
+      "schemaExact": false,
+      "neutralControl": false
+    },
+    {
+      "id": "privacy",
+      "actualContextHash": "a3e25739c05eca9b1ba0bf1c46de1a566da154b9398d7b79ff17f44a57bbc0dd",
+      "beforePromptBytes": 2057,
+      "afterPromptBytes": 2174,
+      "beforeSchemaBytes": 336,
+      "afterSchemaBytes": 587,
+      "options": [
+        "statement",
+        "request-privacy",
+        "point-to-runner",
+        "request-proof"
+      ],
+      "promptExact": false,
+      "schemaExact": false,
+      "neutralControl": false
+    },
+    {
+      "id": "shift",
+      "actualContextHash": "1e88320adc9635daba798430175b5f1f605eb242752e9009ac2a2c06378181b0",
+      "beforePromptBytes": 1443,
+      "afterPromptBytes": 1560,
+      "beforeSchemaBytes": 296,
+      "afterSchemaBytes": 547,
+      "options": [
+        "statement",
+        "hold-line"
+      ],
+      "promptExact": false,
+      "schemaExact": false,
+      "neutralControl": false
+    },
+    {
+      "id": "custody",
+      "actualContextHash": "2ebd34c7e4aedf3511146568a94026f0724b779cd968b199cb52083444a16de5",
+      "beforePromptBytes": 1914,
+      "afterPromptBytes": 2031,
+      "beforeSchemaBytes": 345,
+      "afterSchemaBytes": 596,
+      "options": [
+        "statement",
+        "dispute-custody",
+        "sign-custody",
+        "delay-only",
+        "hold-program"
+      ],
+      "promptExact": false,
+      "schemaExact": false,
+      "neutralControl": false
+    },
+    {
+      "id": "badge-control",
+      "actualContextHash": "6c92bec848c332283a8f341d8f465e59f28601b5cd4185911b00c5374211072a",
+      "beforePromptBytes": 1471,
+      "afterPromptBytes": 1471,
+      "beforeSchemaBytes": 284,
+      "afterSchemaBytes": 284,
+      "options": [
+        "statement"
+      ],
+      "promptExact": true,
+      "schemaExact": true,
+      "neutralControl": true
+    }
+  ]
+}

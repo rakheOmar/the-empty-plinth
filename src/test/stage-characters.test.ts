@@ -391,3 +391,48 @@ describe('stage startup snapshots and shadow safety', () => {
     stage.dispose();
   });
 });
+
+describe('witness still lifecycle', () => {
+  it('does not request hidden witness GLBs when a ready stage is switched to stills', async () => {
+    const { stage } = await boot();
+    await stage.updatePresentation({ route: 'witness', character: 'arthur', mood: 'neutral', board: {} });
+    stage.setRenderMode('static');
+    await stage.updatePresentation({ route: 'witness', character: 'june', mood: 'guarded', board: {} });
+    await stage.updatePresentation({ route: 'witness', character: 'sato', mood: 'polite', board: {} });
+    expect(requests('/cast/june-mobile.glb')).toBe(0);
+    expect(requests('/cast/sato-mobile.glb')).toBe(0);
+    stage.setRenderMode('3d');
+    await vi.waitFor(() => expect(active('sato')).toBeDefined());
+    expect(requests('/cast/sato-mobile.glb')).toBe(1);
+    expect(active('arthur')).toBeUndefined();
+    const mesh = active('sato')!.children[0].children[0] as THREE.Mesh;
+    expect(mesh.morphTargetInfluences).toEqual([0, .55]);
+    stage.setRenderMode('static');
+    await stage.updatePresentation({ route: 'witness', character: 'sato', mood: 'guarded', board: {} });
+    stage.setRenderMode('3d');
+    expect(mesh.morphTargetInfluences).toEqual([.6, 0]);
+    expect(requests('/cast/sato-mobile.glb')).toBe(1);
+    stage.dispose();
+  });
+
+  it('falls back on an unavailable witness model and retries only on explicit 3D choice', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { stage, modes } = await boot();
+    state.load.mockImplementation(async path => {
+      if (path.includes('june-')) throw new Error('Missing witness GLB');
+      return model(path);
+    });
+    const presentation = { route: 'witness', character: 'june', mood: 'neutral', board: {} } as const;
+    await stage.updatePresentation(presentation);
+    expect(modes.at(-1)).toBe('static');
+    expect(requests('/cast/june-mobile.glb')).toBe(1);
+    await stage.updatePresentation(presentation);
+    expect(requests('/cast/june-mobile.glb')).toBe(1);
+    state.load.mockImplementation(async path => model(path));
+    stage.setRenderMode('3d');
+    await vi.waitFor(() => expect(active('june')).toBeDefined());
+    expect(modes.at(-1)).toBe('3d');
+    expect(requests('/cast/june-mobile.glb')).toBe(2);
+    stage.dispose();
+  });
+});

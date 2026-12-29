@@ -1,0 +1,76 @@
+{
+  "variants": [
+    {
+      "id": "arthur",
+      "mood": "neutral",
+      "quality": 83,
+      "pngBytes": 1551575,
+      "pngSha256": "5d9a6c898e1a6f224a34c4eb00bf7306dc7cdd12bdd98036b99876cee659b916",
+      "webpBytes": 53218,
+      "webpSha256": "43b970ba255cc4d944791c61094cb26e741ec53b75d8eac7da15236f04591aed",
+      "stage": {
+        "ready": true,
+        "mode": "3d",
+        "reason": "3D ready",
+        "progress": ""
+      }
+    },
+    {
+      "id": "june",
+      "mood": "neutral",
+      "quality": 83,
+      "pngBytes": 1531067,
+      "pngSha256": "88aa1916baeffb1c363b64160e80d6bd4618a9b34bbcbb80e5bd7b438f976b23",
+      "webpBytes": 52284,
+      "webpSha256": "9b57f53ff91b930df0f808ef0626be84df3390a5aa13d0eecfd64be4bfc1913b",
+      "stage": {
+        "ready": true,
+        "mode": "3d",
+        "reason": "3D ready",
+        "progress": ""
+      }
+    },
+    {
+      "id": "sato",
+      "mood": "neutral",
+      "quality": 83,
+      "pngBytes": 1484164,
+      "pngSha256": "11cccb67654169e62833d0da18bb55f44287aecc87fbeb83272465daca3fb35d",
+      "webpBytes": 50306,
+      "webpSha256": "bf96103d4bfd32ff8c31e0109b56dd9525d451936f7ab399c73139a9f0609fb7",
+      "stage": {
+        "ready": true,
+        "mode": "3d",
+        "reason": "3D ready",
+        "progress": ""
+      }
+    }
+  ],
+  "origin": "http://127.0.0.1:5219",
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "deviceScaleFactor": 1
+  },
+  "source": {
+    "src/lib/stage.ts": "d6bdaa737a77dbd784a5e0d03dfdc7ffc22ce3d3920cccf3a93bcdc6fdc74d4c",
+    "src/lib/stage-animations.ts": "23a4440fa2f6ba52024eea86e567fed53aeae7f422b415ebef4e6831ab97a9c3",
+    "public/assets/anchors.json": "d7dd26f08f93670bf1f01970410e8681636943a9a7b958491f0374e58b32c351",
+    "public/assets/desk-desktop.glb": "cfa46fb8fdb442ea8e6e36e34de4c4b5f61176b3f403e5c2aed255ac3b104fad",
+    "public/cast/manifest.json": "b161c221e1130e1bf138d2f651d3f8bc010c945b8aa945f496111017ed454643",
+    "public/cast/witness-arthur.glb": "9424f0ff56cee2f781d90cb7d1bc4ad971b0aad738af54780c82f4f4121f29f1",
+    "public/cast/witness-june.glb": "31d84784bee0736815e8de2b0eef2179b1d5bfa0d27dd87003bdf5139ad64ef3",
+    "public/cast/witness-sato.glb": "7d71a79bf9714564ef84df6122343b58bb2816facf1ea444ac80cebe26b50cff",
+    "public/cast/arthur-mug-anchor.glb": "1cf9e526f9e76d9258f0386c6b88f4f12faa6ed91a2943e63fc19481813604f7"
+  },
+  "pageErrors": [],
+  "rendererWarnings": [],
+  "requests": [
+    "/assets/desk-desktop.glb",
+    "/cast/witness-arthur.glb",
+    "/cast/arthur-mug-anchor.glb",
+    "/cast/witness-june.glb",
+    "/cast/witness-sato.glb"
+  ],
+  "failures": []
+}

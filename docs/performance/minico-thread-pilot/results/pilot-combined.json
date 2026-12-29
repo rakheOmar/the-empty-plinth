@@ -1,0 +1,1174 @@
+{
+  "plan": {
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "ctx": 8192,
+      "parallel": 1,
+      "gpu_layers": 0,
+      "cache_ram_mib": 512,
+      "threads_batch": "same as threads"
+    },
+    "configs": [
+      4,
+      2,
+      8,
+      6
+    ],
+    "rounds": 1,
+    "wasmSha256": "121367beb079e4382201f2d8901d17d088535b283effd3644f41509d2b141149",
+    "sampling": "Actual policy settings, with fixed seed 42 for experimental comparability; app itself remains unchanged.",
+    "signedFixtureNote": "B seeds one legal, synthetic prior Blood turn. A/B each validate against a fresh isolated fixture, so repeated requests do not pollute the game.",
+    "cases": {
+      "A": {
+        "command": {
+          "mode": "ask",
+          "id": "arthur",
+          "stance": "press",
+          "show": [
+            "door"
+          ],
+          "slot": "",
+          "question": "Did you stay at the desk all evening?"
+        },
+        "promptSchemaSha256": "d8856306d7850ae1c4c347bf3559b97a0ce9f1d2428f4739fdc8fa63bb547011"
+      },
+      "B": {
+        "command": {
+          "mode": "ask",
+          "id": "arthur",
+          "stance": "press",
+          "show": [
+            "door"
+          ],
+          "slot": "",
+          "question": "Why was the buzzer held during your exit?"
+        },
+        "promptSchemaSha256": "e2c8b72464c091f647484b334814e8c9731e3da56995a24ccc73141af057c0c5"
+      }
+    },
+    "sequence": [
+      {
+        "label": "cold-A",
+        "kind": "A",
+        "cache": true
+      },
+      {
+        "label": "repeat-A",
+        "kind": "A",
+        "cache": true
+      },
+      {
+        "label": "related-B",
+        "kind": "B",
+        "cache": true
+      },
+      {
+        "label": "cold-B",
+        "kind": "B",
+        "cache": false
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "round": 0,
+      "config": 4,
+      "log": "round-0-threads-4.log",
+      "started": "2026-12-29T21:42:50.677Z",
+      "memoryBefore": {
+        "memAvailableKiB": 8603908
+      },
+      "startupMs": 8201.210225,
+      "loadedMemory": {
+        "VmRSS": 1954836,
+        "VmHWM": 1954836,
+        "VmSize": 2883860,
+        "Threads": 17
+      },
+      "finalMemory": {
+        "VmRSS": 2055440,
+        "VmHWM": 2055440,
+        "VmSize": 2990848,
+        "Threads": 17
+      },
+      "ended": "2026-12-29T21:43:36.852Z"
+    },
+    {
+      "round": 0,
+      "config": 2,
+      "log": "round-0-threads-2.log",
+      "started": "2026-12-29T21:43:37.206Z",
+      "memoryBefore": {
+        "memAvailableKiB": 8594428
+      },
+      "startupMs": 3752.7047820000007,
+      "loadedMemory": {
+        "VmRSS": 1954788,
+        "VmHWM": 1954788,
+        "VmSize": 2866444,
+        "Threads": 15
+      },
+      "finalMemory": {
+        "VmRSS": 2052484,
+        "VmHWM": 2052880,
+        "VmSize": 2972140,
+        "Threads": 15
+      },
+      "ended": "2026-12-29T21:44:24.058Z"
+    },
+    {
+      "round": 0,
+      "config": 8,
+      "log": "round-0-threads-8.log",
+      "started": "2026-12-29T21:44:24.560Z",
+      "memoryBefore": {
+        "memAvailableKiB": 8587004
+      },
+      "startupMs": 9715.691968,
+      "loadedMemory": {
+        "VmRSS": 1954932,
+        "VmHWM": 1954932,
+        "VmSize": 2918692,
+        "Threads": 21
+      }
+    },
+    {
+      "round": 0,
+      "config": 6,
+      "log": "round-0-threads-6.log",
+      "started": "2026-12-29T21:46:33.424Z",
+      "memoryBefore": {
+        "memAvailableKiB": 8601380
+      },
+      "startupMs": 8580.149948,
+      "loadedMemory": {
+        "VmRSS": 1954884,
+        "VmHWM": 1954884,
+        "VmSize": 2901276,
+        "Threads": 19
+      }
+    }
+  ],
+  "rows": [
+    {
+      "config": 4,
+      "round": 0,
+      "label": "cold-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 11008.358851,
+      "validationMs": 45.83153900000252,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 383,
+        "prompt_ms": 6930.319,
+        "prompt_per_token_ms": 18.09482767624021,
+        "prompt_per_second": 55.26441134960743,
+        "predicted_n": 29,
+        "predicted_ms": 4067.517,
+        "predicted_per_token_ms": 145.2684642857143,
+        "predicted_per_second": 6.883806508983245
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2036736,
+        "VmHWM": 2036736,
+        "VmSize": 2977188,
+        "Threads": 17
+      },
+      "hostBefore": {
+        "load": "0.54 1.95 2.59 2/272 40",
+        "cpuJiffies": [
+          246375,
+          12008,
+          77531,
+          2626265,
+          4979,
+          0,
+          5149,
+          566433,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "1.07 2.02 2.61 5/271 41",
+        "cpuJiffies": [
+          248893,
+          12008,
+          77570,
+          2631879,
+          4980,
+          0,
+          5150,
+          568259,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.18261826182618263
+    },
+    {
+      "config": 4,
+      "round": 0,
+      "label": "repeat-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 3670.116646999999,
+      "validationMs": 11.566225000002305,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 379,
+        "prompt_n": 4,
+        "prompt_ms": 265.891,
+        "prompt_per_token_ms": 66.47275,
+        "prompt_per_second": 15.043758532631792,
+        "predicted_n": 29,
+        "predicted_ms": 3394.779,
+        "predicted_per_token_ms": 121.24210714285714,
+        "predicted_per_second": 8.247959587354583
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2036716,
+        "VmHWM": 2036716,
+        "VmSize": 2977188,
+        "Threads": 17
+      },
+      "hostBefore": {
+        "load": "1.07 2.02 2.61 3/272 42",
+        "cpuJiffies": [
+          248896,
+          12008,
+          77574,
+          2631912,
+          4980,
+          0,
+          5150,
+          568268,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "1.30 2.06 2.62 6/270 42",
+        "cpuJiffies": [
+          249791,
+          12008,
+          77594,
+          2633744,
+          4981,
+          0,
+          5150,
+          568867,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.1789662384224679
+    },
+    {
+      "config": 4,
+      "round": 0,
+      "label": "related-B",
+      "kind": "B",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 13059.671822999997,
+      "validationMs": 28.236212000003434,
+      "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"I held the buzzer until eight.\"\n}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 458,
+        "tokens_evaluated": 426,
+        "tokens_predicted": 33
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 426,
+        "prompt_ms": 8196.651,
+        "prompt_per_token_ms": 19.240964788732395,
+        "prompt_per_second": 51.97244581964024,
+        "predicted_n": 33,
+        "predicted_ms": 4856.357,
+        "predicted_per_token_ms": 151.76115625,
+        "predicted_per_second": 6.58930140432427
+      },
+      "result": {
+        "parsed": {
+          "option": "trace-carton",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "recordedLine": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "before": 1,
+        "after": 2
+      },
+      "memory": {
+        "VmRSS": 2055440,
+        "VmHWM": 2055440,
+        "VmSize": 2990848,
+        "Threads": 17
+      },
+      "hostBefore": {
+        "load": "1.30 2.06 2.62 6/270 42",
+        "cpuJiffies": [
+          249794,
+          12008,
+          77594,
+          2633751,
+          4981,
+          0,
+          5150,
+          568869,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "1.72 2.12 2.63 5/268 43",
+        "cpuJiffies": [
+          252851,
+          12008,
+          77674,
+          2640140,
+          4987,
+          0,
+          5156,
+          571256,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.200167714884696
+    },
+    {
+      "config": 4,
+      "round": 0,
+      "label": "cold-B",
+      "kind": "B",
+      "cache": false,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 9833.586418000006,
+      "validationMs": 29.041832000002614,
+      "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"I held the buzzer until eight.\"\n}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 458,
+        "tokens_evaluated": 426,
+        "tokens_predicted": 33
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 426,
+        "prompt_ms": 6608.428,
+        "prompt_per_token_ms": 15.512741784037559,
+        "prompt_per_second": 64.46313707284092,
+        "predicted_n": 33,
+        "predicted_ms": 3219.032,
+        "predicted_per_token_ms": 100.59475,
+        "predicted_per_second": 9.940876636206163
+      },
+      "result": {
+        "parsed": {
+          "option": "trace-carton",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "recordedLine": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "before": 1,
+        "after": 2
+      },
+      "memory": {
+        "VmRSS": 2055440,
+        "VmHWM": 2055440,
+        "VmSize": 2990848,
+        "Threads": 17
+      },
+      "hostBefore": {
+        "load": "1.72 2.12 2.63 3/270 45",
+        "cpuJiffies": [
+          252854,
+          12008,
+          77676,
+          2640157,
+          4987,
+          0,
+          5156,
+          571264,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "2.07 2.18 2.65 5/268 45",
+        "cpuJiffies": [
+          255604,
+          12008,
+          77702,
+          2645066,
+          4988,
+          0,
+          5160,
+          572520,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.1403979432148446
+    },
+    {
+      "config": 2,
+      "round": 0,
+      "label": "cold-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 11740.094025999999,
+      "validationMs": 27.033124000001408,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 383,
+        "prompt_ms": 9349.151,
+        "prompt_per_token_ms": 24.41031592689295,
+        "prompt_per_second": 40.966286671377965,
+        "predicted_n": 29,
+        "predicted_ms": 2331.453,
+        "predicted_per_token_ms": 83.26617857142857,
+        "predicted_per_second": 12.009678084868106
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2035820,
+        "VmHWM": 2035820,
+        "VmSize": 2959768,
+        "Threads": 15
+      },
+      "hostBefore": {
+        "load": "1.98 2.16 2.64 1/268 64",
+        "cpuJiffies": [
+          255817,
+          12008,
+          77798,
+          2648553,
+          4989,
+          0,
+          5162,
+          572764,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "1.99 2.15 2.63 3/265 64",
+        "cpuJiffies": [
+          257832,
+          12008,
+          77832,
+          2656734,
+          4990,
+          0,
+          5164,
+          573158,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.037075374047238166
+    },
+    {
+      "config": 2,
+      "round": 0,
+      "label": "repeat-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 2361.9160980000015,
+      "validationMs": 30.25722400000086,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I was at the desk all evening.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 412,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 30
+      },
+      "timings": {
+        "cache_n": 379,
+        "prompt_n": 4,
+        "prompt_ms": 190.512,
+        "prompt_per_token_ms": 47.628,
+        "prompt_per_second": 20.996052742084487,
+        "predicted_n": 30,
+        "predicted_ms": 2159.845,
+        "predicted_per_token_ms": 74.47741379310344,
+        "predicted_per_second": 13.426889429565549
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2035836,
+        "VmHWM": 2035836,
+        "VmSize": 2959768,
+        "Threads": 15
+      },
+      "hostBefore": {
+        "load": "1.99 2.15 2.63 3/267 66",
+        "cpuJiffies": [
+          257837,
+          12008,
+          77833,
+          2656753,
+          4990,
+          0,
+          5164,
+          573162,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "1.99 2.15 2.63 3/268 66",
+        "cpuJiffies": [
+          258269,
+          12008,
+          77847,
+          2658393,
+          4990,
+          0,
+          5165,
+          573215,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.024766355140186914
+    },
+    {
+      "config": 2,
+      "round": 0,
+      "label": "related-B",
+      "kind": "B",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 13512.045647000006,
+      "validationMs": 39.732013000000734,
+      "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"I held the buzzer behind the coat rack.\"\n}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 460,
+        "tokens_evaluated": 426,
+        "tokens_predicted": 35
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 426,
+        "prompt_ms": 9662.187,
+        "prompt_per_token_ms": 22.68119014084507,
+        "prompt_per_second": 44.08939715201124,
+        "predicted_n": 35,
+        "predicted_ms": 3836.529,
+        "predicted_per_token_ms": 112.83908823529411,
+        "predicted_per_second": 8.862177244066185
+      },
+      "result": {
+        "parsed": {
+          "option": "trace-carton",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "recordedLine": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "before": 1,
+        "after": 2
+      },
+      "memory": {
+        "VmRSS": 2053392,
+        "VmHWM": 2053392,
+        "VmSize": 2972140,
+        "Threads": 15
+      },
+      "hostBefore": {
+        "load": "1.99 2.15 2.63 4/268 66",
+        "cpuJiffies": [
+          258270,
+          12008,
+          77849,
+          2658417,
+          4990,
+          0,
+          5165,
+          573219,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "1.99 2.14 2.62 4/265 67",
+        "cpuJiffies": [
+          260533,
+          12008,
+          77895,
+          2667765,
+          4990,
+          0,
+          5168,
+          573832,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.049947038213965615
+    },
+    {
+      "config": 2,
+      "round": 0,
+      "label": "cold-B",
+      "kind": "B",
+      "cache": false,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 15081.071909999999,
+      "validationMs": 50.83525499999814,
+      "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"I held the buzzer behind the coat rack.\"\n}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 460,
+        "tokens_evaluated": 426,
+        "tokens_predicted": 35
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 426,
+        "prompt_ms": 12171.798,
+        "prompt_per_token_ms": 28.572295774647888,
+        "prompt_per_second": 34.99893770829913,
+        "predicted_n": 35,
+        "predicted_ms": 2905.517,
+        "predicted_per_token_ms": 85.45638235294118,
+        "predicted_per_second": 11.70187612049766
+      },
+      "result": {
+        "parsed": {
+          "option": "trace-carton",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "recordedLine": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "before": 1,
+        "after": 2
+      },
+      "memory": {
+        "VmRSS": 2052484,
+        "VmHWM": 2052880,
+        "VmSize": 2972140,
+        "Threads": 15
+      },
+      "hostBefore": {
+        "load": "1.99 2.14 2.62 5/267 69",
+        "cpuJiffies": [
+          260536,
+          12008,
+          77896,
+          2667791,
+          4990,
+          0,
+          5168,
+          573841,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "2.13 2.17 2.62 2/267 70",
+        "cpuJiffies": [
+          262818,
+          12008,
+          77951,
+          2678153,
+          4993,
+          0,
+          5170,
+          574851,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.07364736765349278
+    },
+    {
+      "config": 8,
+      "round": 0,
+      "label": "cold-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 58379.23241200001,
+      "validationMs": 41.94787599999108,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from 18:00 to 20:00.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 417,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 35
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 383,
+        "prompt_ms": 9981.998,
+        "prompt_per_token_ms": 26.062657963446473,
+        "prompt_per_second": 38.36907200342056,
+        "predicted_n": 35,
+        "predicted_ms": 48368.413,
+        "predicted_per_token_ms": 1422.600382352941,
+        "predicted_per_second": 0.7029380930898022
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2031492,
+        "VmHWM": 2037320,
+        "VmSize": 3012024,
+        "Threads": 21
+      },
+      "hostBefore": {
+        "load": "2.52 2.25 2.64 2/272 95",
+        "cpuJiffies": [
+          263968,
+          12008,
+          78123,
+          2682880,
+          4995,
+          0,
+          5176,
+          578695,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "5.85 3.29 2.98 5/270 104",
+        "cpuJiffies": [
+          276384,
+          12008,
+          78629,
+          2690670,
+          5106,
+          0,
+          5198,
+          613888,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.628020271958314
+    },
+    {
+      "config": 8,
+      "round": 0,
+      "label": "repeat-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 31356.56208100001,
+      "validationMs": 26.96935400000075,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 379,
+        "prompt_n": 4,
+        "prompt_ms": 1258.528,
+        "prompt_per_token_ms": 314.632,
+        "prompt_per_second": 3.1783162551806554,
+        "predicted_n": 29,
+        "predicted_ms": 30060.298,
+        "predicted_per_token_ms": 1073.5820714285715,
+        "predicted_per_second": 0.9314611585021546
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2031520,
+        "VmHWM": 2037320,
+        "VmSize": 3012024,
+        "Threads": 21
+      },
+      "hostBefore": {
+        "load": "5.85 3.29 2.98 3/272 106",
+        "cpuJiffies": [
+          276387,
+          12008,
+          78631,
+          2690696,
+          5107,
+          0,
+          5199,
+          613896,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "6.88 3.79 3.15 5/267 113",
+        "cpuJiffies": [
+          283834,
+          12008,
+          78799,
+          2694653,
+          5107,
+          0,
+          5204,
+          631786,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.6071198289612109
+    },
+    {
+      "config": 6,
+      "round": 0,
+      "label": "cold-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 34676.597955000005,
+      "validationMs": 18.893935000000056,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 383,
+        "prompt_ms": 10790.481,
+        "prompt_per_token_ms": 28.17357963446475,
+        "prompt_per_second": 35.49424719806281,
+        "predicted_n": 29,
+        "predicted_ms": 23871.75,
+        "predicted_per_token_ms": 852.5625,
+        "predicted_per_second": 1.1729345355912322
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2037484,
+        "VmHWM": 2037484,
+        "VmSize": 2994608,
+        "Threads": 19
+      },
+      "hostBefore": {
+        "load": "3.96 3.45 3.06 2/267 44",
+        "cpuJiffies": [
+          285474,
+          12008,
+          79278,
+          2723296,
+          5153,
+          0,
+          5228,
+          635597,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "4.98 3.74 3.18 8/258 46",
+        "cpuJiffies": [
+          292172,
+          12008,
+          79544,
+          2733754,
+          5166,
+          0,
+          5239,
+          650772,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.4651911345452316
+    },
+    {
+      "config": 6,
+      "round": 0,
+      "label": "repeat-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 17938.090166,
+      "validationMs": 22.79212600000028,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 379,
+        "prompt_n": 4,
+        "prompt_ms": 479.983,
+        "prompt_per_token_ms": 119.99575,
+        "prompt_per_second": 8.333628482675428,
+        "predicted_n": 29,
+        "predicted_ms": 17450.123,
+        "predicted_per_token_ms": 623.2186785714285,
+        "predicted_per_second": 1.6045732170483842
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2037496,
+        "VmHWM": 2037496,
+        "VmSize": 2994608,
+        "Threads": 19
+      },
+      "hostBefore": {
+        "load": "4.98 3.74 3.18 3/267 55",
+        "cpuJiffies": [
+          292178,
+          12008,
+          79544,
+          2733765,
+          5166,
+          0,
+          5239,
+          650777,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "5.41 3.92 3.25 7/266 62",
+        "cpuJiffies": [
+          295791,
+          12008,
+          79661,
+          2739070,
+          5166,
+          0,
+          5245,
+          658502,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.4607539067159728
+    },
+    {
+      "config": 6,
+      "round": 0,
+      "label": "related-B",
+      "kind": "B",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 20215.682841,
+      "validationMs": 55.762354999998934,
+      "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"I held it until eight.\"\n}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 456,
+        "tokens_evaluated": 426,
+        "tokens_predicted": 31
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 426,
+        "prompt_ms": 9902.591,
+        "prompt_per_token_ms": 23.245518779342724,
+        "prompt_per_second": 43.019044207723006,
+        "predicted_n": 31,
+        "predicted_ms": 10217.851,
+        "predicted_per_token_ms": 340.59503333333333,
+        "predicted_per_second": 2.936038116038294
+      },
+      "result": {
+        "parsed": {
+          "option": "trace-carton",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "recordedLine": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "before": 1,
+        "after": 2
+      },
+      "memory": {
+        "VmRSS": 2059156,
+        "VmHWM": 2059156,
+        "VmSize": 3010732,
+        "Threads": 19
+      },
+      "hostBefore": {
+        "load": "5.41 3.92 3.25 3/267 63",
+        "cpuJiffies": [
+          295797,
+          12008,
+          79662,
+          2739079,
+          5166,
+          0,
+          5245,
+          658510,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "5.98 4.14 3.33 2/263 63",
+        "cpuJiffies": [
+          300810,
+          12008,
+          79723,
+          2745335,
+          5168,
+          0,
+          5246,
+          665849,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.3930484147386461
+    }
+  ],
+  "notes": {
+    "8": "related-B/cold-B intentionally skipped after 58.38s cold A and 31.36s repeat A; severe host steal, exit130",
+    "6": "cold-B skipped after three legal rows, bounded pilot exit130",
+    "kind": "single screening round; incomplete 8/6; no claim stable hardware speedup"
+  }
+}

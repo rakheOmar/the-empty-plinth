@@ -1,0 +1,34 @@
+
+### 4 generation/prefill threads
+cold-A {"legal": "1/1", "wall_ms": 11008.36, "prefill_ms": 6930.32, "prefill_tokens": 383, "cache_tokens": 0, "decode_ms": 4067.52, "decode_tokens": 29, "decode_tokens_per_s": 6.88, "prefill_tokens_per_s": 55.26, "raw_wall_ms": [11008.4], "RSS_peak_KiB": 2036736}
+repeat-A {"legal": "1/1", "wall_ms": 3670.12, "prefill_ms": 265.89, "prefill_tokens": 4, "cache_tokens": 379, "decode_ms": 3394.78, "decode_tokens": 29, "decode_tokens_per_s": 8.25, "prefill_tokens_per_s": 15.04, "raw_wall_ms": [3670.1], "RSS_peak_KiB": 2036716}
+related-B {"legal": "1/1", "wall_ms": 13059.67, "prefill_ms": 8196.65, "prefill_tokens": 426, "cache_tokens": 0, "decode_ms": 4856.36, "decode_tokens": 33, "decode_tokens_per_s": 6.59, "prefill_tokens_per_s": 51.97, "raw_wall_ms": [13059.7], "RSS_peak_KiB": 2055440}
+cold-B {"legal": "1/1", "wall_ms": 9833.59, "prefill_ms": 6608.43, "prefill_tokens": 426, "cache_tokens": 0, "decode_ms": 3219.03, "decode_tokens": 33, "decode_tokens_per_s": 9.94, "prefill_tokens_per_s": 64.46, "raw_wall_ms": [9833.6], "RSS_peak_KiB": 2055440}
+cache-pairs cold-A repeat-A [{"round": 0, "cold_cache_n": 0, "warm_cache_n": 379, "prefill_delta_ms": -6664.43, "wall_delta_ms": -7338.24, "same_raw_output": true}]
+cache-pairs cold-B related-B [{"round": 0, "cold_cache_n": 0, "warm_cache_n": 0, "prefill_delta_ms": 1588.22, "wall_delta_ms": 3226.09, "same_raw_output": true}]
+
+### 2 generation/prefill threads
+cold-A {"legal": "1/1", "wall_ms": 11740.09, "prefill_ms": 9349.15, "prefill_tokens": 383, "cache_tokens": 0, "decode_ms": 2331.45, "decode_tokens": 29, "decode_tokens_per_s": 12.01, "prefill_tokens_per_s": 40.97, "raw_wall_ms": [11740.1], "RSS_peak_KiB": 2035820}
+repeat-A {"legal": "1/1", "wall_ms": 2361.92, "prefill_ms": 190.51, "prefill_tokens": 4, "cache_tokens": 379, "decode_ms": 2159.84, "decode_tokens": 30, "decode_tokens_per_s": 13.43, "prefill_tokens_per_s": 21.0, "raw_wall_ms": [2361.9], "RSS_peak_KiB": 2035836}
+related-B {"legal": "1/1", "wall_ms": 13512.05, "prefill_ms": 9662.19, "prefill_tokens": 426, "cache_tokens": 0, "decode_ms": 3836.53, "decode_tokens": 35, "decode_tokens_per_s": 8.86, "prefill_tokens_per_s": 44.09, "raw_wall_ms": [13512.0], "RSS_peak_KiB": 2053392}
+cold-B {"legal": "1/1", "wall_ms": 15081.07, "prefill_ms": 12171.8, "prefill_tokens": 426, "cache_tokens": 0, "decode_ms": 2905.52, "decode_tokens": 35, "decode_tokens_per_s": 11.7, "prefill_tokens_per_s": 35.0, "raw_wall_ms": [15081.1], "RSS_peak_KiB": 2052880}
+cache-pairs cold-A repeat-A [{"round": 0, "cold_cache_n": 0, "warm_cache_n": 379, "prefill_delta_ms": -9158.64, "wall_delta_ms": -9378.18, "same_raw_output": false}]
+cache-pairs cold-B related-B [{"round": 0, "cold_cache_n": 0, "warm_cache_n": 0, "prefill_delta_ms": -2509.61, "wall_delta_ms": -1569.03, "same_raw_output": true}]
+
+### 8 generation/prefill threads
+cold-A {"legal": "1/1", "wall_ms": 58379.23, "prefill_ms": 9982.0, "prefill_tokens": 383, "cache_tokens": 0, "decode_ms": 48368.41, "decode_tokens": 35, "decode_tokens_per_s": 0.7, "prefill_tokens_per_s": 38.37, "raw_wall_ms": [58379.2], "RSS_peak_KiB": 2037320}
+repeat-A {"legal": "1/1", "wall_ms": 31356.56, "prefill_ms": 1258.53, "prefill_tokens": 4, "cache_tokens": 379, "decode_ms": 30060.3, "decode_tokens": 29, "decode_tokens_per_s": 0.93, "prefill_tokens_per_s": 3.18, "raw_wall_ms": [31356.6], "RSS_peak_KiB": 2037320}
+related-B {"legal": "0/0", "wall_ms": null, "prefill_ms": null, "prefill_tokens": null, "cache_tokens": null, "decode_ms": null, "decode_tokens": null, "decode_tokens_per_s": null, "prefill_tokens_per_s": null, "raw_wall_ms": [], "RSS_peak_KiB": null}
+cold-B {"legal": "0/0", "wall_ms": null, "prefill_ms": null, "prefill_tokens": null, "cache_tokens": null, "decode_ms": null, "decode_tokens": null, "decode_tokens_per_s": null, "prefill_tokens_per_s": null, "raw_wall_ms": [], "RSS_peak_KiB": null}
+cache-pairs cold-A repeat-A [{"round": 0, "cold_cache_n": 0, "warm_cache_n": 379, "prefill_delta_ms": -8723.47, "wall_delta_ms": -27022.67, "same_raw_output": false}]
+cache-pairs cold-B related-B []
+
+### 6 generation/prefill threads
+cold-A {"legal": "1/1", "wall_ms": 34676.6, "prefill_ms": 10790.48, "prefill_tokens": 383, "cache_tokens": 0, "decode_ms": 23871.75, "decode_tokens": 29, "decode_tokens_per_s": 1.17, "prefill_tokens_per_s": 35.49, "raw_wall_ms": [34676.6], "RSS_peak_KiB": 2037484}
+repeat-A {"legal": "1/1", "wall_ms": 17938.09, "prefill_ms": 479.98, "prefill_tokens": 4, "cache_tokens": 379, "decode_ms": 17450.12, "decode_tokens": 29, "decode_tokens_per_s": 1.6, "prefill_tokens_per_s": 8.33, "raw_wall_ms": [17938.1], "RSS_peak_KiB": 2037496}
+related-B {"legal": "1/1", "wall_ms": 20215.68, "prefill_ms": 9902.59, "prefill_tokens": 426, "cache_tokens": 0, "decode_ms": 10217.85, "decode_tokens": 31, "decode_tokens_per_s": 2.94, "prefill_tokens_per_s": 43.02, "raw_wall_ms": [20215.7], "RSS_peak_KiB": 2059156}
+cold-B {"legal": "0/0", "wall_ms": null, "prefill_ms": null, "prefill_tokens": null, "cache_tokens": null, "decode_ms": null, "decode_tokens": null, "decode_tokens_per_s": null, "prefill_tokens_per_s": null, "raw_wall_ms": [], "RSS_peak_KiB": null}
+cache-pairs cold-A repeat-A [{"round": 0, "cold_cache_n": 0, "warm_cache_n": 379, "prefill_delta_ms": -10310.5, "wall_delta_ms": -16738.51, "same_raw_output": true}]
+cache-pairs cold-B related-B []
+
+Session load/peak/failures: [{"round": 0, "config": 4, "log": "round-0-threads-4.log", "started": "2026-12-29T21:42:50.677Z", "memoryBefore": {"memAvailableKiB": 8603908}, "startupMs": 8201.210225, "loadedMemory": {"VmRSS": 1954836, "VmHWM": 1954836, "VmSize": 2883860, "Threads": 17}, "finalMemory": {"VmRSS": 2055440, "VmHWM": 2055440, "VmSize": 2990848, "Threads": 17}, "ended": "2026-12-29T21:43:36.852Z"}, {"round": 0, "config": 2, "log": "round-0-threads-2.log", "started": "2026-12-29T21:43:37.206Z", "memoryBefore": {"memAvailableKiB": 8594428}, "startupMs": 3752.7047820000007, "loadedMemory": {"VmRSS": 1954788, "VmHWM": 1954788, "VmSize": 2866444, "Threads": 15}, "finalMemory": {"VmRSS": 2052484, "VmHWM": 2052880, "VmSize": 2972140, "Threads": 15}, "ended": "2026-12-29T21:44:24.058Z"}, {"round": 0, "config": 8, "log": "round-0-threads-8.log", "started": "2026-12-29T21:44:24.560Z", "memoryBefore": {"memAvailableKiB": 8587004}, "startupMs": 9715.691968, "loadedMemory": {"VmRSS": 1954932, "VmHWM": 1954932, "VmSize": 2918692, "Threads": 21}}, {"round": 0, "config": 6, "log": "round-0-threads-6.log", "started": "2026-12-29T21:46:33.424Z", "memoryBefore": {"memAvailableKiB": 8601380}, "startupMs": 8580.149948, "loadedMemory": {"VmRSS": 1954884, "VmHWM": 1954884, "VmSize": 2901276, "Threads": 19}}]

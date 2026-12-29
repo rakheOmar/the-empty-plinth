@@ -1,0 +1,245 @@
+{
+  "plan": {
+    "server": {
+      "host": "127.0.0.1",
+      "port": 8080,
+      "ctx": 8192,
+      "parallel": 1,
+      "gpu_layers": 0,
+      "cache_ram_mib": 512,
+      "threads_batch": "same as threads",
+      "context_checkpoints": "8",
+      "checkpoint_min_step": "64"
+    },
+    "configs": [
+      4
+    ],
+    "rounds": 1,
+    "wasmSha256": "121367beb079e4382201f2d8901d17d088535b283effd3644f41509d2b141149",
+    "sampling": "Actual policy settings, with fixed seed 42 for experimental comparability; app itself remains unchanged.",
+    "signedFixtureNote": "B seeds one legal, synthetic prior Blood turn. A/B each validate against a fresh isolated fixture, so repeated requests do not pollute the game.",
+    "cases": {
+      "A": {
+        "command": {
+          "mode": "ask",
+          "id": "arthur",
+          "stance": "press",
+          "show": [
+            "door"
+          ],
+          "slot": "",
+          "question": "Did you stay at the desk all evening?"
+        },
+        "promptSchemaSha256": "d8856306d7850ae1c4c347bf3559b97a0ce9f1d2428f4739fdc8fa63bb547011"
+      },
+      "B": {
+        "command": {
+          "mode": "ask",
+          "id": "arthur",
+          "stance": "press",
+          "show": [
+            "door"
+          ],
+          "slot": "",
+          "question": "Why was the buzzer held during your exit?"
+        },
+        "promptSchemaSha256": "e2c8b72464c091f647484b334814e8c9731e3da56995a24ccc73141af057c0c5"
+      }
+    },
+    "sequence": [
+      {
+        "label": "cold-A",
+        "kind": "A",
+        "cache": true
+      },
+      {
+        "label": "related-B",
+        "kind": "B",
+        "cache": true
+      }
+    ]
+  },
+  "sessions": [
+    {
+      "round": 0,
+      "config": 4,
+      "log": "round-0-threads-4.log",
+      "started": "2026-12-29T21:49:27.606Z",
+      "memoryBefore": {
+        "memAvailableKiB": 8595420
+      },
+      "startupMs": 4718.196138,
+      "loadedMemory": {
+        "VmRSS": 1954892,
+        "VmHWM": 1954892,
+        "VmSize": 2883860,
+        "Threads": 17
+      },
+      "finalMemory": {
+        "VmRSS": 2055532,
+        "VmHWM": 2055532,
+        "VmSize": 2990844,
+        "Threads": 17
+      },
+      "ended": "2026-12-29T21:49:58.040Z"
+    }
+  ],
+  "rows": [
+    {
+      "config": 4,
+      "round": 0,
+      "label": "cold-A",
+      "kind": "A",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 11673.483893,
+      "validationMs": 18.423948999999993,
+      "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"Yes, I stayed from eighteen to twenty.\"}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 411,
+        "tokens_evaluated": 383,
+        "tokens_predicted": 29
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 383,
+        "prompt_ms": 8491.554,
+        "prompt_per_token_ms": 22.171159268929504,
+        "prompt_per_second": 45.103640629265264,
+        "predicted_n": 29,
+        "predicted_ms": 3173.011,
+        "predicted_per_token_ms": 113.32182142857143,
+        "predicted_per_second": 8.824425758372726
+      },
+      "result": {
+        "parsed": {
+          "option": "hold-line",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "I stayed at the desk from six until eight. That's what I signed.",
+        "recordedLine": "I stayed at the desk from six until eight. That's what I signed.",
+        "before": 0,
+        "after": 1
+      },
+      "memory": {
+        "VmRSS": 2036776,
+        "VmHWM": 2036776,
+        "VmSize": 2977188,
+        "Threads": 17
+      },
+      "hostBefore": {
+        "load": "2.95 3.52 3.19 1/263 89",
+        "cpuJiffies": [
+          308299,
+          12008,
+          80656,
+          2818520,
+          5202,
+          0,
+          5276,
+          672925,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "3.11 3.54 3.20 4/264 89",
+        "cpuJiffies": [
+          310884,
+          12008,
+          80750,
+          2824220,
+          5203,
+          0,
+          5280,
+          675258,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.21769151814873566
+    },
+    {
+      "config": 4,
+      "round": 0,
+      "label": "related-B",
+      "kind": "B",
+      "cache": true,
+      "status": "legal",
+      "http": 200,
+      "wallMs": 13501.173349999997,
+      "validationMs": 65.55597699999998,
+      "content": "{\n  \"option\": \"trace-carton\",\n  \"placements\": {},\n  \"answer\": \"I held the buzzer until eight.\"\n}",
+      "stop_type": "eos",
+      "tokenCounts": {
+        "tokens_cached": 458,
+        "tokens_evaluated": 426,
+        "tokens_predicted": 33
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 426,
+        "prompt_ms": 5964.103,
+        "prompt_per_token_ms": 14.00024178403756,
+        "prompt_per_second": 71.42733785784719,
+        "predicted_n": 33,
+        "predicted_ms": 7527.785,
+        "predicted_per_token_ms": 235.24328125,
+        "predicted_per_second": 4.250918430853166
+      },
+      "result": {
+        "parsed": {
+          "option": "trace-carton",
+          "placements": {},
+          "answer": ""
+        },
+        "sanitizedInputAnswer": "",
+        "recordedAnswer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "recordedLine": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "before": 1,
+        "after": 2
+      },
+      "memory": {
+        "VmRSS": 2055532,
+        "VmHWM": 2055532,
+        "VmSize": 2990844,
+        "Threads": 17
+      },
+      "hostBefore": {
+        "load": "3.11 3.54 3.20 3/265 90",
+        "cpuJiffies": [
+          310887,
+          12008,
+          80751,
+          2824234,
+          5203,
+          0,
+          5281,
+          675261,
+          0,
+          0
+        ]
+      },
+      "hostAfter": {
+        "load": "3.31 3.56 3.21 5/265 91",
+        "cpuJiffies": [
+          314194,
+          12008,
+          80863,
+          2830619,
+          5218,
+          0,
+          5287,
+          677833,
+          0,
+          0
+        ]
+      },
+      "hostStealShare": 0.20746954908445592
+    }
+  ]
+}

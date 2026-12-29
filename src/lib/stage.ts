@@ -15,6 +15,7 @@ import { SLOT_COLS, SLOT_ROWS } from '@/lib/constants';
 import { ANCHOR_LABELS, ANCHOR_NAMES, assetURL, isAnchorId, parseAnchorName } from '@/lib/stage-assets';
 import { createCharacterAnimation, type CharacterAnimation } from '@/lib/stage-animations';
 import { discard } from '@/lib/stage-resources';
+import { createStillSwap, stillFrames } from '@/lib/stage-stills';
 
 const REDUCED = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,7 +136,7 @@ export function makeStage(
 
   const canvas = stageEl.querySelector('canvas');
   const images = [...stageEl.querySelectorAll<HTMLImageElement>('.fallback-frame')];
-  let imageIndex = 0;
+  const stillSwap = createStillSwap(images, REDUCED);
 
   let activeAnchor: AnchorId = 'establishing';
   let viewMode: 'desk' | 'cast' = 'desk';
@@ -177,6 +178,7 @@ export function makeStage(
   let pendingCharacterLoad: Promise<void> | null = null;
   let anchorAbort: AbortController | null = null;
   let characterMood: CharacterMood = 'neutral';
+  let renderedMood: CharacterMood | null = null;
   let characterRequestId = 0;
   let transition: {
     start: number;
@@ -215,33 +217,10 @@ export function makeStage(
   const roomBg = new THREE.Color('#c8c1b4');
   const roomFog = new THREE.FogExp2(0xd6cfc2, 0.018);
 
-  const showImage = (id: AnchorId, instant = false) => {
-    if (images.length < 2 || isDisposed()) return;
-    const fallbackId: AnchorId = ANCHOR_NAMES.includes(id) ? id : 'establishing';
-    const oldImg = images[imageIndex];
-    const nextIndex = 1 - imageIndex;
-    const nextImg = images[nextIndex];
-    const path = `/fallback/${fallbackId}.webp`;
-    if (oldImg.getAttribute('src') === path && oldImg.classList.contains('visible')) return;
-    const activate = () => {
-      const currentFallback: AnchorId = ANCHOR_NAMES.includes(activeAnchor)
-        ? activeAnchor
-        : 'establishing';
-      if (isDisposed() || currentFallback !== fallbackId) return;
-      nextImg.classList.toggle('instant', instant || REDUCED());
-      nextImg.classList.add('visible');
-      oldImg.classList.remove('visible');
-      imageIndex = nextIndex;
-    };
-    nextImg.onload = activate;
-    nextImg.onerror = () => {
-      if (!isDisposed() && fallbackId !== 'establishing') {
-        nextImg.onerror = null;
-        nextImg.src = '/fallback/establishing.webp';
-      }
-    };
-    nextImg.src = path;
-    if (nextImg.complete && nextImg.naturalWidth) activate();
+  const refreshStill = (instant = false) => {
+    if (!staticMode || isDisposed()) return;
+    const character = viewMode === 'desk' ? activeCharacterIds[0] : null;
+    stillSwap.show(stillFrames(activeAnchor, character), instant);
   };
 
   function stopAnimationLoop() {
@@ -264,12 +243,14 @@ export function makeStage(
     stageEl.classList.add('static-active');
     onHover(null, 0, 0);
     onMode('static', reason);
-    showImage(activeAnchor, true);
+    refreshStill(true);
   };
 
   const enterLive = (reason = '3D ready') => {
     if (phase !== 'ready' || contextLost) return;
     staticMode = false;
+    stillSwap.cancel();
+    for (const image of images) image.setAttribute('aria-hidden', 'true');
     stageEl.classList.add('webgl-active');
     stageEl.classList.remove('static-active');
     onMode('3d', reason);
@@ -523,11 +504,12 @@ export function makeStage(
     mood: CharacterMood = 'neutral',
   ) => {
     activeCharacterIds = ids;
-    const moodChanged = characterMood !== mood;
     characterMood = mood;
     const prevMode = viewMode;
     viewMode = mode;
-    if (!roomReady() || !scene || !camera) return;
+    refreshStill();
+    if (!roomReady() || !scene || !camera || contextLost || preferredMode === 'static'
+      || (phase === 'ready' && staticMode)) return;
 
     const tier: 'desktop' | 'mobile' = lowPower ? 'mobile' : 'desktop';
     const key = `${tier}:${ids.join(',')}`;
@@ -535,8 +517,9 @@ export function makeStage(
     if (mode === 'cast' && (prevMode !== 'cast' || key !== activeCharacterKey)) castYaw = 0;
     if (key === activeCharacterKey && !ids.length && prevMode === mode) return;
     if (key === activeCharacterKey && activeCharacter) {
-      if (moodChanged) {
+      if (renderedMood !== mood) {
         applyExpression(activeCharacter, mood);
+        renderedMood = mood;
         dirty = true;
       }
       if (prevMode !== mode) {
@@ -563,6 +546,7 @@ export function makeStage(
       activeCharacter.parent?.remove(activeCharacter);
       discardCharacter(activeCharacter);
       activeCharacter = null;
+      renderedMood = null;
       boundedCharacter = null;
     }
     applyVisibility();
@@ -593,6 +577,7 @@ export function makeStage(
         });
         activeCharacter = container;
         applyExpression(container, characterMood);
+        renderedMood = characterMood;
         applyVisibility();
         if (viewMode === 'cast') frameCast();
         onProgress('');
@@ -600,6 +585,7 @@ export function makeStage(
         if (activeCharacter === container) {
           container.parent?.remove(container);
           activeCharacter = null;
+          renderedMood = null;
           boundedCharacter = null;
           cullingValid = false;
         }
@@ -608,6 +594,10 @@ export function makeStage(
           activeCharacterKey = '';
           onProgress('');
           console.warn('Character model failed to load', err);
+          if (viewMode === 'desk' && activeAnchor === 'witness') {
+            preferredMode = 'static';
+            enterStatic('Witness 3D model unavailable');
+          }
         }
       } finally {
         if (req === characterRequestId) pendingCharacterLoad = null;
@@ -624,7 +614,7 @@ export function makeStage(
     if (roomReady()) resize(true);
   };
 
-  const select = (id: string) => {
+  const selectAnchor = (id: string, refresh: boolean) => {
     if (!isAnchorId(id)) return;
     const anchor = id;
     if (activeAnchor === anchor && viewMode === 'desk') return;
@@ -634,13 +624,15 @@ export function makeStage(
       viewMode = 'desk';
       applyVisibility();
     }
-    showImage(anchor);
+    if (refresh) refreshStill();
     if (roomReady()) setCamera(anchor, switchingFromCast || REDUCED());
   };
 
+  const select = (id: string) => selectAnchor(id, true);
+
   const updatePresentation = async ({ route, character, mood, board }: StagePresentation) => {
     syncBoard(board);
-    if (route !== 'cast') select(route);
+    if (route !== 'cast') selectAnchor(route, false);
     await showCharacters(character ? [character] : [], route === 'cast' ? 'cast' : 'desk', mood);
   };
 
@@ -730,7 +722,7 @@ export function makeStage(
 
   const onContextRestored = () => {
     contextLost = false;
-    if (preferredMode === '3d' && phase === 'ready') enterLive('3D restored');
+    if (preferredMode === '3d' && phase === 'ready') resumeGraphics('3D restored');
   };
 
   window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
@@ -841,6 +833,7 @@ export function makeStage(
     castBackdrop = null;
     studioBgTex = null;
     activeCharacter = null;
+    renderedMood = null;
     boundedCharacter = null;
     cullingValid = false;
     activeCharacterKey = '';
@@ -1082,6 +1075,14 @@ export function makeStage(
     }
   }
 
+  const resumeGraphics = (reason = '3D ready') => {
+    enterLive(reason);
+    applyVisibility();
+    if (viewMode === 'desk') setCamera(activeAnchor, true);
+    else if (activeCharacter) frameCast();
+    void showCharacters(activeCharacterIds, viewMode, characterMood);
+  };
+
   const setRenderMode = (target: RenderMode) => {
     if (isDisposed()) return;
     preferredMode = target;
@@ -1091,12 +1092,7 @@ export function makeStage(
     }
     if (phase === 'ready' && scene && camera) {
       if (contextLost) return;
-      enterLive('3D ready');
-      applyVisibility();
-      if (viewMode === 'desk') setCamera(activeAnchor, true);
-      if (activeCharacterIds.length && !activeCharacter) {
-        void showCharacters(activeCharacterIds, viewMode, characterMood);
-      }
+      resumeGraphics();
     } else if (phase === 'idle') {
       void load();
     }
@@ -1104,10 +1100,7 @@ export function makeStage(
 
   const dispose = () => {
     phase = 'disposed';
-    for (const image of images) {
-      image.onload = null;
-      image.onerror = null;
-    }
+    stillSwap.cancel();
     window.removeEventListener('pointermove', onWindowPointerMove);
     canvas?.removeEventListener('pointerdown', onCanvasPointerDown);
     canvas?.removeEventListener('pointermove', onCanvasPointerMove);
@@ -1122,7 +1115,7 @@ export function makeStage(
     if (!resizeObserver) window.removeEventListener('resize', onViewportResize);
   };
 
-  showImage('establishing', true);
+  refreshStill(true);
   if (preferredMode === 'static') enterStatic('Still view');
   else void load();
 

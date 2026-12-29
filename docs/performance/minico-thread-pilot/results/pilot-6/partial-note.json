@@ -1,0 +1,1 @@
+{"status":"intentionally interrupted after 6-thread related-B for bounded pilot and model slot priority","original_exit_code":130,"omitted":"6-thread forced cold-B","reason":"6-thread cold A 34.68s, warm re-evaluation 17.94s, related B 20.22s, all slower than completed 4/2 representative requests; root requested bounded pilot and checkpoint test"}

@@ -1,0 +1,193 @@
+{
+  "source": "docs/refactor/overnight/formal-empty/actual-paired.json",
+  "commit": "8be04c4f59d81336886659a8d894752db639f790",
+  "wasmHash": "a57a21972131777ac402f8ad108c4553aa4d1fdb3efd721f7d8d621d683d2bf1",
+  "caseHash": "3a36c6215fec1251c2989588f279f3f18aaa994209553534d33ca7d19e061b23",
+  "committed_by_variant": {
+    "baseline": 4,
+    "candidate": 4
+  },
+  "matched_formal_count": 1,
+  "paired_summaries": [
+    {
+      "id": "carton",
+      "rep": 0,
+      "same_context": true,
+      "same_prompt": false,
+      "same_schema": false,
+      "same_state": true,
+      "same_choice": true,
+      "matched_formal": true,
+      "baseline": {
+        "status": "committed",
+        "option": "trace-carton",
+        "prompt_tokens": 361,
+        "decode_tokens": 44,
+        "prefill_ms": 6477.653,
+        "decode_ms": 4159.884,
+        "wall_ms": 10646.17,
+        "preferred_met": true,
+        "generated_length": 61,
+        "recorded_answer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      },
+      "candidate": {
+        "status": "committed",
+        "option": "trace-carton",
+        "prompt_tokens": 383,
+        "decode_tokens": 25,
+        "prefill_ms": 9668.246,
+        "decode_ms": 2312.801,
+        "wall_ms": 11989.08,
+        "preferred_met": true,
+        "generated_length": 0,
+        "recorded_answer": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      }
+    },
+    {
+      "id": "shift",
+      "rep": 0,
+      "same_context": true,
+      "same_prompt": false,
+      "same_schema": false,
+      "same_state": false,
+      "same_choice": false,
+      "matched_formal": false,
+      "baseline": {
+        "status": "committed",
+        "option": "hold-line",
+        "prompt_tokens": 313,
+        "decode_tokens": 35,
+        "prefill_ms": 4754.64,
+        "decode_ms": 2780.597,
+        "wall_ms": 7539.07,
+        "preferred_met": true,
+        "generated_length": 41,
+        "recorded_answer": "I stayed at the desk from six until eight. That's what I signed.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      },
+      "candidate": {
+        "status": "committed",
+        "option": "statement",
+        "prompt_tokens": 335,
+        "decode_tokens": 32,
+        "prefill_ms": 4748.48,
+        "decode_ms": 1885.804,
+        "wall_ms": 6645.69,
+        "preferred_met": false,
+        "generated_length": 29,
+        "recorded_answer": "I stayed from 18:00 to 20:00.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      }
+    },
+    {
+      "id": "custody",
+      "rep": 0,
+      "same_context": true,
+      "same_prompt": false,
+      "same_schema": false,
+      "same_state": false,
+      "same_choice": false,
+      "matched_formal": false,
+      "baseline": {
+        "status": "committed",
+        "option": "sign-custody",
+        "prompt_tokens": 414,
+        "decode_tokens": 44,
+        "prefill_ms": 11447.062,
+        "decode_ms": 7946.704,
+        "wall_ms": 19403.36,
+        "preferred_met": true,
+        "generated_length": 94,
+        "recorded_answer": "I signed for the crate before I sent the bulletin. I'll put that correction in writing.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      },
+      "candidate": {
+        "status": "committed",
+        "option": "statement",
+        "prompt_tokens": 436,
+        "decode_tokens": 28,
+        "prefill_ms": 8879.673,
+        "decode_ms": 5841.113,
+        "wall_ms": 14746.49,
+        "preferred_met": false,
+        "generated_length": 22,
+        "recorded_answer": "No, I did not move it.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      }
+    },
+    {
+      "id": "badge-control",
+      "rep": 0,
+      "same_context": true,
+      "same_prompt": true,
+      "same_schema": true,
+      "same_state": true,
+      "same_choice": true,
+      "matched_formal": false,
+      "baseline": {
+        "status": "committed",
+        "option": "statement",
+        "prompt_tokens": 366,
+        "decode_tokens": 31,
+        "prefill_ms": 8309.916,
+        "decode_ms": 4426.379,
+        "wall_ms": 12745.47,
+        "preferred_met": null,
+        "generated_length": 45,
+        "recorded_answer": "The badge log alone does not name its bearer.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      },
+      "candidate": {
+        "status": "committed",
+        "option": "statement",
+        "prompt_tokens": 366,
+        "decode_tokens": 31,
+        "prefill_ms": 16107.657,
+        "decode_ms": 8374.196,
+        "wall_ms": 24498.19,
+        "preferred_met": null,
+        "generated_length": 45,
+        "recorded_answer": "The badge log alone does not name its bearer.",
+        "error": null,
+        "state_unchanged_on_failure": null
+      }
+    }
+  ],
+  "matched_formal_aggregate_only": {
+    "prompt_tokens": {
+      "baseline": 361,
+      "candidate": 383,
+      "change_pct": 6.09
+    },
+    "decode_tokens": {
+      "baseline": 44,
+      "candidate": 25,
+      "change_pct": -43.18
+    },
+    "prefill_ms": {
+      "baseline": 6477.65,
+      "candidate": 9668.25,
+      "change_pct": 49.26
+    },
+    "decode_ms": {
+      "baseline": 4159.88,
+      "candidate": 2312.8,
+      "change_pct": -44.4
+    },
+    "wall_ms": {
+      "baseline": 10646.17,
+      "candidate": 11989.08,
+      "change_pct": 12.61
+    }
+  },
+  "caution": "Do not aggregate changed tactic/board/state or compare failed inference latency as gameplay wins. Contexts are a small purposeful sample, single seed and host. Neutral-only speech/choice quality is checked separately; no universal latency claim."
+}
