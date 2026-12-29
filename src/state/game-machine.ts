@@ -8,6 +8,7 @@ import type {
   HoverTooltipState,
   InterviewCommand,
   InterviewMode,
+  LeadDiscovery,
   ModelHealthState,
   NavRoute,
   Notebook,
@@ -62,6 +63,7 @@ export interface GameMachineState {
   pinOpen: boolean;
   draftBoard: BoardPlacements;
   selectedCard: string;
+  lastDiscovery: LeadDiscovery | null;
   selectedCast: CastId;
   selectedFindings: string[];
   question: string;
@@ -88,6 +90,8 @@ export type GameEvent =
   | { type: 'INTRO_SKIP' }
   | { type: 'ESCAPE_PRESSED' }
   | { type: 'SELECT_CARD'; cardId: string }
+  | { type: 'DISMISS_DISCOVERY' }
+  | { type: 'PIN_CARDS'; cardIds: string[] }
   | { type: 'SELECT_CAST'; castId: CastId; openCastView?: boolean }
   | { type: 'SELECT_WITNESS'; witnessId: WitnessId }
   | { type: 'SET_MODE'; mode: InterviewMode }
@@ -106,7 +110,14 @@ export type GameEvent =
   | { type: 'REQUEST_CONFIRM'; modal: ConfirmModalState }
   | { type: 'CANCEL_CONFIRM' }
   | { type: 'BEGIN_CONFIRM_ACTION'; status?: Extract<AsyncStatus, 'filing' | 'reconstructing'> }
-  | { type: 'OP_SUCCEEDED'; notebook: Notebook; toast?: ToastState | null; selectedCard?: string; clearQuestion?: boolean }
+  | {
+      type: 'OP_SUCCEEDED';
+      notebook: Notebook;
+      toast?: ToastState | null;
+      selectedCard?: string;
+      discovery?: LeadDiscovery | null;
+      clearQuestion?: boolean;
+    }
   | { type: 'OP_FAILED'; error: string; modelOffline?: boolean }
   | { type: 'DISMISS_TOAST' }
   | { type: 'SET_TOAST'; toast: ToastState }
@@ -135,6 +146,7 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     pinOpen: false,
     draftBoard: {},
     selectedCard: 'accession',
+    lastDiscovery: null,
     selectedCast: 'arthur',
     selectedFindings: [],
     question: '',
@@ -326,6 +338,18 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return { ...state, selectedCard: event.cardId };
     }
 
+    case 'DISMISS_DISCOVERY': {
+      return { ...state, lastDiscovery: null };
+    }
+
+    case 'PIN_CARDS': {
+      const next = [...state.pinned];
+      for (const id of event.cardIds) {
+        if (!next.includes(id)) next.push(id);
+      }
+      return { ...state, pinned: next };
+    }
+
     case 'SELECT_CAST': {
       return {
         ...state,
@@ -489,6 +513,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         notebook: event.notebook,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
         selectedCard: event.selectedCard ?? state.selectedCard,
+        lastDiscovery: event.discovery !== undefined ? event.discovery : state.lastDiscovery,
         selectedFindings: state.selectedFindings.filter((id) => validFindingIds.has(id)),
         question: event.clearQuestion ? '' : state.question,
         toast: event.toast !== undefined ? event.toast : state.toast,

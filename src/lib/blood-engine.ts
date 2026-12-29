@@ -89,7 +89,12 @@ function latestBoard(state: EngineState, id: WitnessId, pass: number): BoardPlac
 export interface BloodEngine {
   getState(): EngineState;
   getNotebook(activeWitness: WitnessId, lastReport: Report | null): Notebook;
-  search(leadId: string): { nextState: EngineState; addedTitles: string[]; firstAddedId: string | null };
+  search(leadId: string): {
+    nextState: EngineState;
+    addedIds: string[];
+    addedTitles: string[];
+    firstAddedId: string | null;
+  };
   inspect(cardId: string): unknown;
   rewind(witnessId: WitnessId): EngineState;
   accept(): EngineState;
@@ -268,6 +273,7 @@ export async function createBloodEngine(): Promise<BloodEngine> {
       const addedTitles = afterIds.map((id) => caseFile.cards.find((c) => c.id === id)?.title ?? id);
       return {
         nextState: state,
+        addedIds: afterIds,
         addedTitles,
         firstAddedId: afterIds[0] ?? null,
       };

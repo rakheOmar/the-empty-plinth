@@ -181,6 +181,11 @@ export interface Card {
   facts: string[];
 }
 
+export interface LeadDiscovery {
+  leadId: string;
+  cards: Card[];
+}
+
 export interface WitnessSummary {
   id: WitnessId;
   title: string;

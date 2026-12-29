@@ -62,7 +62,7 @@ export default function App() {
   const stageElRef = useRef<HTMLElement | null>(null);
   const workbenchRef = useRef<HTMLElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   const stageRef = useRef<StageController | null>(null);
   const engineRef = useRef<BloodEngine | null>(null);
@@ -299,18 +299,19 @@ export default function App() {
       if (!engine || !canStartAsync(stateRef.current)) return;
       dispatch({ type: 'START_SEARCH' });
       try {
-        const { addedTitles, firstAddedId } = engine.search(leadId);
+        const { addedIds, firstAddedId } = engine.search(leadId);
         const nextNotebook = engine.getNotebook(stateRef.current.witness, lastReportRef.current);
+        const discoveryCards = addedIds
+          .map((id) => nextNotebook.cards.find((c) => c.id === id))
+          .filter((c): c is NonNullable<typeof c> => Boolean(c));
         dispatch({
           type: 'OP_SUCCEEDED',
           notebook: nextNotebook,
           selectedCard: firstAddedId ?? undefined,
-          toast:
-            addedTitles.length > 0
-              ? { type: 'ok', text: `Collected ${addedTitles.join(', ')}.` }
-              : null,
+          discovery: discoveryCards.length > 0 ? { leadId, cards: discoveryCards } : null,
+          toast: null,
         });
-        playSound(addedTitles.length > 0 ? 'discover' : 'paper');
+        playSound(addedIds.length > 0 ? 'discover' : 'paper');
       } catch (err) {
         dispatch({
           type: 'OP_FAILED',
@@ -511,29 +512,6 @@ export default function App() {
             window.setTimeout(notifyLayout, 240);
           }}
           onDismissToast={() => dispatch({ type: 'DISMISS_TOAST' })}
-          composer={
-            state.route === 'witness' ? (
-              <InterviewComposer
-                notebook={state.notebook}
-                witness={state.witness}
-                mode={state.mode}
-                stance={state.stance}
-                question={state.question}
-                confrontSlot={state.confrontSlot}
-                pinned={state.pinned}
-                pinOpen={state.pinOpen}
-                canSend={canSendInterview(state)}
-                textareaRef={textareaRef}
-                onChangeQuestion={(question) => dispatch({ type: 'SET_QUESTION', question })}
-                onChangeMode={(mode) => dispatch({ type: 'SET_MODE', mode })}
-                onChangeStance={(stance) => dispatch({ type: 'SET_STANCE', stance })}
-                onSetPinOpen={(open) => dispatch({ type: 'SET_PIN_OPEN', open })}
-                onTogglePin={(cardId) => dispatch({ type: 'TOGGLE_PIN', cardId })}
-                onUnpin={(cardId) => dispatch({ type: 'UNPIN', cardId })}
-                onSend={handleSendComposer}
-              />
-            ) : undefined
-          }
         >
           {state.route === 'establishing' && (
             <DeskView
@@ -553,7 +531,24 @@ export default function App() {
             />
           )}
           {state.route === 'leads' && (
-            <LeadsView notebook={state.notebook} busy={busy} onSearch={handleSearch} />
+            <LeadsView
+              notebook={state.notebook}
+              lastDiscovery={state.lastDiscovery}
+              busy={busy}
+              onSearch={handleSearch}
+              onGateMistake={() => playSound('error')}
+              onDismissDiscovery={() => dispatch({ type: 'DISMISS_DISCOVERY' })}
+              onOpenEvidence={(cardId) => {
+                playSound('paper');
+                dispatch({ type: 'SELECT_CARD', cardId });
+                navigate('evidence', true);
+              }}
+              onAttachAndInterview={(cardIds) => {
+                playSound('token');
+                dispatch({ type: 'PIN_CARDS', cardIds });
+                navigate('witness', true);
+              }}
+            />
           )}
           {state.route === 'evidence' && (
             <EvidenceView
@@ -726,6 +721,29 @@ export default function App() {
             />
           )}
         </Workbench>
+
+        {state.route === 'witness' && (
+          <InterviewComposer
+            notebook={state.notebook}
+            witness={state.witness}
+            mode={state.mode}
+            stance={state.stance}
+            question={state.question}
+            confrontSlot={state.confrontSlot}
+            pinned={state.pinned}
+            pinOpen={state.pinOpen}
+            canSend={canSendInterview(state)}
+            interviewBusy={interviewBusy}
+            inputRef={inputRef}
+            onChangeQuestion={(question) => dispatch({ type: 'SET_QUESTION', question })}
+            onChangeMode={(mode) => dispatch({ type: 'SET_MODE', mode })}
+            onChangeStance={(stance) => dispatch({ type: 'SET_STANCE', stance })}
+            onSetPinOpen={(open) => dispatch({ type: 'SET_PIN_OPEN', open })}
+            onTogglePin={(cardId) => dispatch({ type: 'TOGGLE_PIN', cardId })}
+            onUnpin={(cardId) => dispatch({ type: 'UNPIN', cardId })}
+            onSend={handleSendComposer}
+          />
+        )}
 
         <div className="sr-only" aria-live="polite" aria-atomic="true">
           {state.announcement}

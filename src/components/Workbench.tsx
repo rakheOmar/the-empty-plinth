@@ -52,7 +52,7 @@ export function Workbench({
 
       <aside
         ref={workbenchRef}
-        className={route === 'witness' ? 'workbench dock-full' : 'workbench'}
+        className="workbench"
         id="workbench"
         aria-label="Case notebook"
       >

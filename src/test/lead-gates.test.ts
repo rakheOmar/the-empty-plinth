@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import {
+  LEAD_GATES,
+  getLeadDisplayTitle,
+  resolveLeadStatus,
+} from '@/lib/lead-gates';
+import type { Notebook } from '@/types/game';
+
+function notebookWith(overrides: Partial<Notebook> = {}): Notebook {
+  return {
+    title: 'The Empty Plinth',
+    opening: '',
+    leads: [],
+    cards: [],
+    witnesses: [],
+    board: {},
+    slotOptions: {} as Notebook['slotOptions'],
+    passes: [],
+    transcript: { arthur: [], june: [], sato: [] },
+    timeline: [],
+    findings: [],
+    pass: 1,
+    canRewind: false,
+    hasReconstruction: false,
+    offered: false,
+    protected: false,
+    signed: [],
+    tips: [],
+    filed: false,
+    report: null,
+    ...overrides,
+  };
+}
+
+describe('lead-gates', () => {
+  it('hides spoiler labels on key leads', () => {
+    expect(getLeadDisplayTitle({ id: 'crate-11', title: 'Inspect tie S-441' })).not.toMatch(/S-441|11/);
+    expect(getLeadDisplayTitle({ id: 'security', title: 'Check door records' })).toBe(
+      'Check door records',
+    );
+  });
+
+  it('requires matching deduction answers and rejects wrong ones', () => {
+    const nb = notebookWith({
+      cards: [{ id: 'transfer', title: 'Carbon #47', text: '17:40 leak', facts: [] }],
+    });
+
+    expect(LEAD_GATES.panel.validate('short', nb)).toBe(true);
+    expect(LEAD_GATES.panel.validate('full', nb)).toBe(false);
+
+    expect(LEAD_GATES['crate-11'].validate('crate-11', nb)).toBe(true);
+    expect(LEAD_GATES['crate-11'].validate('crate-14', nb)).toBe(false);
+    expect(LEAD_GATES['crate-11'].validate('crate-19', nb)).toBe(false);
+
+    // Clerk requires holding the cited exhibit
+    expect(LEAD_GATES.clerk.validate('transfer', nb)).toBe(true);
+    expect(LEAD_GATES.clerk.validate('bulletin', nb)).toBe(false);
+    expect(LEAD_GATES.clerk.validate('accession', nb)).toBe(false);
+  });
+
+  it('bypasses gates when unlocked via a Minico witness tip or handoff card', () => {
+    const withTip = notebookWith({ tips: ['ask-tom', 'ask-clerk'] });
+    expect(resolveLeadStatus('coat-rack', withTip)).toEqual({
+      gate: null,
+      bypassLabel: 'Tip from Arthur',
+    });
+    expect(resolveLeadStatus('clerk', withTip)).toEqual({
+      gate: null,
+      bypassLabel: 'Tip from Sato',
+    });
+
+    const withHandoff = notebookWith({
+      cards: [{ id: 'handoff', title: 'Custody slip', text: 'Signed 07:42', facts: [] }],
+    });
+    expect(resolveLeadStatus('crate-11', withHandoff)).toEqual({
+      gate: null,
+      bypassLabel: null,
+    });
+
+    const noTip = notebookWith();
+    expect(resolveLeadStatus('coat-rack', noTip).gate).not.toBeNull();
+    expect(resolveLeadStatus('security', noTip)).toEqual({ gate: null, bypassLabel: null });
+    expect(resolveLeadStatus('runner-tip', noTip)).toEqual({
+      gate: null,
+      bypassLabel: 'Tip from June',
+    });
+  });
+});

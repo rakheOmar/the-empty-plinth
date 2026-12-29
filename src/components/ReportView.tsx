@@ -2,6 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 import type { Notebook } from '@/types/game';
 
 export interface ReportViewProps {
@@ -74,11 +75,19 @@ export function ReportView({
       </div>
 
       {hasReportBody && report && (
-        <Card size="sm" className="archival-surface-card mt-2.5 ring-0 msg-enter">
-          <CardHeader className="px-3.5 pt-3 pb-1">
+        <Card size="sm" className="relative archival-surface-card mt-3 ring-0 msg-enter">
+          <CardHeader className="px-3.5 pt-3 pb-1 flex! flex-row! items-center justify-between gap-2 space-y-0">
             <Badge variant="secondary" className="archival-meta-badge">
-              {report.filed ? 'Filed report' : 'Preview'}
+              {report.filed ? 'Official record' : 'Draft preview'}
             </Badge>
+            <RubberStamp
+              size="sm"
+              ink={report.filed ? 'ink' : 'slate'}
+              sub={report.filed ? '09:00' : undefined}
+              rotate={-6}
+            >
+              {report.filed ? 'Filed' : 'Draft'}
+            </RubberStamp>
           </CardHeader>
           <CardContent className="px-3.5 pb-3.5 pt-0">
             {(report.headline ?? []).map((line) => (
@@ -86,7 +95,14 @@ export function ReportView({
                 {line}
               </p>
             ))}
-            {report.private_note && <p className="caveat">{report.private_note}</p>}
+            {report.private_note && (
+              <div className="mt-2.5 flex items-start justify-between gap-2 rounded-[8px] bg-[#f4f3ef] p-2.5">
+                <p className="caveat m-0">{report.private_note}</p>
+                <RubberStamp size="sm" ink="ink" rotate={-4} className="shrink-0">
+                  Private
+                </RubberStamp>
+              </div>
+            )}
           </CardContent>
         </Card>
       )}

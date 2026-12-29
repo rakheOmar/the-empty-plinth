@@ -312,8 +312,13 @@ export function makeStage(
     if (isMobileScreen() && !panelCollapsed && sheetOffsetPx > 60 && viewMode === 'desk') {
       const shiftY = Math.min(h * 0.22, sheetOffsetPx * 0.48);
       camera.setViewOffset(w, h, 0, shiftY, w, h);
-    } else if (!isMobileScreen() && !panelCollapsed && w >= 768 && w <= 1180 && activeAnchor === 'witness') {
-      camera.setViewOffset(w, h, -Math.round(w * 0.14), 0, w, h);
+    } else if (
+      !isMobileScreen() &&
+      !panelCollapsed &&
+      viewMode === 'desk' &&
+      (activeAnchor === 'establishing' || activeAnchor === 'witness')
+    ) {
+      camera.setViewOffset(w, h, -Math.round(w * 0.12), 0, w, h);
     } else {
       camera.clearViewOffset();
     }
@@ -547,7 +552,7 @@ export function makeStage(
         container.add(child);
       });
       activeCharacter = container;
-      if (mode === 'cast') castYaw = 0.25;
+      if (mode === 'cast') castYaw = 0;
       applyVisibility();
       if (mode === 'cast') frameCast();
       else if (prevMode === 'cast') setCamera(activeAnchor, true);
@@ -845,6 +850,7 @@ export function makeStage(
       });
       boardMeta = (roomGroup.getObjectByName('anchor_board')?.userData as BoardMeta) ?? {};
 
+      // Keep every desk view aligned front-facing across the desk (overrides angled GLB cameras).
       try {
         const response = await fetch('/assets/anchors.json');
         if (response.ok) {
@@ -854,10 +860,9 @@ export function makeStage(
             { position?: [number, number, number]; target?: [number, number, number]; fov?: number }
           >;
           for (const id of ANCHOR_NAMES) {
-            if (cams.has(id)) continue;
             const v = values[id];
             if (!v?.position || !v?.target) continue;
-            const c = new THREE.PerspectiveCamera(v.fov ?? 28, 1, 0.025, 80);
+            const c = new THREE.PerspectiveCamera(v.fov ?? 30, 1, 0.025, 80);
             c.position.copy(blenderToThree(v.position));
             c.lookAt(blenderToThree(v.target));
             cams.set(id, { position: c.position.clone(), quaternion: c.quaternion.clone(), fov: c.fov });

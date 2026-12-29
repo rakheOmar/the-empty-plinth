@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
+import { Separator } from '@/components/ui/separator';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import {
   Tooltip,
@@ -236,7 +236,8 @@ export interface InterviewComposerProps {
   pinned: string[];
   pinOpen: boolean;
   canSend: boolean;
-  textareaRef: RefObject<HTMLTextAreaElement | null>;
+  interviewBusy: boolean;
+  inputRef: RefObject<HTMLInputElement | null>;
   onChangeQuestion: (value: string) => void;
   onChangeMode: (mode: InterviewMode) => void;
   onChangeStance: (stance: Stance) => void;
@@ -270,7 +271,8 @@ export function InterviewComposer({
   pinned,
   pinOpen,
   canSend,
-  textareaRef,
+  interviewBusy,
+  inputRef,
   onChangeQuestion,
   onChangeMode,
   onChangeStance,
@@ -288,8 +290,10 @@ export function InterviewComposer({
     .map((id) => cards.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const firstName = WITNESS_NAME[witness].split(' ')[0];
+  const lastTurn = (notebook?.transcript[witness] ?? []).at(-1);
+  const captionText = lastTurn?.answer || lastTurn?.line || '';
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       if (canSend) onSend();
@@ -297,76 +301,113 @@ export function InterviewComposer({
   };
 
   return (
-    <Popover open={pinOpen} onOpenChange={onSetPinOpen}>
-      <PopoverAnchor asChild>
-        <div className="composer">
-          {pinChips.length > 0 && (
-            <div className="pin-chips" aria-label="Attached exhibits">
-              {pinChips.map((chip) => (
-                <Badge key={chip.id} variant="secondary" asChild className="pin-chip">
+    <div className="floating-composer-wrap" role="region" aria-label={`Ask ${firstName}`}>
+      {(interviewBusy || captionText) && (
+        <div className="live-caption" aria-live="polite">
+          <DitherAvatar id={witness} size={22} />
+          {interviewBusy ? (
+            <div className="typing-dots caption-dots" role="status" aria-label="Thinking">
+              <i />
+              <i />
+              <i />
+            </div>
+          ) : (
+            <p className="live-caption-text">
+              <span className="live-caption-name">{firstName}</span>
+              <span>{captionText}</span>
+            </p>
+          )}
+        </div>
+      )}
+
+      {pinChips.length > 0 && (
+        <div className="floating-pin-chips" aria-label="Attached exhibits">
+          {pinChips.map((chip) => (
+            <Badge key={chip.id} variant="secondary" asChild className="floating-chip">
+              <button
+                type="button"
+                aria-label={`Detach ${chip.title}`}
+                onClick={() => onUnpin(chip.id)}
+              >
+                <span>{chip.title}</span>
+                <X size={10} weight="bold" aria-hidden="true" />
+              </button>
+            </Badge>
+          ))}
+        </div>
+      )}
+
+      <Popover open={pinOpen} onOpenChange={onSetPinOpen}>
+        <PopoverAnchor asChild>
+          <div className="composer-pill">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <PopoverTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`Detach ${chip.title}`}
-                    onClick={() => onUnpin(chip.id)}
+                    className={pinOpen ? 'pill-plus-btn active' : 'pill-plus-btn'}
+                    aria-label="Attach exhibits or switch mode"
+                    aria-expanded={pinOpen}
                   >
-                    <span>{chip.title}</span>
-                    <X size={11} weight="bold" aria-hidden="true" />
+                    <Plus size={18} weight="regular" aria-hidden="true" />
                   </button>
-                </Badge>
-              ))}
-            </div>
-          )}
+                </PopoverTrigger>
+              </TooltipTrigger>
+              <TooltipContent side="top" sideOffset={8}>
+                Exhibits, mode &amp; stance
+              </TooltipContent>
+            </Tooltip>
 
-          <Textarea
-            ref={textareaRef}
-            id="question"
-            rows={mode === 'ask' ? 2 : 1}
-            className="composer-textarea"
-            aria-label={`Question for ${firstName}`}
-            placeholder={
-              mode === 'ask'
-                ? `Ask ${firstName}…`
-                : mode === 'confront'
-                  ? `Challenge ${confrontSlot} with attached exhibits`
-                  : `Run ${mode} using attached exhibits`
-            }
-            value={mode === 'ask' ? question : ''}
-            disabled={mode !== 'ask'}
-            onChange={(e) => onChangeQuestion(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
+            <input
+              ref={inputRef}
+              id="question"
+              type="text"
+              className="pill-input"
+              aria-label={`Question for ${firstName}`}
+              placeholder={
+                mode === 'ask'
+                  ? `Ask ${firstName}…`
+                  : mode === 'confront'
+                    ? `Confront ${confrontSlot} with attached exhibits`
+                    : `Run ${MODE_LABELS[mode].toLowerCase()} with attached exhibits`
+              }
+              value={mode === 'ask' ? question : ''}
+              disabled={mode !== 'ask'}
+              onChange={(e) => onChangeQuestion(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
 
-          <div className="composer-bar">
-            <div className="composer-tools">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <PopoverTrigger asChild>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      className={pinOpen ? 'tool-btn active' : 'tool-btn'}
-                      aria-label="Attach exhibits"
-                      aria-expanded={pinOpen}
-                    >
-                      <Plus size={15} weight="regular" aria-hidden="true" />
-                    </Button>
-                  </PopoverTrigger>
-                </TooltipTrigger>
-                <TooltipContent side="top" sideOffset={6}>
-                  Attach exhibits
-                </TooltipContent>
-              </Tooltip>
-
-              <Select
-                value={mode}
-                onValueChange={(next) => onChangeMode(next as InterviewMode)}
-              >
-                <SelectTrigger
-                  size="sm"
-                  className="tool-select border-0 shadow-none"
-                  aria-label="Interview mode"
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  className={canSend ? 'pill-send-btn ready' : 'pill-send-btn'}
+                  aria-label="Send"
+                  disabled={!canSend}
+                  onClick={onSend}
                 >
+                  <ArrowUp size={16} weight="bold" aria-hidden="true" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="top" sideOffset={8}>
+                Send
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </PopoverAnchor>
+
+        <PopoverContent
+          side="top"
+          align="start"
+          sideOffset={10}
+          className="archival-popover pill-popover-content"
+          aria-label="Interview options and exhibits"
+        >
+          <div className="pill-popover-controls">
+            <label className="pill-control-field">
+              <span>Mode</span>
+              <Select value={mode} onValueChange={(next) => onChangeMode(next as InterviewMode)}>
+                <SelectTrigger size="sm" className="tool-select w-full border-0 shadow-none" aria-label="Interview mode">
                   <SelectValue>{MODE_LABELS[mode]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent side="top" align="start" position="popper" className="archival-popover">
@@ -377,16 +418,11 @@ export function InterviewComposer({
                   ))}
                 </SelectContent>
               </Select>
-
-              <Select
-                value={stance}
-                onValueChange={(next) => onChangeStance(next as Stance)}
-              >
-                <SelectTrigger
-                  size="sm"
-                  className="tool-select border-0 shadow-none"
-                  aria-label="Interview stance"
-                >
+            </label>
+            <label className="pill-control-field">
+              <span>Stance</span>
+              <Select value={stance} onValueChange={(next) => onChangeStance(next as Stance)}>
+                <SelectTrigger size="sm" className="tool-select w-full border-0 shadow-none" aria-label="Interview stance">
                   <SelectValue>{STANCE_LABELS[stance]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent side="top" align="start" position="popper" className="archival-popover">
@@ -397,58 +433,36 @@ export function InterviewComposer({
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  size="icon-sm"
-                  className="send-btn"
-                  aria-label="Send"
-                  disabled={!canSend}
-                  onClick={onSend}
-                >
-                  <ArrowUp size={15} weight="bold" aria-hidden="true" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="top" sideOffset={6}>
-                Send
-              </TooltipContent>
-            </Tooltip>
+            </label>
           </div>
-        </div>
-      </PopoverAnchor>
-      <PopoverContent
-        side="top"
-        align="start"
-        sideOffset={8}
-        className="archival-popover pin-popover-content"
-        aria-label="Attach exhibits"
-      >
-        {cards.length > 0 ? (
-          <ScrollArea className="max-h-[220px]">
-            <div className="pin-popover-list">
-              {cards.map((card) => {
-                const id = `pin-${card.id}`;
-                return (
-                  <label key={card.id} htmlFor={id} className="check-row">
-                    <Checkbox
-                      id={id}
-                      checked={pinned.includes(card.id)}
-                      onCheckedChange={() => onTogglePin(card.id)}
-                      className="mt-0.5"
-                    />
-                    <span>{card.title}</span>
-                  </label>
-                );
-              })}
-            </div>
-          </ScrollArea>
-        ) : (
-          <p className="p-2 text-xs text-muted-foreground">No exhibits collected yet.</p>
-        )}
-      </PopoverContent>
-    </Popover>
+
+          <Separator className="my-2 bg-black/10" />
+
+          <div className="pill-popover-label">Attach exhibits</div>
+          {cards.length > 0 ? (
+            <ScrollArea className="max-h-[190px]">
+              <div className="pin-popover-list">
+                {cards.map((card) => {
+                  const id = `pin-${card.id}`;
+                  return (
+                    <label key={card.id} htmlFor={id} className="check-row">
+                      <Checkbox
+                        id={id}
+                        checked={pinned.includes(card.id)}
+                        onCheckedChange={() => onTogglePin(card.id)}
+                        className="mt-0.5"
+                      />
+                      <span>{card.title}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </ScrollArea>
+          ) : (
+            <p className="p-2 text-xs text-muted-foreground">No exhibits collected yet.</p>
+          )}
+        </PopoverContent>
+      </Popover>
+    </div>
   );
 }
