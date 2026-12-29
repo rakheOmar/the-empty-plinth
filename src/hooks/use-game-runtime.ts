@@ -17,7 +17,8 @@ function presentationFor(state: GameMachineState): StagePresentation {
     route: state.route,
     character: cast ? state.selectedCast : hidden ? null : selectSeatedWitness(state),
     mood: cast ? 'neutral' : selectActiveMood(state),
-    board: state.notebook?.board ?? {},
+    board: state.notebook?.hasReconstruction && (state.boardView === 'account' || state.notebook.filed && !Object.keys(state.notebook.investigatorSketch ?? {}).length)
+      ? state.notebook.board : state.notebook?.investigatorSketch ?? {},
   };
 }
 
@@ -193,7 +194,7 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
 
   useEffect(() => {
     void stageRef.current?.updatePresentation(presentationFor(state));
-  }, [state.route, state.introStep, state.selectedCast, state.witness, state.stance, state.notebook]);
+  }, [state.route, state.introStep, state.selectedCast, state.witness, state.stance, state.boardView, state.notebook]);
 
   useEffect(() => {
     const workbench = workbenchRef.current;

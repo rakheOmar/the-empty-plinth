@@ -26,6 +26,7 @@ export function cueForAcceptedEvent(
     case 'SET_CONFRONT_SLOT':
       return before.confrontSlot !== after.confrontSlot ? 'tab' : null;
     case 'PREPARE_INTERVIEW_DRAFT':
+    case 'PREPARE_EXHIBIT_PAIR':
     case 'PIN_CARDS':
     case 'TOGGLE_PIN':
     case 'UNPIN':

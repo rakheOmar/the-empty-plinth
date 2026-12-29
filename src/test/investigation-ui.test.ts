@@ -29,13 +29,40 @@ describe('investigation affordances', () => {
     expect(blank).toContain('Investigator sketch');
     expect(blank).toContain('Operator = whoever held the interior override');
     expect(blank).toContain('Set at least one position');
-    expect(blank).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Record sketch<\/button>/s);
+    expect(blank).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
     const invalid = renderBoard({ draftBoard: { '1844-arthur': 'alley', '1844-operator': 'Arthur' } });
     expect(invalid).toContain('cannot hold the panel and be elsewhere');
-    expect(invalid).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Record sketch<\/button>/s);
+    expect(invalid).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
     const partial = renderBoard({ draftBoard: { '1844-operator': 'another person' } });
     expect(partial).toContain('Your sketch is not testimony or proof');
-    expect(partial).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Record sketch<\/button>/s);
+    expect(partial).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
+  });
+
+  it('never treats saved investigator sketches as a witness account, even after filing', () => {
+    const notebook = sampleNotebook();
+    notebook.investigatorSketch = { '1844-arthur': 'desk' };
+    const sketch = renderBoard({ notebook, draftBoard: notebook.investigatorSketch });
+    expect(sketch).toContain('Saved investigator sketch');
+    expect(sketch).toContain('Ask Arthur');
+    expect(sketch).not.toContain('Confront Arthur');
+    expect(sketch).not.toContain('Second pass');
+    const modified = renderBoard({ notebook, draftBoard: { '1844-arthur': 'alley' } });
+    expect(modified).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
+    const closed = renderBoard({ notebook, closed: true, draftBoard: { '1844-arthur': 'alley' } });
+    expect(closed).toContain('Saved investigator sketch · Read only');
+    expect(closed).toContain('desk');
+    expect(closed).not.toContain('alley');
+    expect(closed).not.toContain('Ask Arthur');
+    expect(closed).not.toContain('Save sketch');
+    notebook.board = { '1844-arthur': 'alley' };
+    notebook.hasReconstruction = true;
+    const real = renderBoard({ notebook, draftBoard: notebook.investigatorSketch });
+    expect(real).toContain('On record (not verified)');
+    expect(real).toContain('Confront Arthur');
+    const sideBySide = renderBoard({ notebook, draftBoard: notebook.investigatorSketch, boardView: 'sketch' });
+    expect(sideBySide).toContain('Review Arthur’s account');
+    expect(sideBySide).not.toContain('Confront Arthur');
+    expect(sideBySide).not.toContain('Ask Arthur');
   });
 
   it('allows collecting relevant proof without leaving the Board and requires both feeds to confront', () => {
@@ -76,7 +103,7 @@ describe('investigation affordances', () => {
 function renderEvidence(overrides: Partial<EvidenceViewProps> = {}) {
   return renderToStaticMarkup(createElement(EvidenceView, {
     notebook: sampleNotebook(), selectedCard: 'accession', pinned: [], busy: false,
-    onTogglePin: vi.fn(), onAttachAndInterview: vi.fn(), onSelectCard: vi.fn(), onViewCast: vi.fn(),
+    onTogglePin: vi.fn(), onAttachAndInterview: vi.fn(), onPreparePair: vi.fn(), onSelectCard: vi.fn(), onViewCast: vi.fn(),
     ...overrides,
   }));
 }

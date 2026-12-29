@@ -29,7 +29,7 @@ function harness() {
     getState: vi.fn(() => engineState),
     getNotebook: vi.fn(() => notebook),
     search: vi.fn((): ReturnType<BloodEngine['search']> => ({ nextState: {}, addedIds: [], addedTitles: [], firstAddedId: null })),
-    reconstruct: vi.fn(() => ({})),
+    saveSketch: vi.fn(() => ({})),
     rewind: vi.fn(() => {
       notebook = { ...notebook, witnesses: notebook.witnesses.map(w => w.id === 'arthur' ? { ...w, pass: 2 } : w) };
       return {};
@@ -336,13 +336,13 @@ describe('operation admission and completion', () => {
     expect(h.state().toast?.text ?? '').not.toMatch(/cancelled/);
   });
 
-  it('clears a manual reconstruction draft on actual Arthur pass change', async () => {
+  it('preserves the investigator sketch draft across an actual Arthur pass change', async () => {
     const h = harness();
     h.dispatch({ type: 'SET_DRAFT_SLOT', slot: '1842-arthur', value: 'desk' });
     h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'rewind', witnessId: 'arthur', title: 'Rewind?', message: '', okLabel: 'Rewind' } });
     expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
     expect(h.engine.rewind).toHaveBeenCalledWith('arthur');
-    expect(h.state().draftBoard).toEqual({});
+    expect(h.state().draftBoard).toEqual({ '1842-arthur': 'desk' });
   });
 
   it('scopes a draft to an explicit preview, then invalidates it after changed selection or later search', async () => {
@@ -389,7 +389,7 @@ describe('operation admission and completion', () => {
     expect(h.dispatch({ type: 'REQUEST_CONFIRM', modal: { kind: 'accept', title: 'Accept?', message: '', okLabel: 'Accept' } })).toBe(false);
     expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
     expect(await h.operations.execute({ kind: 'preview' })).toBe(false);
-    expect(await h.operations.execute({ kind: 'reconstruct' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'save-sketch' })).toBe(false);
     expect(await h.operations.execute({ kind: 'retry' })).toBe(false);
     expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
     expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
@@ -397,7 +397,7 @@ describe('operation admission and completion', () => {
     expect(h.engine.accept).toHaveBeenCalledTimes(1);
     expect(h.engine.preview).toHaveBeenCalledTimes(1);
     expect(h.engine.search).not.toHaveBeenCalled();
-    expect(h.engine.reconstruct).not.toHaveBeenCalled();
+    expect(h.engine.saveSketch).not.toHaveBeenCalled();
     expect(h.interview).not.toHaveBeenCalled();
     expect(h.dispatch({ type: 'NAVIGATE', route: 'evidence' })).toBe(true);
     expect(h.state().archivedReport).toEqual(h.filed);
@@ -441,8 +441,10 @@ describe('operation admission and completion', () => {
     expect(cueNames().at(-1)).toBe('paper');
     expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(true);
     expect(cueNames().slice(-2)).toEqual(['send', 'reply']);
-    expect(await h.operations.execute({ kind: 'reconstruct' })).toBe(true);
-    expect(h.state().toast?.text).toBe('Reconstruction saved.');
+    h.dispatch({ type: 'SET_DRAFT_SLOT', slot: '1842-arthur', value: 'desk' });
+    expect(await h.operations.execute({ kind: 'save-sketch' })).toBe(true);
+    expect(h.engine.saveSketch).toHaveBeenCalledWith({ placements: expect.objectContaining({ '1842-arthur': 'desk' }), cards: [] });
+    expect(h.state().toast?.text).toBe('Investigator sketch saved.');
     expect(cueNames().at(-1)).toBe('token');
     h.interview.mockRejectedValueOnce(new Error('Connection dropped'));
     expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);

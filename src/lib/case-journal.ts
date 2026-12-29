@@ -7,7 +7,7 @@ export const CASE_SAVE_KEY = 'empty-plinth:case-v1';
 export const CASE_SAVE_VERSION = 1;
 const CASE_ID = 'the-empty-plinth';
 // Change this when client-side dialogue/proof admission changes incompatibly.
-const JOURNAL_POLICY_VERSION = 3;
+const JOURNAL_POLICY_VERSION = 4;
 export const MAX_JOURNAL_ACTIONS = 512;
 export const MAX_CASE_SAVE_BYTES = 768 * 1024;
 
@@ -44,6 +44,7 @@ export type JournalCommit = {
 
 export type JournalCommand =
   | { op: 'search'; id: string }
+  | { op: 'sketch'; cards: string[]; placements: BoardPlacements }
   | { op: 'rewind'; id: WitnessId }
   | { op: 'accept' }
   | { op: 'decline' }
@@ -109,6 +110,14 @@ export function normalizeJournalCommand(value: unknown, caseFile: CaseFile): Jou
   if (op === 'file' && keysAllowed(value, ['op', 'findings']) &&
       knownList(value.findings, caseFile.findings.map((finding) => finding.id)) && value.findings.length > 0) {
     return { op, findings: [...value.findings] };
+  }
+  if (op === 'sketch' && keysAllowed(value, ['op', 'cards', 'placements'])) {
+    const { cards, placements } = value;
+    if (!knownList(cards, caseFile.cards.map(card => card.id)) || !record(placements) ||
+        Object.keys(placements).length !== ALL_SLOT_IDS.length ||
+        !ALL_SLOT_IDS.every(slot => known(placements[slot], caseFile.slots[slot])) ||
+        !ALL_SLOT_IDS.some(slot => placements[slot] !== 'unknown')) return invalid();
+    return { op, cards: [...cards], placements: { ...placements } as BoardPlacements };
   }
   if (op !== 'commit' || !keysAllowed(value, ['op', 'mode', 'id', 'stance', 'cards', 'slot', 'question', 'choice', 'placements', 'answer'])) return invalid();
 

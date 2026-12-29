@@ -119,15 +119,10 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
           sound = addedIds.length > 0 ? 'discover' : 'paper';
           break;
         }
-        case 'reconstruct':
-          engine.reconstruct({
-            id: 'arthur',
-            placements: selectDraftPlacements(before),
-            cards: before.pinned,
-            stance: before.stance,
-          });
+        case 'save-sketch':
+          engine.saveSketch({ placements: selectDraftPlacements(before), cards: before.pinned });
           committed = true;
-          complete = () => ({ toast: { type: 'ok', text: 'Reconstruction saved.' } });
+          complete = () => ({ toast: { type: 'ok', text: 'Investigator sketch saved.' } });
           sound = 'token';
           break;
         case 'preview': {

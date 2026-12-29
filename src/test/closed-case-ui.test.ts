@@ -26,7 +26,7 @@ describe('closed-case read-only views', () => {
     expect(html).toContain('alley');
     expect(html).not.toContain('Challenge slot');
     expect(html).not.toContain('Confront Arthur');
-    expect(html).not.toContain('Record sketch');
+    expect(html).not.toContain('Save sketch');
     expect(html).not.toContain('Updating case record');
     expect(html).not.toContain('role="combobox"');
   });

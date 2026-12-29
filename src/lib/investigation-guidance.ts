@@ -89,6 +89,11 @@ const RECORD_QUESTIONS: Readonly<Record<WitnessId, readonly InterviewSuggestion[
   ],
 };
 
+const CUSTODY_REFERRAL_QUESTION: InterviewSuggestion = {
+  question: 'Who keeps the official custody papers for this opening?',
+  cards: ['program'],
+};
+
 const custodyAdmission = (rawCase as unknown as CaseFile).witnesses
   .find(witness => witness.id === 'sato')?.responses.find(response => response.id === 'sign-custody');
 const CUSTODY_RECORD_IDS = [...new Set(custodyAdmission?.mustShow ?? [])];
@@ -142,8 +147,16 @@ export function getInterviewSuggestions(notebook: Notebook | null, witness: Witn
 
   const turns = history.filter((turn) => signedCustody || turn.pass === summary.pass);
   const asked = new Set(turns.flatMap((turn) => turn.question ? [questionKey(turn.question)] : []));
-  const unasked = (suggestion: InterviewSuggestion) => !asked.has(questionKey(suggestion.question));
-  const relevant = RECORD_QUESTIONS[witness].filter((suggestion) =>
+  const unasked = (suggestion: InterviewSuggestion) => suggestion === CUSTODY_REFERRAL_QUESTION
+    ? !turns.some(turn => turn.question && questionKey(turn.question) === questionKey(suggestion.question) && turn.shown.includes('program'))
+    : !asked.has(questionKey(suggestion.question));
+  const referralOpen = witness === 'sato' && !signedCustody &&
+    !notebook.tips.includes('ask-clerk') &&
+    !notebook.cards.some(({ id }) => id === 'handoff' || id === 'transfer' || id === 'bulletin');
+  const records = referralOpen
+    ? [...RECORD_QUESTIONS[witness], CUSTODY_REFERRAL_QUESTION]
+    : RECORD_QUESTIONS[witness];
+  const relevant = records.filter((suggestion) =>
     (!signedCustody || suggestion.cards.includes('reyes-draft')) &&
     suggestion.cards.every((id) => isShareableExhibit(notebook, id)) && unasked(suggestion),
   );

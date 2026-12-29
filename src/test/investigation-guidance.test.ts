@@ -56,14 +56,15 @@ function renderRecord(notebook: Notebook, witness: WitnessId): string {
 }
 
 describe('source-aware interview guidance', () => {
-  it('offers only neutral questions before case-specific evidence has been learned', () => {
+  it('offers public program-backed or neutral questions before any new exhibits have been learned', () => {
     const notebook = freshCase();
     expect(getInterviewSuggestions(null, 'arthur')).toEqual([]);
     const arthur = getInterviewSuggestions(notebook, 'arthur');
     const sato = getInterviewSuggestions(notebook, 'sato');
     expect(arthur.map((suggestion) => suggestion.question)).toEqual(STARTER_QUESTIONS.arthur);
-    expect(sato.map((suggestion) => suggestion.question)).toEqual(STARTER_QUESTIONS.sato);
-    expect([...arthur, ...sato].every((suggestion) => suggestion.cards.length === 0)).toBe(true);
+    expect(sato[0]).toEqual({ question: 'Who keeps the official custody papers for this opening?', cards: ['program'] });
+    expect(sato.slice(1).map((suggestion) => suggestion.question)).toEqual(STARTER_QUESTIONS.sato.slice(0, 2));
+    expect([...arthur, ...sato.slice(1)].every((suggestion) => suggestion.cards.length === 0)).toBe(true);
     expect(arthur.map((suggestion) => suggestion.question).join(' ')).not.toMatch(/carton|override|buzzer|18:42|18:46/i);
     expect(sato.map((suggestion) => suggestion.question).join(' ')).not.toMatch(/bulletin|08:16|07:42|sponsorship/i);
   });

@@ -78,7 +78,7 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
             })}
           </Table>
           <div className="case-pass-footer">
-            <p>Recorded placements are hypotheses or witness accounts, not proof on their own.</p>
+            <p>Recorded witness placements are accounts, not verified facts on their own. Investigator sketches are kept separately on the board.</p>
             <Button type="button" variant="secondary" onClick={onOpenBoard}>Open board</Button>
           </div>
         </div>
@@ -96,7 +96,7 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
           )}
           <div className="case-record-empty">
             <h3>{notebook ? 'No reconstruction recorded' : 'Opening notebook…'}</h3>
-            <p>{closed ? 'No reconstruction was recorded before filing.' : notebook ? 'Record a reconstruction on the board, then return to compare the passes.' : 'Recorded reconstructions will appear here.'}</p>
+            <p>{closed ? 'No reconstruction was recorded before filing.' : notebook ? 'Ask Arthur for a reconstruction on the board; saved investigator sketches are not witness accounts.' : 'Recorded reconstructions will appear here.'}</p>
             {notebook && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenBoard}>Open reconstruction board</Button>}
           </div>
         </div>
@@ -105,7 +105,7 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
         <div className="case-rewind-panel" data-status="available">
           <div className="case-rewind-info">
             <h3>Second pass: {witnessName}</h3>
-            <p>Unverified placements reset; collected exhibits and signed statements stay.</p>
+            <p>Unverified witness placements reset; your saved sketch, exhibits and signed statements stay.</p>
           </div>
           <Button type="button" variant="secondary" disabled={busy} onClick={() => onRequestRewind(witness)}>
             <ArrowClockwise size={15} aria-hidden="true" /> Start second pass for {firstName}

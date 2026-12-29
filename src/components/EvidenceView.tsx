@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Card as CaseCardView, CastId, Notebook } from '@/types/game';
 import { isShareableExhibit } from '@/lib/evidence-access';
-import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS } from '@/lib/constants';
+import { comparisonPair, getExhibitPairAction } from '@/lib/evidence-comparison';
+import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
 import { Receipt, type ReceiptLine, type ReceiptMetaRow } from '@/components/ephemera/receipt';
 import { RubberStamp } from '@/components/ephemera/rubber-stamp';
 import { CaretRight } from '@/components/Icons';
-import { CaretDown, CaretLeft, ListBullets, FileText, Paperclip, Check, ChatCircleText } from '@phosphor-icons/react';
+import { CaretDown, CaretLeft, ListBullets, FileText, Paperclip, Check, ChatCircleText, Columns } from '@phosphor-icons/react';
 
 export interface EvidenceViewProps {
   notebook: Notebook | null;
@@ -16,6 +17,7 @@ export interface EvidenceViewProps {
   pinned: readonly string[];
   onTogglePin: (cardId: string) => void;
   onAttachAndInterview: (cardId: string) => void;
+  onPreparePair: (firstId: string, secondId: string) => void;
   onSelectCard: (cardId: string) => void;
   onViewCast: (castId: CastId) => void;
 }
@@ -126,6 +128,74 @@ function cardStamp(card: CaseCardView): { label: string; sub?: string; ink: 'red
   return null;
 }
 
+function ExhibitRecordSummary({ card, receipt = false }: { card: CaseCardView; receipt?: boolean }) {
+  const hint = TIMELINE_HINTS[card.id];
+  return (
+    <div className={receipt ? 'exhibit-record exhibit-record-summary' : 'exhibit-record'}>
+      {receipt && <h3>Record note</h3>}
+      <p>{card.text}</p>
+      {hint?.caveat && (
+        <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>
+      )}
+      {card.facts.length > 0 && (
+        <div className="exhibit-facts">
+          <h3>Recorded facts</h3>
+          <ul>
+            {card.facts.map(fact => <li key={fact}>{fact}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ExhibitPairView({
+  notebook, firstId, secondId, closed, busy, onPreparePair,
+}: {
+  notebook: Notebook | null;
+  firstId: string;
+  secondId: string;
+  closed: boolean;
+  busy: boolean;
+  onPreparePair: (firstId: string, secondId: string) => void;
+}) {
+  const pair = comparisonPair(notebook, firstId, secondId);
+  if (!pair) return null;
+  const action = closed ? null : getExhibitPairAction(notebook, firstId, secondId);
+  const modeLabel = action?.mode === 'reply' ? 'Reply' : action?.mode === 'question' ? 'Question' : 'Ask';
+  return (
+    <section id="selected-exhibit" className="exhibit-pair" aria-label="Compared exhibits">
+      <div className="exhibit-pair-grid">
+        {pair.map((card, index) => {
+          const privateRecord = !isShareableExhibit(notebook, card.id);
+          const time = notebook?.timeline.find(entry => entry.id === card.id)?.time ?? TIMELINE_HINTS[card.id]?.time;
+          return (
+            <article className="exhibit-pair-sheet" key={card.id} aria-labelledby={`compared-exhibit-${index}`}>
+              <div className="exhibit-pair-heading">
+                <p className="exhibit-pair-kicker">Exhibit {String((notebook?.cards.indexOf(card) ?? 0) + 1).padStart(2, '0')}</p>
+                <h2 id={`compared-exhibit-${index}`}>{card.title}</h2>
+                {time && <p className="exhibit-pair-time">{time}</p>}
+                {privateRecord && <p className="exhibit-pair-private">Private personnel record</p>}
+              </div>
+              <ExhibitRecordSummary card={card} />
+            </article>
+          );
+        })}
+      </div>
+      {action && (
+        <div className="exhibit-pair-action">
+          <p id="exhibit-pair-action-note">Prepare {modeLabel} with these two exhibits. This replaces your current draft and attachments; nothing is sent yet.</p>
+          <Button type="button" className="exhibit-ask-action" disabled={busy} aria-describedby="exhibit-pair-action-note"
+            onClick={() => onPreparePair(firstId, secondId)}>
+            <ChatCircleText size={16} aria-hidden="true" />
+            <span>Put these records to {WITNESS_NAME[action.witnessId]}</span>
+          </Button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function EvidenceView({
   notebook,
   selectedCard,
@@ -134,6 +204,7 @@ export function EvidenceView({
   pinned,
   onTogglePin,
   onAttachAndInterview,
+  onPreparePair,
   onSelectCard,
   onViewCast,
 }: EvidenceViewProps) {
@@ -147,10 +218,14 @@ export function EvidenceView({
   const receipt = chosen ? RECEIPT_SPECS[chosen.id] : undefined;
   const artifact = receipt ? ['door', 'overnight', 'apprentice-key'].includes(chosen!.id) ? 'log' : 'receipt' : 'record';
   const stamp = chosen ? (receipt?.stamp ?? cardStamp(chosen)) : null;
-  const hint = chosen ? TIMELINE_HINTS[chosen.id] : undefined;
   const exhibitIndex = useRef<HTMLOListElement>(null);
   const registerTrigger = useRef<HTMLButtonElement>(null);
   const [browsing, setBrowsing] = useState(false);
+  const [comparison, setComparison] = useState<{ baseId: string; secondId: string } | null>(null);
+  const comparing = Boolean(chosen && comparison?.baseId === chosen.id);
+  const pair = chosen && comparing && comparison
+    ? comparisonPair(notebook, chosen.id, comparison.secondId)
+    : null;
 
   useEffect(() => {
     if (!browsing) return;
@@ -163,8 +238,13 @@ export function EvidenceView({
     else if (row.bottom > container.bottom) index.scrollTop += row.bottom - container.bottom;
   }, [browsing, chosen?.id, rows.length]);
 
-  function selectFromRegister(cardId: string) {
+  function selectCard(cardId: string) {
+    setComparison(null);
     onSelectCard(cardId);
+  }
+
+  function selectFromRegister(cardId: string) {
+    selectCard(cardId);
     setBrowsing(false);
     registerTrigger.current?.focus({ preventScroll: true });
   }
@@ -196,7 +276,7 @@ export function EvidenceView({
                 className="exhibit-pager-button"
                 disabled={ordinal <= 1}
                 aria-label="Previous exhibit"
-                onClick={() => onSelectCard(rows[ordinal - 2].id)}
+                onClick={() => selectCard(rows[ordinal - 2].id)}
               >
                 <CaretLeft size={18} weight="regular" aria-hidden="true" />
               </Button>
@@ -210,7 +290,7 @@ export function EvidenceView({
                 className="exhibit-pager-button"
                 disabled={ordinal >= rows.length}
                 aria-label="Next exhibit"
-                onClick={() => onSelectCard(rows[ordinal].id)}
+                onClick={() => selectCard(rows[ordinal].id)}
               >
                 <CaretRight size={18} weight="regular" aria-hidden="true" />
               </Button>
@@ -249,7 +329,31 @@ export function EvidenceView({
         </div>
       )}
 
-      {chosen && (
+      {chosen && rows.length > 1 && (
+        <section className="exhibit-comparison-control" aria-label="Compare collected exhibits">
+          <Button type="button" variant="secondary" className="exhibit-compare-trigger"
+            aria-expanded={comparing} aria-controls="exhibit-comparison-picker"
+            onClick={() => setComparison(comparing ? null : { baseId: chosen.id, secondId: '' })}>
+            <Columns size={18} aria-hidden="true" />
+            <span>{comparing ? 'Return to single exhibit' : 'Compare exhibits'}</span>
+            <CaretDown size={14} className="exhibit-register-caret" aria-hidden="true" />
+          </Button>
+          <div id="exhibit-comparison-picker" hidden={!comparing} className="exhibit-comparison-picker">
+            <label htmlFor="exhibit-comparison-select">Compare {chosen.title} with</label>
+            <select id="exhibit-comparison-select" value={pair?.[1].id ?? ''}
+              onChange={event => setComparison({ baseId: chosen.id, secondId: event.target.value })}>
+              <option value="">Choose another collected exhibit</option>
+              {rows.filter(card => card.id !== chosen.id).map(card => (
+                <option key={card.id} value={card.id}>{card.title}</option>
+              ))}
+            </select>
+            <p>Read the times, details and limits together.</p>
+          </div>
+        </section>
+      )}
+
+      {pair ? <ExhibitPairView notebook={notebook} firstId={pair[0].id} secondId={pair[1].id}
+        closed={closed} busy={busy} onPreparePair={onPreparePair} /> : chosen && (
         <article id="selected-exhibit" className="exhibit-document" data-artifact={artifact} key={chosen.id} aria-labelledby="exhibit-document-title">
           <span className="exhibit-paper-clip" aria-hidden="true" />
           <div className="exhibit-document-header">
@@ -307,21 +411,7 @@ export function EvidenceView({
             />
           )}
 
-          <div className={receipt ? 'exhibit-record exhibit-record-summary' : 'exhibit-record'}>
-            {receipt && <h3>Record note</h3>}
-            <p>{chosen.text}</p>
-            {hint?.caveat && (
-              <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>
-            )}
-            {chosen.facts.length > 0 && (
-              <div className="exhibit-facts">
-                <h3>Recorded facts</h3>
-                <ul>
-                  {chosen.facts.map((fact) => <li key={fact}>{fact}</li>)}
-                </ul>
-              </div>
-            )}
-          </div>
+          <ExhibitRecordSummary card={chosen} receipt={Boolean(receipt)} />
           {castObj && (
             <Button
               type="button"

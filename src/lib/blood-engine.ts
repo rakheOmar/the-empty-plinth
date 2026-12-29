@@ -129,11 +129,9 @@ export interface BloodEngine {
   decline(): EngineState;
   preview(findings: string[]): Report;
   file(findings: string[]): { nextState: EngineState; report: Report };
-  reconstruct(params: {
-    id: WitnessId;
+  saveSketch(params: {
     placements: BoardPlacements;
     cards: string[];
-    stance: Stance;
   }): EngineState;
   buildContext(params: {
     mode: InterviewMode;
@@ -239,7 +237,7 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
       const unlocked = witnessUnlocked(state, w.id);
       const modes: InterviewMode[] =
         w.id === 'arthur'
-          ? ['ask', 'reconstruct', 'confront', 'question']
+          ? Object.keys(board).length > 0 ? ['ask', 'confront', 'question'] : ['ask', 'reconstruct', 'question']
           : w.id === 'sato'
             ? ev.includes('handoff') && ev.includes('bulletin')
               ? ['ask', 'question', 'reply']
@@ -328,6 +326,7 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
       pass: arthurPass,
       canRewind: Boolean(activeInfo?.canRewind),
       hasReconstruction: Object.keys(board).length > 0,
+      investigatorSketch: state.investigator_sketch ?? {},
       offered: Boolean(state.offered),
       protected: Boolean(state.protected),
       signed: asArray(state.signed),
@@ -488,16 +487,8 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
       const result = applyMutation({ op: 'file', findings });
       return { nextState: result.nextState, report: result.report! };
     },
-    reconstruct({ id, placements, cards, stance }) {
-      return applyMutation({
-        op: 'commit',
-        mode: 'reconstruct',
-        id,
-        choice: 'statement',
-        cards,
-        stance,
-        placements,
-      }).nextState;
+    saveSketch({ placements, cards }) {
+      return applyMutation({ op: 'sketch', cards, placements }).nextState;
     },
     buildContext,
     commit(command) {

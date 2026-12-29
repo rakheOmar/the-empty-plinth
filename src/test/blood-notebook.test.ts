@@ -90,7 +90,7 @@ describe('Blood notebook read projection', () => {
         engine.search(lead);
         check();
       }
-      engine.reconstruct({ id: 'arthur', placements: firstBoard, cards: ['door'], stance: 'press' });
+      engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: firstBoard, cards: ['door'], stance: 'press' });
       check();
       engine.commit({
         op: 'commit', mode: 'confront', id: 'arthur', choice: 'ask-apprentice', cards: ['panel', 'alley'],
@@ -103,7 +103,7 @@ describe('Blood notebook read projection', () => {
       });
       check();
       engine.rewind('arthur');
-      engine.reconstruct({
+      engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement',
         id: 'arthur', placements: { ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'another person', '1844-carton': 'tailgate' },
         cards: ['alley'], stance: 'press',
       });
@@ -146,7 +146,7 @@ describe('Blood response capacity', () => {
   it('records exact legal long transcripts beyond 64 KiB and rejects invalid mutations without changing state', async () => {
     const { engine, full } = await setup();
     engine.search('security');
-    engine.reconstruct({ id: 'arthur', placements: firstBoard, cards: ['door'], stance: 'press' });
+    engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: firstBoard, cards: ['door'], stance: 'press' });
     for (let i = 0; i < 110; i++) ask(engine, i);
     const state = engine.getState();
     expect(new TextEncoder().encode(JSON.stringify(state)).byteLength).toBeGreaterThan(65536);
@@ -249,7 +249,7 @@ describe('Blood authority across report and interview boundaries', () => {
       () => engine.search('press'),
       () => engine.buildContext({ mode: 'ask', id: 'arthur', cards: [], stance: 'press', slot: '', question: 'Hello' }),
       () => engine.commit({ op: 'commit', mode: 'ask', id: 'arthur', choice: 'statement', question: 'Hello', answer: 'Good morning.' }),
-      () => engine.reconstruct({ id: 'arthur', placements: firstBoard, cards: [], stance: 'press' }),
+      () => engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: firstBoard, cards: [], stance: 'press' }),
       () => engine.rewind('arthur'),
       () => engine.accept(),
       () => engine.decline(),
@@ -285,7 +285,7 @@ describe('Blood authority across report and interview boundaries', () => {
     const before = structuredClone(engine.getState());
     const attempt = (placements: BoardPlacements) => {
       try {
-        engine.reconstruct({ id: 'arthur', placements, cards: [], stance: 'press' });
+        engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements, cards: [], stance: 'press' });
       } catch (error) {
         return error;
       }
@@ -299,7 +299,7 @@ describe('Blood authority across report and interview boundaries', () => {
     expect(conflicting).toBeInstanceOf(BloodValidationError);
     expect(conflicting).toMatchObject({ code: 'panel-conflict' });
     expect(engine.getState()).toEqual(before);
-    engine.reconstruct({ id: 'arthur', placements: firstBoard, cards: [], stance: 'press' });
+    engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: firstBoard, cards: [], stance: 'press' });
     expect(engine.getNotebook('arthur', null).board).toEqual(firstBoard);
   });
 
@@ -330,7 +330,7 @@ describe('Blood authority across report and interview boundaries', () => {
   it('keeps exhibit summaries and recent spoken turns scoped to the current pass', async () => {
     const { engine } = await setup();
     for (const lead of ['security', 'panel', 'alley']) engine.search(lead);
-    engine.reconstruct({ id: 'arthur', placements: firstBoard, cards: ['door'], stance: 'press' });
+    engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: firstBoard, cards: ['door'], stance: 'press' });
     for (let i = 0; i < 4; i++) {
       engine.commit({
         op: 'commit', mode: 'ask', id: 'arthur', choice: 'statement', cards: i === 0 ? ['panel', 'alley'] : [],
@@ -364,7 +364,7 @@ describe('Blood authority across report and interview boundaries', () => {
     const { engine } = await setup();
     for (const lead of ['security', 'panel', 'alley']) engine.search(lead);
     const board = { ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'inactive' };
-    engine.reconstruct({ id: 'arthur', placements: board, cards: [], stance: 'press' });
+    engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: board, cards: [], stance: 'press' });
     const command = { op: 'commit', mode: 'confront', id: 'arthur', choice: 'ask-apprentice', cards: ['panel', 'alley'], slot: '1844-operator' };
     const context = engine.buildContext({ id: 'arthur', mode: 'confront', cards: ['panel', 'alley'], stance: 'press', slot: '1844-operator', question: '' });
     expect(context.slots).toEqual({ '1844-operator': ['another person', 'unknown'], '1844-carton': ['tailgate'] });

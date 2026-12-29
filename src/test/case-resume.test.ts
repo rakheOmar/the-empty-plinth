@@ -49,6 +49,55 @@ function rewriteChecksum(raw: string, mutate: (payload: { commands: unknown[] })
 afterEach(() => vi.unstubAllGlobals());
 
 describe('actual WASM save and replay', () => {
+  it('resumes and edits a private investigator sketch without generating witness testimony or challenge eligibility', async () => {
+    onlyWasmFetch();
+    const { storage, values } = memoryStorage();
+    const original = await engine(storage);
+    const sketch = Object.fromEntries(Object.keys(caseFile.slots).map(slot => [slot, 'unknown'])) as BoardPlacements;
+    sketch['1844-arthur'] = 'desk';
+    original.saveSketch({ placements: sketch, cards: [] });
+    expect(original.getState().statements?.arthur ?? []).toEqual([]);
+    expect(original.getState().investigator_sketch).toEqual(sketch);
+    let notebook = original.getNotebook('arthur', null);
+    expect(notebook.investigatorSketch).toEqual(sketch);
+    expect(notebook.board).toEqual({});
+    expect(notebook.hasReconstruction).toBe(false);
+    expect(notebook.passes).toEqual([]);
+    expect(notebook.canRewind).toBe(false);
+    expect(notebook.witnesses.find(w => w.id === 'arthur')?.modes).toEqual(['ask', 'reconstruct', 'question']);
+    expect(JSON.parse(values.get(CASE_SAVE_KEY)!).payload.commands).toEqual([{ op: 'sketch', cards: [], placements: sketch }]);
+    const resumed = await engine(storage);
+    expect(resumed.getResumeInfo().restored).toBe(true);
+    notebook = resumed.getNotebook('arthur', null);
+    const ready = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook, restored: true });
+    expect(ready.draftBoard).toEqual(sketch);
+    const edited = { ...sketch, '1844-arthur': 'alley' };
+    resumed.saveSketch({ placements: edited, cards: [] });
+    expect(resumed.getNotebook('arthur', null).investigatorSketch).toEqual(edited);
+
+    const actual = { ...sketch, '1844-operator': 'inactive' };
+    resumed.commit({ op: 'commit', mode: 'reconstruct', id: 'arthur', choice: 'statement', placements: actual, cards: [], stance: 'press' });
+    notebook = resumed.getNotebook('arthur', null);
+    expect(notebook.board).toEqual(actual);
+    expect(notebook.investigatorSketch).toEqual(edited);
+    expect(notebook.transcript.arthur).toHaveLength(1);
+    expect(notebook.canRewind).toBe(true);
+    expect(notebook.witnesses.find(w => w.id === 'arthur')?.modes).toEqual(['ask', 'confront', 'question']);
+    resumed.rewind('arthur');
+    notebook = resumed.getNotebook('arthur', null);
+    expect(notebook.board).toEqual({});
+    expect(notebook.investigatorSketch).toEqual(edited);
+    expect(notebook.witnesses.find(w => w.id === 'arthur')?.modes).toEqual(['ask', 'reconstruct', 'question']);
+    resumed.search('press');
+    resumed.search('clerk');
+    const { report } = resumed.file(['custody']);
+    expect(() => resumed.saveSketch({ placements: sketch, cards: [] })).toThrow(/closed/i);
+    const filed = await engine(storage);
+    expect(filed.getResumeInfo().restored).toBe(true);
+    expect(filed.getResumeInfo().filedReport).toEqual(report);
+    expect(filed.getNotebook('arthur', report).investigatorSketch).toEqual(edited);
+  });
+
   it('restores the exact neutral and formal testimony, board, second pass, documents, confidentiality and final report without Minico', async () => {
     const fetch = onlyWasmFetch();
     const { storage, values } = memoryStorage();
@@ -62,9 +111,9 @@ describe('actual WASM save and replay', () => {
     first.search('security');
     const board = Object.fromEntries(Object.keys(caseFile.slots).map(slot => [slot, 'unknown'])) as BoardPlacements;
     board['1844-arthur'] = 'desk';
-    first.reconstruct({ id: 'arthur', placements: board, cards: ['door'], stance: 'press' });
+    first.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: board, cards: ['door'], stance: 'press' });
     first.rewind('arthur');
-    first.reconstruct({ id: 'arthur', placements: board, cards: [], stance: 'press' });
+    first.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: board, cards: [], stance: 'press' });
 
     first.search('panel');
     first.search('alley');
@@ -146,7 +195,7 @@ describe('actual WASM save and replay', () => {
     const { storage, values } = memoryStorage();
     const first = await engine(storage);
     const board = Object.fromEntries(Object.keys(caseFile.slots).map(slot => [slot, 'unknown'])) as BoardPlacements;
-    first.reconstruct({ id: 'arthur', placements: board, cards: [], stance: 'press' });
+    first.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: board, cards: [], stance: 'press' });
     first.rewind('arthur');
     const valid = values.get(CASE_SAVE_KEY)!;
     const invalidBoard = rewriteChecksum(valid, payload => {

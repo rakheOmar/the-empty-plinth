@@ -29,10 +29,7 @@ export function draftBoardProblem(notebook: Notebook, draft: BoardPlacements, pi
   }
 
   const visible = new Set(pinned);
-  // Blood restricts new placements using exhibits shown in this pass, not all collected records.
-  for (const turn of notebook.transcript.arthur) {
-    if (turn.pass === notebook.pass) turn.shown.forEach(id => visible.add(id));
-  }
+  if (pinned.some(id => !notebook.cards.some(card => card.id === id))) return 'Attach only records you have collected.';
   for (const card of caseFile.cards) {
     if (!visible.has(card.id)) continue;
     for (const [key, observed] of Object.entries(card.facts ?? {})) {

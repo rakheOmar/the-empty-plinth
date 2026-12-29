@@ -23,13 +23,14 @@ import type {
 } from '@/types/game';
 import { CHECKING_SAVE, type CaseSaveStatus, type SaveLocation } from '@/lib/case-journal';
 import { isCustodyReplyReady } from '@/lib/investigation-guidance';
+import { getExhibitPairAction } from '@/lib/evidence-comparison';
 import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
 /** UI state transitions. Engine operations enter through START_OPERATION and complete only with the matching ID. */
 export type OperationRequest =
   | { kind: 'search'; leadId: string }
-  | { kind: 'reconstruct' }
+  | { kind: 'save-sketch' }
   | { kind: 'preview' }
   | { kind: 'refresh' }
   | { kind: 'interview'; command: InterviewCommand }
@@ -64,6 +65,7 @@ export interface GameMachineState {
   pinned: string[];
   pinOpen: boolean;
   draftBoard: BoardPlacements;
+  boardView: 'account' | 'sketch';
   selectedCard: string;
   lastDiscovery: LeadDiscovery | null;
   selectedCast: CastId;
@@ -104,10 +106,12 @@ export type GameEvent =
   | { type: 'SET_CONFRONT_SLOT'; slot: SlotId }
   | { type: 'SET_QUESTION'; question: string }
   | { type: 'PREPARE_INTERVIEW_DRAFT'; witnessId: WitnessId; question: string; cardIds: readonly string[] }
+  | { type: 'PREPARE_EXHIBIT_PAIR'; firstId: string; secondId: string }
   | { type: 'SET_PIN_OPEN'; open: boolean }
   | { type: 'TOGGLE_PIN'; cardId: string }
   | { type: 'UNPIN'; cardId: string }
   | { type: 'SET_DRAFT_SLOT'; slot: SlotId; value: string }
+  | { type: 'SET_BOARD_VIEW'; view: 'account' | 'sketch' }
   | { type: 'TOGGLE_FINDING'; findingId: string }
   | { type: 'START_OPERATION'; id: number; request: OperationRequest }
   | { type: 'REQUEST_CONFIRM'; modal: ConfirmModalState }
@@ -155,6 +159,7 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     pinned: [],
     pinOpen: false,
     draftBoard: {},
+    boardView: 'account',
     selectedCard: 'accession',
     lastDiscovery: null,
     selectedCast: 'arthur',
@@ -212,6 +217,24 @@ export function canExecuteInterview(state: GameMachineState, command: InterviewC
   const witness = state.notebook?.witnesses.find((w) => w.id === command.id);
   if (!witness?.available || !witness.modes.includes(command.mode)) return false;
   return command.mode !== 'ask' || Boolean(command.question.trim()) && questionByteLength(command.question) <= MAX_QUESTION_BYTES;
+}
+
+function prepareInterviewDraft(state: GameMachineState, command: InterviewCommand): GameMachineState {
+  if (!canStartAsync(state) || !canExecuteInterview(state, command)) return state;
+  return {
+    ...state,
+    mode: command.mode,
+    witness: command.id,
+    question: command.question,
+    questionRevision: state.questionRevision + 1,
+    pinned: shareableExhibitIds(state.notebook, command.show),
+    pinOpen: false,
+    lastInterview: null,
+    toast: null,
+    announcement: command.mode === 'ask'
+      ? 'Question prepared. Review or edit the draft before sending.'
+      : 'Interview prepared. Review the exhibits before sending.',
+  };
 }
 
 export function canSendInterview(state: GameMachineState): boolean {
@@ -274,7 +297,7 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
 }
 
 const closedDraftEvents = new Set<GameEvent['type']>([
-  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT',
+  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_EXHIBIT_PAIR',
   'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
 ]);
 
@@ -316,6 +339,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         asyncStatus: 'idle',
         activeOperationId: null,
         notebook: event.notebook,
+        draftBoard: { ...event.notebook.investigatorSketch },
         draftReport: null,
         witness,
         selectedCard,
@@ -477,19 +501,20 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         show: [...event.cardIds],
         slot: '',
       };
-      if (!canStartAsync(state) || state.route !== 'witness' || state.witness !== event.witnessId ||
-          !canExecuteInterview(state, command)) return state;
-      return {
-        ...state,
-        mode: 'ask',
-        question: event.question,
-        questionRevision: state.questionRevision + 1,
-        pinned: shareableExhibitIds(state.notebook, event.cardIds),
-        pinOpen: false,
-        lastInterview: null,
-        toast: null,
-        announcement: 'Question prepared. Review or edit the draft before sending.',
-      };
+      if (state.route !== 'witness' || state.witness !== event.witnessId) return state;
+      return prepareInterviewDraft(state, command);
+    }
+
+    case 'PREPARE_EXHIBIT_PAIR': {
+      const selected = state.notebook?.cards.find(card => card.id === state.selectedCard) ?? state.notebook?.cards[0];
+      if (state.route !== 'evidence' || selected?.id !== event.firstId || !canStartAsync(state)) return state;
+      const action = getExhibitPairAction(state.notebook, event.firstId, event.secondId);
+      if (!action) return state;
+      const next = prepareInterviewDraft(state, {
+        mode: action.mode, id: action.witnessId, stance: state.stance, show: action.cardIds, slot: '', question: action.question,
+      });
+      if (next === state) return state;
+      return { ...next, route: 'witness', introStep: null, scrollResetToken: state.scrollResetToken + 1 };
     }
 
     case 'SET_QUESTION': {
@@ -515,6 +540,9 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     case 'UNPIN': {
       return { ...state, pinned: state.pinned.filter((id) => id !== event.cardId) };
     }
+
+    case 'SET_BOARD_VIEW':
+      return state.boardView === event.view ? state : { ...state, boardView: event.view };
 
     case 'SET_DRAFT_SLOT': {
       return {
@@ -570,7 +598,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return {
         ...state,
         activeOperationId: event.id,
-        asyncStatus: request.kind === 'reconstruct' ? 'reconstructing' : 'searching',
+        asyncStatus: request.kind === 'save-sketch' ? 'reconstructing' : 'searching',
         toast: null,
       };
     }
@@ -605,7 +633,6 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       const validFindingIds = new Set(
         event.notebook.findings.filter((f) => f.available && !f.blocked).map((f) => f.id),
       );
-      const arthurPass = (notebook: Notebook | null) => notebook?.witnesses.find((w) => w.id === 'arthur')?.pass;
       const clearQuestion = event.clearQuestionRevision === state.questionRevision;
       const archive = state.archivedReport?.filed ? state.archivedReport : event.archivedReport?.filed ? event.archivedReport : event.notebook.filed && event.notebook.report?.filed ? event.notebook.report : null;
       const notebook = archive ? { ...event.notebook, filed: true, report: archive } : event.notebook;
@@ -620,7 +647,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         archivedReport: archive,
         draftReport: event.draftReport && !event.draftReport.report.filed && !archive && event.draftReport.findings.length === state.selectedFindings.length &&
           event.draftReport.findings.every(id => state.selectedFindings.includes(id) && validFindingIds.has(id)) ? event.draftReport : null,
-        draftBoard: arthurPass(state.notebook) !== arthurPass(event.notebook) ? {} : state.draftBoard,
+        boardView: !state.notebook?.hasReconstruction && notebook.hasReconstruction ? 'account' : state.boardView,
         lastInterview: state.asyncStatus === 'interviewing' ? null : state.lastInterview,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
         selectedCard: event.selectedCard ?? state.selectedCard,

@@ -75,6 +75,8 @@ export interface CaseWitnessResponse {
   grants?: string[];
   needs?: string[];
   mustShow?: string[];
+  unlessShown?: string[];
+  modes?: InterviewMode[];
   offer?: boolean;
   signed?: boolean;
 }
@@ -125,6 +127,7 @@ export interface EngineState {
   protected?: boolean;
   filed?: boolean;
   statements?: Partial<Record<WitnessId, RawStatementTurn[]>>;
+  investigator_sketch?: BoardPlacements;
   error?: string;
 }
 
@@ -254,6 +257,7 @@ export interface Notebook {
   pass: number;
   canRewind: boolean;
   hasReconstruction: boolean;
+  investigatorSketch?: BoardPlacements;
   offered: boolean;
   protected: boolean;
   signed: string[];

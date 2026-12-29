@@ -44,6 +44,14 @@ const SPECIFIC_ACCOUNT_TOPIC = /\b(?:badge|door (?:log|entries|records?)|duty sh
 const SIGNED_ACCOUNT_CHALLENGE = /\b(?:signed|signature|duty sheet|shift sheet|contradict|why did you (?:leave|exit))\b/i;
 const BROAD_OPEN_REQUEST = /^(?:what happened|tell me what happened|tell me everything you remember)(?: (?:last (?:night|evening)|yesterday|during (?:your|the) shift))?[?!. ]*$/i;
 const BADGE_FACT_QUERY = /\b(?:badge|door log|door entries|entries|entry)\b/i;
+const CUSTODY_RECORD_TOPIC = /\b(?:custody (?:papers?|paperwork|records?|documents?|files?|forms?|cop(?:y|ies)|acknowledg(?:e)?ments?)|official (?:papers?|paperwork|records?|documents?|files?|cop(?:y|ies))|(?:clerk(?:'s)?|opening|ceremony) (?:papers?|paperwork|records?|documents?|files?|packet|cop(?:y|ies)))\b/i;
+const RECORD_ACCESS_REQUEST = /\b(?:who (?:keeps?|has|holds?|handles?|maintains?|is responsible for|can (?:show|give))|where (?:is|are|can|could|do|would|should)|how (?:can|could|do|would|should) (?:i|we) (?:get|find|obtain|inspect|access|read|request|see)|(?:can|could|may|would) (?:i|we) (?:see|read|inspect|obtain|access|request|get)|(?:can|could|would) you (?:show|give|direct|refer|tell) (?:me|us))\b/i;
+const MIXED_CUSTODY_TOPIC = /\b(?:why did you|when did you|what time|did you (?:know|sign|move)|contradiction|bulletin|sponsorship|donor pressure|where (?:is|was) (?:the )?(?:crate|capsule)|moved? (?:the )?(?:crate|capsule))\b/i;
+
+function asksCustodyReferral(question: string): boolean {
+  const normalized = question.normalize('NFKC').replaceAll('’', "'");
+  return CUSTODY_RECORD_TOPIC.test(normalized) && RECORD_ACCESS_REQUEST.test(normalized);
+}
 
 function anAccountWithoutCarton(question: string): boolean {
   return !BROAD_OPEN_REQUEST.test(question) && SPECIFIC_ACCOUNT_TOPIC.test(question) && !CARTON_TOPIC.test(question);
@@ -154,6 +162,11 @@ export function witnessCommit(
     throw new MinicoError('model', 'The witness selected a tactic unrelated to the question. Nothing was recorded; try again.');
   }
 
+  if (command.mode === 'ask' && model.option === 'custody-referral' &&
+    (command.id !== 'sato' || !asksCustodyReferral(command.question) || !context.options.some(({ id }) => id === 'custody-referral'))) {
+    throw new MinicoError('model', 'The witness selected a tactic unrelated to the question. Nothing was recorded; try again.');
+  }
+
   const visible = [
     ...context.evidence.flatMap(({ title, text }) => [title, text]),
     ...context.existing,
@@ -231,6 +244,8 @@ export interface TestimonyRequest {
 }
 
 function focusedAskTactic(persona: WitnessId, question: string, available: Set<string>): string | undefined {
+  if (persona === 'sato' && available.has('custody-referral') &&
+      asksCustodyReferral(question) && !MIXED_CUSTODY_TOPIC.test(question)) return 'custody-referral';
   const mentionsCarton = CARTON_TOPIC.test(question);
   const deliveryQuestion = /\b(?:bring|brought|deliver(?:y|ed)|hand(?:ed|off)|gave|give|receive[ds]?|fetch(?:ed)?|collect(?:ed)?|trace|from whom|who (?:gave|handed|brought)|where (?:did|was|is))\b/i.test(question);
   const mixedDoorAccount = /\b(?:desk|duty|shifts?|buzzer|override|operator|panel|switch|apprentice|who helped|where were you|signed|sheet)\b/i.test(question);
@@ -280,13 +295,15 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
   const social = greeting || activity || CASUAL_PATTERN.test(question) || incidental;
   const explicitRepeat = REPEAT_REQUEST.test(question);
 
-  const substantiveAsk = !social && !explicitRepeat && SUBSTANTIVE_ASK_PATTERN.test(question);
   const personaKey = selectPersona(context);
+  const referralQuestion = spoken && personaKey === 'sato' && asksCustodyReferral(question);
+  const substantiveAsk = !social && !explicitRepeat && (SUBSTANTIVE_ASK_PATTERN.test(question) || referralQuestion);
   const accountQuestion = spoken && personaKey === 'arthur' && anAccountWithoutCarton(question);
   const statementOnly =
     spoken && (!substantiveAsk || (accountQuestion && badgeDetailsOnly(question))) && context.options.some(({ id }) => id === 'statement');
 
-  const availableIds = context.options.map(({ id }) => id).filter((id) => !(accountQuestion && id === 'trace-carton'));
+  const availableIds = context.options.map(({ id }) => id).filter((id) =>
+    !(accountQuestion && id === 'trace-carton') && !(spoken && id === 'custody-referral' && !referralQuestion));
   const available = new Set(availableIds);
   const focus = spoken && !statementOnly ? focusedAskTactic(personaKey, question, available) : undefined;
   const valid = statementOnly

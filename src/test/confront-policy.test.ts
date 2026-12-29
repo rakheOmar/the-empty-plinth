@@ -15,7 +15,7 @@ async function setup(board: BoardPlacements) {
   vi.stubGlobal('fetch', async () => new Response(bytes));
   const engine = await createBloodEngine();
   for (const lead of ['security', 'panel', 'alley']) engine.search(lead);
-  engine.reconstruct({ id: 'arthur', placements: board, cards: [], stance: 'press' });
+  engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement', id: 'arthur', placements: board, cards: [], stance: 'press' });
   return engine;
 }
 

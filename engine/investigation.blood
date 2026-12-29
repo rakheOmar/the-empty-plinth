@@ -26,6 +26,8 @@ priv struct Tactic {
     needs: Vec<str> = [],
     triggers: Vec<str> = [],
     mustShow: Vec<str> = [],
+    unlessShown: Vec<str> = [],
+    modes: Vec<str> = [],
     grants: Vec<str> = [],
     offer: bool = false,
     signed: bool = false,
@@ -77,6 +79,7 @@ priv struct Notebook {
     leads: Vec<str> = [],
     tips: Vec<str> = [],
     statements: Map<str, Vec<Testimony>> = Map.new(),
+    investigator_sketch: Map<str, str> = Map.new(),
     second: Vec<str> = [],
     signed: Vec<str> = [],
     offered: bool = false,
@@ -291,10 +294,11 @@ priv fn custody_reply_cards(case_file: CaseFile, command: Command) -> bool {
 
 priv fn allowed(state: Notebook, command: Command, history: Vec<Testimony>, tactic: Tactic) -> bool {
     if command.mode == "reply" && !custody_reply_tactic(tactic.id) { return false }
-    if command.id == "june" && tactic.id == "point-to-runner" {
-        if command.cards.contains("runner") { return false }
+    if !tactic.modes.is_empty() && !tactic.modes.contains(command.mode) { return false }
+    for id in tactic.unlessShown {
+        if command.cards.contains(id) { return false }
         for turn in history {
-            if turn.pass == pass_number(state, command.id) && turn.shown.contains("runner") { return false }
+            if turn.pass == pass_number(state, command.id) && turn.shown.contains(id) { return false }
         }
     }
     if !all(state, tactic.needs) { return false }
@@ -611,12 +615,36 @@ priv fn report(case_file: CaseFile, state: Notebook, command: Command) -> str {
     std.json.encode(Report { headline: move headline, private_note: move private_note, open: move unresolved, filed: false, available: move available })
 }
 
+priv fn save_sketch(move state: Notebook, case_file: CaseFile, command: Command) -> str {
+    if !command.id.is_empty() || !command.mode.is_empty() || !command.choice.is_empty() {
+        return reject_code("An investigator sketch is not a witness statement.", "invalid-sketch")
+    }
+    for id in command.cards {
+        if !state.evidence.contains(id) { return reject("Collect each exhibit before attaching it to the sketch.") }
+    }
+    let empty: Map<str, str> = Map.new()
+    let slots = available_slots(case_file, command.cards)
+    let .Some(sketch) = board_update(empty, slots, command.placements, true) else {
+        return reject_code("The sketch must use a legal value or unknown for every placement.", "invalid-placement")
+    }
+    if panel_conflict(sketch) {
+        return reject_code("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.", "panel-conflict")
+    }
+    let filled = false
+    for slot in sketch.keys_view() {
+        if (sketch.lookup(slot) ?? "unknown") != "unknown" { filled = true }
+    }
+    if !filled { return reject_code("Set at least one position before saving the investigator sketch.", "invalid-sketch") }
+    state.investigator_sketch = move sketch
+    std.json.encode(state)
+}
+
 priv fn dispatch(move input: Request) -> str {
     let state = move input.state
     let case_file = move input.case_file
     let command = move input.command
     // Filing closes the playthrough; record review and an independent new start remain available.
-    if state.filed && (command.op == "search" || command.op == "context" || command.op == "commit" ||
+    if state.filed && (command.op == "search" || command.op == "context" || command.op == "commit" || command.op == "sketch" ||
         command.op == "rewind" || command.op == "accept" || command.op == "decline" || command.op == "file") {
         return reject_code("This case has been filed and closed. Start a new investigation to make changes.", "case-closed")
     }
@@ -645,6 +673,7 @@ priv fn dispatch(move input: Request) -> str {
             }
             return reject("That location is not an active lead. Run leads to see where you can look.")
         },
+        "sketch" => { return save_sketch(move state, case_file, command) },
         "context" => { return interview(move state, case_file, command) },
         "commit" => { return interview(move state, case_file, command) },
         "rewind" => {

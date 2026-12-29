@@ -278,7 +278,7 @@
     },
     {
       "id": "clerk",
-      "label": "Request the single-item custody copy with work order or disputed bulletin in hand.",
+      "label": "Request the single-item custody copy using the work order, disputed bulletin or witness referral.",
       "cards": [
         "handoff"
       ],
@@ -415,6 +415,9 @@
           ],
           "grants": [
             "runner-tip"
+          ],
+          "unlessShown": [
+            "runner"
           ]
         },
         {
@@ -441,6 +444,30 @@
       "name": "Mina Sato",
       "brief": "I signed for the crate at 07:42 and sent the bulletin later. I wanted the press to leave before the reel played. Prefer narrowing inconvenient inferences to conceding intent; concede the direct contradiction when the player presents both records with a cite-policy or reassuring stance.",
       "responses": [
+        {
+          "id": "custody-referral",
+          "description": "When asked who keeps the official custody paperwork for the opening, direct the investigator to the clerk's sealed ceremony packet. Do not reveal custody timing, location or an admission. You can also remain guarded.",
+          "line": "The clerk has the official custody copy. Ask to see the ceremony packet.",
+          "needs": [
+            "program"
+          ],
+          "triggers": [
+            "program"
+          ],
+          "mustShow": [
+            "program"
+          ],
+          "unlessShown": [
+            "handoff"
+          ],
+          "modes": [
+            "ask",
+            "question"
+          ],
+          "grants": [
+            "ask-clerk"
+          ]
+        },
         {
           "id": "dispute-custody",
           "description": "Limit your defense to official transfer paperwork. Direct them to the clerk's copy instead of discussing the donor.",

@@ -362,6 +362,17 @@ export default function App() {
                 dispatchCue({ type: 'PIN_CARDS', cardIds: [cardId] });
                 navigate('witness', true);
               }}
+              onPreparePair={(firstId, secondId) => {
+                if (!dispatchCue({ type: 'PREPARE_EXHIBIT_PAIR', firstId, secondId })) return;
+                const prepared = stateRef.current;
+                requestAnimationFrame(() => {
+                  const current = stateRef.current;
+                  if (current.route !== 'witness' || current.witness !== prepared.witness || current.mode !== prepared.mode ||
+                      isCaseClosed(current)) return;
+                  const target = current.mode === 'ask' ? document.getElementById('question') : panelRef.current;
+                  target?.focus({ preventScroll: true });
+                });
+              }}
               onSelectCard={(cardId) => {
                 dispatchCue({ type: 'SELECT_CARD', cardId });
               }}
@@ -376,6 +387,8 @@ export default function App() {
               closed={closed}
               notebook={state.notebook}
               draftBoard={state.draftBoard}
+              boardView={state.boardView}
+              onBoardViewChange={(view) => dispatch({ type: 'SET_BOARD_VIEW', view })}
               confrontSlot={state.confrontSlot}
               pinned={state.pinned}
               onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
@@ -407,7 +420,7 @@ export default function App() {
                   question: '',
                 })
               }
-              onSubmitBoard={() => void operations.execute({ kind: 'reconstruct' })}
+              onSubmitBoard={() => void operations.execute({ kind: 'save-sketch' })}
               onRequestRewind={requestRewind}
             />
           )}

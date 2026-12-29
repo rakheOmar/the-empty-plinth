@@ -78,6 +78,8 @@ export interface BoardViewProps {
   notebook: Notebook | null;
   closed?: boolean;
   draftBoard: BoardPlacements;
+  boardView?: 'account' | 'sketch';
+  onBoardViewChange?: (view: 'account' | 'sketch') => void;
   confrontSlot: SlotId;
   pinned: string[];
   onTogglePin: (cardId: string) => void;
@@ -95,6 +97,8 @@ export function BoardView({
   notebook,
   closed = Boolean(notebook?.filed),
   draftBoard,
+  boardView = 'account',
+  onBoardViewChange,
   confrontSlot,
   pinned,
   onTogglePin,
@@ -109,7 +113,13 @@ export function BoardView({
 }: BoardViewProps) {
   const board = notebook?.board ?? {};
   const opts = notebook?.slotOptions;
-  const locked = Object.keys(board).length > 0;
+  const savedSketch = notebook?.investigatorSketch ?? {};
+  const hasSavedSketch = Object.keys(savedSketch).length > 0;
+  const hasAccount = Object.keys(board).length > 0;
+  const locked = hasAccount && (boardView === 'account' || closed && !hasSavedSketch);
+  const sketch = closed ? savedSketch : draftBoard;
+  const savedMatching = hasSavedSketch && ALL_SLOT_IDS.every(slot =>
+    (savedSketch[slot] ?? 'unknown') === (draftBoard[slot] ?? 'unknown'));
   const arthur = notebook?.witnesses.find((w) => w.id === 'arthur');
   const pass = arthur?.pass ?? 1;
   const proof = !closed && locked && notebook ? challengeEvidence(notebook, confrontSlot, pinned) : null;
@@ -142,11 +152,11 @@ export function BoardView({
   }
 
   const filledCount = ALL_SLOT_IDS.filter((slot) => {
-    const value = locked ? board[slot] : draftBoard[slot];
+    const value = locked ? board[slot] : sketch[slot];
     return typeof value === 'string' && value !== '' && value !== 'unknown';
   }).length;
 
-  if (closed && !locked) {
+  if (closed && !hasAccount && !hasSavedSketch) {
     return (
       <div className="investigation-view reconstruction-ledger">
         <section className="reconstruction-sheet" aria-label="Filed reconstruction record">
@@ -160,15 +170,22 @@ export function BoardView({
   return (
     <div className="investigation-view reconstruction-ledger">
       <section className="reconstruction-sheet" data-locked={locked || undefined} aria-label="Timeline reconstruction">
+        {hasAccount && (!closed || hasSavedSketch) && (
+          <div className="investigation-actions" role="group" aria-label="Board source">
+            <Button type="button" size="sm" variant={locked ? 'default' : 'secondary'} aria-pressed={locked} disabled={busy} onClick={() => onBoardViewChange?.('account')}>Arthur’s account</Button>
+            <Button type="button" size="sm" variant={locked ? 'secondary' : 'default'} aria-pressed={!locked} disabled={busy} onClick={() => onBoardViewChange?.('sketch')}>Investigator sketch</Button>
+          </div>
+        )}
         <div className="reconstruction-sheet-heading">
           <div>
             <h2>Door reconstruction</h2>
             <span className="reconstruction-status" data-locked={locked || undefined}>
               {locked && <Lock size={13} aria-hidden="true" />}
-              {closed ? 'Filed case · Read only' : locked ? 'On record (not verified)' : 'Investigator sketch'} · Pass {pass}
+              {locked ? <> {closed ? 'Filed witness account · Read only' : 'On record (not verified)'} · Pass {pass}</>
+                : closed ? 'Saved investigator sketch · Read only' : savedMatching ? 'Saved investigator sketch' : 'Investigator sketch'}
             </span>
           </div>
-          {!locked && (
+          {!locked && !closed && (
             <div className="reconstruction-completion">
               <span aria-live="polite"><strong>{filledCount}</strong> / {ALL_SLOT_IDS.length} set</span>
               <div
@@ -184,7 +201,7 @@ export function BoardView({
             </div>
           )}
         </div>
-        <Table className="reconstruction-table" aria-label={closed ? 'Recorded placements, read only' : locked ? 'Recorded placements; select a slot to challenge' : 'Investigator sketch of the door incident'}>
+        <Table className="reconstruction-table" aria-label={locked ? (closed ? 'Recorded placements, read only' : 'Recorded placements; select a slot to challenge') : (closed ? 'Saved investigator sketch, read only' : 'Investigator sketch of the door incident')}>
           <TableHeader>
             <TableRow>
               <TableHead scope="col" className="reconstruction-time">Time</TableHead>
@@ -207,9 +224,9 @@ export function BoardView({
                 </th>
                 {SLOT_COLS.map((col) => {
                   const key = `${row}-${col}` as SlotId;
-                  const val = locked ? (board[key] ?? 'unknown') : (draftBoard[key] ?? 'unknown');
+                  const val = locked ? (board[key] ?? 'unknown') : (sketch[key] ?? 'unknown');
                   const choices = opts?.[key] ?? ['unknown'];
-                  const valueLabel = val === 'unknown' ? (locked ? 'Unknown' : 'Not set') : val;
+                  const valueLabel = val === 'unknown' ? (locked || closed ? 'Unknown' : 'Not set') : val;
                   return (
                     <TableCell key={key} className="reconstruction-cell">
                       {closed ? (
@@ -266,8 +283,8 @@ export function BoardView({
           </TableBody>
         </Table>
         <p className="reconstruction-origin-note">{locked
-          ? 'A placement is a recorded account or hypothesis, not a verified fact.'
-          : 'Operator = whoever held the interior override. Sketch a theory, or ask Arthur to place the tokens.'}</p>
+          ? 'A recorded witness account, not a verified fact.'
+          : closed ? 'An investigator hypothesis, not witness testimony or evidence.' : 'Operator = whoever held the interior override. Save your theory separately from Arthur’s account.'}</p>
       </section>
 
       {!closed && locked && (
@@ -346,11 +363,15 @@ export function BoardView({
                 : 'Your sketch is not testimony or proof. Leave uncertain positions unset.')}
             </p>
             <div className="investigation-actions">
-              <Button type="button" variant={filledCount === 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={onAskArthurReconstruct}>
-                <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Ask Arthur
-              </Button>
-              <Button type="button" variant={filledCount > 0 ? 'default' : 'secondary'} disabled={busy || !notebook || filledCount === 0 || Boolean(draftProblem)} onClick={onSubmitBoard}>
-                <FileText size={16} weight="regular" aria-hidden="true" /> Record sketch
+              {hasAccount ? (
+                <Button type="button" variant="secondary" disabled={busy} onClick={() => onBoardViewChange?.('account')}>Review Arthur’s account</Button>
+              ) : (
+                <Button type="button" variant={filledCount === 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={() => { onBoardViewChange?.('account'); onAskArthurReconstruct(); }}>
+                  <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Ask Arthur
+                </Button>
+              )}
+              <Button type="button" variant={filledCount > 0 ? 'default' : 'secondary'} disabled={busy || !notebook || filledCount === 0 || savedMatching || Boolean(draftProblem)} onClick={onSubmitBoard}>
+                <FileText size={16} weight="regular" aria-hidden="true" /> Save sketch
               </Button>
             </div>
           </>
