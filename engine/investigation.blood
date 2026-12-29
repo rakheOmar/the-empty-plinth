@@ -269,8 +269,34 @@ priv fn contradiction(case_file: CaseFile, board: Map<str, str>, command: Comman
     ""
 }
 
+priv fn custody_reply_tactic(id: str) -> bool {
+    id == "dispute-custody" || id == "delay-only" || id == "sign-custody"
+}
+
+priv fn custody_reply_cards(case_file: CaseFile, command: Command) -> bool {
+    if command.id != "sato" { return false }
+    for witness in case_file.witnesses {
+        if witness.id != command.id { continue }
+        for tactic in witness.responses {
+            if tactic.id != "sign-custody" { continue }
+            if tactic.mustShow.is_empty() || tactic.mustShow.len() != command.cards.len() { return false }
+            for id in tactic.mustShow {
+                if !command.cards.contains(id) { return false }
+            }
+            return true
+        }
+    }
+    false
+}
+
 priv fn allowed(state: Notebook, command: Command, history: Vec<Testimony>, tactic: Tactic) -> bool {
-    if command.mode == "reply" && tactic.id == "dispute-motive" { return false }
+    if command.mode == "reply" && !custody_reply_tactic(tactic.id) { return false }
+    if command.id == "june" && tactic.id == "point-to-runner" {
+        if command.cards.contains("runner") { return false }
+        for turn in history {
+            if turn.pass == pass_number(state, command.id) && turn.shown.contains("runner") { return false }
+        }
+    }
     if !all(state, tactic.needs) { return false }
     for id in tactic.mustShow {
         if !command.cards.contains(id) { return false }
@@ -421,7 +447,9 @@ priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -
     if command.mode == "reconstruct" && command.id != "arthur" { return reject("Only Arthur reconstructs the door incident.") }
     let uses_board = command.id == "arthur" && (command.mode == "reconstruct" || !board.is_empty())
     // Earlier exhibits are visible only within the current pass; confrontation still requires current presentation.
-    let visible: Vec<str> = if uses_board || command.op == "context" {
+    let visible: Vec<str> = if command.mode == "reply" {
+        command.cards.clone()
+    } else if uses_board || command.op == "context" {
         shown_cards(history, pass, command.cards)
     } else {
         []
@@ -465,8 +493,8 @@ priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -
         return reject_code("Those placements use an invalid slot, location, or impossible combination. Nothing was recorded.", "panel-conflict")
     }
     if command.mode == "reply" {
-        if command.id != "sato" || !has(state, "handoff") || !has(state, "bulletin") {
-            return reject("Right of reply requires the custody acknowledgment and the bulletin.")
+        if !custody_reply_cards(case_file, command) {
+            return reject("Right of reply unavailable: attach only the required custody exhibits.")
         }
         challenge = "Public draft: You signed for the crate before telling the press it disappeared during Arthur's shift. Reply only to the public finding."
     }
@@ -500,7 +528,9 @@ priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -
         let evidence: Vec<Card> = []
         let existing: Vec<str> = []
         for turn in history {
-            if turn.pass == pass && !turn.line.is_empty() { existing.push(turn.line.clone()) }
+            if turn.pass == pass && !turn.line.is_empty() && (command.mode != "reply" || custody_reply_tactic(turn.option)) {
+                existing.push(turn.line.clone())
+            }
         }
         for card in case_file.cards {
             if visible.contains(card.id) {
@@ -512,13 +542,15 @@ priv fn interview(move state: Notebook, case_file: CaseFile, command: Command) -
         while recent_start > 0 && spoken < 3 {
             recent_start -= 1
             let turn = history[recent_start]
-            if turn.pass == pass && !turn.question.is_empty() && !turn.answer.is_empty() { spoken += 1 }
+            if turn.pass == pass && !turn.question.is_empty() && !turn.answer.is_empty() &&
+                (command.mode != "reply" || custody_reply_tactic(turn.option)) { spoken += 1 }
         }
         let recent_turns: Vec<DialogueTurn> = []
         let recent: Vec<str> = []
         for index in recent_start..history.len() {
             let turn = history[index]
-            if turn.pass == pass && !turn.question.is_empty() && !turn.answer.is_empty() {
+            if turn.pass == pass && !turn.question.is_empty() && !turn.answer.is_empty() &&
+                (command.mode != "reply" || custody_reply_tactic(turn.option)) {
                 recent_turns.push(DialogueTurn { question: turn.question.clone(), answer: turn.answer.clone() })
                 recent.push("Q: ${turn.question}\nA: ${turn.answer}")
             }

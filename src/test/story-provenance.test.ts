@@ -79,8 +79,12 @@ describe('authored evidence provenance and earned Sato concessions', () => {
         op: 'context', ...action, cards: shown,
       }).options.map(option => option.id);
       for (const shown of [[], ['bulletin'], ['handoff']]) {
-        expect(opts(shown)).not.toContain('delay-only');
-        expect(opts(shown)).not.toContain('sign-custody');
+        if (mode === 'reply') {
+          expect(send<EngineState>(state, { op: 'context', ...action, cards: shown }).error).toMatch(/Right of reply unavailable/);
+        } else {
+          expect(opts(shown)).not.toContain('delay-only');
+          expect(opts(shown)).not.toContain('sign-custody');
+        }
         for (const choice of ['delay-only', 'sign-custody']) {
           const rejected = send<EngineState>(state, {
             op: 'commit', ...action, cards: shown, choice,

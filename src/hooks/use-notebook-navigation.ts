@@ -14,9 +14,8 @@ interface NavigationProps {
 
 export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, play }: NavigationProps) {
   const previous = useRef({
-    route: state.route, witness: state.witness, reset: state.scrollResetToken, status: state.asyncStatus,
+    route: state.route, witness: state.witness, reset: state.scrollResetToken,
   });
-  const followInterview = useRef(true);
   const pendingFocus = useRef(0);
 
   const focusPanel = useCallback(() => {
@@ -55,29 +54,12 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
-    const trackScroll = () => {
-      if (stateRef.current.route === 'witness') followInterview.current = panel.scrollHeight - panel.clientHeight - panel.scrollTop < 72;
-    };
-    panel.addEventListener('scroll', trackScroll, { passive: true });
-    return () => panel.removeEventListener('scroll', trackScroll);
-  }, [panelRef, stateRef]);
-
-  useEffect(() => {
-    const panel = panelRef.current;
-    if (!panel) return;
     const old = previous.current;
-    previous.current = { reset: state.scrollResetToken, route: state.route, witness: state.witness, status: state.asyncStatus };
+    previous.current = { reset: state.scrollResetToken, route: state.route, witness: state.witness };
     const reset = old.reset !== state.scrollResetToken || old.route !== state.route ||
       state.route === 'witness' && old.witness !== state.witness;
-    const sent = state.asyncStatus === 'interviewing' && old.status !== 'interviewing';
-    if (reset) {
-      panel.scrollTop = 0;
-      followInterview.current = panel.scrollHeight - panel.clientHeight < 72;
-    } else if (state.route === 'witness' && (sent || followInterview.current)) {
-      panel.scrollTop = panel.scrollHeight;
-      followInterview.current = true;
-    }
-  }, [panelRef, state.scrollResetToken, state.route, state.witness, state.notebook?.transcript, state.asyncStatus]);
+    if (reset) panel.scrollTop = 0;
+  }, [panelRef, state.scrollResetToken, state.route, state.witness]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

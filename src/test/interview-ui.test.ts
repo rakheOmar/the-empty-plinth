@@ -183,6 +183,7 @@ describe('interview presentation states', () => {
     expect(html).toContain('Accession card');
     expect(html).toContain('Retry once');
     expect(html).not.toContain('data-arriving="true"');
+    expect(html).not.toContain('New response · View');
     notebook.offered = true;
     const offer = record({ notebook, witness: 'june' });
     expect(offer).toContain('aria-label="Confidentiality offer"');

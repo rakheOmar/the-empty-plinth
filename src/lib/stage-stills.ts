@@ -49,22 +49,21 @@ export function createStillSwap(
   if (imageIndex < 0) imageIndex = 0;
   let request = 0;
   let wanted = '';
-  let exhausted: { frames: readonly StillFrame[]; instant: boolean } | null = null;
+  let retry: { kind: 'exhausted' | 'degraded'; frames: readonly StillFrame[]; instant: boolean } | null = null;
+  let onlineListener: (() => void) | null = null;
   const initialSrc = images[imageIndex]?.getAttribute('src') ?? '';
   let visibleWitness = (/^\/fallback\/witness-(arthur|june|sato)-neutral\.webp$/.exec(initialSrc)?.[1] as WitnessId | undefined) ?? null;
 
-  const onOnline = () => {
-    if (!exhausted) return;
-    const failed = exhausted;
-    wanted = '';
-    show(failed.frames, failed.instant);
+  const clearRetry = () => {
+    if (onlineListener) onlineTarget?.removeEventListener('online', onlineListener);
+    onlineListener = null;
+    retry = null;
   };
 
   const cancel = () => {
     request++;
     wanted = '';
-    exhausted = null;
-    onlineTarget?.removeEventListener('online', onOnline);
+    clearRetry();
     for (const image of images) {
       image.onload = null;
       image.onerror = null;
@@ -74,7 +73,7 @@ export function createStillSwap(
   const show = (frames: readonly StillFrame[], instant = false) => {
     if (images.length < 2 || !frames.length) return;
     const key = frames.map(frame => frame.path).join('|');
-    if (key === wanted && (!exhausted || typeof navigator !== 'undefined' && navigator.onLine === false)) return;
+    if (key === wanted && (retry?.kind !== 'exhausted' || typeof navigator !== 'undefined' && navigator.onLine === false)) return;
     cancel();
     wanted = key;
     const generation = request;
@@ -89,13 +88,29 @@ export function createStillSwap(
       visibleWitness = null;
     }
 
+    const recoverWhenOnline = (kind: 'exhausted' | 'degraded') => {
+      if (generation !== request) return;
+      if (retry && onlineListener) {
+        retry.kind = kind;
+        return;
+      }
+      retry = { kind, frames: [...frames], instant };
+      const recover = () => {
+        if (generation !== request || onlineListener !== recover || !retry) return;
+        const failed = retry;
+        wanted = '';
+        show(failed.frames, failed.instant);
+      };
+      onlineListener = recover;
+      onlineTarget?.addEventListener('online', recover, { once: true });
+    };
+
     const load = (index: number) => {
       if (generation !== request) return;
       if (index >= frames.length) {
         target.onload = null;
         target.onerror = null;
-        exhausted = { frames: [...frames], instant };
-        onlineTarget?.addEventListener('online', onOnline, { once: true });
+        recoverWhenOnline('exhausted');
         return;
       }
       const frame = frames[index];
@@ -105,11 +120,14 @@ export function createStillSwap(
         oldImage.alt = frame.alt;
         oldImage.removeAttribute('aria-hidden');
         visibleWitness = frame.witness;
+        if (index > 0) recoverWhenOnline('degraded');
         return;
       }
-      const active = () => generation === request && target.getAttribute('src') === frame.path;
+      let settled = false;
+      const active = () => !settled && generation === request && target.getAttribute('src') === frame.path;
       const activate = () => {
         if (!active() || (target.currentSrc && new URL(target.currentSrc).pathname !== frame.path)) return;
+        settled = true;
         target.onload = null;
         target.onerror = null;
         target.alt = frame.alt;
@@ -120,12 +138,18 @@ export function createStillSwap(
         oldImage.classList.remove('visible');
         imageIndex = targetIndex;
         visibleWitness = frame.witness;
+        if (index > 0) recoverWhenOnline('degraded');
       };
       target.alt = '';
       target.setAttribute('aria-hidden', 'true');
       target.onload = activate;
       target.onerror = () => {
-        if (active()) load(index + 1);
+        if (active()) {
+          settled = true;
+          // Reconnect may precede the completion of the lower-priority frame.
+          if (index === 0) recoverWhenOnline('degraded');
+          load(index + 1);
+        }
       };
       target.src = frame.path;
       if (target.complete && target.naturalWidth) activate();

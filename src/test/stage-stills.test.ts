@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createStillSwap, stillFrames } from '@/lib/stage-stills';
 
 function frame(visible = false, initialSrc = '') {
@@ -136,6 +136,126 @@ describe('witness-specific still fallback', () => {
     online.dispatchEvent(new Event('online'));
     expect([...first.requests, ...second.requests]).toEqual(before);
     nextOwner.cancel();
+  });
+
+  it('retries a preferred witness after a degraded successful fallback and keeps stale identities hidden', () => {
+    const first = frame(true, '/fallback/witness-arthur-neutral.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const swap = createStillSwap([first.dom, second.dom], () => false, online);
+    const frames = stillFrames('witness', 'sato');
+    swap.show(frames);
+    const obsoleteLoad = second.image.onload!;
+    const obsoleteError = second.image.onerror!;
+    second.image.onerror?.(); second.image.onerror?.();
+    const fallbackLoad = second.image.onload!;
+    const fallbackError = second.image.onerror!;
+    fallbackLoad();
+    expect(second.image.alt).toBe('Investigation desk view');
+    expect(second.classes.has('visible')).toBe(true);
+    expect(first.classes.has('visible')).toBe(false);
+    // Repeated presentation updates must not reload an already displayed fallback.
+    for (let i = 0; i < 50; i++) swap.show(frames);
+    expect(second.requests).toEqual(frames.map(item => item.path));
+    obsoleteLoad(); obsoleteError(); // earlier frames cannot replace the successful fallback
+    expect(second.image.alt).toBe('Investigation desk view');
+    online.dispatchEvent(new Event('online'));
+    expect(first.requests).toEqual([frames[0].path]);
+    expect(second.classes.has('visible')).toBe(true);
+    online.dispatchEvent(new Event('online'));
+    fallbackLoad(); fallbackError(); // old fallback callbacks cannot replace the reconnect attempt
+    expect(first.requests).toHaveLength(1);
+    first.image.currentSrc = 'http://localhost/fallback/witness-arthur-neutral.webp';
+    first.image.onload?.();
+    expect(first.classes.has('visible')).toBe(false);
+    first.image.currentSrc = 'http://localhost/fallback/witness-sato-neutral.webp';
+    first.image.onload?.();
+    expect(first.classes.has('visible')).toBe(true);
+    expect(first.image.alt).toContain('Mina Sato');
+    expect(second.classes.has('visible')).toBe(false);
+    online.dispatchEvent(new Event('online'));
+    swap.show(frames);
+    expect(first.requests).toHaveLength(1);
+    expect(second.requests).toHaveLength(3);
+  });
+
+  it('retries when degraded fallback reuses the visible cached desk, with no duplicate fallback fetch', () => {
+    const first = frame(true, '/fallback/establishing.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const swap = createStillSwap([first.dom, second.dom], () => false, online);
+    const frames = stillFrames('witness', 'june');
+    swap.show(frames);
+    second.image.onerror?.(); second.image.onerror?.();
+    expect(first.classes.has('visible')).toBe(true);
+    expect(second.requests).toEqual(frames.slice(0, 2).map(item => item.path));
+    online.dispatchEvent(new Event('online'));
+    expect(second.requests).toEqual([frames[0].path, frames[1].path, frames[0].path]);
+    second.image.onload?.();
+    expect(second.image.alt).toContain('June Bell');
+    expect(second.classes.has('visible')).toBe(true);
+  });
+
+  it('handles reconnect while a lower-priority frame is still in flight', () => {
+    const first = frame(true, '/fallback/witness-arthur-neutral.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const swap = createStillSwap([first.dom, second.dom], () => false, online);
+    const frames = stillFrames('witness', 'sato');
+    swap.show(frames);
+    second.image.onerror?.();
+    const lateFallback = second.image.onload!;
+    const lateError = second.image.onerror!;
+    online.dispatchEvent(new Event('online'));
+    expect(second.requests).toEqual([frames[0].path, frames[1].path, frames[0].path]);
+    lateFallback(); lateError();
+    expect(second.classes.has('visible')).toBe(false);
+    second.image.onload?.();
+    expect(second.image.alt).toContain('Mina Sato');
+  });
+
+  it('does not let disposed ownership or an obsolete degraded reconnect callback retry a new route', () => {
+    const first = frame(true, '/fallback/establishing.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const listen = vi.spyOn(online, 'addEventListener');
+    const owner = createStillSwap([first.dom, second.dom], () => false, online);
+    owner.show(stillFrames('witness', 'june'));
+    second.image.onerror?.(); second.image.onload?.();
+    const obsolete = listen.mock.calls.find(([type]) => type === 'online')?.[1] as EventListener;
+    const still = stillFrames('witness', 'sato');
+    // A newer degraded generation must not be retried by the old recovery closure.
+    owner.show(still);
+    first.image.onerror?.(); first.image.onload?.();
+    const current = [...first.requests, ...second.requests];
+    obsolete(new Event('online'));
+    expect([...first.requests, ...second.requests]).toEqual(current);
+    owner.cancel();
+    const next = createStillSwap([first.dom, second.dom], () => false, online);
+    next.show(stillFrames('witness', 'arthur'));
+    const transferred = [...first.requests, ...second.requests];
+    online.dispatchEvent(new Event('online'));
+    expect([...first.requests, ...second.requests]).toEqual(transferred);
+    next.cancel();
+    listen.mockRestore();
+  });
+
+  it('never arms a reconnect or follows a late error after the preferred frame succeeds', () => {
+    const first = frame(true, '/fallback/establishing.webp');
+    const second = frame();
+    const online = new EventTarget();
+    const listen = vi.spyOn(online, 'addEventListener');
+    const swap = createStillSwap([first.dom, second.dom], () => false, online);
+    const frames = stillFrames('witness', 'arthur');
+    swap.show(frames);
+    const lateError = second.image.onerror!;
+    second.image.onload?.();
+    lateError();
+    for (let i = 0; i < 3; i++) online.dispatchEvent(new Event('online'));
+    expect(second.requests).toEqual([frames[0].path]);
+    expect(second.image.alt).toContain('Arthur Bell');
+    expect(listen).not.toHaveBeenCalled();
+    listen.mockRestore();
   });
 
   it('degrades through generic assets, never loops, and cancels late events on departure', () => {

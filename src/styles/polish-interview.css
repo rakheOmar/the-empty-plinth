@@ -1232,3 +1232,27 @@
   font-size: 11.5px;
   font-weight: 650;
 }
+
+.interview-folio .new-response-notice {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin-inline-start: auto;
+  width: max-content;
+  max-width: 100%;
+  margin-block: 4px;
+}
+.interview-folio .new-response-notice > button {
+  min-height: 44px;
+  max-width: 100%;
+  height: auto;
+  white-space: normal;
+  color: var(--interview-text);
+  background: #e7dabb;
+  border: 1px solid #ab9366;
+  border-radius: 3px;
+}
+.interview-folio .interview-record-entry:focus-visible {
+  outline: 2px solid #817044;
+  outline-offset: -2px;
+}

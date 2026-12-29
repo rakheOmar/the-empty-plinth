@@ -1,10 +1,11 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { ModelHealthState, Notebook, WitnessId } from '@/types/game';
 import { WITNESS_NAME } from '@/lib/constants';
 import { getInterviewSuggestions } from '@/lib/investigation-guidance';
+import { arrivingRecordIndex, followsRecord, fullyVisibleRecord, responseArrivalAction, scrollForRecord } from '@/lib/interview-follow';
 import { DitherAvatar } from '@/components/DitherAvatar';
 import { ArrowClockwise, CaretRight, Lock } from '@/components/Icons';
 import { Paperclip } from '@phosphor-icons/react';
@@ -47,18 +48,87 @@ export function InterviewView({
   const cardTitles = new Map((notebook?.cards ?? []).map((card) => [card.id, card.title]));
   const activeWitness = WITNESS_NAME[witness];
   const offerVisible = !closed && Boolean(notebook?.offered && witness === 'june');
-  const previousRecord = useRef({ witness, count: turns.length, offered: Boolean(notebook?.offered) });
-  const arrivingIndex = previousRecord.current.witness === witness && turns.length > previousRecord.current.count
-    ? turns.length - 1
-    : -1;
+  const folioRef = useRef<HTMLElement>(null);
+  const latestRef = useRef<HTMLElement>(null);
+  const pendingRef = useRef<HTMLDivElement>(null);
+  const responseViewRef = useRef<HTMLButtonElement>(null);
+  const following = useRef(true);
+  const mounted = useRef(false);
+  const [unread, setUnread] = useState<string | null>(null);
+  const previousRecord = useRef({ witness, count: turns.length, offered: Boolean(notebook?.offered), busy: interviewBusy });
+  const arrivingIndex = arrivingRecordIndex(previousRecord.current, { witness, count: turns.length });
   const arrivingOffer = offerVisible && previousRecord.current.witness === witness && !previousRecord.current.offered;
+  const recordKey = `${witness}:${turns.length}`;
+  const unreadResponse = !closed && unread === recordKey;
+
+  const getPanel = () => folioRef.current?.closest<HTMLElement>('.wb-body') ?? null;
+  const isVisible = (panel: HTMLElement) => panel.clientHeight > 0 && !panel.closest('[inert]');
+  const scrollRecord = (panel: HTMLElement, record: HTMLElement) => {
+    const viewport = panel.getBoundingClientRect();
+    const bounds = record.getBoundingClientRect();
+    const answer = record.querySelector<HTMLElement>('.turn-a');
+    const target = answer && bounds.bottom - bounds.top > viewport.bottom - viewport.top
+      ? answer.getBoundingClientRect() : bounds;
+    panel.scrollTop = scrollForRecord(panel.scrollTop, panel.scrollHeight - panel.clientHeight, viewport, target);
+  };
 
   useEffect(() => {
-    previousRecord.current = { witness, count: turns.length, offered: Boolean(notebook?.offered) };
-  }, [witness, turns.length, notebook?.offered]);
+    const panel = getPanel();
+    if (!panel) return;
+    const before = previousRecord.current;
+    previousRecord.current = { witness, count: turns.length, offered: Boolean(notebook?.offered), busy: interviewBusy };
+    if (!mounted.current || before.witness !== witness) {
+      mounted.current = true;
+      setUnread(null);
+      following.current = isVisible(panel) && followsRecord(panel.getBoundingClientRect(), latestRef.current?.getBoundingClientRect() ?? null);
+      return;
+    }
+    if (closed) {
+      setUnread(null);
+      return;
+    }
+    if (arrivingIndex >= 0 && latestRef.current) {
+      const action = responseArrivalAction(true, isVisible(panel), following.current,
+        fullyVisibleRecord(panel.getBoundingClientRect(), latestRef.current.getBoundingClientRect()),
+        document.activeElement === responseViewRef.current);
+      if (action === 'follow') {
+        scrollRecord(panel, latestRef.current);
+        setUnread(null);
+        following.current = true;
+      } else {
+        setUnread(recordKey);
+      }
+    } else if (!before.busy && interviewBusy && following.current && pendingRef.current && isVisible(panel)) {
+      scrollRecord(panel, pendingRef.current);
+    }
+  }, [witness, turns.length, notebook?.offered, interviewBusy, closed, arrivingIndex, recordKey]);
+
+  useEffect(() => {
+    const panel = getPanel();
+    if (!panel) return;
+    const track = () => {
+      const target = pendingRef.current ?? latestRef.current;
+      following.current = isVisible(panel) && followsRecord(panel.getBoundingClientRect(), target?.getBoundingClientRect() ?? null);
+      if (!isVisible(panel) || !latestRef.current || document.activeElement === responseViewRef.current) return;
+      if (fullyVisibleRecord(panel.getBoundingClientRect(), latestRef.current.getBoundingClientRect())) setUnread(null);
+    };
+    panel.addEventListener('scroll', track, { passive: true });
+    return () => panel.removeEventListener('scroll', track);
+  }, [witness]);
+
+  function viewResponse() {
+    const panel = getPanel();
+    const record = latestRef.current;
+    if (!panel || !record || !isVisible(panel)) return;
+    const wasFocused = document.activeElement === responseViewRef.current;
+    scrollRecord(panel, record);
+    following.current = true;
+    if (wasFocused) record.focus({ preventScroll: true });
+    setUnread(null);
+  }
 
   return (
-    <section className="interview-folio" aria-label="Witness interview notebook">
+    <section ref={folioRef} className="interview-folio" aria-label="Witness interview notebook">
       {witnesses.length > 0 && (
         <ToggleGroup
           type="single"
@@ -112,6 +182,14 @@ export function InterviewView({
         </ToggleGroup>
       )}
 
+      {unreadResponse && (
+        <div className="new-response-notice" role="status">
+          <Button ref={responseViewRef} type="button" variant="secondary" size="sm" onClick={viewResponse}>
+            New response · View <CaretRight size={14} weight="regular" aria-hidden="true" />
+          </Button>
+        </div>
+      )}
+
       {offerVisible && (
         <section className="interview-offer" data-arriving={arrivingOffer || undefined} aria-label="Confidentiality offer">
           <header className="interview-offer-heading">
@@ -155,7 +233,7 @@ export function InterviewView({
               {(idx === 0 || turns[idx - 1].pass !== turn.pass) && (
                 <div className="interview-pass-rule"><span>Pass {turn.pass}</span></div>
               )}
-              <article className="thread-turn interview-record-entry" data-arriving={idx === arrivingIndex || undefined} aria-label={`Record entry ${idx + 1}, pass ${turn.pass}`}>
+              <article ref={idx === turns.length - 1 ? latestRef : undefined} tabIndex={-1} className="thread-turn interview-record-entry" data-arriving={idx === arrivingIndex || undefined} aria-label={`Record entry ${idx + 1}, pass ${turn.pass}`}>
                 <span className="interview-entry-number" aria-hidden="true">
                   {String(idx + 1).padStart(2, '0')}
                 </span>
@@ -212,7 +290,7 @@ export function InterviewView({
             </Fragment>
           ))}
           {!closed && interviewBusy && (
-            <div className="interview-pending" role="status">
+            <div ref={pendingRef} className="interview-pending" role="status">
               <span className="interview-pending-mark" aria-hidden="true"><i /><i /><i /></span>
               <span>Interview action in progress…</span>
             </div>

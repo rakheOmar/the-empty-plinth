@@ -306,10 +306,18 @@ describe('Blood authority across report and interview boundaries', () => {
   it('does not offer or commit a motive dispute in the custody-specific right of reply', async () => {
     const { engine } = await setup();
     for (const lead of ['maintenance', 'press', 'clerk', 'archive', 'donor']) engine.search(lead);
-    const cards = ['handoff', 'bulletin', 'reyes-draft', 'donor-letter'];
+    const cards = ['handoff', 'bulletin'];
+    engine.commit({ op: 'commit', mode: 'question', id: 'sato', choice: 'dispute-motive', cards: ['reyes-draft', 'donor-letter'] });
     const context = engine.buildContext({ mode: 'reply', id: 'sato', cards, stance: 'press', slot: '', question: '' });
     expect(context.options.map(({ id }) => id)).not.toContain('dispute-motive');
+    expect(context.options.map(({ id }) => id)).not.toContain('hold-program');
     expect(context.options.map(({ id }) => id)).toContain('sign-custody');
+    expect(context.evidence.map(({ id }) => id).sort()).toEqual(cards.slice().sort());
+    expect(context.existing.join(' ')).not.toMatch(/funding threat/);
+    for (const invalid of [[], ['handoff'], [...cards, 'donor-letter'], ['handoff', 'handoff']]) {
+      expect(() => engine.buildContext({ mode: 'reply', id: 'sato', cards: invalid, stance: 'press', slot: '', question: '' })).toThrow(/Right of reply unavailable/);
+      expect(() => engine.commit({ op: 'commit', mode: 'reply', id: 'sato', choice: 'sign-custody', cards: invalid })).toThrow(/Right of reply unavailable/);
+    }
     const before = structuredClone(engine.getState());
     expect(() => engine.commit({ op: 'commit', mode: 'reply', id: 'sato', choice: 'dispute-motive', cards })).toThrow(/unavailable/);
     expect(engine.getState()).toEqual(before);

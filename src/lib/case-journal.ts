@@ -7,7 +7,7 @@ export const CASE_SAVE_KEY = 'empty-plinth:case-v1';
 export const CASE_SAVE_VERSION = 1;
 const CASE_ID = 'the-empty-plinth';
 // Change this when client-side dialogue/proof admission changes incompatibly.
-const JOURNAL_POLICY_VERSION = 2;
+const JOURNAL_POLICY_VERSION = 3;
 export const MAX_JOURNAL_ACTIONS = 512;
 export const MAX_CASE_SAVE_BYTES = 768 * 1024;
 
