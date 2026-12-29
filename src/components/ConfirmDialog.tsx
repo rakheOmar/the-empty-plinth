@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -26,12 +27,12 @@ export function ConfirmDialog({ modal, onCancel, onConfirm }: ConfirmDialogProps
           {modal?.message ?? ''}
         </DialogDescription>
         <div className="btn-row" style={{ marginTop: 16 }}>
-          <button type="button" className="btn-secondary" onClick={onCancel}>
+          <Button type="button" variant="secondary" onClick={onCancel}>
             Cancel
-          </button>
-          <button type="button" className="btn-primary" onClick={onConfirm}>
+          </Button>
+          <Button type="button" onClick={onConfirm}>
             {modal?.okLabel ?? 'Continue'}
-          </button>
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

@@ -1,4 +1,7 @@
 import type { KeyboardEvent, RefObject } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Popover,
@@ -6,6 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Select,
   SelectContent,
@@ -13,6 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import {
   Tooltip,
   TooltipContent,
@@ -67,17 +73,24 @@ export function InterviewView({
 
   return (
     <>
-      <div className="witness-strip" role="group" aria-label="Witnesses">
+      <ToggleGroup
+        type="single"
+        value={witness}
+        onValueChange={(next) => {
+          if (next) onSelectWitness(next as WitnessId);
+        }}
+        className="witness-strip w-full"
+        aria-label="Witnesses"
+      >
         {witnesses.map((w) => {
           const isSelected = w.id === witness;
-          const button = (
-            <button
+          const item = (
+            <ToggleGroupItem
               key={w.id}
-              type="button"
-              className="witness-pill"
-              aria-pressed={isSelected}
+              value={w.id}
+              className="witness-pill h-auto w-full justify-start"
               disabled={!w.available}
-              onClick={() => onSelectWitness(w.id)}
+              aria-label={w.available ? w.title : `${w.title} (locked)`}
             >
               <DitherAvatar id={w.id} size={24} />
               <span className="witness-pill-name">{w.title.split(' ')[0]}</span>
@@ -88,14 +101,14 @@ export function InterviewView({
               ) : isSelected ? (
                 <span className="seated-dot" title="Seated" aria-hidden="true" />
               ) : null}
-            </button>
+            </ToggleGroupItem>
           );
 
           if (!w.available) {
             return (
               <Tooltip key={w.id}>
                 <TooltipTrigger asChild>
-                  <span className="witness-pill-wrap">{button}</span>
+                  <span className="witness-pill-wrap">{item}</span>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={6}>
                   Inspect the locker key register or ask Arthur first
@@ -104,34 +117,39 @@ export function InterviewView({
             );
           }
 
-          return button;
+          return item;
         })}
-      </div>
+      </ToggleGroup>
 
       {notebook?.offered && witness === 'june' && (
-        <div className="offer-bar">
-          <p>
-            June offers a signed correction in exchange for keeping her name out of the public report.
-          </p>
-          <div className="btn-row">
-            <button
-              type="button"
-              className="btn-primary btn-sm"
-              disabled={busy}
-              onClick={onRequestAccept}
-            >
-              Accept
-            </button>
-            <button
-              type="button"
-              className="btn-secondary btn-sm"
-              disabled={busy}
-              onClick={onRequestDecline}
-            >
-              Decline
-            </button>
-          </div>
-        </div>
+        <Card size="sm" className="archival-surface-card mb-2.5 ring-0">
+          <CardContent className="p-3">
+            <p className="m-0 text-[12.5px] leading-[1.45] text-[#171716]">
+              June offers a signed correction in exchange for keeping her name out of the public report.
+            </p>
+            <div className="btn-row">
+              <Button
+                type="button"
+                size="sm"
+                className="flex-1"
+                disabled={busy}
+                onClick={onRequestAccept}
+              >
+                Accept
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                className="flex-1"
+                disabled={busy}
+                onClick={onRequestDecline}
+              >
+                Decline
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       )}
 
       {turns.length > 0 || interviewBusy ? (
@@ -165,31 +183,33 @@ export function InterviewView({
       ) : (
         <div className="starter-list">
           {starters.map((q) => (
-            <button
+            <Button
               key={q}
               type="button"
-              className="starter-q"
+              variant="ghost"
+              className="starter-q h-auto justify-between whitespace-normal"
               disabled={interviewBusy || busy || !notebook}
               onClick={() => onAskStarter(q)}
             >
               <span>{q}</span>
               <CaretRight size={14} weight="regular" aria-hidden="true" />
-            </button>
+            </Button>
           ))}
         </div>
       )}
 
       {canRetry && (
         <div className="btn-row">
-          <button
+          <Button
             type="button"
-            className="btn-secondary btn-sm"
+            variant="secondary"
+            size="sm"
             disabled={interviewBusy}
             onClick={onRetry}
           >
             <ArrowClockwise size={13} weight="regular" aria-hidden="true" />
             <span>Retry once</span>
-          </button>
+          </Button>
         </div>
       )}
     </>
@@ -273,24 +293,25 @@ export function InterviewComposer({
           {pinChips.length > 0 && (
             <div className="pin-chips" aria-label="Attached exhibits">
               {pinChips.map((chip) => (
-                <button
-                  key={chip.id}
-                  type="button"
-                  className="pin-chip"
-                  aria-label={`Detach ${chip.title}`}
-                  onClick={() => onUnpin(chip.id)}
-                >
-                  <span>{chip.title}</span>
-                  <X size={11} weight="bold" aria-hidden="true" />
-                </button>
+                <Badge key={chip.id} variant="secondary" asChild className="pin-chip">
+                  <button
+                    type="button"
+                    aria-label={`Detach ${chip.title}`}
+                    onClick={() => onUnpin(chip.id)}
+                  >
+                    <span>{chip.title}</span>
+                    <X size={11} weight="bold" aria-hidden="true" />
+                  </button>
+                </Badge>
               ))}
             </div>
           )}
 
-          <textarea
+          <Textarea
             ref={textareaRef}
             id="question"
             rows={mode === 'ask' ? 2 : 1}
+            className="composer-textarea"
             aria-label={`Question for ${firstName}`}
             placeholder={
               mode === 'ask'
@@ -310,14 +331,16 @@ export function InterviewComposer({
               <Tooltip>
                 <TooltipTrigger asChild>
                   <PopoverTrigger asChild>
-                    <button
+                    <Button
                       type="button"
+                      variant="ghost"
+                      size="icon-sm"
                       className={pinOpen ? 'tool-btn active' : 'tool-btn'}
                       aria-label="Attach exhibits"
                       aria-expanded={pinOpen}
                     >
                       <Plus size={15} weight="regular" aria-hidden="true" />
-                    </button>
+                    </Button>
                   </PopoverTrigger>
                 </TooltipTrigger>
                 <TooltipContent side="top" sideOffset={6}>
@@ -368,15 +391,16 @@ export function InterviewComposer({
 
             <Tooltip>
               <TooltipTrigger asChild>
-                <button
+                <Button
                   type="button"
-                  className="btn-primary send-btn"
+                  size="icon-sm"
+                  className="send-btn"
                   aria-label="Send"
                   disabled={!canSend}
                   onClick={onSend}
                 >
                   <ArrowUp size={15} weight="bold" aria-hidden="true" />
-                </button>
+                </Button>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={6}>
                 Send
@@ -393,24 +417,26 @@ export function InterviewComposer({
         aria-label="Attach exhibits"
       >
         {cards.length > 0 ? (
-          <div className="pin-popover-list">
-            {cards.map((card) => {
-              const id = `pin-${card.id}`;
-              return (
-                <label key={card.id} htmlFor={id} className="check-row">
-                  <Checkbox
-                    id={id}
-                    checked={pinned.includes(card.id)}
-                    onCheckedChange={() => onTogglePin(card.id)}
-                    className="mt-0.5"
-                  />
-                  <span>{card.title}</span>
-                </label>
-              );
-            })}
-          </div>
+          <ScrollArea className="max-h-[220px]">
+            <div className="pin-popover-list">
+              {cards.map((card) => {
+                const id = `pin-${card.id}`;
+                return (
+                  <label key={card.id} htmlFor={id} className="check-row">
+                    <Checkbox
+                      id={id}
+                      checked={pinned.includes(card.id)}
+                      onCheckedChange={() => onTogglePin(card.id)}
+                      className="mt-0.5"
+                    />
+                    <span>{card.title}</span>
+                  </label>
+                );
+              })}
+            </div>
+          </ScrollArea>
         ) : (
-          <p className="text-xs text-muted-foreground p-2">No exhibits collected yet.</p>
+          <p className="p-2 text-xs text-muted-foreground">No exhibits collected yet.</p>
         )}
       </PopoverContent>
     </Popover>

@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+import { Empty, EmptyDescription, EmptyHeader } from '@/components/ui/empty';
 import type { Notebook } from '@/types/game';
 
 export interface LeadsViewProps {
@@ -10,9 +12,13 @@ export function LeadsView({ notebook, busy, onSearch }: LeadsViewProps) {
   const rows = notebook?.leads ?? [];
   if (rows.length === 0) {
     return (
-      <div className="empty-state">
-        No open leads remain. Review your interviews or report findings.
-      </div>
+      <Empty className="archival-empty">
+        <EmptyHeader>
+          <EmptyDescription>
+            No open leads remain. Review your interviews or report findings.
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
     );
   }
 
@@ -21,14 +27,15 @@ export function LeadsView({ notebook, busy, onSearch }: LeadsViewProps) {
       {rows.map((lead) => (
         <div key={lead.id} className="list-row">
           <span className="list-row-text">{lead.title}</span>
-          <button
+          <Button
             type="button"
-            className="btn-secondary btn-sm"
+            variant="secondary"
+            size="sm"
             disabled={busy}
             onClick={() => onSearch(lead.id)}
           >
             Search
-          </button>
+          </Button>
         </div>
       ))}
     </div>

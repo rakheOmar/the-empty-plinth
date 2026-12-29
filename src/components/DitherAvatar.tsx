@@ -57,6 +57,7 @@ export function DitherAvatar({ id, size = 28, className }: DitherAvatarProps) {
       className={className ? `dither-avatar ${className}` : 'dither-avatar'}
       width={size}
       height={size}
+      style={{ width: size, height: size, flexShrink: 0 }}
       viewBox={`0 0 ${grid} ${grid}`}
       shapeRendering="crispEdges"
       aria-hidden="true"

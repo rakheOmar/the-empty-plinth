@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import {
   Select,
   SelectContent,
@@ -5,6 +6,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
 import type { BoardPlacements, Notebook, SlotId } from '@/types/game';
 import {
   ALL_SLOT_IDS,
@@ -44,30 +53,38 @@ export function BoardView({
 
   return (
     <>
-      <table className="grid-table">
-        <thead>
-          <tr>
-            <th scope="col">Time</th>
+      <Table className="grid-table">
+        <TableHeader>
+          <TableRow className="border-0 hover:bg-transparent">
+            <TableHead scope="col" className="h-auto w-12 px-1 py-1.5 text-left text-[11.5px] font-medium text-[#5f5e5a]">
+              Time
+            </TableHead>
             {SLOT_COLS.map((col) => (
-              <th key={col} scope="col">
+              <TableHead
+                key={col}
+                scope="col"
+                className="h-auto px-1 py-1.5 text-center text-[11.5px] font-medium text-[#5f5e5a]"
+              >
                 <span className="col-head">
                   <i className={`col-dot ${col}`} aria-hidden="true" />
                   {col[0].toUpperCase() + col.slice(1)}
                 </span>
-              </th>
+              </TableHead>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {SLOT_ROWS.map((row, rowIndex) => (
-            <tr key={row}>
-              <th scope="row">{SLOT_ROW_LABELS[rowIndex]}</th>
+            <TableRow key={row} className="border-[rgb(0_0_0/0.085)] hover:bg-transparent">
+              <th scope="row" className="px-1 py-1.5 text-left text-[11.5px] font-medium text-[#5f5e5a]">
+                {SLOT_ROW_LABELS[rowIndex]}
+              </th>
               {SLOT_COLS.map((col) => {
                 const key = `${row}-${col}` as SlotId;
                 const val = locked ? (board[key] ?? 'unknown') : (draftBoard[key] ?? 'unknown');
                 const choices = opts?.[key] ?? ['unknown'];
                 return (
-                  <td key={key}>
+                  <TableCell key={key} className="px-[3px] py-1 text-center align-middle">
                     <Select
                       value={val}
                       onValueChange={(next) => onChangeSlot(key, next)}
@@ -90,13 +107,13 @@ export function BoardView({
                         ))}
                       </SelectContent>
                     </Select>
-                  </td>
+                  </TableCell>
                 );
               })}
-            </tr>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
       {locked ? (
         <>
@@ -123,34 +140,32 @@ export function BoardView({
             </SelectContent>
           </Select>
           <div className="btn-row">
-            <button
+            <Button
               type="button"
-              className="btn-primary"
               disabled={interviewBusy || busy}
               onClick={onConfront}
             >
               Confront Arthur
-            </button>
+            </Button>
           </div>
         </>
       ) : (
         <div className="btn-row">
-          <button
+          <Button
             type="button"
-            className="btn-primary"
             disabled={interviewBusy || busy || !notebook}
             onClick={onAskArthurReconstruct}
           >
             Ask Arthur
-          </button>
-          <button
+          </Button>
+          <Button
             type="button"
-            className="btn-secondary"
+            variant="secondary"
             disabled={busy || interviewBusy || !notebook}
             onClick={onSubmitBoard}
           >
             Submit board
-          </button>
+          </Button>
         </div>
       )}
     </>

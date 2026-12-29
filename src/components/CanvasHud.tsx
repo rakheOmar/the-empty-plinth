@@ -1,3 +1,7 @@
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { ModelHealthState, RenderMode } from '@/types/game';
 import { SpeakerHigh, SpeakerSlash } from '@/components/Icons';
 
@@ -28,43 +32,57 @@ export function CanvasHud({
   return (
     <>
       <div className="canvas-hud">
-        <span className="hud-pill status" id="model-pill" role="status">
+        <Badge
+          variant="secondary"
+          className="hud-pill status"
+          id="model-pill"
+          role="status"
+        >
           <i className={dotClass} id="model-dot" aria-hidden="true" />
           <span id="model-text">{modelMessage}</span>
-        </span>
-        <button
-          type="button"
-          className="hud-pill hud-icon-btn"
-          id="sound-toggle"
-          title={muteLabel}
-          aria-label={muteLabel}
-          aria-pressed={muted}
-          onClick={onToggleMute}
+        </Badge>
+
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="hud-pill hud-icon-btn"
+              id="sound-toggle"
+              aria-label={muteLabel}
+              aria-pressed={muted}
+              onClick={onToggleMute}
+            >
+              {muted ? (
+                <SpeakerSlash size={14} weight="regular" aria-hidden="true" />
+              ) : (
+                <SpeakerHigh size={14} weight="regular" aria-hidden="true" />
+              )}
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={6}>
+            {muteLabel}
+          </TooltipContent>
+        </Tooltip>
+
+        <ToggleGroup
+          type="single"
+          spacing={0}
+          value={renderMode}
+          onValueChange={(next) => {
+            if (next === '3d' || next === 'static') onSetRenderMode(next);
+          }}
+          className="hud-seg"
+          aria-label="Render mode"
         >
-          {muted ? (
-            <SpeakerSlash size={14} weight="regular" aria-hidden="true" />
-          ) : (
-            <SpeakerHigh size={14} weight="regular" aria-hidden="true" />
-          )}
-        </button>
-        <div className="hud-seg" role="group" aria-label="Render mode">
-          <button
-            type="button"
-            id="mode-3d"
-            aria-pressed={renderMode === '3d'}
-            onClick={() => onSetRenderMode('3d')}
-          >
+          <ToggleGroupItem value="3d" id="mode-3d" className="hud-seg-item">
             3D
-          </button>
-          <button
-            type="button"
-            id="mode-static"
-            aria-pressed={renderMode === 'static'}
-            onClick={() => onSetRenderMode('static')}
-          >
+          </ToggleGroupItem>
+          <ToggleGroupItem value="static" id="mode-static" className="hud-seg-item">
             Still
-          </button>
-        </div>
+          </ToggleGroupItem>
+        </ToggleGroup>
       </div>
       <div className="stage-progress" id="render-progress" role="status" aria-live="polite">
         {progressMessage}

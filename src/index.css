@@ -265,27 +265,30 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--hairline);
+  gap: 0;
 }
-.hud-seg button {
+.hud-seg-item {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 500;
+  height: 26px !important;
+  min-width: 0 !important;
+  padding: 0 10px !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
   color: var(--ink-secondary);
   background: transparent;
   border: 0;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
-.hud-seg button:hover {
+.hud-seg-item:hover {
+  background: transparent;
   color: var(--ink);
 }
-.hud-seg button[aria-pressed="true"] {
-  background: #2b2b2a;
-  color: #f7f7f5;
+.hud-seg-item[data-state="on"] {
+  background: #2b2b2a !important;
+  color: #f7f7f5 !important;
 }
 .hud-icon-btn {
   width: 32px;
@@ -544,30 +547,54 @@
   white-space: normal;
 }
 
-/* Inline status toast */
-.toast {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 11px;
-  margin-bottom: 10px;
+/* Inline status alert (shadcn Alert) */
+.archival-alert {
+  border: 0;
   border-radius: var(--r-card);
+  margin-bottom: 10px;
+  padding: 9px 32px 9px 11px;
   background: var(--surface-subtle);
   color: var(--ink);
-  font-size: 12.5px;
-  line-height: 1.4;
 }
-.toast.error {
+.archival-alert-error {
   background: var(--status-err-bg);
   color: var(--status-err);
 }
-.toast.ok {
+.archival-alert-ok {
   background: #eaf2ec;
   color: #1f4f30;
 }
-.toast p {
-  margin: 0;
+
+.archival-surface-card {
+  background: var(--surface-subtle);
+  border: 0;
+  border-radius: var(--r-card);
+  box-shadow: none;
+  gap: 0;
+  padding: 0;
+}
+
+.archival-meta-badge {
+  height: auto;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 0;
+}
+
+.archival-empty {
+  padding: 20px 14px;
+  border-radius: var(--r-card);
+  background: var(--surface-subtle);
+  border: 0;
+  gap: 6px;
+}
+
+.msg-enter {
+  animation: msgIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Editorial prose */
@@ -797,7 +824,7 @@
   text-align: center;
 }
 
-/* Portfolio keycap buttons (exact finish from portfolio-buttons.css, rule 7.5) */
+/* Portfolio keycap finishes wired directly into shadcn Button variants (rule 7.5) */
 .btn-row {
   display: flex;
   gap: 8px;
@@ -807,71 +834,43 @@
   flex: 1;
 }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: var(--r-ctl);
+.keycap-primary {
   border: 1px solid transparent;
   background:
     linear-gradient(#363635, #2a2a29) padding-box,
     linear-gradient(#1c1c1b 40%, #0f0f0e) border-box;
   color: #e8e8e5;
-  font-size: 12.5px;
-  font-weight: 500;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.09),
     0 1px 1px rgb(0 0 0 / 0.1),
     0 2px 6px -2px rgb(0 0 0 / 0.18);
-  transition: color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
 }
-.btn-primary:hover:not(:disabled) {
+.keycap-primary:hover:not(:disabled) {
   color: #fff;
 }
-.btn-primary:active:not(:disabled) {
-  transform: translateY(0.5px);
+.keycap-primary:active:not(:disabled) {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 13px;
-  border-radius: var(--r-ctl);
+.keycap-secondary {
   border: 1px solid transparent;
   background:
     linear-gradient(#fff, #fcfcfa) padding-box,
     linear-gradient(#e8e7e4 40%, #d4d3cf) border-box;
   color: #424240;
-  font-size: 12.5px;
-  font-weight: 500;
   box-shadow:
     inset 0 1px 0 #fff,
     0 1px 1px rgb(0 0 0 / 0.03),
     0 2px 5px -2px rgb(0 0 0 / 0.05);
-  transition: color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
 }
-.btn-secondary:hover:not(:disabled) {
+.keycap-secondary:hover:not(:disabled) {
   background:
     linear-gradient(#fff, #fcfcfa) padding-box,
     linear-gradient(#e0dfdb 40%, #cac9c5) border-box;
   color: var(--ink);
 }
-.btn-secondary:active:not(:disabled) {
-  transform: translateY(0.5px);
+.keycap-secondary:active:not(:disabled) {
   box-shadow: inset 0 1px 0 #fff;
-}
-.btn-sm {
-  height: 28px;
-  padding: 0 10px;
-  font-size: 12px;
-  flex: 0 0 auto;
 }
 
 /* Dithered avatars (rule 5.1) */
@@ -882,10 +881,25 @@
   overflow: hidden;
 }
 
+/* Ensure Radix ToggleGroup items preserve exact witness/cast dimensions */
+.witness-pill,
+.cast-item {
+  min-width: 0;
+}
+.witness-pill .dither-avatar {
+  width: 24px !important;
+  height: 24px !important;
+}
+.cast-item .dither-avatar {
+  width: 30px !important;
+  height: 30px !important;
+}
+
 /* Witness selector pills */
 .witness-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100% !important;
   gap: 6px;
   margin-bottom: 12px;
 }
@@ -911,6 +925,7 @@
   background: var(--surface-subtle);
   color: var(--ink);
 }
+.witness-pill[data-state="on"],
 .witness-pill[aria-pressed="true"] {
   background: var(--surface-active);
   color: var(--ink);
@@ -997,21 +1012,22 @@
   border-radius: 12px;
   padding: 10px 10px 8px;
 }
-.composer textarea {
+.composer-textarea {
   display: block;
   width: 100%;
   min-height: 44px;
   max-height: 110px;
   resize: none;
-  border: 0;
-  outline: none;
-  background: transparent;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
   font-size: 13px;
   line-height: 1.45;
   color: var(--ink);
   padding: 0 2px;
 }
-.composer textarea::placeholder {
+.composer-textarea::placeholder {
   color: var(--ink-muted);
 }
 .composer-bar {
@@ -1246,8 +1262,9 @@
 
 /* Cast grid */
 .cast-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100% !important;
   gap: 6px;
 }
 .cast-item {
@@ -1265,6 +1282,7 @@
 .cast-item:hover {
   background: var(--surface-subtle);
 }
+.cast-item[data-state="on"],
 .cast-item[aria-pressed="true"] {
   background: var(--surface-active);
 }

@@ -1,4 +1,7 @@
 import type { ReactNode, RefObject } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { NavRoute, ToastState } from '@/types/game';
 import { NAV_LABELS, NAV_ROUTES, VIEW_TITLES } from '@/lib/constants';
 import { NavIcon, SidebarCollapseIcon } from '@/components/Icons';
@@ -35,8 +38,9 @@ export function Workbench({
 }: WorkbenchProps) {
   return (
     <>
-      <button
+      <Button
         type="button"
+        variant="ghost"
         className="reopen-btn"
         id="reopen-panel"
         aria-label="Open notebook"
@@ -44,7 +48,7 @@ export function Workbench({
       >
         <SidebarCollapseIcon size={16} />
         <span>Notebook</span>
-      </button>
+      </Button>
 
       <aside
         ref={workbenchRef}
@@ -75,35 +79,53 @@ export function Workbench({
             <img className="brand-mark" src="/assets/icon.svg" alt="" />
             <span className="brand-title">The Empty Plinth</span>
           </a>
-          <button
-            type="button"
-            className="icon-btn"
-            id="collapse-panel"
-            title="Collapse notebook"
-            aria-label="Collapse notebook"
-            onClick={onCollapse}
-          >
-            <SidebarCollapseIcon size={16} />
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon-sm"
+                id="collapse-panel"
+                aria-label="Collapse notebook"
+                onClick={onCollapse}
+              >
+                <SidebarCollapseIcon size={16} />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" sideOffset={6}>
+              Collapse notebook
+            </TooltipContent>
+          </Tooltip>
         </header>
 
         <nav className="wb-nav" aria-label="Views">
           {NAV_ROUTES.map((id) => {
             const active = route === id;
-            return (
-              <button
+            const navButton = (
+              <Button
                 key={id}
                 type="button"
+                variant="ghost"
+                size="sm"
                 className="nav-tab"
                 data-nav={id}
-                title={NAV_LABELS[id]}
                 aria-label={NAV_LABELS[id]}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => onNavigate(id, true)}
               >
                 <NavIcon route={id} active={active} />
                 <span>{NAV_LABELS[id]}</span>
-              </button>
+              </Button>
+            );
+
+            if (active) return navButton;
+            return (
+              <Tooltip key={id}>
+                <TooltipTrigger asChild>{navButton}</TooltipTrigger>
+                <TooltipContent side="bottom" sideOffset={6}>
+                  {NAV_LABELS[id]}
+                </TooltipContent>
+              </Tooltip>
             );
           })}
         </nav>
@@ -111,7 +133,11 @@ export function Workbench({
         <main ref={panelRef} className="wb-body" id="panel" tabIndex={-1}>
           <div className="view-header">
             <h1 className="view-title">{VIEW_TITLES[route]}</h1>
-            {meta && <span className="view-meta">{meta}</span>}
+            {meta && (
+              <Badge variant="secondary" className="archival-meta-badge">
+                {meta}
+              </Badge>
+            )}
           </div>
           <ToastBanner toast={toast} onDismiss={onDismissToast} />
           {children}

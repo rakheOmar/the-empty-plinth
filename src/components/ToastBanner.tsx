@@ -1,3 +1,5 @@
+import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
+import { Button } from '@/components/ui/button';
 import type { ToastState } from '@/types/game';
 import { X } from '@/components/Icons';
 
@@ -8,21 +10,30 @@ export interface ToastBannerProps {
 
 export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
   if (!toast) return null;
+  const isError = toast.type === 'error';
+
   return (
-    <div
-      className={`toast ${toast.type}`}
-      role={toast.type === 'error' ? 'alert' : 'status'}
-      aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+    <Alert
+      variant={isError ? 'destructive' : 'default'}
+      role={isError ? 'alert' : 'status'}
+      aria-live={isError ? 'assertive' : 'polite'}
+      className={isError ? 'archival-alert archival-alert-error' : 'archival-alert archival-alert-ok'}
     >
-      <p>{toast.text}</p>
-      <button
-        type="button"
-        className="icon-btn"
-        aria-label="Dismiss message"
-        onClick={onDismiss}
-      >
-        <X size={14} weight="regular" aria-hidden="true" />
-      </button>
-    </div>
+      <AlertDescription className="text-[12.5px] leading-[1.4] text-inherit">
+        {toast.text}
+      </AlertDescription>
+      <AlertAction className="top-1.5 right-1.5">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="size-6 text-current opacity-75 hover:opacity-100"
+          aria-label="Dismiss message"
+          onClick={onDismiss}
+        >
+          <X size={13} weight="regular" aria-hidden="true" />
+        </Button>
+      </AlertAction>
+    </Alert>
   );
 }

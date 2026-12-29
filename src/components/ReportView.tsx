@@ -1,3 +1,6 @@
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import type { Notebook } from '@/types/game';
 
@@ -53,36 +56,39 @@ export function ReportView({
       </div>
 
       <div className="btn-row">
-        <button
+        <Button
           type="button"
-          className="btn-secondary"
+          variant="secondary"
           disabled={busy || !notebook}
           onClick={onPreview}
         >
           Preview
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
-          className="btn-primary"
           disabled={busy || selectedFindings.length === 0}
           onClick={onRequestFile}
         >
           File report
-        </button>
+        </Button>
       </div>
 
       {hasReportBody && report && (
-        <article className="card">
-          <div className="card-meta">
-            <span>{report.filed ? 'Filed report' : 'Preview'}</span>
-          </div>
-          {(report.headline ?? []).map((line) => (
-            <p key={line} style={{ marginBottom: 6 }}>
-              {line}
-            </p>
-          ))}
-          {report.private_note && <p className="caveat">{report.private_note}</p>}
-        </article>
+        <Card size="sm" className="archival-surface-card mt-2.5 ring-0 msg-enter">
+          <CardHeader className="px-3.5 pt-3 pb-1">
+            <Badge variant="secondary" className="archival-meta-badge">
+              {report.filed ? 'Filed report' : 'Preview'}
+            </Badge>
+          </CardHeader>
+          <CardContent className="px-3.5 pb-3.5 pt-0">
+            {(report.headline ?? []).map((line) => (
+              <p key={line} className="m-0 mb-1.5 text-[13px] leading-[1.55] text-[#494845]">
+                {line}
+              </p>
+            ))}
+            {report.private_note && <p className="caveat">{report.private_note}</p>}
+          </CardContent>
+        </Card>
       )}
     </>
   );
