@@ -1499,3 +1499,111 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Cold-open cast introduction on Desk view */
+.desk-cast-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.desk-cast-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: var(--r-card);
+  background: var(--surface-subtle);
+  min-width: 0;
+}
+.desk-cast-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.desk-cast-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk-cast-role {
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desk-lead-hint {
+  margin: -6px 0 12px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+.board-note {
+  margin: 10px 0 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* Cold-open narrative sequence */
+.cold-open-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cold-open-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-avatar);
+  flex: 0 0 auto;
+}
+.cold-open-title-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cold-open-heading {
+  margin: 0;
+  font-family: var(--reading-font);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.cold-open-role {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.cold-open-copy {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+.cold-open-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0 4px;
+}
+.cold-open-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.14);
+  transition: width 0.18s ease, background-color 0.18s ease;
+}
+.cold-open-dots span.active {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--ink);
+}

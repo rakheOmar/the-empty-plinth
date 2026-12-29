@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import type { BoardPlacements, Notebook, SlotId } from '@/types/game';
+import type { BoardPlacements, Notebook, SlotId, WitnessId } from '@/types/game';
 import {
   ALL_SLOT_IDS,
   SLOT_COLS,
@@ -22,10 +22,18 @@ import {
   SLOT_ROWS,
 } from '@/lib/constants';
 
+function formatSlotLabel(slot: SlotId): string {
+  const [row, col] = slot.split('-');
+  const time = row.length === 4 ? `${row.slice(0, 2)}:${row.slice(2)}` : row;
+  const label = col ? col[0].toUpperCase() + col.slice(1) : '';
+  return `${time} · ${label}`;
+}
+
 export interface BoardViewProps {
   notebook: Notebook | null;
   draftBoard: BoardPlacements;
   confrontSlot: SlotId;
+  pinnedCount: number;
   busy: boolean;
   interviewBusy: boolean;
   onChangeSlot: (slot: SlotId, value: string) => void;
@@ -33,12 +41,14 @@ export interface BoardViewProps {
   onConfront: () => void;
   onAskArthurReconstruct: () => void;
   onSubmitBoard: () => void;
+  onRequestRewind: (witnessId: WitnessId) => void;
 }
 
 export function BoardView({
   notebook,
   draftBoard,
   confrontSlot,
+  pinnedCount,
   busy,
   interviewBusy,
   onChangeSlot,
@@ -46,10 +56,13 @@ export function BoardView({
   onConfront,
   onAskArthurReconstruct,
   onSubmitBoard,
+  onRequestRewind,
 }: BoardViewProps) {
   const board = notebook?.board ?? {};
   const opts = notebook?.slotOptions;
   const locked = Object.keys(board).length > 0;
+  const arthur = notebook?.witnesses.find((w) => w.id === 'arthur');
+  const pass = arthur?.pass ?? 1;
 
   return (
     <>
@@ -117,6 +130,11 @@ export function BoardView({
 
       {locked ? (
         <>
+          <p className="board-note">
+            Pass {pass} is locked on record. Challenge a slot using exhibits attached in Interview
+            {pinnedCount > 0 ? ` (${pinnedCount} attached)` : ' (none attached yet)'}, or start a
+            second pass to revise it.
+          </p>
           <label className="field-lbl" htmlFor="confront-slot">
             Challenge slot
           </label>
@@ -129,12 +147,12 @@ export function BoardView({
               className="inline-select w-full border-0 shadow-none"
               aria-label="Challenge slot"
             >
-              <SelectValue />
+              <SelectValue>{formatSlotLabel(confrontSlot)}</SelectValue>
             </SelectTrigger>
             <SelectContent position="popper" className="archival-popover">
               {ALL_SLOT_IDS.map((slot) => (
                 <SelectItem key={slot} value={slot} className="text-xs">
-                  {slot}
+                  {formatSlotLabel(slot)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -147,26 +165,39 @@ export function BoardView({
             >
               Confront Arthur
             </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={interviewBusy || busy || !arthur?.canRewind}
+              onClick={() => onRequestRewind('arthur')}
+            >
+              Second pass
+            </Button>
           </div>
         </>
       ) : (
-        <div className="btn-row">
-          <Button
-            type="button"
-            disabled={interviewBusy || busy || !notebook}
-            onClick={onAskArthurReconstruct}
-          >
-            Ask Arthur
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={busy || interviewBusy || !notebook}
-            onClick={onSubmitBoard}
-          >
-            Submit board
-          </Button>
-        </div>
+        <>
+          <p className="board-note">
+            Fill the slots yourself and submit, or ask Arthur to fill his account for pass {pass}.
+          </p>
+          <div className="btn-row">
+            <Button
+              type="button"
+              disabled={interviewBusy || busy || !notebook}
+              onClick={onAskArthurReconstruct}
+            >
+              Ask Arthur
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={busy || interviewBusy || !notebook}
+              onClick={onSubmitBoard}
+            >
+              Submit board
+            </Button>
+          </div>
+        </>
       )}
     </>
   );

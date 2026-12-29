@@ -53,6 +53,7 @@ export interface GameMachineState {
   renderMode: RenderMode;
   panelLayout: PanelLayout;
   route: NavRoute;
+  introStep: 0 | 1 | 2 | null;
   witness: WitnessId;
   mode: InterviewMode;
   stance: Stance;
@@ -83,6 +84,8 @@ export type GameEvent =
   | { type: 'SET_PANEL_LAYOUT'; layout: PanelLayout }
   | { type: 'TOGGLE_SHEET_EXPANDED' }
   | { type: 'NAVIGATE'; route: NavRoute; resetScroll?: boolean }
+  | { type: 'INTRO_NEXT' }
+  | { type: 'INTRO_SKIP' }
   | { type: 'ESCAPE_PRESSED' }
   | { type: 'SELECT_CARD'; cardId: string }
   | { type: 'SELECT_CAST'; castId: CastId; openCastView?: boolean }
@@ -123,6 +126,7 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     renderMode,
     panelLayout: 'open',
     route: 'establishing',
+    introStep: 0,
     witness: 'arthur',
     mode: 'ask',
     stance: 'press',
@@ -275,9 +279,28 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return {
         ...state,
         route: event.route,
+        introStep: event.route === 'establishing' ? state.introStep : null,
         pinOpen: false,
         toast: null,
         scrollResetToken: event.resetScroll ? state.scrollResetToken + 1 : state.scrollResetToken,
+      };
+    }
+
+    case 'INTRO_NEXT': {
+      if (state.introStep === null) return state;
+      return {
+        ...state,
+        introStep: state.introStep < 2 ? ((state.introStep + 1) as 1 | 2) : null,
+        scrollResetToken: state.scrollResetToken + 1,
+      };
+    }
+
+    case 'INTRO_SKIP': {
+      if (state.introStep === null) return state;
+      return {
+        ...state,
+        introStep: null,
+        scrollResetToken: state.scrollResetToken + 1,
       };
     }
 
@@ -285,6 +308,9 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       if (state.confirmModal !== null) return state;
       if (state.pinOpen) {
         return { ...state, pinOpen: false };
+      }
+      if (state.introStep !== null) {
+        return { ...state, introStep: null, scrollResetToken: state.scrollResetToken + 1 };
       }
       if (state.route === 'establishing') return state;
       return {

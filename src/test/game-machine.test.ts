@@ -215,4 +215,26 @@ describe('gameReducer finite state machine', () => {
     s = gameReducer(s, { type: 'SET_STANCE', stance: 'reassure' });
     expect(selectActiveMood(s)).toBe('polite');
   });
+
+  it('steps through and skips the cold-open sequence cleanly', () => {
+    let s = createInitialState(false, 'static');
+    expect(s.introStep).toBe(0);
+
+    s = gameReducer(s, { type: 'INTRO_NEXT' });
+    expect(s.introStep).toBe(1);
+
+    s = gameReducer(s, { type: 'INTRO_NEXT' });
+    expect(s.introStep).toBe(2);
+
+    s = gameReducer(s, { type: 'INTRO_NEXT' });
+    expect(s.introStep).toBeNull();
+
+    let skipped = createInitialState(false, 'static');
+    skipped = gameReducer(skipped, { type: 'INTRO_SKIP' });
+    expect(skipped.introStep).toBeNull();
+
+    let viaNav = createInitialState(false, 'static');
+    viaNav = gameReducer(viaNav, { type: 'NAVIGATE', route: 'leads' });
+    expect(viaNav.introStep).toBeNull();
+  });
 });

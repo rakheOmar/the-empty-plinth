@@ -135,7 +135,7 @@ export default function App() {
           onMode: (mode, reason) => dispatch({ type: 'SET_RENDER_MODE', mode, reason }),
         });
         stageRef.current = stage;
-        void stage.showCharacters(['arthur'], 'desk', 'neutral');
+        void stage.showCharacters([], 'desk', 'neutral');
         notifyLayout();
       } catch (err) {
         console.warn('Stage init failed:', err);
@@ -183,10 +183,11 @@ export default function App() {
       void stage.showCharacters([state.selectedCast], 'cast', 'neutral');
     } else {
       stage.select(state.route);
-      const seated = selectSeatedWitness(state);
-      void stage.showCharacters([seated], 'desk', selectActiveMood(state));
+      const hideWitness = state.route === 'establishing' && state.introStep !== null && state.introStep < 2;
+      const seated = hideWitness ? null : selectSeatedWitness(state);
+      void stage.showCharacters(seated ? [seated] : [], 'desk', selectActiveMood(state));
     }
-  }, [state.route, state.selectedCast, state.witness, state.stance, state.notebook]);
+  }, [state.route, state.introStep, state.selectedCast, state.witness, state.stance, state.notebook]);
 
   useEffect(() => {
     notifyLayout();
@@ -221,10 +222,26 @@ export default function App() {
         return;
       }
 
+      if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (stateRef.current.route === 'establishing' && stateRef.current.introStep !== null) {
+          if (target?.matches('button, a')) return;
+          e.preventDefault();
+          playSound(stateRef.current.introStep === 1 ? 'token' : 'paper');
+          dispatch({ type: 'INTRO_NEXT' });
+          window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 0);
+          return;
+        }
+      }
+
       if (e.key === 'Escape' || e.key === '0') {
         if (stateRef.current.pinOpen) {
           e.preventDefault();
           dispatch({ type: 'SET_PIN_OPEN', open: false });
+        } else if (stateRef.current.introStep !== null && e.key === 'Escape') {
+          e.preventDefault();
+          playSound('paper');
+          dispatch({ type: 'INTRO_SKIP' });
+          window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 0);
         } else if (stateRef.current.route !== 'establishing') {
           e.preventDefault();
           playSound('tab');
@@ -519,7 +536,21 @@ export default function App() {
           }
         >
           {state.route === 'establishing' && (
-            <DeskView notebook={state.notebook} onNavigate={(r) => navigate(r, true)} />
+            <DeskView
+              notebook={state.notebook}
+              introStep={state.introStep}
+              onIntroNext={() => {
+                playSound(state.introStep === 1 ? 'token' : 'paper');
+                dispatch({ type: 'INTRO_NEXT' });
+                window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 0);
+              }}
+              onIntroSkip={() => {
+                playSound('paper');
+                dispatch({ type: 'INTRO_SKIP' });
+                window.setTimeout(() => panelRef.current?.focus({ preventScroll: true }), 0);
+              }}
+              onNavigate={(r) => navigate(r, true)}
+            />
           )}
           {state.route === 'leads' && (
             <LeadsView notebook={state.notebook} busy={busy} onSearch={handleSearch} />
@@ -543,6 +574,7 @@ export default function App() {
               notebook={state.notebook}
               draftBoard={state.draftBoard}
               confrontSlot={state.confrontSlot}
+              pinnedCount={state.pinned.length}
               busy={busy}
               interviewBusy={interviewBusy}
               onChangeSlot={(slot: SlotId, value: string) =>
@@ -572,6 +604,19 @@ export default function App() {
                 })
               }
               onSubmitBoard={handleSubmitBoard}
+              onRequestRewind={(witnessId) =>
+                dispatch({
+                  type: 'REQUEST_CONFIRM',
+                  modal: {
+                    kind: 'rewind',
+                    witnessId,
+                    title: 'Start second pass?',
+                    message:
+                      'Unverified placements reset. Collected exhibits and signed statements stay preserved.',
+                    okLabel: 'Start pass 2',
+                  },
+                })
+              }
             />
           )}
           {state.route === 'witness' && (

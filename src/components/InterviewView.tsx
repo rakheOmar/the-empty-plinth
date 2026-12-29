@@ -163,7 +163,17 @@ export function InterviewView({
                   {turn.answer && <p className="turn-a-text">{turn.answer}</p>}
                   {turn.line && <p className="turn-a-note">On record: {turn.line}</p>}
                   {!turn.answer && !turn.line && (
-                    <p className="turn-a-note">Reconstruction updated.</p>
+                    <p className="turn-a-note">
+                      {turn.question
+                        ? 'No usable spoken answer was recorded.'
+                        : (() => {
+                            const entries = Object.values(turn.board ?? {});
+                            const placed = entries.filter((v) => v !== 'unknown').length;
+                            return entries.length > 0
+                              ? `Reconstruction recorded (${placed}/${entries.length} placed).`
+                              : 'Reconstruction updated.';
+                          })()}
+                    </p>
                   )}
                 </div>
               </div>
