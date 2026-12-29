@@ -1,5 +1,6 @@
 import type { BoardPlacements, Card, CaseFile, Notebook, SlotId } from '@/types/game';
 import rawCase from '@/data/empty-plinth.json';
+import { ALL_SLOT_IDS } from '@/lib/constants';
 
 const caseFile = rawCase as unknown as CaseFile;
 
@@ -45,4 +46,49 @@ export function draftBoardProblem(notebook: Notebook, draft: BoardPlacements, pi
     }
   }
   return null;
+}
+
+export interface ChallengeAttempt {
+  slot: SlotId;
+  pass: number;
+  turnCount: number;
+  before: BoardPlacements;
+}
+
+export interface ChallengeOutcome {
+  kind: 'revised' | 'withdrawn' | 'unchanged' | 'not-recorded';
+  slot: SlotId;
+  pass: number;
+  turnCount: number;
+  before: string;
+  after: string;
+  otherChanges: SlotId[];
+}
+
+export function startChallenge(notebook: Notebook, slot: SlotId): ChallengeAttempt {
+  return {
+    slot, pass: notebook.pass, turnCount: notebook.transcript.arthur.length,
+    before: { ...notebook.board },
+  };
+}
+
+export function finishChallenge(attempt: ChallengeAttempt, notebook: Notebook): ChallengeOutcome | null {
+  const turnCount = notebook.transcript.arthur.length;
+  if (notebook.pass !== attempt.pass || turnCount < attempt.turnCount) return null;
+  const recorded = notebook.transcript.arthur.slice(attempt.turnCount).some(turn => turn.pass === attempt.pass);
+  const before = attempt.before[attempt.slot] ?? 'unknown';
+  const after = notebook.board[attempt.slot] ?? 'unknown';
+  const otherChanges = recorded
+    ? ALL_SLOT_IDS.filter(slot =>
+        slot !== attempt.slot && (attempt.before[slot] ?? 'unknown') !== (notebook.board[slot] ?? 'unknown'))
+    : [];
+  return {
+    kind: !recorded ? 'not-recorded' : before === after ? 'unchanged' : after === 'unknown' ? 'withdrawn' : 'revised',
+    slot: attempt.slot, pass: attempt.pass, turnCount, before, after, otherChanges,
+  };
+}
+
+export function nextSupportedChallenge(notebook: Notebook, current: SlotId, pinned: readonly string[]): SlotId | undefined {
+  return ALL_SLOT_IDS.find(slot =>
+    slot !== current && challengeEvidence(notebook, slot, pinned).ready);
 }

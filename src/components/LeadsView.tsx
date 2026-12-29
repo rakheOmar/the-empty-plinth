@@ -113,18 +113,20 @@ export function LeadsView({
               <X size={15} weight="regular" aria-hidden="true" />
             </Button>
           </div>
-          <details className="discovery-details">
+          <details className="discovery-details" open={lastDiscovery.cards.length === 1}>
             <summary><span>{lastDiscovery.cards.length === 1 ? lastDiscovery.cards[0].title : 'Read ' + lastDiscovery.cards.length + ' new records'}</span><CaretRight size={15} aria-hidden="true" /></summary>
             <div className="discovery-records">
               {lastDiscovery.cards.map((card) => {
                 const hint = TIMELINE_HINTS[card.id];
                 return (
                   <div key={card.id} className="discovery-record">
-                    <h3>
-                      <Button type="button" variant="ghost" className="discovery-record-link" onClick={() => onOpenEvidence(card.id)} aria-label={'Open exhibit: ' + card.title}>
-                        <span>{card.title}</span><CaretRight size={15} aria-hidden="true" />
-                      </Button>
-                    </h3>
+                    {lastDiscovery.cards.length > 1 && (
+                      <h3>
+                        <Button type="button" variant="ghost" className="discovery-record-link" onClick={() => onOpenEvidence(card.id)} aria-label={'Open exhibit: ' + card.title}>
+                          <span>{card.title}</span><CaretRight size={15} aria-hidden="true" />
+                        </Button>
+                      </h3>
+                    )}
                     <p>{card.text}</p>
                     {hint?.caveat && <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>}
                   </div>

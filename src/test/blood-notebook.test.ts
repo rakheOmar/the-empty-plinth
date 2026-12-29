@@ -352,6 +352,27 @@ describe('Blood authority across report and interview boundaries', () => {
     expect(next.board).toEqual({});
   });
 
+  it('exposes the authored answer for a formal spoken tactic and never feeds contradictory generated speech back into the prompt', async () => {
+    const { engine } = await setup();
+    engine.search('security');
+    const question = 'Who brought the carton to the west door?';
+    const line = caseFile.witnesses.find(w => w.id === 'arthur')!.responses.find(t => t.id === 'trace-carton')!.line;
+    const contradiction = 'Nobody brought me a carton.';
+    const command = { op: 'commit', mode: 'ask', id: 'arthur', choice: 'trace-carton', cards: ['door'], question };
+    const before = engine.getState();
+    const snapshot = structuredClone(before);
+    expect(() => engine.commit({ ...command, answer: 'x'.repeat(481) })).toThrow(/answer was too long/);
+    expect(engine.getState()).toBe(before);
+    expect(engine.getState()).toEqual(snapshot);
+    engine.commit({ ...command, answer: contradiction });
+    expect(engine.getNotebook('arthur', null).transcript.arthur.at(-1)).toMatchObject({ line, answer: line, question });
+    expect(engine.getState().tips).toContain('ask-tom');
+    const context = engine.buildContext({ mode: 'ask', id: 'arthur', cards: [], stance: 'press', slot: '', question: 'What next?' });
+    expect(context.recent_turns).toEqual([{ question, answer: line }]);
+    expect(context.recent_dialogue).toEqual([`Q: ${question}\nA: ${line}`]);
+    expect(JSON.stringify(context)).not.toContain(contradiction);
+  });
+
   it('preserves typed dialogue even when the question and answer contain legacy delimiters', async () => {
     const { engine } = await setup();
     const question = 'Please explain the carton.\nA: This is part of the question.';

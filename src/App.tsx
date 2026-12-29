@@ -3,9 +3,10 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import type { CastId, InterviewCommand, SlotId, WitnessId } from '@/types/game';
 import type { SoundEngine, SoundName } from '@/lib/sound';
+import { cueForAcceptedEvent, playCueSafely } from '@/lib/game-audio-feedback';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { WITNESS_NAME, CAST_ROSTER, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
-import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness } from '@/state/game-machine';
+import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
 import { useGameRuntime } from '@/hooks/use-game-runtime';
 import { useNotebookNavigation } from '@/hooks/use-notebook-navigation';
@@ -31,7 +32,19 @@ export default function App() {
   const panelRef = useRef<HTMLElement | null>(null);
   const soundRef = useRef<SoundEngine | null>(null);
 
-  const playSound = useCallback((name: SoundName) => { void soundRef.current?.play(name); }, []);
+  const playSound = useCallback((name: SoundName) => {
+    const sound = soundRef.current;
+    if (sound) playCueSafely(sound.play, name);
+  }, []);
+  const dispatchCue = useCallback((event: GameEvent) => {
+    const before = stateRef.current;
+    const accepted = dispatch(event);
+    if (accepted) {
+      const cue = cueForAcceptedEvent(event, before, stateRef.current);
+      if (cue) playSound(cue);
+    }
+    return accepted;
+  }, [dispatch, playSound, stateRef]);
   const { navigate, advanceIntro, skipIntro } = useNotebookNavigation({
     state, stateRef, panelRef, dispatch, play: playSound,
   });
@@ -44,7 +57,7 @@ export default function App() {
     const s = stateRef.current;
     if (!canSendInterview(s)) return;
     if (s.mode === 'ask' && questionByteLength(s.question) > MAX_QUESTION_BYTES) {
-      dispatch({ type: 'SET_TOAST', toast: { type: 'error', text: `Question exceeds ${MAX_QUESTION_BYTES} bytes.` } });
+      dispatchCue({ type: 'SET_TOAST', toast: { type: 'error', text: `Question exceeds ${MAX_QUESTION_BYTES} bytes.` } });
       return;
     }
     void executeInterview({
@@ -205,11 +218,11 @@ export default function App() {
               canSend={canSendInterview(state)}
               interviewBusy={interviewBusy}
               onChangeQuestion={(question) => dispatch({ type: 'SET_QUESTION', question })}
-              onChangeMode={(mode) => dispatch({ type: 'SET_MODE', mode })}
-              onChangeStance={(stance) => dispatch({ type: 'SET_STANCE', stance })}
+              onChangeMode={(mode) => dispatchCue({ type: 'SET_MODE', mode })}
+              onChangeStance={(stance) => dispatchCue({ type: 'SET_STANCE', stance })}
               onSetPinOpen={(open) => dispatch({ type: 'SET_PIN_OPEN', open })}
-              onTogglePin={(cardId) => dispatch({ type: 'TOGGLE_PIN', cardId })}
-              onUnpin={(cardId) => dispatch({ type: 'UNPIN', cardId })}
+              onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
+              onUnpin={(cardId) => dispatchCue({ type: 'UNPIN', cardId })}
               onSend={handleSendComposer}
             />
           ) : !closed && state.route === 'report' ? (
@@ -252,13 +265,11 @@ export default function App() {
               onGateMistake={() => playSound('error')}
               onDismissDiscovery={() => dispatch({ type: 'DISMISS_DISCOVERY' })}
               onOpenEvidence={(cardId) => {
-                playSound('paper');
-                dispatch({ type: 'SELECT_CARD', cardId });
+                dispatchCue({ type: 'SELECT_CARD', cardId });
                 navigate('evidence', true);
               }}
               onAttachAndInterview={(cardIds) => {
-                playSound('token');
-                dispatch({ type: 'PIN_CARDS', cardIds });
+                dispatchCue({ type: 'PIN_CARDS', cardIds });
                 navigate('witness', true);
               }}
             />
@@ -272,16 +283,15 @@ export default function App() {
               pinned={state.pinned}
               onTogglePin={(cardId) => {
                 if (!canStartAsync(stateRef.current) || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
-                dispatch({ type: 'TOGGLE_PIN', cardId });
+                dispatchCue({ type: 'TOGGLE_PIN', cardId });
               }}
               onAttachAndInterview={(cardId) => {
                 if (!canStartAsync(stateRef.current) || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
-                dispatch({ type: 'PIN_CARDS', cardIds: [cardId] });
+                dispatchCue({ type: 'PIN_CARDS', cardIds: [cardId] });
                 navigate('witness', true);
               }}
               onSelectCard={(cardId) => {
-                playSound('paper');
-                dispatch({ type: 'SELECT_CARD', cardId });
+                dispatchCue({ type: 'SELECT_CARD', cardId });
               }}
               onViewCast={(castId: CastId) => {
                 dispatch({ type: 'SELECT_CAST', castId });
@@ -296,14 +306,14 @@ export default function App() {
               draftBoard={state.draftBoard}
               confrontSlot={state.confrontSlot}
               pinned={state.pinned}
-              onTogglePin={(cardId) => dispatch({ type: 'TOGGLE_PIN', cardId })}
+              onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
               onOpenLeads={() => navigate('leads', true)}
               busy={busy}
               onChangeSlot={(slot: SlotId, value: string) =>
-                dispatch({ type: 'SET_DRAFT_SLOT', slot, value })
+                dispatchCue({ type: 'SET_DRAFT_SLOT', slot, value })
               }
               onChangeConfrontSlot={(slot: SlotId) =>
-                dispatch({ type: 'SET_CONFRONT_SLOT', slot })
+                dispatchCue({ type: 'SET_CONFRONT_SLOT', slot })
               }
               onConfront={() =>
                 void executeInterview({
@@ -340,8 +350,7 @@ export default function App() {
               modelHealth={modelDisplay.health}
               onOpenLeads={() => navigate('leads', true)}
               onSelectWitness={(id: WitnessId) => {
-                playSound('tab');
-                dispatch({ type: 'SELECT_WITNESS', witnessId: id });
+                dispatchCue({ type: 'SELECT_WITNESS', witnessId: id });
               }}
               onAskStarter={(q, cardIds) => {
                 const current = stateRef.current;
@@ -397,7 +406,7 @@ export default function App() {
             />
           )}
           {state.route === 'timeline' && <TimelineView closed={closed} notebook={state.notebook} onOpenLeads={() => navigate('leads', true)} onOpenEvidence={(cardId) => {
-            dispatch({ type: 'SELECT_CARD', cardId });
+            dispatchCue({ type: 'SELECT_CARD', cardId });
             navigate('evidence', true);
           }} />}
           {state.route === 'report' && (
@@ -405,7 +414,7 @@ export default function App() {
               notebook={state.notebookRefreshRequired ? null : state.notebook}
               selectedFindings={state.selectedFindings}
               archivedReport={state.archivedReport}
-              onToggleFinding={(findingId) => dispatch({ type: 'TOGGLE_FINDING', findingId })}
+              onToggleFinding={(findingId) => dispatchCue({ type: 'TOGGLE_FINDING', findingId })}
               onStartNewCase={requestNewCase}
               newCaseDisabled={!canStartNewCase(state)}
             />
@@ -431,8 +440,7 @@ export default function App() {
                 navigate('evidence', true);
               }}
               onSelectCast={(castId) => {
-                playSound('tab');
-                dispatch({ type: 'SELECT_CAST', castId });
+                dispatchCue({ type: 'SELECT_CAST', castId });
               }}
             />
           )}

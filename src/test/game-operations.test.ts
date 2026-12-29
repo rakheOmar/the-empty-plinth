@@ -26,7 +26,7 @@ function harness() {
   notebook = { ...notebook, report };
   const engine = {
     getNotebook: vi.fn(() => notebook),
-    search: vi.fn(() => ({ nextState: {}, addedIds: [], addedTitles: [], firstAddedId: null })),
+    search: vi.fn((): ReturnType<BloodEngine['search']> => ({ nextState: {}, addedIds: [], addedTitles: [], firstAddedId: null })),
     reconstruct: vi.fn(() => ({})),
     rewind: vi.fn(() => {
       notebook = { ...notebook, witnesses: notebook.witnesses.map(w => w.id === 'arthur' ? { ...w, pass: 2 } : w) };
@@ -296,4 +296,94 @@ describe('operation admission and completion', () => {
     expect(h.engine.file).toHaveBeenCalledTimes(2);
     expect(isCaseClosed(h.state())).toBe(true);
   });
+
+  it('maps only admitted recorded actions to distinct discovery, reply, board, error and filing cues', async () => {
+    const h = harness();
+    const cueNames = () => h.play.mock.calls.map(([cue]) => cue);
+    expect(await h.operations.execute({ kind: 'interview', command: { ...ask, id: 'june' } })).toBe(false);
+    expect(cueNames()).toEqual([]);
+
+    const withDoor = sampleNotebook();
+    withDoor.cards.push({ id: 'door', title: 'Door record', text: '18:42', facts: [] });
+    h.engine.search.mockReturnValueOnce({ nextState: {}, addedIds: ['door'], addedTitles: ['Door record'], firstAddedId: 'door' });
+    h.engine.getNotebook.mockReturnValueOnce(withDoor);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(true);
+    expect(h.state().lastDiscovery?.cards[0]?.id).toBe('door');
+    expect(cueNames()).toEqual(['discover']);
+
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(true);
+    expect(cueNames().at(-1)).toBe('paper');
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(true);
+    expect(cueNames().slice(-2)).toEqual(['send', 'reply']);
+    expect(await h.operations.execute({ kind: 'reconstruct' })).toBe(true);
+    expect(h.state().toast?.text).toBe('Reconstruction saved.');
+    expect(cueNames().at(-1)).toBe('token');
+    h.interview.mockRejectedValueOnce(new Error('Connection dropped'));
+    expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+    expect(cueNames().slice(-2)).toEqual(['send', 'error']);
+    expect(h.state().toast?.type).toBe('error');
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(true);
+    expect(cueNames().at(-1)).toBe('stamp');
+    expect(isCaseClosed(h.state())).toBe(true);
+    expect(h.state().archivedReport?.filed).toBe(true);
+  });
+
+  it('preserves a distinct discovery cue across projection failure without repeating the search', async () => {
+    const h = harness();
+    const withDoor = sampleNotebook();
+    withDoor.cards.push({ id: 'door', title: 'Door record', text: '18:42', facts: [] });
+    h.engine.search.mockReturnValueOnce({ nextState: {}, addedIds: ['door'], addedTitles: ['Door record'], firstAddedId: 'door' });
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(h.play.mock.calls.map(([cue]) => cue)).toEqual(['error']);
+    expect(h.state().notebookRefreshRequired).toBe(true);
+    expect(h.state().lastDiscovery).toBeNull();
+    h.engine.getNotebook.mockReturnValueOnce(withDoor);
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    expect(h.engine.search).toHaveBeenCalledTimes(1);
+    expect(h.state().lastDiscovery?.cards[0]?.id).toBe('door');
+    expect(h.play.mock.calls.map(([cue]) => cue)).toEqual(['error', 'discover']);
+  });
+
+  it('plays the filing stamp when refresh recovers its committed final record without repeating filing', async () => {
+    const h = harness();
+    h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('projection failed'); });
+    expect(await h.operations.execute({ kind: 'confirm' })).toBe(false);
+    expect(h.play.mock.calls.map(([cue]) => cue)).toEqual(['error']);
+    expect(isCaseClosed(h.state())).toBe(true);
+    h.engine.getNotebook.mockImplementationOnce(() => { throw new Error('still unavailable'); });
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'refresh' })).toBe(true);
+    expect(h.engine.file).toHaveBeenCalledTimes(1);
+    expect(h.state().archivedReport).toEqual(h.filed);
+    expect(h.play.mock.calls.map(([cue]) => cue)).toEqual(['error', 'error', 'stamp']);
+  });
+
+  it('runs identical game mutations and results with sound absent, failing synchronously, or rejecting asynchronously', async () => {
+    async function run(audio: 'silent' | 'throw' | 'reject' | 'normal') {
+      const h = harness();
+      if (audio === 'silent') h.play.mockImplementation(() => {});
+      if (audio === 'throw') h.play.mockImplementation(() => { throw new Error('No output device'); });
+      if (audio === 'reject') h.play.mockImplementation(() => Promise.reject(new Error('A sound failed to decode')));
+      const results: boolean[] = [];
+      results.push(await h.operations.execute({ kind: 'interview', command: ask }));
+      results.push(await h.operations.execute({ kind: 'search', leadId: 'security' }));
+      h.engine.search.mockImplementationOnce(() => { throw new Error('Lead search failed'); });
+      results.push(await h.operations.execute({ kind: 'search', leadId: 'security' }));
+      h.dispatch({ type: 'REQUEST_CONFIRM', modal: fileModal });
+      results.push(await h.operations.execute({ kind: 'confirm' }));
+      return {
+        results, state: h.state(), calls: [h.interview.mock.calls.length, h.engine.search.mock.calls.length, h.engine.file.mock.calls.length],
+      };
+    }
+    const baseline = await run('normal');
+    expect(baseline.results).toEqual([true, true, false, true]);
+    expect(isCaseClosed(baseline.state)).toBe(true);
+    expect(await run('silent')).toEqual(baseline);
+    expect(await run('throw')).toEqual(baseline);
+    expect(await run('reject')).toEqual(baseline);
+  });
+
 });

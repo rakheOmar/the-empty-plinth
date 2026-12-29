@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { caseFile, openBloodWasm } from '@/lib/blood-engine';
 import { resolveLeadStatus, collectedGateSources } from '@/lib/lead-gates';
-import { challengeEvidence, draftBoardProblem } from '@/lib/board-proof';
+import { challengeEvidence, draftBoardProblem, startChallenge, finishChallenge, nextSupportedChallenge } from '@/lib/board-proof';
 import { ALL_SLOT_IDS } from '@/lib/constants';
 import type { BoardPlacements, EngineListItem, EngineState, Notebook, Report } from '@/types/game';
 import { sampleNotebook } from './notebook-fixture';
@@ -150,5 +150,55 @@ describe('board evidence guidance', () => {
     expect(draftBoardProblem(notebook, draft, ['alley'])).toBeNull();
     expect(draftBoardProblem(notebook, draft, ['alley', 'panel'])).toMatch(/Synchronized exterior footage/);
     expect(draftBoardProblem(notebook, { '1844-operator': 'unknown' }, ['alley', 'panel'])).toBeNull();
+  });
+});
+
+describe('challenge result provenance', () => {
+  it('reports a real WASM revision immediately, selects only a supported next challenge, and detects no new turn', async () => {
+    const run = await openBloodWasm(bytes());
+    const send = <T>(state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<T>({ case_file: caseFile, state, command }, 'investigation\n');
+    let state = send<EngineState>(undefined, { op: 'start' });
+    for (const id of ['security', 'panel', 'alley']) state = send<EngineState>(state, { op: 'search', id });
+    const board: BoardPlacements = {
+      '1842-arthur': 'alley', '1842-carton': 'van', '1842-operator': 'inactive',
+      '1844-arthur': 'alley', '1844-carton': 'threshold', '1844-operator': 'inactive',
+      '1846-arthur': 'inside', '1846-carton': 'inside', '1846-operator': 'inactive',
+    };
+    const initial = send<EngineState>(state, { op: 'commit', id: 'arthur', mode: 'reconstruct', cards: [], choice: 'statement', placements: board });
+    const project = (s: EngineState): Notebook => ({
+      ...makeNotebook(s),
+      board: s.statements?.arthur?.at(-1)?.board ?? {},
+      transcript: {
+        arthur: (s.statements?.arthur ?? []).map(turn => ({
+          witness: 'arthur', pass: turn.pass, option: turn.option, shown: turn.shown ?? [], board: turn.board ?? {},
+        })),
+        june: [], sato: [],
+      },
+    });
+    const before = project(initial);
+    const attempt = startChallenge(before, '1844-operator');
+    expect(finishChallenge(attempt, before)?.kind).toBe('not-recorded');
+    const withRevision = send<EngineState>(initial, {
+      op: 'commit', id: 'arthur', mode: 'confront', slot: '1844-operator', cards: ['panel', 'alley'],
+      choice: 'ask-apprentice', placements: { '1844-operator': 'another person' },
+    });
+    expect(withRevision.error).toBeUndefined();
+    const revised = project(withRevision);
+    expect(finishChallenge(attempt, revised)).toMatchObject({
+      kind: 'revised', before: 'inactive', after: 'another person', otherChanges: [],
+    });
+    expect(nextSupportedChallenge(revised, '1844-operator', ['panel', 'alley'])).toBe('1844-carton');
+    expect(nextSupportedChallenge(revised, '1844-operator', ['panel'])).toBeUndefined();
+    expect(finishChallenge(attempt, { ...revised, pass: 2 })).toBeNull();
+
+    const withWithdrawal = send<EngineState>(initial, {
+      op: 'commit', id: 'arthur', mode: 'confront', slot: '1844-operator', cards: ['panel', 'alley'],
+      choice: 'ask-apprentice', placements: { '1844-operator': 'unknown' },
+    });
+    expect(withWithdrawal.error).toBeUndefined();
+    expect(finishChallenge(attempt, project(withWithdrawal))).toMatchObject({
+      kind: 'withdrawn', before: 'inactive', after: 'unknown',
+    });
   });
 });

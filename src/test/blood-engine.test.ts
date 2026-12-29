@@ -253,6 +253,45 @@ function verifyFiledCase(run: Runner) {
   expect(send(replay, { op: 'file', findings: ['recovery'] }).error).toMatch(/does not establish/);
 }
 
+function verifyCanonicalFormalAsk(run: Runner) {
+  const send = (state: Record<string, unknown> | undefined, command: Record<string, unknown>) =>
+    run({ case_file: emptyPlinthCase, ...(state === undefined ? {} : { state }), command }, 'investigation\n');
+  const start = send(undefined, { op: 'start' });
+  const security = send(start, { op: 'search', id: 'security' });
+  const trace = emptyPlinthCase.witnesses.find(w => w.id === 'arthur')!.responses.find(t => t.id === 'trace-carton')!;
+  const hold = emptyPlinthCase.witnesses.find(w => w.id === 'arthur')!.responses.find(t => t.id === 'hold-line')!;
+  const question = 'Who brought the carton to the west door?';
+  const contradiction = 'Nobody brought me a carton.';
+  const formalAsk = { op: 'commit', mode: 'ask', id: 'arthur', choice: 'trace-carton', cards: ['door'], question, answer: contradiction };
+
+  // Validate raw input even though an authorized formal answer stores the Blood-authored line.
+  expect(send(security, { ...formalAsk, answer: 'x'.repeat(481) }).error).toMatch(/answer was too long/);
+  const recorded = send(security, formalAsk);
+  expect(recorded.error).toBeUndefined();
+  expect(recorded.tips).toContain('ask-tom');
+  expect(recorded.statements.arthur.at(-1)).toMatchObject({
+    option: 'trace-carton', question, line: trace.line, answer: trace.line,
+  });
+  const context = send(recorded, { op: 'context', mode: 'ask', id: 'arthur', question: 'What next?' });
+  expect(context.recent_turns).toEqual([{ question, answer: trace.line }]);
+  expect(context.recent_dialogue).toEqual([`Q: ${question}\nA: ${trace.line}`]);
+  expect(context.existing).toContain(trace.line);
+  expect(JSON.stringify(context)).not.toContain(contradiction);
+
+  // Ordinary generated speech remains genuine; a non-ask tactic has no additional model speech.
+  const neutralQuestion = 'How are you?';
+  const neutralAnswer = 'A little tired.';
+  const neutral = send(recorded, {
+    op: 'commit', mode: 'ask', id: 'arthur', choice: 'statement', question: neutralQuestion, answer: neutralAnswer,
+  });
+  expect(neutral.statements.arthur.at(-1)).toMatchObject({ line: '', answer: neutralAnswer });
+  const nonAsk = send(start, {
+    op: 'commit', mode: 'question', id: 'arthur', choice: 'hold-line', answer: contradiction,
+  });
+  expect(nonAsk.error).toBeUndefined();
+  expect(nonAsk.statements.arthur.at(-1)).toMatchObject({ line: hold.line, answer: '' });
+}
+
 describe('Blood engine (Native + WebAssembly)', () => {
   it('passes Empty Plinth rules on the native engine', () => {
     verifyEmptyPlinth(nativeRun);
@@ -270,5 +309,14 @@ describe('Blood engine (Native + WebAssembly)', () => {
   it('closes a partial filing and permits read-only review and independent replay on engine.wasm', async () => {
     const run = await openBloodWasm(wasmBuffer());
     verifyFiledCase((req, prefix) => run(req, prefix));
+  });
+
+  it('records canonical authored spoken tactics and genuine neutral speech in native Blood', () => {
+    verifyCanonicalFormalAsk(nativeRun);
+  });
+
+  it('records canonical authored spoken tactics and genuine neutral speech in Blood WASM', async () => {
+    const run = await openBloodWasm(wasmBuffer());
+    verifyCanonicalFormalAsk((req, prefix) => run(req, prefix));
   });
 });

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Select,
@@ -26,11 +27,51 @@ import {
   SLOT_ROWS,
 } from '@/lib/constants';
 
-import { challengeEvidence, draftBoardProblem } from '@/lib/board-proof';
+import {
+  challengeEvidence, draftBoardProblem, finishChallenge, nextSupportedChallenge, startChallenge,
+  type ChallengeAttempt, type ChallengeOutcome,
+} from '@/lib/board-proof';
 
-function formatSlotLabel(slot: SlotId): string {
+function formatSlotLabel(slot: SlotId, precise = false): string {
   const { time, subject } = slotDescription(slot);
-  return `${time.short} · ${subject.label}`;
+  return `${precise ? time.precise : time.short} · ${subject.label}`;
+}
+
+export function ChallengeResultNotice({
+  outcome: result, nextChallenge, onSelectNext,
+}: {
+  outcome: ChallengeOutcome;
+  nextChallenge?: SlotId;
+  onSelectNext: (slot: SlotId) => void;
+}) {
+  return (
+    <div className="reconstruction-result" data-outcome={result.kind} role="status" aria-live="polite">
+      <div className="reconstruction-result-line">
+        {(result.kind === 'revised' || result.kind === 'withdrawn') && <Check size={16} weight="bold" aria-hidden="true" />}
+        <strong>{result.kind === 'revised' ? 'Placement revised' : result.kind === 'withdrawn' ? 'Placement withdrawn' : result.kind === 'unchanged' ? 'Placement unchanged' : 'No revision recorded'}</strong>
+      </div>
+      {result.kind === 'revised' || result.kind === 'withdrawn' ? (
+        <p>
+          {formatSlotLabel(result.slot, true)}: <strong>{result.before}</strong>
+          <span aria-hidden="true"> → </span><span className="sr-only"> to </span>
+          <strong>{result.after === 'unknown' ? 'Unknown' : result.after}</strong>
+        </p>
+      ) : (
+        <p>{result.kind === 'unchanged'
+          ? 'A response was recorded, but this position did not change.'
+          : 'No new challenge response was recorded. Review the error and try again.'}</p>
+      )}
+      {result.otherChanges.length > 0 && <p>Other recorded positions changed: {result.otherChanges.slice(0, 2).map(slot => formatSlotLabel(slot, true)).join(', ')}{result.otherChanges.length > 2 ? ' and ' + (result.otherChanges.length - 2) + ' more' : ''}.</p>}
+      {nextChallenge && (
+        <Button type="button" variant="ghost" className="reconstruction-next-challenge" onClick={() => onSelectNext(nextChallenge)}>
+          Next challenge: {formatSlotLabel(nextChallenge, true)} <CaretRight size={13} aria-hidden="true" />
+        </Button>
+      )}
+      {!nextChallenge && (result.kind === 'revised' || result.kind === 'withdrawn') && (
+        <p>Review the other positions or follow your remaining leads.</p>
+      )}
+    </div>
+  );
 }
 
 export interface BoardViewProps {
@@ -73,6 +114,32 @@ export function BoardView({
   const pass = arthur?.pass ?? 1;
   const proof = !closed && locked && notebook ? challengeEvidence(notebook, confrontSlot, pinned) : null;
   const draftProblem = !closed && !locked && notebook ? draftBoardProblem(notebook, draftBoard, pinned) : null;
+
+  const [attempt, setAttempt] = useState<ChallengeAttempt | null>(null);
+  const [outcome, setOutcome] = useState<ChallengeOutcome | null>(null);
+
+  useEffect(() => {
+    if (!attempt || busy || !notebook) return;
+    setOutcome(finishChallenge(attempt, notebook));
+    setAttempt(null);
+  }, [attempt, busy, notebook]);
+
+  const result = !closed && !busy && outcome?.slot === confrontSlot &&
+    outcome.pass === pass && outcome.turnCount === notebook?.transcript.arthur.length ? outcome : null;
+  const nextChallenge = result && notebook && (result.kind === 'revised' || result.kind === 'withdrawn')
+    ? nextSupportedChallenge(notebook, result.slot, pinned) : undefined;
+
+  function selectChallenge(slot: SlotId) {
+    if (slot !== confrontSlot) setOutcome(null);
+    onChangeConfrontSlot(slot);
+  }
+
+  function confront() {
+    if (!notebook || busy || !proof?.ready) return;
+    setOutcome(null);
+    setAttempt(startChallenge(notebook, confrontSlot));
+    onConfront();
+  }
 
   const filledCount = ALL_SLOT_IDS.filter((slot) => {
     const value = locked ? board[slot] : draftBoard[slot];
@@ -160,7 +227,7 @@ export function BoardView({
                           aria-label={`Challenge ${formatSlotLabel(key)}: ${valueLabel}`}
                           aria-pressed={confrontSlot === key}
                           disabled={busy}
-                          onClick={() => onChangeConfrontSlot(key)}
+                          onClick={() => selectChallenge(key)}
                         >
                           <span className="reconstruction-piece" aria-hidden="true" />
                           <span>{valueLabel}</span>
@@ -206,7 +273,7 @@ export function BoardView({
       {!closed && locked && (
         <section className="reconstruction-proof-sheet" aria-label="Collected proof for the selected position">
           {proof?.cards.length ? (
-            <details className="reconstruction-proof" open={!proof.ready}>
+            <details className="reconstruction-proof" open={!proof.ready && !result}>
               <summary><FileText size={15} aria-hidden="true" /> Related exhibits <span>{proof.cards.filter(card => pinned.includes(card.id)).length}/{proof.cards.length} attached</span></summary>
               <ul>
                 {proof.cards.map(card => (
@@ -233,7 +300,7 @@ export function BoardView({
               <label htmlFor="confront-slot">Challenge slot</label>
               <Select
                 value={confrontSlot}
-                onValueChange={(next) => onChangeConfrontSlot(next as SlotId)}
+                onValueChange={(next) => selectChallenge(next as SlotId)}
                 disabled={busy}
               >
                 <SelectTrigger id="confront-slot" className="reconstruction-target" aria-label="Challenge slot">
@@ -246,15 +313,19 @@ export function BoardView({
                 </SelectContent>
               </Select>
             </div>
-            <p className="reconstruction-guidance" aria-live="polite">
-              {!proof?.knownPosition ? 'This slot has no definite placement yet. Choose a recorded position.'
-                : proof.ready ? 'The attached records support a challenge.'
-                : proof.cards.some(card => !pinned.includes(card.id)) ? 'Compare this position with the related records. Attach the evidence you want to use.'
-                : proof.hasProof ? 'Your attached records do not establish a contradiction here.'
-                : 'You need direct evidence for this position. Check the open leads.'}
-            </p>
+            {result ? (
+              <ChallengeResultNotice outcome={result} nextChallenge={nextChallenge} onSelectNext={selectChallenge} />
+            ) : (
+              <p className="reconstruction-guidance" aria-live="polite">
+                {!proof?.knownPosition ? 'This slot has no definite placement yet. Choose a recorded position.'
+                  : proof.ready ? 'The attached records support a challenge.'
+                  : proof.cards.some(card => !pinned.includes(card.id)) ? 'Compare this position with the related records. Attach the evidence you want to use.'
+                  : proof.hasProof ? 'Your attached records do not establish a contradiction here.'
+                  : 'You need direct evidence for this position. Check the open leads.'}
+              </p>
+            )}
             <div className="investigation-actions">
-              <Button type="button" disabled={busy || !proof?.ready} onClick={onConfront}>
+              <Button type="button" disabled={busy || !proof?.ready} onClick={confront}>
                 <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Confront Arthur
               </Button>
               <Button

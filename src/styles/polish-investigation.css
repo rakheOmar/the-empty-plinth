@@ -1955,3 +1955,31 @@
   border-bottom: 1px dashed #baab88;
   padding-block: 4px 9px;
 }
+
+.reconstruction-result {
+  margin-block: 4px;
+  border-inline-start: 3px solid #758168;
+  padding: 4px 8px;
+  color: #29372e;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.reconstruction-result[data-outcome="not-recorded"],
+.reconstruction-result[data-outcome="unchanged"] {
+  color: #5d5141;
+  border-inline-start-color: #b3a183;
+}
+.reconstruction-result-line { display: flex; align-items: center; gap: 5px; }
+.reconstruction-result p { margin: 3px 0; color: inherit; font-size: inherit; line-height: inherit; }
+.reconstruction-result .reconstruction-next-challenge {
+  min-height: 44px;
+  height: auto;
+  justify-content: flex-start;
+  padding-inline: 0;
+  gap: 5px;
+  white-space: normal;
+  text-align: left;
+  color: #2c4937;
+  font-size: 12px;
+}

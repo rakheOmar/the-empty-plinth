@@ -1,6 +1,7 @@
 import type { BloodEngine } from '@/lib/blood-engine';
 import { isMinicoConnectivityError } from '@/lib/minico-client';
 import type { SoundName } from '@/lib/sound';
+import { playCueSafely, type CueSink } from '@/lib/game-audio-feedback';
 import type { InterviewCommand, Notebook, Report } from '@/types/game';
 import { selectDraftPlacements, type GameEvent, type GameMachineState, type OperationRequest } from './game-machine';
 
@@ -13,7 +14,7 @@ interface Dependencies {
   dispatch: Dispatch;
   getEngine: () => BloodEngine | null;
   interview: (engine: BloodEngine, command: InterviewCommand, signal: AbortSignal) => Promise<unknown>;
-  play: (name: SoundName) => void;
+  play: CueSink;
 }
 
 /** One admission and completion boundary for every operation that can change the notebook. */
@@ -21,7 +22,7 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
   let sequence = 0;
   let active: AbortController | null = null;
   let filedReport: Report | null = null;
-  let pendingRefresh: Completion | null = null;
+  let pendingRefresh: { complete: Completion; sound: SoundName } | null = null;
 
   function reset() {
     active?.abort();
@@ -67,7 +68,7 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
           const command = request.kind === 'interview' ? request.command : before.lastInterview!.command;
           const submittedRevision = command.mode === 'ask' && before.witness === command.id &&
             before.question.trim() === command.question.trim() ? before.questionRevision : undefined;
-          play('send');
+          playCueSafely(play, 'send');
           await interview(engine, command, abort.signal);
           committed = true;
           if (!isCurrent()) return false;
@@ -110,7 +111,10 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
           preview = engine.preview(before.selectedFindings);
           break;
         case 'refresh':
-          complete = pendingRefresh ?? (() => ({}));
+          if (pendingRefresh) {
+            complete = pendingRefresh.complete;
+            sound = pendingRefresh.sound;
+          }
           break;
         case 'confirm': {
           const modal = before.confirmModal!;
@@ -154,12 +158,12 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
       const accepted = dispatch({ type: 'OP_SUCCEEDED', id, notebook, ...complete(notebook) });
       if (accepted) {
         pendingRefresh = null;
-        play(sound);
+        playCueSafely(play, sound);
       }
       return accepted;
     } catch (error) {
       if (!isCurrent()) return false;
-      if (committed) pendingRefresh = complete;
+      if (committed) pendingRefresh = { complete, sound };
       const modelOffline = isInterview && !committed && isMinicoConnectivityError(error);
       const message = error instanceof Error ? error.message : String(error);
       const refreshRequired = committed || request.kind === 'refresh';
@@ -179,7 +183,7 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
         modelOffline,
         archivedReport: filedReport?.filed ? filedReport : undefined,
       });
-      if (accepted) play('error');
+      if (accepted) playCueSafely(play, 'error');
       return false;
     } finally {
       if (active === abort) active = null;

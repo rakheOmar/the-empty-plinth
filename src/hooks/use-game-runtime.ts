@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
 import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
 import { createSound, type SoundEngine, type SoundName, type SoundScene } from '@/lib/sound';
+import { playCueSafely } from '@/lib/game-audio-feedback';
 import { makeStage, type StageController } from '@/lib/stage';
 import { createGameOperations } from '@/state/game-operations';
 import { selectActiveMood, selectSeatedWitness, type GameEvent, type GameMachineState } from '@/state/game-machine';
@@ -42,7 +43,10 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
   const requestedRenderMode = useRef<RenderMode | null>(null);
   const lastLayout = useRef<{ stage: StageController; collapsed: boolean; sheetHeight: number } | null>(null);
 
-  const play = useCallback((name: SoundName) => { void soundRef.current?.play(name); }, [soundRef]);
+  const play = useCallback((name: SoundName) => {
+    const sound = soundRef.current;
+    if (sound) playCueSafely(sound.play, name);
+  }, [soundRef]);
   const operations = useMemo(() => createGameOperations({
     readState: () => stateRef.current,
     dispatch,

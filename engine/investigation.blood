@@ -336,10 +336,13 @@ priv fn record(
     mut state: Notebook, mut history: Vec<Testimony>, command: Command, line: str, move board: Map<str, str>,
 ) -> str {
     if command.answer.len() > 480 { return reject("The answer was too long. Nothing was recorded.") }
+    let answer = if command.mode == "ask" {
+        if line.is_empty() { command.answer.clone() } else { line.clone() }
+    } else { "" }
     history.push(Testimony {
         option: command.choice.clone(), line: line.clone(), board: move board,
         shown: command.cards.clone(), pass: pass_number(state, command.id),
-        question: command.question.clone(), answer: command.answer.clone(),
+        question: command.question.clone(), answer: move answer,
     })
     state.statements.insert(command.id.clone(), history.clone())
     std.json.encode(state)

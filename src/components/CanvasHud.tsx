@@ -27,7 +27,7 @@ export function CanvasHud({
   onToggleMute,
   onSetRenderMode,
 }: CanvasHudProps) {
-  const muteLabel = muted ? 'Unmute sound effects' : 'Mute sound effects';
+  const muteLabel = muted ? 'Unmute game audio' : 'Mute game audio';
   const isStill = renderMode === 'static';
   const hasProgress = progressMessage.length > 0;
   const recoveryNote = !isStill || hasProgress || !renderReason || renderReason === 'Still view'
@@ -62,7 +62,7 @@ export function CanvasHud({
               size="icon"
               className="hud-pill hud-icon-btn"
               id="sound-toggle"
-              aria-label={muteLabel}
+              aria-label="Mute game audio"
               aria-pressed={muted}
               onClick={onToggleMute}
             >

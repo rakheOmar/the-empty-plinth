@@ -515,6 +515,70 @@ describe('lazy Web Audio delivery', () => {
     engine.dispose();
   });
 
+  it('suppresses decorative hover and suspense in reduced-motion mode, but preserves functional cues and mute independence', async () => {
+    const preference = Object.assign(new EventTarget(), { matches: true });
+    Object.assign(events, { matchMedia: vi.fn(() => preference) });
+    const engine = createSound();
+    gesture();
+    engine.setScene('listening');
+    await engine.play('hover');
+    await engine.play('paper');
+    await vi.advanceTimersByTimeAsync(2500);
+    expect(requested()).toEqual(['/audio/paper.mp3', '/audio/ambience.mp3']);
+    expect(engine.isMuted()).toBe(false);
+    expect(storage.has('empty-plinth-muted')).toBe(false);
+    const before = sources.length;
+    await engine.play('stamp');
+    expect(sources).toHaveLength(before + 1);
+    preference.matches = false;
+    preference.dispatchEvent(new Event('change'));
+    await vi.advanceTimersByTimeAsync(1200);
+    const score = sources.find(src => src.loopEnd === 12)!;
+    expect(score).toBeDefined();
+    await engine.play('hover');
+    const hover = sources.filter(src => !src.loop).at(-1)!;
+    expect(requested()).toContain('/audio/hover.mp3');
+    preference.matches = true;
+    preference.dispatchEvent(new Event('change'));
+    expect(score.stop).toHaveBeenCalledTimes(1);
+    expect(hover.stop).toHaveBeenCalledTimes(1);
+    expect(engine.isMuted()).toBe(false);
+    engine.dispose();
+    const requests = requested().length;
+    preference.matches = false;
+    preference.dispatchEvent(new Event('change'));
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(requested()).toHaveLength(requests);
+  });
+
+  it('aborts a pending optional score and rejects a late decorative hover when reduced motion changes', async () => {
+    const preference = Object.assign(new EventTarget(), { matches: false });
+    Object.assign(events, { matchMedia: vi.fn(() => preference) });
+    const engine = createSound();
+    gesture();
+    await engine.play('paper');
+    await settle();
+    let readyScore!: (response: { ok: boolean; arrayBuffer: () => Promise<ArrayBuffer> }) => void;
+    let readyHover!: typeof readyScore;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { readyScore = resolve; }));
+    engine.setScene('listening');
+    await vi.advanceTimersByTimeAsync(1200);
+    const scoreSignal = fetchAudio.mock.calls.at(-1)?.[1]?.signal;
+    fetchAudio.mockImplementationOnce(() => new Promise(resolve => { readyHover = resolve; }));
+    const hover = engine.play('hover');
+    preference.matches = true;
+    preference.dispatchEvent(new Event('change'));
+    expect(scoreSignal?.aborted).toBe(true);
+    readyScore({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    readyHover({ ok: true, arrayBuffer: async () => new ArrayBuffer(8) });
+    await hover;
+    await settle();
+    expect(sources.filter(src => src.loopEnd === 12)).toHaveLength(0);
+    expect(sources.filter(src => !src.loop)).toHaveLength(1);
+    expect(engine.isMuted()).toBe(false);
+    engine.dispose();
+  });
+
   it('does not hammer a failed score while the same interview remains pending', async () => {
     const engine = createSound();
     gesture();

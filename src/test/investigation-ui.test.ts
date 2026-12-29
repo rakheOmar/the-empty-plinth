@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { BoardView, type BoardViewProps } from '@/components/BoardView';
+import { BoardView, ChallengeResultNotice, type BoardViewProps } from '@/components/BoardView';
 import { LeadsView, type LeadsViewProps } from '@/components/LeadsView';
 import { EvidenceView, type EvidenceViewProps } from '@/components/EvidenceView';
 import { TimelineView } from '@/components/TimelineView';
@@ -56,7 +56,7 @@ describe('investigation affordances', () => {
     expect(both).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Confront Arthur<\/button>/s);
   });
 
-  it('keeps discovery visible but leaves new record detail collapsed until the player expands it', () => {
+  it('opens a single found record immediately but collapses multi-record discoveries', () => {
     const card = { id: 'door', title: 'West door and annunciator log', text: 'Collected record', facts: [] };
     const html = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card] } });
     expect(html).toContain('1 new exhibit');
@@ -64,8 +64,12 @@ describe('investigation affordances', () => {
     expect(html).toContain('Open in Evidence');
     expect(html).toContain('Attach &amp; ask');
     expect(html).toContain('aria-label="Dismiss found exhibit"');
-    expect(html).toContain('<details class="discovery-details">');
+    expect(html).toContain('<details class="discovery-details" open="">');
+    expect(html).toContain('Collected record');
     expect(html).toContain('Completed searches are filed in Evidence.');
+    const multi = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card, { ...card, id: 'duty', title: 'Duty sheet' }] } });
+    expect(multi).toContain('<details class="discovery-details">');
+    expect(multi).toContain('Read 2 new records');
   });
 });
 
@@ -134,5 +138,37 @@ describe('evidence-to-action shortcuts', () => {
     expect(html).not.toContain('aria-label="Open exhibit: Orphaned entry"');
     expect(html).toContain('Badge is not a bearer identification.');
     expect(html).not.toContain('Check leads');
+  });
+});
+
+describe('recorded challenge result', () => {
+  it('announces the exact revision and actionable next slot instead of a misleading no-contradiction message', () => {
+    const html = renderToStaticMarkup(createElement(ChallengeResultNotice, {
+      outcome: { kind: 'revised', slot: '1844-operator', pass: 1, turnCount: 2,
+        before: 'inactive', after: 'another person', otherChanges: ['1846-operator'] },
+      nextChallenge: '1844-carton', onSelectNext: vi.fn(),
+    }));
+    expect(html).toContain('Placement revised');
+    expect(html).toContain('18:44:30 · Operator');
+    expect(html).toContain('inactive');
+    expect(html).toContain('another person');
+    expect(html).toContain('18:46:00 · Operator');
+    expect(html).toContain('Next challenge: 18:44:30 · Carton');
+    expect(html).not.toContain('verified');
+    expect(html).not.toContain('do not establish a contradiction');
+  });
+
+  it('honestly distinguishes withdrawal, recorded unchanged response, and unrecorded failure', () => {
+    const outcome = { slot: '1844-operator' as const, pass: 1, turnCount: 2,
+      before: 'inactive', after: 'unknown', otherChanges: [] };
+    expect(renderToStaticMarkup(createElement(ChallengeResultNotice, {
+      outcome: { ...outcome, kind: 'withdrawn' }, onSelectNext: vi.fn(),
+    }))).toContain('Placement withdrawn');
+    expect(renderToStaticMarkup(createElement(ChallengeResultNotice, {
+      outcome: { ...outcome, kind: 'unchanged', after: 'inactive' }, onSelectNext: vi.fn(),
+    }))).toContain('A response was recorded, but this position did not change.');
+    expect(renderToStaticMarkup(createElement(ChallengeResultNotice, {
+      outcome: { ...outcome, kind: 'not-recorded', after: 'inactive' }, onSelectNext: vi.fn(),
+    }))).toContain('No new challenge response was recorded.');
   });
 });

@@ -66,6 +66,9 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
   let resuming = false;
   let scene: SoundScene = 'room';
   let foreground = typeof document === 'undefined' || document.visibilityState !== 'hidden';
+  let motionPreference: MediaQueryList | null = null;
+  try { motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)') ?? null; } catch {}
+  let reducedStimulus = motionPreference?.matches ?? false;
   let effectsEpoch = 0;
   let ambientNode: AudioBufferSourceNode | null = null;
   let ambientGain: GainNode | null = null;
@@ -271,7 +274,7 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
     }
   };
 
-  const scoreAllowed = (): boolean => enabled() && scene === 'listening' && navigator.onLine !== false && stillListening();
+  const scoreAllowed = (): boolean => enabled() && !reducedStimulus && scene === 'listening' && navigator.onLine !== false && stillListening();
 
   const clearScoreNodes = (): void => {
     try { scoreNode?.disconnect(); } catch {}
@@ -411,8 +414,22 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
     }
   };
 
+  const onMotionPreference = (): void => {
+    reducedStimulus = motionPreference?.matches ?? false;
+    if (reducedStimulus) {
+      stopScore(true);
+      const hover = activeEffects.get('hover');
+      if (hover) {
+        try { hover.source.stop(); } catch {}
+        finishEffect('hover', hover);
+      }
+    } else {
+      scheduleScore();
+    }
+  };
+
   const play = async (name: SoundName): Promise<void> => {
-    if (!enabled() || !Object.prototype.hasOwnProperty.call(SOUNDS, name)) return;
+    if (!enabled() || (name === 'hover' && reducedStimulus) || !Object.prototype.hasOwnProperty.call(SOUNDS, name)) return;
     const cue = SOUNDS[name];
     if (activeEffects.has(name) || (!buffers.has(name) && loading.has(name))) return;
     const inputAt = performance.now();
@@ -431,7 +448,7 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
       void startAmbience();
     }
     const buf = await pending;
-    if (!buf || !enabled() || epoch !== effectsEpoch || ac.state !== 'running' ||
+    if (!buf || !enabled() || (name === 'hover' && reducedStimulus) || epoch !== effectsEpoch || ac.state !== 'running' ||
       performance.now() - inputAt > cue.maxDelay || activeEffects.has(name)) return;
 
     let startsAt = ac.currentTime;
@@ -504,6 +521,8 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
   window.addEventListener('online', reconnect);
   window.addEventListener('offline', onOffline);
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisibility);
+  if (motionPreference?.addEventListener) motionPreference.addEventListener('change', onMotionPreference);
+  else motionPreference?.addListener?.(onMotionPreference);
 
   return {
     play,
@@ -518,6 +537,8 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
       window.removeEventListener('online', reconnect);
       window.removeEventListener('offline', onOffline);
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisibility);
+      if (motionPreference?.removeEventListener) motionPreference.removeEventListener('change', onMotionPreference);
+      else motionPreference?.removeListener?.(onMotionPreference);
       stopEffects();
       stopAmbience(true);
       stopScore(true);

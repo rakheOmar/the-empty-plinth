@@ -17,11 +17,11 @@ docs/       Design, screenplay, 3D prompt, performance evidence and refactor dec
 ## Run the web app
 
 ```powershell
-bun install
+bun install --frozen-lockfile
 bun run dev
 ```
 
-Open `http://127.0.0.1:5173`. Add `?render=static` to force offline Cycles stills.
+Use Bun 1.5.0 (the checked-in text lockfile was migrated from the existing npm lock without changing dependencies). Open `http://127.0.0.1:5173`. Add `?render=static` to force offline Cycles stills.
 
 ## Live witness AI (Minico)
 
