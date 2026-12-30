@@ -192,6 +192,7 @@ export function LeadsView({
                             size="sm"
                             className="lead-register-action"
                             data-action="verify"
+                            aria-label={`${isOpen ? 'Close' : 'Verify'}: ${displayTitle}`}
                             disabled={busy}
                             aria-expanded={isOpen}
                             aria-controls={isOpen ? gateId : undefined}
@@ -210,6 +211,7 @@ export function LeadsView({
                             size="sm"
                             className="lead-register-action"
                             data-action="search"
+                            aria-label={`${isSearching ? 'Searching…' : 'Search'}: ${displayTitle}`}
                             disabled={busy}
                             onClick={() => searchLead(lead.id)}
                           >
@@ -227,6 +229,7 @@ export function LeadsView({
                               type="button"
                               variant="ghost"
                               className="lead-source-toggle"
+                              aria-label={`Review collected records: ${displayTitle}`}
                               aria-expanded={reviewSources}
                               aria-controls={gateId + '-sources'}
                               onClick={() => setReviewSources(open => !open)}

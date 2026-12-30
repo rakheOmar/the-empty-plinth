@@ -83,6 +83,29 @@ describe('investigation affordances', () => {
     expect(both).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Confront Arthur<\/button>/s);
   });
 
+  it('names each lead action with its displayed title without exposing a hidden raw title', () => {
+    const notebook = sampleNotebook();
+    notebook.leads.push(
+      { id: 'maintenance', title: 'Check maintenance records' },
+      { id: 'press', title: 'Check the press list' },
+      { id: 'panel', title: 'Private fixture title' },
+    );
+    const html = renderLeads({ notebook });
+    const searchActions = html.match(/<button[^>]*data-action="search"[^>]*>[\s\S]*?<\/button>/g) ?? [];
+    expect(searchActions).toHaveLength(3);
+    expect(searchActions.map(action => action.match(/aria-label="([^"]+)"/)?.[1])).toEqual([
+      'Search: Check door records',
+      'Search: Check maintenance records',
+      'Search: Check the press list',
+    ]);
+    for (const action of searchActions) expect(action).toMatch(/Search<\/button>$/);
+    expect(html).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Verify the log, then inspect the recessed switch\.")(?=[^>]*aria-expanded="false")[^>]*>Verify<\/button>/);
+    expect(html).not.toContain('Private fixture title');
+    const busy = renderLeads({ notebook, busy: true });
+    expect(busy).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*aria-label="Search: Check door records")(?=[^>]*disabled="")[^>]*>/);
+    expect(busy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Verify the log, then inspect the recessed switch\.")(?=[^>]*disabled="")[^>]*>/);
+  });
+
   it('opens a single found record immediately but collapses multi-record discoveries', () => {
     const card = { id: 'door', title: 'West door and annunciator log', text: 'Collected record', facts: [] };
     const html = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card] } });

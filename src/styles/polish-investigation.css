@@ -1944,7 +1944,7 @@
 @media (hover: hover) {
   .evidence-ledger .exhibit-attach-action:hover:not(:disabled) { background: #e8dabb; }
   .evidence-ledger .exhibit-attach-action[data-attached="true"]:hover:not(:disabled) { background: #d4dec8; }
-  .evidence-ledger .exhibit-ask-action:hover:not(:disabled) { background: #394b3e; }
+  .evidence-ledger .exhibit-ask-action:hover:not(:disabled) { background: #394b3e; color: #f5edda; }
 }
 
 .evidence-ledger .exhibit-private-action-note {
