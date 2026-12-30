@@ -1,0 +1,2287 @@
+{
+  "status": "passed",
+  "scope": "actual makeStage, actual GLB, actual Chromium WebGL2 software rendering, fixed responsive projection; no full app/model",
+  "runs": [
+    {
+      "arm": "control",
+      "spec": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "frames": {
+        "evidenceNeutral": {
+          "calls": 19,
+          "triangles": 43076,
+          "byMethod": {
+            "drawElements": 19
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "control-390x844-evidence-neutral.png"
+        },
+        "evidenceDirty": {
+          "calls": 19,
+          "triangles": 43076,
+          "byMethod": {
+            "drawElements": 19
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "control-390x844-evidence-dirty.png"
+        },
+        "visibleWitness": {
+          "calls": 18,
+          "triangles": 48884,
+          "byMethod": {
+            "drawElements": 18
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 380,
+              "args": [
+                4,
+                1140,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1240,
+              "args": [
+                4,
+                3720,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 4988,
+              "args": [
+                4,
+                14964,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1174,
+              "args": [
+                4,
+                3522,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 92,
+              "args": [
+                4,
+                276,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 840,
+              "args": [
+                4,
+                2520,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1462,
+              "args": [
+                4,
+                4386,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1502,
+              "args": [
+                4,
+                4506,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "control-390x844-visible-witness.png"
+        },
+        "landscapeNeutral": {
+          "calls": 26,
+          "triangles": 54374,
+          "byMethod": {
+            "drawElements": 26
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1240,
+              "args": [
+                4,
+                3720,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 4988,
+              "args": [
+                4,
+                14964,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1174,
+              "args": [
+                4,
+                3522,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 92,
+              "args": [
+                4,
+                276,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 840,
+              "args": [
+                4,
+                2520,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1462,
+              "args": [
+                4,
+                4386,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1502,
+              "args": [
+                4,
+                4506,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "control-390x844-landscape-evidence.png"
+        },
+        "landscapeDirty": {
+          "calls": 26,
+          "triangles": 54374,
+          "byMethod": {
+            "drawElements": 26
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1240,
+              "args": [
+                4,
+                3720,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 4988,
+              "args": [
+                4,
+                14964,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1174,
+              "args": [
+                4,
+                3522,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 92,
+              "args": [
+                4,
+                276,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 840,
+              "args": [
+                4,
+                2520,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1462,
+              "args": [
+                4,
+                4386,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1502,
+              "args": [
+                4,
+                4506,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "control-390x844-landscape-dirty.png"
+        }
+      },
+      "pageErrors": [],
+      "consoleWarnings": [],
+      "requests": [
+        "http://127.0.0.1:5321/assets/desk-mobile.glb",
+        "http://127.0.0.1:5321/cast/witness-arthur-mobile.glb",
+        "http://127.0.0.1:5321/cast/arthur-mug-anchor.glb"
+      ],
+      "startup": {
+        "ready": true,
+        "modes": [
+          {
+            "mode": "3d",
+            "reason": "3D ready"
+          }
+        ],
+        "gl": "WebKit WebGL"
+      },
+      "idle": {
+        "calls": 0,
+        "triangles": 0,
+        "byMethod": {},
+        "events": [],
+        "modes": [
+          {
+            "mode": "3d",
+            "reason": "3D ready"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "arm": "candidate",
+      "spec": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "frames": {
+        "evidenceNeutral": {
+          "calls": 13,
+          "triangles": 23208,
+          "byMethod": {
+            "drawElements": 13
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "candidate-390x844-evidence-neutral.png"
+        },
+        "evidenceDirty": {
+          "calls": 13,
+          "triangles": 23208,
+          "byMethod": {
+            "drawElements": 13
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "candidate-390x844-evidence-dirty.png"
+        },
+        "visibleWitness": {
+          "calls": 18,
+          "triangles": 48884,
+          "byMethod": {
+            "drawElements": 18
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 380,
+              "args": [
+                4,
+                1140,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1240,
+              "args": [
+                4,
+                3720,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 4988,
+              "args": [
+                4,
+                14964,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1174,
+              "args": [
+                4,
+                3522,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 92,
+              "args": [
+                4,
+                276,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 840,
+              "args": [
+                4,
+                2520,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1462,
+              "args": [
+                4,
+                4386,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1502,
+              "args": [
+                4,
+                4506,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "candidate-390x844-visible-witness.png"
+        },
+        "landscapeNeutral": {
+          "calls": 26,
+          "triangles": 54374,
+          "byMethod": {
+            "drawElements": 26
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1240,
+              "args": [
+                4,
+                3720,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 4988,
+              "args": [
+                4,
+                14964,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1174,
+              "args": [
+                4,
+                3522,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 92,
+              "args": [
+                4,
+                276,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 840,
+              "args": [
+                4,
+                2520,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1462,
+              "args": [
+                4,
+                4386,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1502,
+              "args": [
+                4,
+                4506,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "candidate-390x844-landscape-evidence.png"
+        },
+        "landscapeDirty": {
+          "calls": 26,
+          "triangles": 54374,
+          "byMethod": {
+            "drawElements": 26
+          },
+          "events": [
+            {
+              "method": "drawElements",
+              "count": 15042,
+              "args": [
+                4,
+                45126,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1240,
+              "args": [
+                4,
+                3720,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1110,
+              "args": [
+                4,
+                3330,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 4988,
+              "args": [
+                4,
+                14964,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1174,
+              "args": [
+                4,
+                3522,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1664,
+              "args": [
+                4,
+                4992,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 92,
+              "args": [
+                4,
+                276,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 540,
+              "args": [
+                4,
+                1620,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 84,
+              "args": [
+                4,
+                252,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 80,
+              "args": [
+                4,
+                240,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1164,
+              "args": [
+                4,
+                3492,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 40,
+              "args": [
+                4,
+                120,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 648,
+              "args": [
+                4,
+                1944,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 840,
+              "args": [
+                4,
+                2520,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1462,
+              "args": [
+                4,
+                4386,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1502,
+              "args": [
+                4,
+                4506,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 60,
+              "args": [
+                4,
+                180,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 300,
+              "args": [
+                4,
+                900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1936,
+              "args": [
+                4,
+                5808,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1500,
+              "args": [
+                4,
+                4500,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 9300,
+              "args": [
+                4,
+                27900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 5300,
+              "args": [
+                4,
+                15900,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 868,
+              "args": [
+                4,
+                2604,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            },
+            {
+              "method": "drawElements",
+              "count": 1450,
+              "args": [
+                4,
+                4350,
+                5123,
+                0
+              ]
+            }
+          ],
+          "modes": [
+            {
+              "mode": "3d",
+              "reason": "3D ready"
+            }
+          ],
+          "screenshot": "candidate-390x844-landscape-dirty.png"
+        }
+      },
+      "pageErrors": [],
+      "consoleWarnings": [],
+      "requests": [
+        "http://127.0.0.1:5322/assets/desk-mobile.glb",
+        "http://127.0.0.1:5322/cast/witness-arthur-mobile.glb",
+        "http://127.0.0.1:5322/cast/arthur-mug-anchor.glb"
+      ],
+      "startup": {
+        "ready": true,
+        "modes": [
+          {
+            "mode": "3d",
+            "reason": "3D ready"
+          }
+        ],
+        "gl": "WebKit WebGL"
+      },
+      "idle": {
+        "calls": 0,
+        "triangles": 0,
+        "byMethod": {},
+        "events": [],
+        "modes": [
+          {
+            "mode": "3d",
+            "reason": "3D ready"
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "errors": []
+}

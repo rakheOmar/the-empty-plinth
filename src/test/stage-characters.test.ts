@@ -255,6 +255,8 @@ describe('stage presentation and lifecycle', () => {
     expect(state.render).toHaveBeenCalledTimes(1);
     state.canvasEvents.get('pointerdown')?.({ pointerId: 1, clientX: 0 });
     state.canvasEvents.get('pointermove')?.({ clientX: 24 });
+    const container = active('arthur')!.parent!;
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
     state.tick?.(t + 64);
     expect(state.render).toHaveBeenCalledTimes(2);
     viewport.width = 1100;
@@ -277,8 +279,11 @@ describe('stage presentation and lifecycle', () => {
     viewport.width=1200;
     viewport.height=600;
     state.frameResize?.();
+    const container = active('arthur')!.parent!;
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
     state.tick?.(t+=16);
     state.render.mockClear();
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
     state.tick?.(t+=16);
     expect(state.render).toHaveBeenCalledTimes(1);
     viewport.width=390;
@@ -297,6 +302,61 @@ describe('stage presentation and lifecycle', () => {
     viewport.reduced=false;
     state.tick?.(t+48);
     expect(state.render).toHaveBeenCalledTimes(1);
+    stage.dispose();
+  });
+
+  it.each([true, false])('omits only the offscreen low-power character during a dirty render (reduced=%s)', async reduced => {
+    const { stage } = await boot(true, reduced);
+    const presentation = { route: 'evidence', character: 'arthur', mood: 'neutral', board: {} } as const;
+    await stage.updatePresentation(presentation);
+    let t = performance.now() + 500;
+    state.tick?.(t);
+    state.tick?.(t += 16);
+    const character = active('arthur')!;
+    const container = character.parent!;
+    const seat = container.parent!;
+    const mesh = character.children[0].children[0] as THREE.Mesh;
+    const animation = vi.spyOn(THREE.AnimationMixer.prototype, 'update');
+
+    state.render.mockClear();
+    await stage.updatePresentation({ ...presentation, mood: 'guarded' });
+    state.render.mockImplementationOnce(() => {
+      expect(container.visible).toBe(false);
+      expect(container.parent).toBe(seat);
+      expect(seat.visible).toBe(true);
+      expect(character.visible).toBe(true);
+      expect(mesh.morphTargetInfluences?.[0]).toBe(.6);
+    });
+    state.tick?.(t += 16);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    expect(container.visible).toBe(true);
+    expect(animation).not.toHaveBeenCalled();
+    state.tick?.(t += 16);
+    expect(state.render).toHaveBeenCalledTimes(1);
+
+    await stage.updatePresentation({ ...presentation, mood: 'polite' });
+    state.render.mockImplementationOnce(() => {
+      expect(container.visible).toBe(false);
+      throw new Error('Render failure');
+    });
+    expect(() => state.tick?.(t += 16)).toThrow('Render failure');
+    expect(container.visible).toBe(true);
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(false));
+    state.tick?.(t += 16);
+    expect(container.visible).toBe(true);
+
+    await stage.updatePresentation({ ...presentation, route: 'witness', mood: 'neutral' });
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+    t = Math.max(t + 16, performance.now() + 100);
+    state.tick?.(t);
+    expect(container.visible).toBe(true);
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+    await stage.updatePresentation({ ...presentation, route: 'witness', mood: 'guarded' });
+    state.tick?.(t += 500);
+    expect(container.visible).toBe(true);
+    expect(active('arthur')).toBe(character);
+    expect(requests('/cast/arthur-mobile.glb')).toBe(1);
+    expect(requests('/cast/mug.glb')).toBe(1);
     stage.dispose();
   });
 
@@ -437,9 +497,13 @@ describe('stage startup snapshots and shadow safety', () => {
     const t=performance.now()+500;
     state.tick?.(t);
     state.render.mockClear();
+    const container = active('arthur')!.parent!;
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
     state.tick?.(t+16);
+    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
     state.tick?.(t+32);
     expect(state.render).toHaveBeenCalledTimes(2);
+    expect(container.visible).toBe(true);
     stage.dispose();
   });
 });

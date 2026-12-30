@@ -1,0 +1,8 @@
+Arthur-mobile exact current GLB SHA from manifest, 2,193,356 bytes, 4 primitives and 17,550 unique triangles
+Arthur_Bell_ExposedSkin LOD1 | 9300 | Arthur_Bell_Skin | OPAQUE | doubleSided
+Arthur_Bell_Eyes LOD1 | 1500 | Arthur_Bell_Eyes | OPAQUE | doubleSided
+Arthur sparse natural eyelash cards LOD1 | 1450 | Arthur_Hair | BLEND | doubleSided
+Arthur_Wardrobe LOD1 | 5300 | Arthur_Wardrobe | OPAQUE | doubleSided
+Arthur mug separate prop | 30104 bytes | 868 triangles
+All 14 character/mug runtime GLBs inspected: no glTF cameras or KHR_lights_punctual lights.
+Actual control Evidence draw triangles [15042,1110,1664,540,540,84,80,1164,40,648,60,300,1936,1500,9300,5300,868,1450,1450] vs candidate identical first 13 draw calls, omitted final six.

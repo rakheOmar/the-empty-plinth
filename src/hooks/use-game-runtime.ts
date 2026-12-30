@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
 import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
 import { CASE_SAVE_KEY, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
 import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
+import { startModelHealthMonitor } from '@/lib/model-health-monitor';
 import { createSound, type SoundEngine, type SoundName, type SoundScene } from '@/lib/sound';
 import { playCueSafely } from '@/lib/game-audio-feedback';
 import type { StagePresentation } from '@/lib/stage';
@@ -144,29 +145,11 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
 
   const clearSavedCase = useCallback(() => engineRef.current?.clearSavedCase() ?? false, []);
 
-  useEffect(() => {
-    const abort = new AbortController();
-    let polling = false;
-    const read = () => stateRef.current;
-    const poll = async () => {
-      if (polling || abort.signal.aborted || read().asyncStatus === 'interviewing') return;
-      polling = true;
-      const revision = read().modelHealthRevision;
-      let ok = false;
-      try {
-        ok = await checkMinicoHealth(defaultMinicoBaseUrl(), abort.signal);
-      } catch {
-        // Health is advisory: a failed probe never prevents documentary play.
-      } finally {
-        polling = false;
-      }
-      if (abort.signal.aborted || read().modelHealthRevision !== revision || read().asyncStatus === 'interviewing') return;
-      dispatch({ type: 'SET_MODEL_HEALTH', health: ok ? 'online' : 'offline', message: ok ? 'Minico ready' : 'Minico offline' });
-    };
-    void poll();
-    const timer = window.setInterval(() => void poll(), 25000);
-    return () => { abort.abort(); window.clearInterval(timer); };
-  }, [dispatch, stateRef]);
+  useEffect(() => startModelHealthMonitor(
+    () => stateRef.current,
+    signal => checkMinicoHealth(defaultMinicoBaseUrl(), signal),
+    ok => dispatch({ type: 'SET_MODEL_HEALTH', health: ok ? 'online' : 'offline', message: ok ? 'Minico ready' : 'Minico offline' }),
+  ), [dispatch, stateRef]);
 
   useEffect(() => {
     const element = stageElRef.current;

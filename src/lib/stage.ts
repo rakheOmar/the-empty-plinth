@@ -775,9 +775,10 @@ export function makeStage(
     }
 
     let animating = false;
+    let offscreenCharacter: THREE.Group | null = null;
     if (dirty) cullingValid = false;
-    if (!reduced && activeCharacter) {
-      // Offscreen animation is safe to pause only when it cannot still cast visible shadows.
+    if (activeCharacter) {
+      // Only skip a character when it is outside the padded frustum and cannot cast visible shadows.
       const canCull = lowPower && !renderer.shadowMap.enabled && viewMode === 'desk'
         && !wasTransitioning && dragStartX === null
         && boundedCharacter === activeCharacter && !characterBounds.isEmpty();
@@ -791,7 +792,8 @@ export function makeStage(
         characterOnScreen = characterFrustum.intersectsBox(characterBounds);
         cullingValid = true;
       }
-      if (characterOnScreen) {
+      if (canCull && !characterOnScreen) offscreenCharacter = activeCharacter;
+      if (!reduced && characterOnScreen) {
         for (const child of activeCharacter.children) {
           const animation = characterAnimations.get(child);
           if (animation?.animated) {
@@ -803,7 +805,13 @@ export function makeStage(
     }
 
     if (!dirty && !animating) return;
-    renderer.render(scene, camera);
+    const hidden = offscreenCharacter?.visible ? offscreenCharacter : null;
+    if (hidden) hidden.visible = false;
+    try {
+      renderer.render(scene, camera);
+    } finally {
+      if (hidden) hidden.visible = true;
+    }
     dirty = false;
 
     if (rawDt < 200 && rawDt > 70) slowFrames++;

@@ -1,0 +1,141 @@
+diff --git a/src/lib/stage.ts b/src/lib/stage.ts
+--- a/src/lib/stage.ts
++++ b/src/lib/stage.ts
+@@ -775,9 +775,10 @@
+     }
+ 
+     let animating = false;
++    let offscreenCharacter: THREE.Group | null = null;
+     if (dirty) cullingValid = false;
+-    if (!reduced && activeCharacter) {
+-      // Offscreen animation is safe to pause only when it cannot still cast visible shadows.
++    if (activeCharacter) {
++      // Only skip a character when it is outside the padded frustum and cannot cast visible shadows.
+       const canCull = lowPower && !renderer.shadowMap.enabled && viewMode === 'desk'
+         && !wasTransitioning && dragStartX === null
+         && boundedCharacter === activeCharacter && !characterBounds.isEmpty();
+@@ -791,7 +792,8 @@
+         characterOnScreen = characterFrustum.intersectsBox(characterBounds);
+         cullingValid = true;
+       }
+-      if (characterOnScreen) {
++      if (canCull && !characterOnScreen) offscreenCharacter = activeCharacter;
++      if (!reduced && characterOnScreen) {
+         for (const child of activeCharacter.children) {
+           const animation = characterAnimations.get(child);
+           if (animation?.animated) {
+@@ -803,7 +805,13 @@
+     }
+ 
+     if (!dirty && !animating) return;
+-    renderer.render(scene, camera);
++    const hidden = offscreenCharacter?.visible ? offscreenCharacter : null;
++    if (hidden) hidden.visible = false;
++    try {
++      renderer.render(scene, camera);
++    } finally {
++      if (hidden) hidden.visible = true;
++    }
+     dirty = false;
+ 
+     if (rawDt < 200 && rawDt > 70) slowFrames++;
+diff --git a/src/test/stage-characters.test.ts b/src/test/stage-characters.test.ts
+--- a/src/test/stage-characters.test.ts
++++ b/src/test/stage-characters.test.ts
+@@ -255,6 +255,8 @@
+     expect(state.render).toHaveBeenCalledTimes(1);
+     state.canvasEvents.get('pointerdown')?.({ pointerId: 1, clientX: 0 });
+     state.canvasEvents.get('pointermove')?.({ clientX: 24 });
++    const container = active('arthur')!.parent!;
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+     state.tick?.(t + 64);
+     expect(state.render).toHaveBeenCalledTimes(2);
+     viewport.width = 1100;
+@@ -277,8 +279,11 @@
+     viewport.width=1200;
+     viewport.height=600;
+     state.frameResize?.();
++    const container = active('arthur')!.parent!;
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+     state.tick?.(t+=16);
+     state.render.mockClear();
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+     state.tick?.(t+=16);
+     expect(state.render).toHaveBeenCalledTimes(1);
+     viewport.width=390;
+@@ -297,6 +302,61 @@
+     viewport.reduced=false;
+     state.tick?.(t+48);
+     expect(state.render).toHaveBeenCalledTimes(1);
++    stage.dispose();
++  });
++
++  it.each([true, false])('omits only the offscreen low-power character during a dirty render (reduced=%s)', async reduced => {
++    const { stage } = await boot(true, reduced);
++    const presentation = { route: 'evidence', character: 'arthur', mood: 'neutral', board: {} } as const;
++    await stage.updatePresentation(presentation);
++    let t = performance.now() + 500;
++    state.tick?.(t);
++    state.tick?.(t += 16);
++    const character = active('arthur')!;
++    const container = character.parent!;
++    const seat = container.parent!;
++    const mesh = character.children[0].children[0] as THREE.Mesh;
++    const animation = vi.spyOn(THREE.AnimationMixer.prototype, 'update');
++
++    state.render.mockClear();
++    await stage.updatePresentation({ ...presentation, mood: 'guarded' });
++    state.render.mockImplementationOnce(() => {
++      expect(container.visible).toBe(false);
++      expect(container.parent).toBe(seat);
++      expect(seat.visible).toBe(true);
++      expect(character.visible).toBe(true);
++      expect(mesh.morphTargetInfluences?.[0]).toBe(.6);
++    });
++    state.tick?.(t += 16);
++    expect(state.render).toHaveBeenCalledTimes(1);
++    expect(container.visible).toBe(true);
++    expect(animation).not.toHaveBeenCalled();
++    state.tick?.(t += 16);
++    expect(state.render).toHaveBeenCalledTimes(1);
++
++    await stage.updatePresentation({ ...presentation, mood: 'polite' });
++    state.render.mockImplementationOnce(() => {
++      expect(container.visible).toBe(false);
++      throw new Error('Render failure');
++    });
++    expect(() => state.tick?.(t += 16)).toThrow('Render failure');
++    expect(container.visible).toBe(true);
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(false));
++    state.tick?.(t += 16);
++    expect(container.visible).toBe(true);
++
++    await stage.updatePresentation({ ...presentation, route: 'witness', mood: 'neutral' });
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
++    t = Math.max(t + 16, performance.now() + 100);
++    state.tick?.(t);
++    expect(container.visible).toBe(true);
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
++    await stage.updatePresentation({ ...presentation, route: 'witness', mood: 'guarded' });
++    state.tick?.(t += 500);
++    expect(container.visible).toBe(true);
++    expect(active('arthur')).toBe(character);
++    expect(requests('/cast/arthur-mobile.glb')).toBe(1);
++    expect(requests('/cast/mug.glb')).toBe(1);
+     stage.dispose();
+   });
+ 
+@@ -437,9 +497,13 @@
+     const t=performance.now()+500;
+     state.tick?.(t);
+     state.render.mockClear();
++    const container = active('arthur')!.parent!;
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+     state.tick?.(t+16);
++    state.render.mockImplementationOnce(() => expect(container.visible).toBe(true));
+     state.tick?.(t+32);
+     expect(state.render).toHaveBeenCalledTimes(2);
++    expect(container.visible).toBe(true);
+     stage.dispose();
+   });
+ });
