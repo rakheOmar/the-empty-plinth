@@ -247,6 +247,82 @@ describe('lazy Web Audio delivery', () => {
     engine.dispose();
   });
 
+  it('recovers an interrupted context after a later activation without refetching cached room or functional audio', async () => {
+    let context!: FakeAudioContext;
+    class InterruptibleAudioContext extends FakeAudioContext {
+      constructor() {
+        super();
+        context = this;
+      }
+    }
+    Object.assign(events, { AudioContext: InterruptibleAudioContext });
+    const engine = createSound();
+    gesture();
+    await engine.play('paper');
+    await settle();
+    expectStartedAndConnected(2);
+
+    page.visibilityState = 'hidden';
+    page.dispatchEvent(new Event('visibilitychange'));
+    context.state = 'interrupted';
+    page.visibilityState = 'visible';
+    page.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(150);
+    expect(resume).not.toHaveBeenCalled();
+    expect(sources).toHaveLength(2);
+
+    resume.mockImplementationOnce(async () => { context.state = 'running'; });
+    events.dispatchEvent(new Event('pointerup'));
+    await settle();
+    await engine.play('paper');
+    await vi.advanceTimersByTimeAsync(150);
+    expect(context.state).toBe('running');
+    expect(resume).toHaveBeenCalledTimes(1);
+    expect(sources.filter(src => src.loop)).toHaveLength(2);
+    expect(sources.filter(src => !src.loop)).toHaveLength(2);
+    expect(requested().filter(url => url.includes('/paper.'))).toHaveLength(1);
+    expect(requested().filter(url => url.includes('/ambience.'))).toHaveLength(1);
+    expectStartedAndConnected(4);
+    engine.dispose();
+  });
+
+  it('backs off interrupted-context resume attempts and permits a later real activation if the first promise stalls', async () => {
+    let context!: FakeAudioContext;
+    class InterruptibleAudioContext extends FakeAudioContext {
+      constructor() {
+        super();
+        context = this;
+      }
+    }
+    Object.assign(events, { AudioContext: InterruptibleAudioContext });
+    const engine = createSound();
+    gesture();
+    await engine.play('paper');
+    await settle();
+
+    page.visibilityState = 'hidden';
+    page.dispatchEvent(new Event('visibilitychange'));
+    context.state = 'interrupted';
+    page.visibilityState = 'visible';
+    page.dispatchEvent(new Event('visibilitychange'));
+    resume.mockImplementationOnce(() => new Promise<void>(() => {}));
+    events.dispatchEvent(new Event('pointerup'));
+    expect(resume).toHaveBeenCalledTimes(1);
+    for (let i = 0; i < 100; i++) events.dispatchEvent(new Event('click'));
+    await vi.advanceTimersByTimeAsync(999);
+    events.dispatchEvent(new Event('pointerup'));
+    expect(resume).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    resume.mockImplementationOnce(async () => { context.state = 'running'; });
+    events.dispatchEvent(new Event('pointerup'));
+    await settle();
+    expect(resume).toHaveBeenCalledTimes(2);
+    expect(context.state).toBe('running');
+    for (let i = 0; i < 100; i++) events.dispatchEvent(new Event('click'));
+    expect(resume).toHaveBeenCalledTimes(2);
+    engine.dispose();
+  });
+
   it('retries a failed ambience on a later gesture even without an online event', async () => {
     fetchAudio.mockImplementation(async (url) => {
       if (url.includes('ambience') && requested().filter((x) => x.includes('ambience')).length === 1) {

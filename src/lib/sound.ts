@@ -64,6 +64,7 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
   let disposed = false;
   let muted = getStoredMute();
   let resuming = false;
+  let lastInterruptedResumeAt = -Infinity;
   let scene: SoundScene = 'room';
   let foreground = typeof document === 'undefined' || document.visibilityState !== 'hidden';
   let motionPreference: MediaQueryList | null = null;
@@ -105,7 +106,10 @@ export function createSound(stillListening: () => boolean = () => true): SoundEn
         return null;
       }
     }
-    if (ctx.state === 'suspended' && (!resuming || activation)) {
+    const interrupted = ctx.state === 'interrupted';
+    const retryInterrupted = interrupted && activation && performance.now() - lastInterruptedResumeAt >= RETRY_MS;
+    if ((ctx.state === 'suspended' && (!resuming || activation)) || retryInterrupted) {
+      if (retryInterrupted) lastInterruptedResumeAt = performance.now();
       resuming = true;
       try {
         void Promise.resolve(ctx.resume()).then(() => {

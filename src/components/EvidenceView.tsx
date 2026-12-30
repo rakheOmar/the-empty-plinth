@@ -3,6 +3,8 @@ import { Button } from '@/components/ui/button';
 import type { Card as CaseCardView, CastId, Notebook, WitnessId } from '@/types/game';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { comparisonPair, getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
+import { getClaimTestPair } from '@/lib/claim-test';
+import { ClaimTest } from '@/components/ClaimTest';
 import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
 import { Receipt, type ReceiptLine, type ReceiptMetaRow } from '@/components/ephemera/receipt';
 import { RubberStamp } from '@/components/ephemera/rubber-stamp';
@@ -165,6 +167,7 @@ export function ExhibitPairView({
   if (!pair) return null;
   const action = closed ? null : getExhibitPairAction(notebook, firstId, secondId, witness);
   const modeLabel = action?.mode === 'reply' ? 'Reply' : action?.mode === 'question' ? 'Question' : 'Ask';
+  const claimTest = closed ? null : getClaimTestPair(notebook, firstId, secondId);
   return (
     <section id="selected-exhibit" className="exhibit-pair" aria-label="Compared exhibits">
       <div className="exhibit-pair-grid">
@@ -184,6 +187,7 @@ export function ExhibitPairView({
           );
         })}
       </div>
+      {claimTest && <ClaimTest key={`${claimTest.source.id}:${claimTest.comparison.id}`} pair={claimTest} />}
       {action && (
         <div className="exhibit-pair-action">
           <p id="exhibit-pair-action-note">{action.kind === 'generic'
