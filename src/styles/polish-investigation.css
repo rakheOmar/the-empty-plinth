@@ -2150,7 +2150,8 @@
   }
 }
 @media (min-width: 1080px) {
-  .case-shell[data-route="evidence"] .workbench:has(.exhibit-pair) {
+  .case-shell[data-route="evidence"] .workbench:has(.exhibit-pair),
+  .case-shell[data-route="compare"] .workbench:has(.verbal-pass-pair) {
     width: clamp(460px, 38vw, 540px);
   }
   .exhibit-pair-heading h2 { font-size: 21px; }

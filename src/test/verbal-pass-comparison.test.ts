@@ -48,6 +48,22 @@ describe('actual witness pass comparison', () => {
     expect(matchedQuestions.matched[0]).toMatchObject({ changed: true, first: { speech: '', recorded: 'First exact line.' }, second: { speech: '', recorded: 'Second exact line.' } });
   });
 
+  it('renders the paired layout marker for repeated questions even when actual wording is unchanged', () => {
+    const notebook = sampleNotebook();
+    const first = record(1, { question: 'What did you see?', answer: 'I saw a carton.' });
+    const render = () => renderToStaticMarkup(createElement(CompareView, {
+      notebook, witness: 'june', closed: true, busy: false, onOpenBoard: vi.fn(), onRequestRewind: vi.fn(),
+    }));
+    notebook.transcript.june = [first, record(2, { question: 'What did you see?', answer: 'I saw a carton.' })];
+    expect(render()).toContain('class="verbal-pass-pair"');
+    expect(render()).toContain('Same wording');
+
+    notebook.transcript.june = [first, record(2, { question: 'Who was there?', answer: 'I saw a carton.' })];
+    expect(render()).not.toContain('class="verbal-pass-pair"');
+    notebook.transcript.june = [first, { ...first, answer: 'Only one pass.' }, record(2, { question: 'What did you see?', answer: 'I saw a carton.' })];
+    expect(render()).not.toContain('class="verbal-pass-pair"');
+  });
+
   it('retains original text exactly, highlighting only nonshared spans rather than declaring a contradiction', () => {
     expect(differingParts('At the desk.', 'At the panel.')).toEqual(['At the ', 'desk', '.']);
     expect(differingParts('At the panel.', 'At the desk.')).toEqual(['At the ', 'panel', '.']);
@@ -76,6 +92,7 @@ describe('actual witness pass comparison', () => {
     const june = view('june');
     expect(june).toContain('June Bell’s witness statements');
     expect(june).toContain('Recorded door placements · Arthur Bell');
+    expect(june).toContain('class="verbal-pass-pair"');
     expect(june).toContain('Different wording');
     expect(june).toContain('Exhibits differ');
     expect(june).toContain('<mark>desk</mark>');
@@ -91,9 +108,11 @@ describe('actual witness pass comparison', () => {
     const arthur = view('arthur');
     expect(arthur).toContain('Arthur Bell’s witness statements');
     expect(arthur).toContain('Arthur only.');
+    expect(arthur).not.toContain('class="verbal-pass-pair"');
     expect(arthur).not.toContain('At the panel.');
     const sato = view('sato');
     expect(sato).toContain('Mina Sato’s witness statements');
     expect(sato).toContain('No verbal responses recorded');
+    expect(sato).not.toContain('class="verbal-pass-pair"');
   });
 });

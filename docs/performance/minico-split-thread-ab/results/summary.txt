@@ -1,0 +1,28 @@
+Completed 8/8 requests; legal 8; elapsed 96.9s
+pair arm fixture status wall_ms prompt_ms/prompt_n decode_ms/predicted_n cache_n steal_pct RSS_MiB HWM_MiB
+1 baseline neutral legal 10136 6142.696/325 3977.884/35 0 19.2 1980.6 1980.6
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "What time was badge #04 logged out and in?", "answer": "18:42:00 out and 18:46:00 in.", "line": "", "shown": ["door"], "board": {}}
+1 baseline reconstruct legal 11401 4508.766/322 6888.178/113 0 9.9 1991.5 1991.5
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "", "answer": "", "line": "", "shown": ["duty"], "board": {"1842-arthur": "desk", "1842-carton": "van", "1842-operator": "inactive", "1844-arthur": "desk", "1844-carton": "van", "1844-operator": "inactive", "1846-arthur": "desk", "1846-carton": "van", "1846-operator": "inactive"}}
+1 split neutral legal 6052 3623.882/325 2365.904/35 0 1.7 1980.6 1980.6
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "What time was badge #04 logged out and in?", "answer": "18:42:00 out and 18:46:00 in.", "line": "", "shown": ["door"], "board": {}}
+1 split reconstruct legal 11146 3780.212/322 7360.399/113 0 2.6 1991.6 1991.6
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "", "answer": "", "line": "", "shown": ["duty"], "board": {"1842-arthur": "desk", "1842-carton": "van", "1842-operator": "inactive", "1844-arthur": "desk", "1844-carton": "van", "1844-operator": "inactive", "1846-arthur": "desk", "1846-carton": "van", "1846-operator": "inactive"}}
+2 split reconstruct legal 14052 5871.521/322 8172.552/113 0 10.4 1980.2 1980.2
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "", "answer": "", "line": "", "shown": ["duty"], "board": {"1842-arthur": "desk", "1842-carton": "van", "1842-operator": "inactive", "1844-arthur": "desk", "1844-carton": "van", "1844-operator": "inactive", "1846-arthur": "desk", "1846-carton": "van", "1846-operator": "inactive"}}
+2 split neutral legal 6646 3646.151/325 2995.816/35 0 4.5 1993.1 1993.1
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "What time was badge #04 logged out and in?", "answer": "18:42:00 out and 18:46:00 in.", "line": "", "shown": ["door"], "board": {}}
+2 baseline reconstruct legal 12708 4574.224/322 8128.512/113 0 11.9 1980.3 1980.3
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "", "answer": "", "line": "", "shown": ["duty"], "board": {"1842-arthur": "desk", "1842-carton": "van", "1842-operator": "inactive", "1844-arthur": "desk", "1844-carton": "van", "1844-operator": "inactive", "1846-arthur": "desk", "1846-carton": "van", "1846-operator": "inactive"}}
+2 baseline neutral legal 6635 4099.912/325 2529.082/35 0 8.8 1993.2 1993.2
+  actual: {"witness": "arthur", "pass": 1, "option": "statement", "question": "What time was badge #04 logged out and in?", "answer": "18:42:00 out and 18:46:00 in.", "line": "", "shown": ["door"], "board": {}}
+
+Matched legal cold pairs (baseline ms / split ms; ratio>1 favors split):
+neutral 1 10136.3/6052.4 1.675x prefill per token 18.901→11.15ms decode per token 113.654→67.597ms output tokens 35→35 steal delta pp -17.5
+neutral 2 6635.0/6646.0 0.998x prefill per token 12.615→11.219ms decode per token 72.259→85.595ms output tokens 35→35 steal delta pp -4.3
+neutral median paired wall ratio 1.337 n= 2
+reconstruct 1 11401.3/11146.0 1.023x prefill per token 14.002→11.74ms decode per token 60.957→65.136ms output tokens 113→113 steal delta pp -7.4
+reconstruct 2 12707.8/14052.0 0.904x prefill per token 14.206→18.235ms decode per token 71.934→72.323ms output tokens 113→113 steal delta pp -1.4
+reconstruct median paired wall ratio 0.964 n= 2
+
+Host-wide steal is a proxy; output lengths/semantics and CPU load may differ. Two matched pairs are bounded screening only. Quality assessment and default decision require reviewing actual replies, host imbalance, failure/missing pairs, and consistent wall improvement; leave 4 threads default unless repeated quality and wall evidence supports change.

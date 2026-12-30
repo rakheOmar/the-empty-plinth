@@ -30,3 +30,19 @@ git bundle verify /path/to/Empty-Plinth-Local-History.bundle
 ```
 
 Compare the resulting hashes and commit with the checkpoint's delivery notes. A source archive reflects a specific commit, never uncommitted work in progress. Native Linux and WebAssembly artifacts are rebuilt from the current Blood source; the legacy Windows native executable may need rebuilding on Windows, as described in the main README.
+
+## Verified restore (overnight checkpoint)
+
+A clean no-checkout clone of the full `499f39d` bundle accepted the incremental `499f39d..4c532ef` bundle as an ordinary Git fetch. `git merge-base --is-ancestor` and `git fsck --full` both passed. The recovered ref was `4c532eff6156c6cce57c54dfcff065e3258988cb`; recovered bytes matched the independently verified Blood WASM (`bfc13074048d68d4ef61463b92e6b5fcaa67924a50f0683094ae718ced8357a9`), authored case (`61022366b263056bfabc7c53750fc2222518d945786b0ad23a5443771f1f5c32`) and model policy (`9fe88b573f4a888a8a09b81eea86dcd16136d4dfc72acc03212e1712a6cd3e8d`). This verified the actual history restoration, not only archive creation.
+
+For a later *incremental* bundle, first restore its exact prerequisite full checkpoint, then inspect and fast-forward the recovered branch; never overwrite a newer working copy:
+
+```bash
+git bundle verify /path/to/incremental.bundle
+git fetch /path/to/incremental.bundle refs/heads/local-improvements:refs/heads/recovered
+git merge-base --is-ancestor HEAD recovered
+git merge --ff-only recovered
+git status --short
+```
+
+A full bundle has no prerequisite; an incremental bundle intentionally does. If verification reports the base is missing, restore the corresponding full bundle before attempting the incremental update.

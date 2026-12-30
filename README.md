@@ -46,4 +46,4 @@ blood build second_statement --emit cdylib --target wasm32 -o build/engine.wasm
 
 For an optional native CLI, run `blood build second_statement.main -o build/engine` on Linux, or use `build/engine.exe` on Windows. The native executable is not required by the web app, but the native parity tests require a current executable for your OS. Rebuild it from current source rather than relying on the legacy Windows binary.
 
-See [performance evidence](docs/performance/RECOVERY.md) and [refactor decisions](docs/refactor/DECISIONS.md).
+Start with the [overnight change summary](docs/OVERNIGHT-CHANGELOG.md), [refactor decisions](docs/refactor/DECISIONS.md) and [verified backup recovery](docs/recovery/LOCAL-HISTORY.md). Raw performance and rejected experiment artifacts under `docs/` are evidence for reproduction, not runtime modules; read their README summaries first unless investigating the exact measurement.
