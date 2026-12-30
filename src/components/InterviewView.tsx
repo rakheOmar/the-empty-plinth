@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import type { ModelHealthState, Notebook, WitnessId } from '@/types/game';
 import { WITNESS_NAME } from '@/lib/constants';
 import { getInterviewSuggestions } from '@/lib/investigation-guidance';
+import { getWitnessReferrals } from '@/lib/witness-referrals';
 import { arrivingRecordIndex, followsRecord, fullyVisibleRecord, responseArrivalAction, scrollForRecord } from '@/lib/interview-follow';
 import { DitherAvatar } from '@/components/DitherAvatar';
 import { ArrowClockwise, CaretRight, Lock } from '@/components/Icons';
@@ -19,6 +20,7 @@ export interface InterviewViewProps {
   canRetry: boolean;
   modelHealth?: ModelHealthState;
   onOpenLeads?: () => void;
+  onFollowReferral?: (leadId: string) => void;
   onSelectWitness: (id: WitnessId) => void;
   onPrepareQuestion: (question: string, cardIds: readonly string[]) => void;
   onRequestAccept: () => void;
@@ -35,6 +37,7 @@ export function InterviewView({
   canRetry,
   modelHealth,
   onOpenLeads,
+  onFollowReferral,
   onSelectWitness,
   onPrepareQuestion,
   onRequestAccept,
@@ -44,6 +47,7 @@ export function InterviewView({
   const witnesses = notebook?.witnesses ?? [];
   const turns = notebook?.transcript[witness] ?? [];
   const starters = closed ? [] : getInterviewSuggestions(notebook, witness);
+  const referrals = closed || !onFollowReferral ? [] : getWitnessReferrals(notebook, witness);
   const signedSato = witness === 'sato' && Boolean(witnesses.find(entry => entry.id === 'sato')?.signed);
   const cardTitles = new Map((notebook?.cards ?? []).map((card) => [card.id, card.title]));
   const activeWitness = WITNESS_NAME[witness];
@@ -285,6 +289,16 @@ export function InterviewView({
                       <span>Exhibits shown: {turn.shown.map((id) => cardTitles.get(id) ?? id).join(' · ')}</span>
                     </div>
                   )}
+                  {referrals.filter(referral => referral.turnIndex === idx).map(referral => (
+                    <Button key={referral.leadId} type="button" variant="secondary" className="interview-referral"
+                      disabled={busy} onClick={() => onFollowReferral?.(referral.leadId)}>
+                      <span>
+                        <span className="interview-referral-label">Follow referral</span>
+                        <span>{referral.title}</span>
+                      </span>
+                      <CaretRight size={15} weight="regular" aria-hidden="true" />
+                    </Button>
+                  ))}
                 </div>
               </article>
             </Fragment>
@@ -331,7 +345,7 @@ export function InterviewView({
         </section>
       )}
 
-      {!closed && !offerVisible && !interviewBusy && modelHealth !== 'offline' && turns.length > 0 && starters.length === 0 && Boolean(notebook?.leads.length) && onOpenLeads && (
+      {!closed && !offerVisible && !interviewBusy && modelHealth !== 'offline' && turns.length > 0 && starters.length === 0 && referrals.length === 0 && Boolean(notebook?.leads.length) && onOpenLeads && (
         <section className="interview-unavailable-note" aria-label="Next investigative step">
           <p>Check the witness’s account against the records. Follow an open lead to collect more evidence.</p>
           <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={onOpenLeads}>Check open leads <CaretRight size={13} aria-hidden="true" /></Button>

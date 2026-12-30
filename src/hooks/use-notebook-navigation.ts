@@ -18,11 +18,21 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
   });
   const pendingFocus = useRef(0);
 
-  const focusPanel = useCallback(() => {
+  const focusPanel = useCallback((targetId?: string) => {
     if (pendingFocus.current) cancelAnimationFrame(pendingFocus.current);
     pendingFocus.current = requestAnimationFrame(() => {
       pendingFocus.current = 0;
-      panelRef.current?.focus({ preventScroll: true });
+      const panel = panelRef.current;
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!panel || !target || !panel.contains(target)) {
+        panel?.focus({ preventScroll: true });
+        return;
+      }
+      target.focus({ preventScroll: true });
+      const viewport = panel.getBoundingClientRect();
+      const bounds = target.getBoundingClientRect();
+      if (bounds.top < viewport.top) panel.scrollTop -= viewport.top - bounds.top;
+      else if (bounds.bottom > viewport.bottom) panel.scrollTop += bounds.bottom - viewport.bottom;
     });
   }, [panelRef]);
 
@@ -30,10 +40,10 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
     if (pendingFocus.current) cancelAnimationFrame(pendingFocus.current);
   }, []);
 
-  const navigate = useCallback((route: NavRoute, focus = false) => {
+  const navigate = useCallback((route: NavRoute, focus = false, targetId?: string) => {
     if (route !== stateRef.current.route) play('tab');
     dispatch({ type: 'NAVIGATE', route, resetScroll: focus });
-    if (focus) focusPanel();
+    if (focus) focusPanel(targetId);
   }, [dispatch, focusPanel, play, stateRef]);
 
   const advanceIntro = useCallback(() => {

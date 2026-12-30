@@ -1,0 +1,15 @@
+# Actual browser acceptance: independent investigator sketch and evidence pair
+
+Exact isolated production build from Git `3fbc968a86deb511287de8bc93426153c0f65338`, Blood WASM SHA-256 `bfc13074048d68d4ef61463b92e6b5fcaa67924a50f0683094ae718ced8357a9`, case SHA-256 `f8c0efd8ca56d8df9fd671ad031c6984a14fa71c9135ba6b2f2cdf4f19869dd1`. Fresh Vite production build passed. Chromium mobile viewport 390×844, Still mode; Minico endpoint deliberately offline. Every search, attachment, placement, save, reload, comparison and interview preparation was initiated via real visible UI controls. No generated testimony or direct state mutation.
+
+## Passed in browser
+
+- Search security, verify panel, search alley. Inspect and attach actual Annunciator inspection and Synchronized exterior footage. Set Arthur at alley, carton at tailgate, operator another person at 18:44:30. Save manual sketch. The accepted journal entry is `op: "sketch"` with exact two card IDs and nine legal slot values, not a witness commit. The UI labels it “Saved investigator sketch”; no challenge, Confront Arthur or second-pass control unlocked. “Ask Arthur” remains available.
+- Reload into the board. Three positions restored unchanged and still editable. Edit/revert a fourth supported location; Save becomes enabled then disabled when equal to the saved sketch. No journal update from unsaved edits. Compare explicitly says no reconstruction recorded and no second pass, and Arthur Interview contains no testimony.
+- Compare arbitrary collected Accession card and Clerk's running order. Both actual exhibit sheets present; no invented witness action. Return to a single record and attach accession to create a genuine prior attachment.
+- Search press and verify clerk. Compare the custody acknowledgment with the reporter bulletin. The supported action prepares Mina Sato in Reply mode, exact two required record attachments (old accession pin removed), the public custody draft and enabled Send. No inference until deliberate Send; Send is not pressed in this test.
+- Compare actual panel and alley pair. Supported action prepares Arthur in Ask mode with a matching editable question, exact panel+alley attachment pair replacing Mina's attachments, and enabled Send. No inference or accepted witness testimony.
+
+All five scenarios passed. Zero page errors, zero model completion requests, two expected aborted Minico health checks. Final accepted journal matched exactly five documentary searches (security, panel, alley, press, clerk) and one independent sketch. No extra edits, witness commits, or rewinds. Existing live model and witness reconstruction validation are separate tests; this browser test deliberately does not claim live model response quality. Build timing is not a performance benchmark.
+
+Evidence archive: `sketch-pair-3fbc968-results.zip`, SHA-256 `bec6c6da27eae9d26ecd6a6e3afea053f148d930cb8961885bd890229db01820`; includes exact snapshot, build and preview logs, runnable harness, raw journal/result report, seven genuine mobile screenshots and two visual contact sheets.

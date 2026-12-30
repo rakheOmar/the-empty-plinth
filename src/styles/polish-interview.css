@@ -1256,3 +1256,26 @@
   outline: 2px solid #817044;
   outline-offset: -2px;
 }
+
+.interview-folio .interview-referral {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid #a5aa91;
+  border-radius: 3px;
+  background: #e5e9da;
+  color: #354635;
+  text-align: left;
+  font-size: 12.5px;
+  white-space: normal;
+  line-height: 1.35;
+}
+.interview-referral > span { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.interview-referral .interview-referral-label { font-weight: 650; font-size: 11px; color: #52634d; }
+@media (hover: hover) {
+  .interview-folio .interview-referral:hover:not(:disabled) { background: #d9e2cf; }
+}

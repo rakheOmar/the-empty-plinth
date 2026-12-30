@@ -1,0 +1,20 @@
+[
+  {
+    "id": "greeting",
+    "prompt": true,
+    "schema": true,
+    "sampling": true
+  },
+  {
+    "id": "unshown-program",
+    "prompt": true,
+    "schema": true,
+    "sampling": true
+  },
+  {
+    "id": "scoped-reply",
+    "prompt": true,
+    "schema": true,
+    "sampling": true
+  }
+]

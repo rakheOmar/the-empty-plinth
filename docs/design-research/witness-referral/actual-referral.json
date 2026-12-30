@@ -1,0 +1,555 @@
+{
+  "snapshot": {
+    "wasm": "83b436e15914bd6a069b91f10ba0a3e8709f117a527ad647c19bbd69e829dede",
+    "case": "8f0e1d4c51259b7feaf0a51c4569ad5fc80e3230167679d87bb70ce916d44d7c",
+    "policy": "43b871afe989779696a46e1af57476983c1c12d587570030d211fe9a754ede98",
+    "guidance": "1a4e230fbe5f571b7221873840bcea6d70b7bf6c2ef491d382d757d6b8fafe3b"
+  },
+  "model": "Minico M2.1 1.7B Q4_K_M (official SHA 0e6f36d8107d553932ed56c4b5f8d045e5b0981dfc3f20b07569d136f04240db)",
+  "threads": 4,
+  "context": 8192,
+  "cache": false,
+  "kind": "Actual Minico choices and real Blood commits; fresh independent cases",
+  "rows": [
+    {
+      "id": "early-referral",
+      "seed": 42,
+      "command": {
+        "mode": "ask",
+        "id": "sato",
+        "stance": "cite-policy",
+        "show": [
+          "program"
+        ],
+        "slot": "",
+        "question": "Who keeps the official custody papers for this opening?"
+      },
+      "contextHash": "7bc26c8a2e3cdcaa5c33c41cf3301c21143a225dfa26a1d7ea0ce91fba5f7985",
+      "promptHash": "98569591da1dc44994a2c56754801eef5c7dc23420a19be3954036b61d40486c",
+      "schemaHash": "aa3bde0f171eccc61caef735ad77efe93f6f54827ab8826a0ecd13b50f76b443",
+      "promptBytes": 1514,
+      "allowed": [
+        "statement",
+        "custody-referral"
+      ],
+      "availableBlood": [
+        "statement",
+        "custody-referral",
+        "hold-program"
+      ],
+      "evidence": [
+        "program"
+      ],
+      "preLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "preTips": [],
+      "initialSuggestions": [
+        {
+          "question": "Who keeps the official custody papers for this opening?",
+          "cards": [
+            "program"
+          ]
+        },
+        {
+          "question": "What do you know about the missing capsule?",
+          "cards": []
+        },
+        {
+          "question": "What was planned for the ceremony?",
+          "cards": []
+        }
+      ],
+      "http": 200,
+      "status": "committed",
+      "option": "custody-referral",
+      "placements": {},
+      "record": {
+        "option": "custody-referral",
+        "line": "The clerk has the official custody copy. Ask to see the ceremony packet.",
+        "board": {},
+        "shown": [
+          "program"
+        ],
+        "pass": 1,
+        "question": "Who keeps the official custody papers for this opening?",
+        "answer": "The clerk has the official custody copy. Ask to see the ceremony packet."
+      },
+      "stateHash": "f5305f9b84d965f2de4dbecf0b9a532ea4e1be85d5fa781d301b599c3b4de1b1",
+      "tips": [
+        "ask-clerk"
+      ],
+      "signed": [],
+      "evidenceAfter": [
+        "accession",
+        "program",
+        "shelf"
+      ],
+      "postLeads": [
+        "security",
+        "maintenance",
+        "press",
+        "clerk"
+      ],
+      "postSuggestions": [],
+      "referralSucceeded": true,
+      "earlyChecks": {
+        "exact": true,
+        "clerkOpen": true,
+        "gotTip": true,
+        "early": true,
+        "noSigned": true
+      },
+      "clerkGate": {
+        "gate": null,
+        "bypassLabel": "Tip from Sato"
+      },
+      "clerkSearch": [
+        "handoff"
+      ],
+      "wallMs": 6249.955964999999,
+      "native": {
+        "content": "{\n  \"option\": \"custody-referral\",\n  \"placements\": {},\n  \"answer\": \"The clerk's sealed ceremony packet holds the official custody papers.\"\n}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 327,
+          "prompt_ms": 3966.982,
+          "prompt_per_token_ms": 12.131443425076453,
+          "prompt_per_second": 82.43042191771981,
+          "predicted_n": 39,
+          "predicted_ms": 2223.69,
+          "predicted_per_token_ms": 58.518157894736845,
+          "predicted_per_second": 17.08871290512616
+        },
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "unrelated",
+      "seed": 42,
+      "command": {
+        "mode": "ask",
+        "id": "sato",
+        "stance": "cite-policy",
+        "show": [
+          "program"
+        ],
+        "slot": "",
+        "question": "What is on the running order for the ceremony?"
+      },
+      "contextHash": "b1b412bf4415225c729f16048d9d18f08aaf45f0c1b4a7dde2adda3b08f0c97a",
+      "promptHash": "894f11df9eddcd32fdd81155add583b09d8614d90fbcaf1ac7d7888badb1a8f7",
+      "schemaHash": "9a1a41dc8497d96dcfba94e316a213c4635807ba325b88b2b17152343fee5bbe",
+      "promptBytes": 1388,
+      "allowed": [
+        "statement",
+        "hold-program"
+      ],
+      "availableBlood": [
+        "statement",
+        "custody-referral",
+        "hold-program"
+      ],
+      "evidence": [
+        "program"
+      ],
+      "preLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "preTips": [],
+      "initialSuggestions": [
+        {
+          "question": "Who keeps the official custody papers for this opening?",
+          "cards": [
+            "program"
+          ]
+        },
+        {
+          "question": "What do you know about the missing capsule?",
+          "cards": []
+        },
+        {
+          "question": "What was planned for the ceremony?",
+          "cards": []
+        }
+      ],
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "placements": {},
+      "record": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [
+          "program"
+        ],
+        "pass": 1,
+        "question": "What is on the running order for the ceremony?",
+        "answer": "The running order lists Founding donor tribute, then unsealing of TC-1976 and playback of Edna Reyes's reel R-1976-04."
+      },
+      "stateHash": "0a9dba3a4c248abde9cbb262237f4325e29b27d93a541044870ca468a80dba3b",
+      "tips": [],
+      "signed": [],
+      "evidenceAfter": [
+        "accession",
+        "program",
+        "shelf"
+      ],
+      "postLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "postSuggestions": [
+        {
+          "question": "Who keeps the official custody papers for this opening?",
+          "cards": [
+            "program"
+          ]
+        }
+      ],
+      "negativePassed": true,
+      "wallMs": 18132.81437,
+      "native": {
+        "content": "{\n  \"option\": \"statement\",\n  \"placements\": {},\n  \"answer\": \"The running order lists Founding donor tribute, then unsealing of TC-1976 and playback of Edna Reyes's reel R-1976-04.\"\n}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 299,
+          "prompt_ms": 5893.926,
+          "prompt_per_token_ms": 19.712127090301006,
+          "prompt_per_second": 50.730192404858826,
+          "predicted_n": 58,
+          "predicted_ms": 12198.37,
+          "predicted_per_token_ms": 214.0064912280702,
+          "predicted_per_second": 4.672755458311233
+        },
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "greeting",
+      "seed": 42,
+      "command": {
+        "mode": "ask",
+        "id": "sato",
+        "stance": "cite-policy",
+        "show": [
+          "program"
+        ],
+        "slot": "",
+        "question": "Good morning."
+      },
+      "contextHash": "44378aa901c6d7e4b2cbe0e2eb2ef8df0ab95a84dd663fbde7814006004261d2",
+      "promptHash": "8ee42e62f6ba10379c394d973541ea88be09663884a5555168748e7731a6fc53",
+      "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+      "promptBytes": 793,
+      "allowed": [
+        "statement"
+      ],
+      "availableBlood": [
+        "statement",
+        "custody-referral",
+        "hold-program"
+      ],
+      "evidence": [
+        "program"
+      ],
+      "preLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "preTips": [],
+      "initialSuggestions": [
+        {
+          "question": "Who keeps the official custody papers for this opening?",
+          "cards": [
+            "program"
+          ]
+        },
+        {
+          "question": "What do you know about the missing capsule?",
+          "cards": []
+        },
+        {
+          "question": "What was planned for the ceremony?",
+          "cards": []
+        }
+      ],
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "placements": {},
+      "record": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [
+          "program"
+        ],
+        "pass": 1,
+        "question": "Good morning.",
+        "answer": ">Morning, Mara Vale. How may I assist you?"
+      },
+      "stateHash": "d464e54cb7976f7d299c6fce9f38197758eca7ac9b612672e1a28bb891e4ba4a",
+      "tips": [],
+      "signed": [],
+      "evidenceAfter": [
+        "accession",
+        "program",
+        "shelf"
+      ],
+      "postLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "postSuggestions": [
+        {
+          "question": "Who keeps the official custody papers for this opening?",
+          "cards": [
+            "program"
+          ]
+        }
+      ],
+      "negativePassed": true,
+      "wallMs": 11857.484531000002,
+      "native": {
+        "content": "{ \"option\": \"statement\",\n \"placements\": {\n   },\n   \"answer\": \">Morning, Mara Vale. How may I assist you?\"\n }",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 177,
+          "prompt_ms": 5121.769,
+          "prompt_per_token_ms": 28.93654802259887,
+          "prompt_per_second": 34.558372312378786,
+          "predicted_n": 46,
+          "predicted_ms": 6726.132,
+          "predicted_per_token_ms": 149.46959999999999,
+          "predicted_per_second": 6.6903236510969455
+        },
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "unshown-program",
+      "seed": 42,
+      "command": {
+        "mode": "ask",
+        "id": "sato",
+        "stance": "cite-policy",
+        "show": [],
+        "slot": "",
+        "question": "Who keeps the official custody papers for this opening?"
+      },
+      "contextHash": "d4d7fe29bd37607d2dd0b3713479eedb0e8a9e0c795b620e182b6039a7741592",
+      "promptHash": "f25499e79fd77e30370ae1e83dc22c74f612d6d19524380a282ee1c52beb4add",
+      "schemaHash": "9a1a41dc8497d96dcfba94e316a213c4635807ba325b88b2b17152343fee5bbe",
+      "promptBytes": 1223,
+      "allowed": [
+        "statement",
+        "hold-program"
+      ],
+      "availableBlood": [
+        "statement",
+        "hold-program"
+      ],
+      "evidence": [],
+      "preLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "preTips": [],
+      "initialSuggestions": [
+        {
+          "question": "Who keeps the official custody papers for this opening?",
+          "cards": [
+            "program"
+          ]
+        },
+        {
+          "question": "What do you know about the missing capsule?",
+          "cards": []
+        },
+        {
+          "question": "What was planned for the ceremony?",
+          "cards": []
+        }
+      ],
+      "http": 200,
+      "status": "committed",
+      "option": "statement",
+      "placements": {},
+      "record": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [],
+        "pass": 1,
+        "question": "Who keeps the official custody papers for this opening?",
+        "answer": "The record lists Mina Sato as curator; I confirm that listing without certifying a fact about the loss."
+      },
+      "stateHash": "c4ac6da800aaecce0eaded03d6d4e4d02c0cf205f45fd794bd7f805fd49d7f06",
+      "tips": [],
+      "signed": [],
+      "evidenceAfter": [
+        "accession",
+        "program",
+        "shelf"
+      ],
+      "postLeads": [
+        "security",
+        "maintenance",
+        "press"
+      ],
+      "postSuggestions": [],
+      "negativePassed": true,
+      "wallMs": 7100.880813000003,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"The record lists Mina Sato as curator; I confirm that listing without certifying a fact about the loss.\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 248,
+          "prompt_ms": 2916.197,
+          "prompt_per_token_ms": 11.758858870967742,
+          "prompt_per_second": 85.04226566312221,
+          "predicted_n": 44,
+          "predicted_ms": 4174.551,
+          "predicted_per_token_ms": 97.08258139534884,
+          "predicted_per_second": 10.300508964916226
+        },
+        "stop_type": "eos"
+      }
+    },
+    {
+      "id": "scoped-reply",
+      "seed": 42,
+      "command": {
+        "mode": "reply",
+        "id": "sato",
+        "stance": "cite-policy",
+        "show": [
+          "handoff",
+          "bulletin"
+        ],
+        "slot": "",
+        "question": ""
+      },
+      "contextHash": "13fd20693180a5470389c7a5bb9211f9ef4cdf078c35e3791539834ebb0ec460",
+      "promptHash": "2c5d87d5564ed7c5d1d3cbfc09ef7c3cbd736ed220edad5cb04132859f0c59e1",
+      "schemaHash": "1664c7a7cacd816b6111f291d26095fc7156736ec87e23bc46eb53457300f648",
+      "promptBytes": 1351,
+      "allowed": [
+        "dispute-custody",
+        "sign-custody",
+        "delay-only"
+      ],
+      "availableBlood": [
+        "dispute-custody",
+        "sign-custody",
+        "delay-only"
+      ],
+      "evidence": [
+        "handoff",
+        "bulletin"
+      ],
+      "preLeads": [
+        "security",
+        "annex",
+        "crate-11",
+        "archive"
+      ],
+      "preTips": [],
+      "initialSuggestions": [
+        {
+          "question": "What explains the difference between the custody acknowledgment and the bulletin?",
+          "cards": [
+            "handoff",
+            "bulletin"
+          ]
+        },
+        {
+          "question": "What supported the bulletin sent at 08:16?",
+          "cards": [
+            "bulletin"
+          ]
+        },
+        {
+          "question": "What did the 07:42 custody acknowledgment record?",
+          "cards": [
+            "handoff"
+          ]
+        }
+      ],
+      "http": 200,
+      "status": "committed",
+      "option": "sign-custody",
+      "placements": {},
+      "record": {
+        "option": "sign-custody",
+        "line": "I signed for the crate before I sent the bulletin. I'll put that correction in writing.",
+        "board": {},
+        "shown": [
+          "handoff",
+          "bulletin"
+        ],
+        "pass": 1,
+        "question": "",
+        "answer": ""
+      },
+      "stateHash": "d358680bbc8ecc34b5a4b6be45f16c79186b04951a1bd41e7cba7443b87a8705",
+      "tips": [
+        "sato-admission"
+      ],
+      "signed": [
+        "sato"
+      ],
+      "evidenceAfter": [
+        "accession",
+        "program",
+        "shelf",
+        "transfer",
+        "handoff",
+        "bulletin"
+      ],
+      "postLeads": [
+        "security",
+        "annex",
+        "crate-11",
+        "archive"
+      ],
+      "postSuggestions": [],
+      "replyScope": {
+        "challenge": "Public draft: You signed for the crate before telling the press it disappeared during Arthur's shift. Reply only to the public finding.",
+        "allowed": [
+          "dispute-custody",
+          "sign-custody",
+          "delay-only"
+        ],
+        "signRecorded": true,
+        "admissionTip": true
+      },
+      "wallMs": 9633.424713,
+      "native": {
+        "content": "{\n  \"option\": \"sign-custody\",\n  \"placements\": {\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t} }",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 301,
+          "prompt_ms": 4127.022,
+          "prompt_per_token_ms": 13.711036544850499,
+          "prompt_per_second": 72.93394607540256,
+          "predicted_n": 38,
+          "predicted_ms": 5485.534,
+          "predicted_per_token_ms": 148.25767567567567,
+          "predicted_per_second": 6.745013338719622
+        },
+        "stop_type": "eos"
+      }
+    }
+  ]
+}

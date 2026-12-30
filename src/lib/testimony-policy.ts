@@ -567,11 +567,10 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     }
 
     const rawAnswer = typeof parsed.answer === 'string' ? parsed.answer : '';
+    const generatedDialogue = spoken && parsed.option === 'statement';
+    const normalizedAnswer = spoken ? rawAnswer.normalize('NFKC').replace(/\s+/g, ' ').trim() : '';
     const cleanedAnswer = spoken
-      ? rawAnswer
-          .normalize('NFKC')
-          .replace(/\s+/g, ' ')
-          .trim()
+      ? (generatedDialogue ? normalizedAnswer.replace(/^>\s*(?=\p{L})/u, '') : normalizedAnswer)
           .replace(/^(?:arthur(?: bell)?|june(?: bell)?|mina sato|sato|answer|a):\s*/i, '')
           .replace(/^\*(?:sighs?|shrugs?|nods?|smiles?|pauses?|hesitates?|frowns?)\*\s*/i, '')
           .replace(/(?:["”]\s*|[,.!?]\s+)I (?:say|reply|respond|answer)[.!]?$/i, (suffix) =>
@@ -584,8 +583,6 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     if (spoken && [...rawAnswer].length > 160) {
       throw new MinicoError('model', 'Minico returned an overlong answer. Nothing was recorded.');
     }
-
-    const generatedDialogue = spoken && parsed.option === 'statement';
 
     if (generatedDialogue && MODEL_META.test(cleanedAnswer)) {
       throw new MinicoError('model', 'Minico returned model or control text instead of testimony. Nothing was recorded.');

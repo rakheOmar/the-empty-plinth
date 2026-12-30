@@ -121,6 +121,22 @@ describe('case-grounded conversational prompts', () => {
     expect(() => request.parse(response('Role: evening front desk. Voice: tired.'))).toThrow(/model or control text/i);
   });
 
+  it('removes only an unintended leading spoken blockquote marker, preserving literal punctuation', () => {
+    const greeting = prepareTestimony({ ...context, witness: 'Mina Sato', witness_id: 'sato', question: 'Good morning.' });
+    expect(greeting.parse(response('>Morning, Mara Vale. How may I assist you?')).answer).toBe('Morning, Mara Vale. How may I assist you?');
+    expect(greeting.parse(response('> Good morning.')).answer).toBe('Good morning.');
+    expect(greeting.parse(response('   > Morning.')).answer).toBe('Morning.');
+    const inquiry = prepareTestimony({ ...context, question: 'What does the >Morning sign say?' });
+    expect(inquiry.prompt).toContain('>Morning');
+    for (const answer of ['The label reads ">Morning" in the ledger.', 'The record shows > 5 people.', '>5 people were present.', '>=5 people were present.', '>> was printed on the label.', 'She said “>Morning” was printed there.']) {
+      expect(inquiry.parse(response(answer)).answer).toBe(answer);
+    }
+    expect(inquiry.parse(response('“>Morning” is printed there.')).answer).toContain('>Morning');
+    expect(inquiry.parse(response('> I was at the desk.', 'hold-line')).answer).toBe('');
+    expect(() => greeting.parse(response('>As an AI language model, I cannot answer.'))).toThrow(/model or control text/i);
+    expect(() => greeting.parse(response('>' + 'x'.repeat(160)))).toThrow(/overlong answer/i);
+  });
+
   it('rejects spoiler-only neutral content before mutation and retains permitted real formal lines', () => {
     const model = { option: 'statement', placements: {}, answer: 'The capsule is in crate #11.' };
     expect(() => witnessCommit(command, context, model)).toThrow(MinicoError);

@@ -178,7 +178,7 @@ export function LeadsView({
                   const gateId = `verify-${lead.id}`;
 
                   return (
-                    <li key={lead.id} className="lead-register-item" data-expanded={isOpen || undefined} data-verify={Boolean(status.gate) || undefined}>
+                    <li key={lead.id} id={`lead-${lead.id}`} tabIndex={-1} className="lead-register-item" data-expanded={isOpen || undefined} data-verify={Boolean(status.gate) || undefined}>
                       <div className="lead-register-row">
                         <div className="lead-row-main">
                           <span className="lead-register-title">{displayTitle}</span>

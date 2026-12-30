@@ -5,6 +5,7 @@ import type { CastId, InterviewCommand, SlotId, WitnessId } from '@/types/game';
 import type { SoundEngine, SoundName } from '@/lib/sound';
 import { cueForAcceptedEvent, playCueSafely } from '@/lib/game-audio-feedback';
 import { isShareableExhibit } from '@/lib/evidence-access';
+import { getWitnessReferrals } from '@/lib/witness-referrals';
 import { WITNESS_NAME, CAST_ROSTER, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, canReloadSavedCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
@@ -434,6 +435,12 @@ export default function App() {
               canRetry={canRetryInterview(state)}
               modelHealth={modelDisplay.health}
               onOpenLeads={() => navigate('leads', true)}
+              onFollowReferral={(leadId) => {
+                const current = stateRef.current;
+                if (current.route !== 'witness' || current.witness !== state.witness || !canStartAsync(current) ||
+                    !getWitnessReferrals(current.notebook, current.witness).some(referral => referral.leadId === leadId)) return;
+                navigate('leads', true, `lead-${leadId}`);
+              }}
               onSelectWitness={(id: WitnessId) => {
                 dispatchCue({ type: 'SELECT_WITNESS', witnessId: id });
               }}
