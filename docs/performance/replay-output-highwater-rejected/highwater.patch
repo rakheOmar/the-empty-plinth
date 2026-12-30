@@ -1,0 +1,217 @@
+--- a/src/lib/blood-engine.ts
++++ b/src/lib/blood-engine.ts
+@@ -57,24 +57,46 @@
+   const { memory, blood_alloc: allocate, blood_free: free, dispatch_json: dispatch } = exports;
+   const initialOutputSize = 65536;
+   const maxOutputSize = 1048576;
++  const fullStateMutations = new Set(['search', 'commit', 'sketch', 'rewind', 'accept', 'decline']);
++  let mutationOutputSize = initialOutputSize;
+ 
+   return <T>(request: Record<string, unknown>, prefix = ''): T => {
++    const command = request.command;
++    const op = prefix === 'investigation\n' && command && typeof command === 'object'
++      ? (command as Record<string, unknown>).op : undefined;
++    const isFullStateMutation = typeof op === 'string' && fullStateMutations.has(op);
+     const input = encoder.encode(prefix + JSON.stringify(request));
+     const inputPointer = allocate(input.length, 1) >>> 0;
+     if (!inputPointer) throw new Error('Unable to allocate the engine input buffer.');
+     try {
+       new Uint8Array(memory.buffer, inputPointer, input.length).set(input);
+-      let capacity = initialOutputSize;
++      let capacity = isFullStateMutation ? mutationOutputSize : initialOutputSize;
+       for (let attempt = 0; attempt < 2; attempt++) {
+-        const outputSize = capacity;
+-        const outputPointer = allocate(outputSize, 1) >>> 0;
++        let outputSize = capacity;
++        let outputPointer = allocate(outputSize, 1) >>> 0;
++        if (!outputPointer && attempt === 0 && outputSize > initialOutputSize) {
++          outputSize = initialOutputSize;
++          outputPointer = allocate(outputSize, 1) >>> 0;
++        }
+         if (!outputPointer) throw new Error('Unable to allocate the engine output buffer.');
+         try {
+           const size = dispatch(inputPointer, input.length, outputPointer, outputSize) >>> 0;
+           if (!size) throw new Error('The engine did not return a valid response.');
+           if (size > maxOutputSize) throw new Error('The engine response exceeds the 1 MiB limit.');
+           if (size <= outputSize) {
+-            return JSON.parse(decoder.decode(new Uint8Array(memory.buffer, outputPointer, size))) as T;
++            const result = JSON.parse(decoder.decode(new Uint8Array(memory.buffer, outputPointer, size))) as T;
++            if (op === 'start' || isFullStateMutation && size > mutationOutputSize) {
++              const stateResult = result as EngineState | null;
++              if (stateResult && typeof stateResult === 'object' && !Array.isArray(stateResult) &&
++                  !Object.hasOwn(stateResult, 'error') && Array.isArray(stateResult.evidence) &&
++                  Array.isArray(stateResult.leads) && Array.isArray(stateResult.tips) &&
++                  stateResult.statements && typeof stateResult.statements === 'object' &&
++                  !Array.isArray(stateResult.statements) && typeof stateResult.filed === 'boolean') {
++                if (op === 'start') mutationOutputSize = initialOutputSize;
++                while (isFullStateMutation && size > mutationOutputSize) mutationOutputSize = Math.min(maxOutputSize, mutationOutputSize * 2);
++              }
++            }
++            return result;
+           }
+           capacity = size;
+         } finally {
+--- /dev/null
++++ b/src/test/blood-output-highwater.test.ts
+@@ -0,0 +1,161 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { openBloodWasm } from '@/lib/blood-engine';
++
++const INITIAL = 65_536;
++const LIMIT = 1_048_576;
++const investigation = 'investigation\n';
++const request = (op: string) => ({ command: { op } });
++const encoder = new TextEncoder();
++
++function exactJson(size: number) {
++  const value = { evidence: [], leads: [], tips: [], statements: { arthur: [{ answer: '' }] }, filed: false };
++  value.statements.arthur[0].answer = 'x'.repeat(size - encoder.encode(JSON.stringify(value)).length);
++  const bytes = encoder.encode(JSON.stringify(value));
++  expect(bytes.length).toBe(size);
++  return { value, bytes };
++}
++
++function fakeWasm() {
++  const memory = new WebAssembly.Memory({ initial: 1 });
++  const allocations = new Map<number, number>();
++  const caps: number[] = [];
++  const allocateSizes: number[] = [];
++  const outcomes: Array<Uint8Array | number> = [];
++  let failSize: number | null = null;
++  let pointer = 1024;
++  const exports = {
++    memory,
++    blood_alloc(size: number) {
++      allocateSizes.push(size);
++      if (failSize === size) { failSize = null; return 0; }
++      const result = pointer;
++      pointer += size + 32;
++      if (pointer > memory.buffer.byteLength) memory.grow(Math.ceil((pointer - memory.buffer.byteLength) / 65_536));
++      allocations.set(result, size);
++      return result;
++    },
++    blood_free(ptr: number, size: number) {
++      expect(allocations.get(ptr)).toBe(size);
++      allocations.delete(ptr);
++    },
++    dispatch_json(_input: number, _inputLen: number, out: number, cap: number) {
++      caps.push(cap);
++      const value = outcomes.shift();
++      if (value === undefined) throw new Error('Missing test response');
++      if (typeof value === 'number') return value;
++      if (value.length <= cap) new Uint8Array(memory.buffer, out, value.length).set(value);
++      return value.length;
++    },
++  };
++  vi.spyOn(WebAssembly, 'instantiate').mockImplementation(async () => ({ instance: { exports }, module: {} } as unknown as WebAssembly.WebAssemblyInstantiatedSource));
++  return {
++    caps, allocateSizes, allocations, outcomes,
++    failNextAllocation(size: number) { failSize = size; },
++    done() { expect(outcomes).toHaveLength(0); expect(allocations.size).toBe(0); },
++  };
++}
++
++afterEach(() => vi.restoreAllMocks());
++
++describe('Blood full-state output high-water capacity', () => {
++  it('learns geometric bounded capacity only from successful investigation mutations; reads and independent starts remain small', async () => {
++    const fake = fakeWasm();
++    const run = await openBloodWasm(new ArrayBuffer(0));
++    const a = exactJson(70_000);
++    fake.outcomes.push(a.bytes, a.bytes);
++    expect(run(request('commit'), investigation)).toEqual(a.value);
++    expect(fake.caps.splice(0)).toEqual([INITIAL, 70_000]);
++    const b = exactJson(72_000);
++    fake.outcomes.push(b.bytes);
++    expect(run(request('commit'), investigation)).toEqual(b.value);
++    expect(fake.caps.splice(0)).toEqual([131_072]);
++    const c = exactJson(140_000);
++    fake.outcomes.push(c.bytes, c.bytes);
++    expect(run(request('search'), investigation)).toEqual(c.value);
++    expect(fake.caps.splice(0)).toEqual([131_072, 140_000]);
++    fake.outcomes.push(c.bytes);
++    expect(run(request('rewind'), investigation)).toEqual(c.value);
++    expect(fake.caps.splice(0)).toEqual([262_144]);
++    const small = exactJson(300);
++    for (const op of ['context', 'leads', 'cards', 'preview', 'inspect', 'file']) {
++      fake.outcomes.push(small.bytes);
++      expect(run(request(op), investigation)).toEqual(small.value);
++      expect(fake.caps.splice(0)).toEqual([INITIAL]);
++    }
++    fake.outcomes.push(small.bytes);
++    expect(run(request('commit'), '')).toEqual(small.value);
++    expect(fake.caps.splice(0)).toEqual([INITIAL]);
++    fake.outcomes.push(small.bytes);
++    expect(run(request('start'), investigation)).toEqual(small.value);
++    expect(fake.caps.splice(0)).toEqual([INITIAL]);
++    fake.outcomes.push(a.bytes, a.bytes);
++    expect(run(request('sketch'), investigation)).toEqual(a.value);
++    expect(fake.caps.splice(0)).toEqual([INITIAL, 70_000]);
++    fake.done();
++  });
++
++  it('falls back to original small allocation if an optional hinted allocation is unavailable', async () => {
++    const fake = fakeWasm();
++    const run = await openBloodWasm(new ArrayBuffer(0));
++    const a = exactJson(70_000);
++    fake.outcomes.push(a.bytes, a.bytes);
++    expect(run(request('commit'), investigation)).toEqual(a.value);
++    fake.caps.splice(0); fake.allocateSizes.splice(0);
++    fake.failNextAllocation(131_072);
++    fake.outcomes.push(a.bytes, a.bytes);
++    expect(run(request('commit'), investigation)).toEqual(a.value);
++    expect(fake.allocateSizes.slice(1)).toEqual([131_072, INITIAL, 70_000]);
++    expect(fake.caps).toEqual([INITIAL, 70_000]);
++    fake.done();
++  });
++
++  it('does not learn a capacity hint from error JSON or non-state responses, even when the op is a mutation', async () => {
++    const fake = fakeWasm();
++    const run = await openBloodWasm(new ArrayBuffer(0));
++    for (const response of [{ error: 'x'.repeat(70_000) }, { irrelevant: 'y'.repeat(80_000) }]) {
++      const encoded = encoder.encode(JSON.stringify(response));
++      fake.outcomes.push(encoded, encoded);
++      expect(run(request('commit'), investigation)).toEqual(response);
++      expect(fake.caps.splice(0)).toEqual([INITIAL, encoded.length]);
++    }
++    const real = exactJson(75_000);
++    fake.outcomes.push(real.bytes, real.bytes);
++    expect(run(request('commit'), investigation)).toEqual(real.value);
++    expect(fake.caps.splice(0)).toEqual([INITIAL, 75_000]);
++    const error = encoder.encode(JSON.stringify({ error: 'not a state' }));
++    fake.outcomes.push(error);
++    expect(run(request('start'), investigation)).toEqual({ error: 'not a state' });
++    expect(fake.caps.splice(0)).toEqual([INITIAL]);
++    fake.outcomes.push(real.bytes);
++    expect(run(request('commit'), investigation)).toEqual(real.value);
++    expect(fake.caps.splice(0)).toEqual([131_072]);
++    fake.done();
++  });
++
++  it('retains zero/oversized/unstable/malformed response and allocation errors; releases every owned buffer', async () => {
++    const fake = fakeWasm();
++    const run = await openBloodWasm(new ArrayBuffer(0));
++    fake.outcomes.push(0);
++    expect(() => run(request('commit'), investigation)).toThrow('The engine did not return a valid response.');
++    fake.done();
++    fake.outcomes.push(LIMIT + 1);
++    expect(() => run(request('commit'), investigation)).toThrow('The engine response exceeds the 1 MiB limit.');
++    fake.done();
++    fake.outcomes.push(70_000, 80_000);
++    expect(() => run(request('commit'), investigation)).toThrow('The engine did not return a stable response size.');
++    fake.done();
++    fake.outcomes.push(new Uint8Array([0xff]));
++    expect(() => run(request('commit'), investigation)).toThrow();
++    fake.done();
++    fake.outcomes.push(encoder.encode('not JSON'));
++    expect(() => run(request('commit'), investigation)).toThrow();
++    fake.done();
++    fake.failNextAllocation(INITIAL);
++    expect(() => run(request('commit'), investigation)).toThrow('Unable to allocate the engine output buffer.');
++    fake.done();
++    fake.failNextAllocation(70_000);
++    fake.outcomes.push(70_000);
++    expect(() => run(request('commit'), investigation)).toThrow('Unable to allocate the engine output buffer.');
++    fake.done();
++  });
++});

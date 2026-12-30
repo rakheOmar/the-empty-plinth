@@ -1,0 +1,50 @@
+all-parity-passed 12 unprofiled wall samples
+20 baseline [80.71, 62.74, 61.75] candidate [70.57, 68.48, 61.19] medians 62.74 68.48 ratio 0.916
+ pair 1 1.144
+ pair 2 0.916
+ pair 3 1.009
+512 baseline [2375.34, 2765.73, 2771.91] candidate [3129.63, 3036.86, 1801.89] medians 2765.73 3036.86 ratio 0.911
+ pair 1 0.759
+ pair 2 0.911
+ pair 3 1.538
+
+PROFILE baseline wall 2779.58 projection 6.395
+boot.fetchBody 1 0.543 329620
+boot.wasmInstantiate 1 8.01 0
+boot.fingerprint 1 1.225 0
+boot.journalReadDecodeNormalize 1 4.956 0
+boot.startDispatch 1 4.556 0
+replay.context 511 914.148 0
+replay.jsWitnessPolicy 511 56.41 0
+replay.verify 512 978.753 0
+replay.mutation 512 1661.563 0
+replay.yield 64 112.673 0
+replay.total 1 2759.021 0
+wasm all stringify 1027 370.336 0
+wasm all utf8Encode 1027 300.856 106508979
+wasm all dispatch 1352 1512.118 150980117
+wasm all retryDispatch 325 483.844 44471138
+wasm all requiredGrowth 325 0.475 39754773
+wasm all utf8Decode 1027 114.877 47340458
+wasm all jsonParse 1027 216.283 47340458
+
+PROFILE candidate wall 1925.67 projection 3.539
+boot.fetchBody 1 0.331 329620
+boot.wasmInstantiate 1 12.022 0
+boot.fingerprint 1 5.92 0
+boot.journalReadDecodeNormalize 1 11.05 0
+boot.startDispatch 1 13.833 0
+replay.context 511 727.432 0
+replay.jsWitnessPolicy 511 37.241 0
+replay.verify 512 769.518 0
+replay.mutation 512 1012.62 0
+replay.yield 64 92.684 0
+replay.total 1 1880.413 0
+wasm all stringify 1027 340.352 0
+wasm all utf8Encode 1027 225.06 106508979
+wasm all dispatch 1029 927.847 106735174
+wasm all retryDispatch 2 2.54 226195
+wasm all requiredGrowth 2 0.024 197171
+wasm all utf8Decode 1027 85.885 47340458
+wasm all jsonParse 1027 134.127 47340458
+Invalid current-fingerprint save controls [{'arm': 'baseline', 'blocked': True, 'freshState': True, 'originalSavedRawPreserved': True}, {'arm': 'candidate', 'blocked': True, 'freshState': True, 'originalSavedRawPreserved': True}]

@@ -1,0 +1,46 @@
+--- a/src/lib/blood-engine.ts
++++ b/src/lib/blood-engine.ts
+@@ -57,24 +57,39 @@
+   const { memory, blood_alloc: allocate, blood_free: free, dispatch_json: dispatch } = exports;
+   const initialOutputSize = 65536;
+   const maxOutputSize = 1048576;
++  const fullStateMutations = new Set(['search', 'commit', 'sketch', 'rewind', 'accept', 'decline']);
++  let mutationOutputSize = initialOutputSize;
+ 
+   return <T>(request: Record<string, unknown>, prefix = ''): T => {
++    const command = request.command;
++    const op = prefix === 'investigation\n' && command && typeof command === 'object'
++      ? (command as Record<string, unknown>).op : undefined;
++    const isFullStateMutation = typeof op === 'string' && fullStateMutations.has(op);
+     const input = encoder.encode(prefix + JSON.stringify(request));
+     const inputPointer = allocate(input.length, 1) >>> 0;
+     if (!inputPointer) throw new Error('Unable to allocate the engine input buffer.');
+     try {
+       new Uint8Array(memory.buffer, inputPointer, input.length).set(input);
+-      let capacity = initialOutputSize;
++      let capacity = isFullStateMutation ? mutationOutputSize : initialOutputSize;
+       for (let attempt = 0; attempt < 2; attempt++) {
+-        const outputSize = capacity;
+-        const outputPointer = allocate(outputSize, 1) >>> 0;
++        let outputSize = capacity;
++        let outputPointer = allocate(outputSize, 1) >>> 0;
++        if (!outputPointer && attempt === 0 && outputSize > initialOutputSize) {
++          outputSize = initialOutputSize;
++          outputPointer = allocate(outputSize, 1) >>> 0;
++        }
+         if (!outputPointer) throw new Error('Unable to allocate the engine output buffer.');
+         try {
+           const size = dispatch(inputPointer, input.length, outputPointer, outputSize) >>> 0;
+           if (!size) throw new Error('The engine did not return a valid response.');
+           if (size > maxOutputSize) throw new Error('The engine response exceeds the 1 MiB limit.');
+           if (size <= outputSize) {
+-            return JSON.parse(decoder.decode(new Uint8Array(memory.buffer, outputPointer, size))) as T;
++            const result = JSON.parse(decoder.decode(new Uint8Array(memory.buffer, outputPointer, size))) as T;
++            if (op === 'start') mutationOutputSize = initialOutputSize;
++            if (isFullStateMutation) {
++              while (size > mutationOutputSize) mutationOutputSize = Math.min(maxOutputSize, mutationOutputSize * 2);
++            }
++            return result;
+           }
+           capacity = size;
+         } finally {

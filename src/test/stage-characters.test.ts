@@ -300,6 +300,58 @@ describe('stage presentation and lifecycle', () => {
     stage.dispose();
   });
 
+  it('retains the normal timed camera transition until the destination is reached', async () => {
+    const { stage, viewport } = await boot(true, true);
+    const camera = state.camera as THREE.PerspectiveCamera;
+    stage.select('evidence');
+    const target = camera.quaternion.clone();
+    stage.select('establishing');
+    const start = camera.quaternion.clone();
+    expect(start.angleTo(target)).toBeGreaterThan(0.01);
+
+    viewport.reduced = false;
+    stage.select('evidence');
+    const t = performance.now();
+    state.tick?.(t + 100);
+    const first = camera.quaternion.clone();
+    expect(first.angleTo(start)).toBeGreaterThan(0.001);
+    expect(first.angleTo(target)).toBeGreaterThan(0.001);
+    state.tick?.(t + 250);
+    expect(camera.quaternion.angleTo(first)).toBeGreaterThan(0.001);
+    expect(camera.quaternion.angleTo(target)).toBeGreaterThan(0.001);
+    state.tick?.(t + 500);
+    expect(camera.quaternion.angleTo(target)).toBeLessThan(1e-6);
+    stage.dispose();
+  });
+
+  it('snaps a running camera transition to its exact destination on the first reduced-motion frame', async () => {
+    const { stage, viewport } = await boot(true, true);
+    const camera = state.camera as THREE.PerspectiveCamera;
+    stage.select('evidence');
+    const target = camera.quaternion.clone();
+    const targetPosition = camera.position.clone();
+    const targetFov = camera.fov;
+    stage.select('establishing');
+    viewport.reduced = false;
+    stage.select('evidence');
+    const t = performance.now();
+    state.tick?.(t + 100);
+    expect(camera.quaternion.angleTo(target)).toBeGreaterThan(0.001);
+
+    viewport.reduced = true;
+    state.render.mockClear();
+    state.tick?.(t + 116);
+    expect(camera.quaternion.angleTo(target)).toBeLessThan(1e-6);
+    expect(camera.position.distanceTo(targetPosition)).toBeLessThan(1e-6);
+    expect(camera.fov).toBeCloseTo(targetFov, 8);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    state.tick?.(t + 132);
+    state.tick?.(t + 148);
+    expect(camera.quaternion.angleTo(target)).toBeLessThan(1e-6);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    stage.dispose();
+  });
+
   it('stops the renderer loop while still or context lost and honors the chosen mode on restore', async () => {
     const { stage, modes }=await boot();
     expect(state.tick).toBeTypeOf('function');

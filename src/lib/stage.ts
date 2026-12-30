@@ -741,9 +741,10 @@ export function makeStage(
     const rawDt = time - lastTick;
     lastTick = time;
 
+    const reduced = REDUCED();
     const wasTransitioning = transition !== null;
     if (transition) {
-      const t = Math.min(1, (time - transition.start) / 480);
+      const t = reduced ? 1 : Math.min(1, (time - transition.start) / 480);
       const s = t * t * (3 - 2 * t);
       baseCamPos.lerpVectors(transition.pos, transition.dest.position, s);
       baseCamQuat.slerpQuaternions(transition.quat, transition.dest.quaternion, s);
@@ -753,7 +754,7 @@ export function makeStage(
       dirty = true;
     }
 
-    if (!REDUCED() && !isMobileScreen() && viewMode === 'desk') {
+    if (!reduced && !isMobileScreen() && viewMode === 'desk') {
       const prevX = parallaxCurrent.x;
       const prevY = parallaxCurrent.y;
       parallaxCurrent.lerp(parallaxTarget, 0.045);
@@ -775,7 +776,7 @@ export function makeStage(
 
     let animating = false;
     if (dirty) cullingValid = false;
-    if (!REDUCED() && activeCharacter) {
+    if (!reduced && activeCharacter) {
       // Offscreen animation is safe to pause only when it cannot still cast visible shadows.
       const canCull = lowPower && !renderer.shadowMap.enabled && viewMode === 'desk'
         && !wasTransitioning && dragStartX === null

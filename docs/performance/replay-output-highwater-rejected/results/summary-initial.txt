@@ -1,0 +1,58 @@
+all-parity-passed 24 unprofiled wall samples
+0 baseline [29.32, 19.15, 15.43] candidate [21.13, 23.76, 27.51] medians 19.15 23.76 ratio 0.806
+ pair 1 1.388
+ pair 2 0.806
+ pair 3 0.561
+20 baseline [90.35, 96.13, 96.23] candidate [125.07, 103.88, 115.41] medians 96.13 115.41 ratio 0.833
+ pair 1 0.722
+ pair 2 0.925
+ pair 3 0.834
+100 baseline [292.06, 299.58, 220.6] candidate [218.84, 282.18, 330.39] medians 292.06 282.18 ratio 1.035
+ pair 1 1.335
+ pair 2 1.062
+ pair 3 0.668
+512 baseline [2505.93, 2134.36, 1996.13] candidate [2006.88, 1933.36, 1706.87] medians 2134.36 1933.36 ratio 1.104
+ pair 1 1.249
+ pair 2 1.104
+ pair 3 1.169
+
+PROFILE baseline wall 2575.73 projection 2.063
+boot.fetchBody 1 2.331 329620
+boot.wasmInstantiate 1 8.491 0
+boot.fingerprint 1 1.178 0
+boot.journalReadDecodeNormalize 1 15.33 0
+boot.startDispatch 1 8.451 0
+replay.context 511 812.249 0
+replay.jsWitnessPolicy 511 65.13 0
+replay.verify 512 885.34 0
+replay.mutation 512 1561.702 0
+replay.yield 64 87.381 0
+replay.total 1 2536.664 0
+wasm all stringify 1027 403.497 0
+wasm all utf8Encode 1027 266.921 106508979
+wasm all dispatch 1352 1377.896 150980117
+wasm all retryDispatch 325 386.593 44471138
+wasm all requiredGrowth 325 0.535 39754773
+wasm all utf8Decode 1027 115.104 47340458
+wasm all jsonParse 1027 158.131 47340458
+
+PROFILE candidate wall 1462.12 projection 4.101
+boot.fetchBody 1 0.218 329620
+boot.wasmInstantiate 1 3.858 0
+boot.fingerprint 1 0.789 0
+boot.journalReadDecodeNormalize 1 16.984 0
+boot.startDispatch 1 5.332 0
+replay.context 511 495.223 0
+replay.jsWitnessPolicy 511 26.069 0
+replay.verify 512 524.24 0
+replay.mutation 512 826.331 0
+replay.yield 64 80.339 0
+replay.total 1 1433.858 0
+wasm all stringify 1027 185.577 0
+wasm all utf8Encode 1027 281.652 106508979
+wasm all dispatch 1029 675.395 106735174
+wasm all retryDispatch 2 1.134 226195
+wasm all requiredGrowth 2 0.02 197171
+wasm all utf8Decode 1027 32.712 47340458
+wasm all jsonParse 1027 120.656 47340458
+Invalid current-fingerprint save controls [{'arm': 'baseline', 'blocked': True, 'freshState': True, 'originalSavedRawPreserved': True}, {'arm': 'candidate', 'blocked': True, 'freshState': True, 'originalSavedRawPreserved': True}]

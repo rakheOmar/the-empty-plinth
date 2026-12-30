@@ -1,0 +1,1092 @@
+{
+  "note": "Deterministic regenerated current-fingerprint fixtures; actual production Blood WASM, no model. Node/Bun engine restore wall, projection timed separately; no browser/DOM claim. Instrumented profile rows measured separately from uninstrumented A/B.",
+  "commit": "19b30b010dc0ddfd0b3b4a2036edca8bb4de9dad",
+  "wasmHash": "bfc13074048d68d4ef61463b92e6b5fcaa67924a50f0683094ae718ced8357a9",
+  "fixtures": [
+    {
+      "actions": 0,
+      "records": 0,
+      "bytes": 0,
+      "sha256": null
+    },
+    {
+      "actions": 20,
+      "records": 19,
+      "bytes": 8071,
+      "sha256": "45a6f254022c6d5e0a66c519308c2c3658946a021f13aef850149d27e251d11d"
+    },
+    {
+      "actions": 100,
+      "records": 99,
+      "bytes": 40652,
+      "sha256": "e3149209e1dde7d3b27e0dc94c8e3aaed65eb60872f23173cdf31d87b562eeab"
+    },
+    {
+      "actions": 512,
+      "records": 511,
+      "bytes": 208439,
+      "sha256": "dfda098ae26b923ce853de48e491ff6f52f4c5ad6490fb4ca933fdddc87ddc25"
+    }
+  ],
+  "rows": [
+    {
+      "arm": "baseline",
+      "round": 1,
+      "actions": 20,
+      "records": 19,
+      "journalBytes": 8071,
+      "stateBytes": 6852,
+      "stateHash": "5507de0761bf4d57764f153f9af77ca46e9fc1ed7788908d48fbc1a4efb2818f",
+      "notebookHash": "668ed9a07fc8fcb9e8859794a83571987eae45440c419a36f5ea2c558b4136ea",
+      "restoreWallMs": 80.7122310000002,
+      "projectionMs": 1.8134410000000116,
+      "hostStealShare": 0.21951219512195122,
+      "exactParity": true
+    },
+    {
+      "arm": "candidate",
+      "round": 1,
+      "actions": 20,
+      "records": 19,
+      "journalBytes": 8071,
+      "stateBytes": 6852,
+      "stateHash": "5507de0761bf4d57764f153f9af77ca46e9fc1ed7788908d48fbc1a4efb2818f",
+      "notebookHash": "668ed9a07fc8fcb9e8859794a83571987eae45440c419a36f5ea2c558b4136ea",
+      "restoreWallMs": 70.56576100000007,
+      "projectionMs": 1.3474089999999705,
+      "hostStealShare": 0.2112676056338028,
+      "exactParity": true
+    },
+    {
+      "arm": "candidate",
+      "round": 2,
+      "actions": 20,
+      "records": 19,
+      "journalBytes": 8071,
+      "stateBytes": 6852,
+      "stateHash": "5507de0761bf4d57764f153f9af77ca46e9fc1ed7788908d48fbc1a4efb2818f",
+      "notebookHash": "668ed9a07fc8fcb9e8859794a83571987eae45440c419a36f5ea2c558b4136ea",
+      "restoreWallMs": 68.47522299999991,
+      "projectionMs": 1.1970919999998841,
+      "hostStealShare": 0.22058823529411764,
+      "exactParity": true
+    },
+    {
+      "arm": "baseline",
+      "round": 2,
+      "actions": 20,
+      "records": 19,
+      "journalBytes": 8071,
+      "stateBytes": 6852,
+      "stateHash": "5507de0761bf4d57764f153f9af77ca46e9fc1ed7788908d48fbc1a4efb2818f",
+      "notebookHash": "668ed9a07fc8fcb9e8859794a83571987eae45440c419a36f5ea2c558b4136ea",
+      "restoreWallMs": 62.738152999999784,
+      "projectionMs": 1.37471000000005,
+      "hostStealShare": 0.18461538461538463,
+      "exactParity": true
+    },
+    {
+      "arm": "baseline",
+      "round": 3,
+      "actions": 20,
+      "records": 19,
+      "journalBytes": 8071,
+      "stateBytes": 6852,
+      "stateHash": "5507de0761bf4d57764f153f9af77ca46e9fc1ed7788908d48fbc1a4efb2818f",
+      "notebookHash": "668ed9a07fc8fcb9e8859794a83571987eae45440c419a36f5ea2c558b4136ea",
+      "restoreWallMs": 61.748973000000206,
+      "projectionMs": 0.48420000000032815,
+      "hostStealShare": 0.25396825396825395,
+      "exactParity": true
+    },
+    {
+      "arm": "candidate",
+      "round": 3,
+      "actions": 20,
+      "records": 19,
+      "journalBytes": 8071,
+      "stateBytes": 6852,
+      "stateHash": "5507de0761bf4d57764f153f9af77ca46e9fc1ed7788908d48fbc1a4efb2818f",
+      "notebookHash": "668ed9a07fc8fcb9e8859794a83571987eae45440c419a36f5ea2c558b4136ea",
+      "restoreWallMs": 61.190638000000035,
+      "projectionMs": 0.5631379999999808,
+      "hostStealShare": 0.2857142857142857,
+      "exactParity": true
+    },
+    {
+      "arm": "baseline",
+      "round": 1,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 2375.339996,
+      "projectionMs": 2.5577409999996235,
+      "hostStealShare": 0.1313708260105448,
+      "exactParity": true
+    },
+    {
+      "arm": "candidate",
+      "round": 1,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 3129.628686,
+      "projectionMs": 1.0720490000003338,
+      "hostStealShare": 0.20305052430886558,
+      "exactParity": true
+    },
+    {
+      "arm": "candidate",
+      "round": 2,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 3036.855356000001,
+      "projectionMs": 2.0161260000004404,
+      "hostStealShare": 0.2619745845552297,
+      "exactParity": true
+    },
+    {
+      "arm": "baseline",
+      "round": 2,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 2765.726281000001,
+      "projectionMs": 0.4533320000009553,
+      "hostStealShare": 0.21207764198418405,
+      "exactParity": true
+    },
+    {
+      "arm": "baseline",
+      "round": 3,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 2771.908373,
+      "projectionMs": 17.638057000001936,
+      "hostStealShare": 0.18974550898203593,
+      "exactParity": true
+    },
+    {
+      "arm": "candidate",
+      "round": 3,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 1801.8942150000003,
+      "projectionMs": 0.46629200000097626,
+      "hostStealShare": 0.11453488372093024,
+      "exactParity": true
+    }
+  ],
+  "profiles": [
+    {
+      "arm": "baseline",
+      "round": 1,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 2779.5798929999983,
+      "projectionMs": 6.394684999999299,
+      "hostStealShare": 0.12566237698713095,
+      "exactParity": true,
+      "metrics": {
+        "boot.fetchBody": {
+          "n": 1,
+          "ms": 0.5425670000004175,
+          "bytes": 329620
+        },
+        "boot.wasmInstantiate": {
+          "n": 1,
+          "ms": 8.010012999999162,
+          "bytes": 0
+        },
+        "boot.fingerprint": {
+          "n": 1,
+          "ms": 1.2246400000003632,
+          "bytes": 0
+        },
+        "boot.journalReadDecodeNormalize": {
+          "n": 1,
+          "ms": 4.955772999997862,
+          "bytes": 0
+        },
+        "wasm.start.stringify": {
+          "n": 1,
+          "ms": 0.11048600000140141,
+          "bytes": 0
+        },
+        "wasm.start.utf8Encode": {
+          "n": 1,
+          "ms": 0.019748999999137595,
+          "bytes": 14461
+        },
+        "wasm.start.allocInput": {
+          "n": 1,
+          "ms": 0.0320579999970505,
+          "bytes": 14461
+        },
+        "wasm.start.copyInput": {
+          "n": 1,
+          "ms": 1.4065190000001166,
+          "bytes": 14461
+        },
+        "wasm.start.allocOutput": {
+          "n": 1,
+          "ms": 0.032518999996682396,
+          "bytes": 65536
+        },
+        "wasm.start.dispatch": {
+          "n": 1,
+          "ms": 2.5098399999988033,
+          "bytes": 14461
+        },
+        "wasm.start.utf8Decode": {
+          "n": 1,
+          "ms": 0.03467199999795412,
+          "bytes": 178
+        },
+        "wasm.start.jsonParse": {
+          "n": 1,
+          "ms": 0.03758699999889359,
+          "bytes": 178
+        },
+        "wasm.start.freeOutput": {
+          "n": 1,
+          "ms": 0.0049980000003415626,
+          "bytes": 0
+        },
+        "wasm.start.freeInput": {
+          "n": 1,
+          "ms": 0.003815999996731989,
+          "bytes": 0
+        },
+        "boot.startDispatch": {
+          "n": 1,
+          "ms": 4.556332000000111,
+          "bytes": 0
+        },
+        "wasm.context.stringify": {
+          "n": 511,
+          "ms": 195.06523599997672,
+          "bytes": 0
+        },
+        "wasm.context.utf8Encode": {
+          "n": 511,
+          "ms": 156.15986899999552,
+          "bytes": 53134956
+        },
+        "wasm.context.allocInput": {
+          "n": 511,
+          "ms": 2.6905990000050224,
+          "bytes": 53134956
+        },
+        "wasm.context.copyInput": {
+          "n": 511,
+          "ms": 16.67334600004324,
+          "bytes": 53134956
+        },
+        "wasm.context.allocOutput": {
+          "n": 511,
+          "ms": 2.029469000066456,
+          "bytes": 33488896
+        },
+        "wasm.context.dispatch": {
+          "n": 511,
+          "ms": 483.7874530000445,
+          "bytes": 53134956
+        },
+        "wasm.context.utf8Decode": {
+          "n": 511,
+          "ms": 15.197262000026967,
+          "bytes": 1415158
+        },
+        "wasm.context.jsonParse": {
+          "n": 511,
+          "ms": 33.32603899996684,
+          "bytes": 1415158
+        },
+        "wasm.context.freeOutput": {
+          "n": 511,
+          "ms": 0.7051949999804492,
+          "bytes": 0
+        },
+        "wasm.context.freeInput": {
+          "n": 511,
+          "ms": 0.5236950000034994,
+          "bytes": 0
+        },
+        "replay.context": {
+          "n": 511,
+          "ms": 914.1484889999738,
+          "bytes": 0
+        },
+        "replay.jsWitnessPolicy": {
+          "n": 511,
+          "ms": 56.40988400002607,
+          "bytes": 0
+        },
+        "replay.verify": {
+          "n": 512,
+          "ms": 978.7533889999941,
+          "bytes": 0
+        },
+        "wasm.commit.stringify": {
+          "n": 511,
+          "ms": 174.47740199995314,
+          "bytes": 0
+        },
+        "wasm.commit.utf8Encode": {
+          "n": 511,
+          "ms": 144.61936600004265,
+          "bytes": 53251082
+        },
+        "wasm.commit.allocInput": {
+          "n": 511,
+          "ms": 0.8869270000250253,
+          "bytes": 53251082
+        },
+        "wasm.commit.copyInput": {
+          "n": 511,
+          "ms": 7.384955999950762,
+          "bytes": 53251082
+        },
+        "wasm.commit.allocOutput": {
+          "n": 835,
+          "ms": 2.4771409999739262,
+          "bytes": 73154478
+        },
+        "wasm.commit.dispatch": {
+          "n": 835,
+          "ms": 1024.3030469999685,
+          "bytes": 97618552
+        },
+        "wasm.commit.utf8Decode": {
+          "n": 511,
+          "ms": 99.61945800001922,
+          "bytes": 45835460
+        },
+        "wasm.commit.jsonParse": {
+          "n": 511,
+          "ms": 182.7312210000273,
+          "bytes": 45835460
+        },
+        "wasm.commit.freeOutput": {
+          "n": 835,
+          "ms": 3.402278999939881,
+          "bytes": 0
+        },
+        "wasm.commit.freeInput": {
+          "n": 511,
+          "ms": 0.5558750000018335,
+          "bytes": 0
+        },
+        "replay.mutation": {
+          "n": 512,
+          "ms": 1661.5628409999736,
+          "bytes": 0
+        },
+        "replay.yield": {
+          "n": 64,
+          "ms": 112.67291699999623,
+          "bytes": 0
+        },
+        "wasm.commit.requiredGrowth": {
+          "n": 324,
+          "ms": 0.4533370000317518,
+          "bytes": 39665582
+        },
+        "wasm.commit.retryDispatch": {
+          "n": 324,
+          "ms": 483.49940099997184,
+          "bytes": 44367470
+        },
+        "wasm.rewind.stringify": {
+          "n": 1,
+          "ms": 0.1418230000017502,
+          "bytes": 0
+        },
+        "wasm.rewind.utf8Encode": {
+          "n": 1,
+          "ms": 0.0412319999995816,
+          "bytes": 103668
+        },
+        "wasm.rewind.allocInput": {
+          "n": 1,
+          "ms": 0.004055999997945037,
+          "bytes": 103668
+        },
+        "wasm.rewind.copyInput": {
+          "n": 1,
+          "ms": 0.015342999999120366,
+          "bytes": 103668
+        },
+        "wasm.rewind.allocOutput": {
+          "n": 2,
+          "ms": 0.002184000000852393,
+          "bytes": 154727
+        },
+        "wasm.rewind.dispatch": {
+          "n": 2,
+          "ms": 0.7283269999970798,
+          "bytes": 207336
+        },
+        "wasm.rewind.requiredGrowth": {
+          "n": 1,
+          "ms": 0.021973000002617482,
+          "bytes": 89191
+        },
+        "wasm.rewind.freeOutput": {
+          "n": 2,
+          "ms": 0.0040160000025935005,
+          "bytes": 0
+        },
+        "wasm.rewind.retryDispatch": {
+          "n": 1,
+          "ms": 0.345088999998552,
+          "bytes": 103668
+        },
+        "wasm.rewind.utf8Decode": {
+          "n": 1,
+          "ms": 0.012689000002865214,
+          "bytes": 89191
+        },
+        "wasm.rewind.jsonParse": {
+          "n": 1,
+          "ms": 0.14890500000183238,
+          "bytes": 89191
+        },
+        "wasm.rewind.freeInput": {
+          "n": 1,
+          "ms": 0.0011620000004768372,
+          "bytes": 0
+        },
+        "replay.total": {
+          "n": 1,
+          "ms": 2759.020557,
+          "bytes": 0
+        },
+        "wasm.leads.stringify": {
+          "n": 1,
+          "ms": 0.511861000002682,
+          "bytes": 0
+        },
+        "wasm.leads.utf8Encode": {
+          "n": 1,
+          "ms": 0.00855299999966519,
+          "bytes": 2249
+        },
+        "wasm.leads.allocInput": {
+          "n": 1,
+          "ms": 0.005638999999064254,
+          "bytes": 2249
+        },
+        "wasm.leads.copyInput": {
+          "n": 1,
+          "ms": 0.006119000001490349,
+          "bytes": 2249
+        },
+        "wasm.leads.allocOutput": {
+          "n": 1,
+          "ms": 0.002724000001762761,
+          "bytes": 65536
+        },
+        "wasm.leads.dispatch": {
+          "n": 1,
+          "ms": 0.6782209999983024,
+          "bytes": 2249
+        },
+        "wasm.leads.utf8Decode": {
+          "n": 1,
+          "ms": 0.007861000001867069,
+          "bytes": 234
+        },
+        "wasm.leads.jsonParse": {
+          "n": 1,
+          "ms": 0.01558400000067195,
+          "bytes": 234
+        },
+        "wasm.leads.freeOutput": {
+          "n": 1,
+          "ms": 0.23021700000026613,
+          "bytes": 0
+        },
+        "wasm.leads.freeInput": {
+          "n": 1,
+          "ms": 0.00791199999730452,
+          "bytes": 0
+        },
+        "wasm.cards.stringify": {
+          "n": 1,
+          "ms": 0.01329999999870779,
+          "bytes": 0
+        },
+        "wasm.cards.utf8Encode": {
+          "n": 1,
+          "ms": 0.0026639999996405095,
+          "bytes": 1386
+        },
+        "wasm.cards.allocInput": {
+          "n": 1,
+          "ms": 0.004776999998284737,
+          "bytes": 1386
+        },
+        "wasm.cards.copyInput": {
+          "n": 1,
+          "ms": 0.0018930000005639158,
+          "bytes": 1386
+        },
+        "wasm.cards.allocOutput": {
+          "n": 1,
+          "ms": 0.001092000002245186,
+          "bytes": 65536
+        },
+        "wasm.cards.dispatch": {
+          "n": 1,
+          "ms": 0.040140000000974396,
+          "bytes": 1386
+        },
+        "wasm.cards.utf8Decode": {
+          "n": 1,
+          "ms": 0.0017520000001240987,
+          "bytes": 129
+        },
+        "wasm.cards.jsonParse": {
+          "n": 1,
+          "ms": 0.003244999999878928,
+          "bytes": 129
+        },
+        "wasm.cards.freeOutput": {
+          "n": 1,
+          "ms": 0.000831000001198845,
+          "bytes": 0
+        },
+        "wasm.cards.freeInput": {
+          "n": 1,
+          "ms": 0.0006819999980507419,
+          "bytes": 0
+        },
+        "wasm.preview.stringify": {
+          "n": 1,
+          "ms": 0.016175000000657747,
+          "bytes": 0
+        },
+        "wasm.preview.utf8Encode": {
+          "n": 1,
+          "ms": 0.004145999999309424,
+          "bytes": 1177
+        },
+        "wasm.preview.allocInput": {
+          "n": 1,
+          "ms": 0.004066000001330394,
+          "bytes": 1177
+        },
+        "wasm.preview.copyInput": {
+          "n": 1,
+          "ms": 0.0039059999980963767,
+          "bytes": 1177
+        },
+        "wasm.preview.allocOutput": {
+          "n": 1,
+          "ms": 0.0014220000011846423,
+          "bytes": 65536
+        },
+        "wasm.preview.dispatch": {
+          "n": 1,
+          "ms": 0.07049600000027567,
+          "bytes": 1177
+        },
+        "wasm.preview.utf8Decode": {
+          "n": 1,
+          "ms": 0.003625000001193257,
+          "bytes": 108
+        },
+        "wasm.preview.jsonParse": {
+          "n": 1,
+          "ms": 0.02077099999951315,
+          "bytes": 108
+        },
+        "wasm.preview.freeOutput": {
+          "n": 1,
+          "ms": 0.0018930000005639158,
+          "bytes": 0
+        },
+        "wasm.preview.freeInput": {
+          "n": 1,
+          "ms": 0.0013620000027003698,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "arm": "candidate",
+      "round": 1,
+      "actions": 512,
+      "records": 511,
+      "journalBytes": 208439,
+      "stateBytes": 179175,
+      "stateHash": "dfec7f6865572574c8bbd755c13d716a4fe7a5b64be0c2c300d6a13d11e7bdbf",
+      "notebookHash": "e571e9fa69e329d3799be84e612f59d87df4bc4562a44ce472523b3ea9381634",
+      "restoreWallMs": 1925.6712359999983,
+      "projectionMs": 3.539120000001276,
+      "hostStealShare": 0.12608695652173912,
+      "exactParity": true,
+      "metrics": {
+        "boot.fetchBody": {
+          "n": 1,
+          "ms": 0.33146900000065216,
+          "bytes": 329620
+        },
+        "boot.wasmInstantiate": {
+          "n": 1,
+          "ms": 12.022485000001325,
+          "bytes": 0
+        },
+        "boot.fingerprint": {
+          "n": 1,
+          "ms": 5.9204050000007555,
+          "bytes": 0
+        },
+        "boot.journalReadDecodeNormalize": {
+          "n": 1,
+          "ms": 11.049960000000283,
+          "bytes": 0
+        },
+        "wasm.start.stringify": {
+          "n": 1,
+          "ms": 0.14529899999979534,
+          "bytes": 0
+        },
+        "wasm.start.utf8Encode": {
+          "n": 1,
+          "ms": 0.043435999999928754,
+          "bytes": 14461
+        },
+        "wasm.start.allocInput": {
+          "n": 1,
+          "ms": 0.029764999999315478,
+          "bytes": 14461
+        },
+        "wasm.start.copyInput": {
+          "n": 1,
+          "ms": 0.01910900000075344,
+          "bytes": 14461
+        },
+        "wasm.start.allocOutput": {
+          "n": 1,
+          "ms": 0.019138999999995576,
+          "bytes": 65536
+        },
+        "wasm.start.dispatch": {
+          "n": 1,
+          "ms": 11.428123999998206,
+          "bytes": 14461
+        },
+        "wasm.start.utf8Decode": {
+          "n": 1,
+          "ms": 0.026469999997061677,
+          "bytes": 178
+        },
+        "wasm.start.jsonParse": {
+          "n": 1,
+          "ms": 0.02724099999977625,
+          "bytes": 178
+        },
+        "wasm.start.freeOutput": {
+          "n": 1,
+          "ms": 0.005787999998574378,
+          "bytes": 0
+        },
+        "wasm.start.freeInput": {
+          "n": 1,
+          "ms": 0.0024339999981748406,
+          "bytes": 0
+        },
+        "boot.startDispatch": {
+          "n": 1,
+          "ms": 13.833136000001105,
+          "bytes": 0
+        },
+        "wasm.context.stringify": {
+          "n": 511,
+          "ms": 117.11067300002105,
+          "bytes": 0
+        },
+        "wasm.context.utf8Encode": {
+          "n": 511,
+          "ms": 114.41108300004635,
+          "bytes": 53134956
+        },
+        "wasm.context.allocInput": {
+          "n": 511,
+          "ms": 1.961814999991475,
+          "bytes": 53134956
+        },
+        "wasm.context.copyInput": {
+          "n": 511,
+          "ms": 7.148624999957974,
+          "bytes": 53134956
+        },
+        "wasm.context.allocOutput": {
+          "n": 511,
+          "ms": 1.7183180000101856,
+          "bytes": 33488896
+        },
+        "wasm.context.dispatch": {
+          "n": 511,
+          "ms": 441.36122600001545,
+          "bytes": 53134956
+        },
+        "wasm.context.utf8Decode": {
+          "n": 511,
+          "ms": 8.813793000008445,
+          "bytes": 1415158
+        },
+        "wasm.context.jsonParse": {
+          "n": 511,
+          "ms": 24.58967299996948,
+          "bytes": 1415158
+        },
+        "wasm.context.freeOutput": {
+          "n": 511,
+          "ms": 0.9135879999557801,
+          "bytes": 0
+        },
+        "wasm.context.freeInput": {
+          "n": 511,
+          "ms": 0.3323720000225876,
+          "bytes": 0
+        },
+        "replay.context": {
+          "n": 511,
+          "ms": 727.4317969999938,
+          "bytes": 0
+        },
+        "replay.jsWitnessPolicy": {
+          "n": 511,
+          "ms": 37.240716999982396,
+          "bytes": 0
+        },
+        "replay.verify": {
+          "n": 512,
+          "ms": 769.5179700000699,
+          "bytes": 0
+        },
+        "wasm.commit.stringify": {
+          "n": 511,
+          "ms": 222.82548499997574,
+          "bytes": 0
+        },
+        "wasm.commit.utf8Encode": {
+          "n": 511,
+          "ms": 110.55271199996787,
+          "bytes": 53251082
+        },
+        "wasm.commit.allocInput": {
+          "n": 511,
+          "ms": 1.3874720000130765,
+          "bytes": 53251082
+        },
+        "wasm.commit.copyInput": {
+          "n": 511,
+          "ms": 7.759310000041296,
+          "bytes": 53251082
+        },
+        "wasm.commit.allocOutput": {
+          "n": 513,
+          "ms": 0.606039000020246,
+          "bytes": 72679987
+        },
+        "wasm.commit.dispatch": {
+          "n": 513,
+          "ms": 474.25794400005543,
+          "bytes": 53477277
+        },
+        "wasm.commit.utf8Decode": {
+          "n": 511,
+          "ms": 76.9815120000203,
+          "bytes": 45835460
+        },
+        "wasm.commit.jsonParse": {
+          "n": 511,
+          "ms": 109.37921199996345,
+          "bytes": 45835460
+        },
+        "wasm.commit.freeOutput": {
+          "n": 513,
+          "ms": 0.9134130000238656,
+          "bytes": 0
+        },
+        "wasm.commit.freeInput": {
+          "n": 511,
+          "ms": 0.42024099998161546,
+          "bytes": 0
+        },
+        "replay.mutation": {
+          "n": 512,
+          "ms": 1012.6195499999776,
+          "bytes": 0
+        },
+        "replay.yield": {
+          "n": 64,
+          "ms": 92.68443800002206,
+          "bytes": 0
+        },
+        "wasm.commit.requiredGrowth": {
+          "n": 2,
+          "ms": 0.02373499999885098,
+          "bytes": 197171
+        },
+        "wasm.commit.retryDispatch": {
+          "n": 2,
+          "ms": 2.5399950000028184,
+          "bytes": 226195
+        },
+        "wasm.rewind.stringify": {
+          "n": 1,
+          "ms": 0.08795200000167824,
+          "bytes": 0
+        },
+        "wasm.rewind.utf8Encode": {
+          "n": 1,
+          "ms": 0.0367949999999837,
+          "bytes": 103668
+        },
+        "wasm.rewind.allocInput": {
+          "n": 1,
+          "ms": 0.0033760000005713664,
+          "bytes": 103668
+        },
+        "wasm.rewind.copyInput": {
+          "n": 1,
+          "ms": 0.01515300000028219,
+          "bytes": 103668
+        },
+        "wasm.rewind.allocOutput": {
+          "n": 1,
+          "ms": 0.0026739999993878882,
+          "bytes": 131072
+        },
+        "wasm.rewind.dispatch": {
+          "n": 1,
+          "ms": 0.47376299999814364,
+          "bytes": 103668
+        },
+        "wasm.rewind.utf8Decode": {
+          "n": 1,
+          "ms": 0.05224900000030175,
+          "bytes": 89191
+        },
+        "wasm.rewind.jsonParse": {
+          "n": 1,
+          "ms": 0.09450199999992037,
+          "bytes": 89191
+        },
+        "wasm.rewind.freeOutput": {
+          "n": 1,
+          "ms": 0.0016819999982544687,
+          "bytes": 0
+        },
+        "wasm.rewind.freeInput": {
+          "n": 1,
+          "ms": 0.0016819999982544687,
+          "bytes": 0
+        },
+        "replay.total": {
+          "n": 1,
+          "ms": 1880.4125679999997,
+          "bytes": 0
+        },
+        "wasm.leads.stringify": {
+          "n": 1,
+          "ms": 0.15631500000017695,
+          "bytes": 0
+        },
+        "wasm.leads.utf8Encode": {
+          "n": 1,
+          "ms": 0.008934000001318054,
+          "bytes": 2249
+        },
+        "wasm.leads.allocInput": {
+          "n": 1,
+          "ms": 0.0052680000007967465,
+          "bytes": 2249
+        },
+        "wasm.leads.copyInput": {
+          "n": 1,
+          "ms": 0.01043500000014319,
+          "bytes": 2249
+        },
+        "wasm.leads.allocOutput": {
+          "n": 1,
+          "ms": 0.0014520000004267786,
+          "bytes": 65536
+        },
+        "wasm.leads.dispatch": {
+          "n": 1,
+          "ms": 0.2374969999982568,
+          "bytes": 2249
+        },
+        "wasm.leads.utf8Decode": {
+          "n": 1,
+          "ms": 0.006009000000631204,
+          "bytes": 234
+        },
+        "wasm.leads.jsonParse": {
+          "n": 1,
+          "ms": 0.01602400000047055,
+          "bytes": 234
+        },
+        "wasm.leads.freeOutput": {
+          "n": 1,
+          "ms": 0.002843999998731306,
+          "bytes": 0
+        },
+        "wasm.leads.freeInput": {
+          "n": 1,
+          "ms": 0.0018119999986083712,
+          "bytes": 0
+        },
+        "wasm.cards.stringify": {
+          "n": 1,
+          "ms": 0.012128000002121553,
+          "bytes": 0
+        },
+        "wasm.cards.utf8Encode": {
+          "n": 1,
+          "ms": 0.0033049999983632006,
+          "bytes": 1386
+        },
+        "wasm.cards.allocInput": {
+          "n": 1,
+          "ms": 0.001051999999617692,
+          "bytes": 1386
+        },
+        "wasm.cards.copyInput": {
+          "n": 1,
+          "ms": 0.001852999997936422,
+          "bytes": 1386
+        },
+        "wasm.cards.allocOutput": {
+          "n": 1,
+          "ms": 0.0007709999990765937,
+          "bytes": 65536
+        },
+        "wasm.cards.dispatch": {
+          "n": 1,
+          "ms": 0.029153999999834923,
+          "bytes": 1386
+        },
+        "wasm.cards.utf8Decode": {
+          "n": 1,
+          "ms": 0.0012620000015886035,
+          "bytes": 129
+        },
+        "wasm.cards.jsonParse": {
+          "n": 1,
+          "ms": 0.0060990000019955914,
+          "bytes": 129
+        },
+        "wasm.cards.freeOutput": {
+          "n": 1,
+          "ms": 0.0011120000017399434,
+          "bytes": 0
+        },
+        "wasm.cards.freeInput": {
+          "n": 1,
+          "ms": 0.0013620000027003698,
+          "bytes": 0
+        },
+        "wasm.preview.stringify": {
+          "n": 1,
+          "ms": 0.013910999998188345,
+          "bytes": 0
+        },
+        "wasm.preview.utf8Encode": {
+          "n": 1,
+          "ms": 0.003585000002203742,
+          "bytes": 1177
+        },
+        "wasm.preview.allocInput": {
+          "n": 1,
+          "ms": 0.0019130000000586733,
+          "bytes": 1177
+        },
+        "wasm.preview.copyInput": {
+          "n": 1,
+          "ms": 0.003806000000622589,
+          "bytes": 1177
+        },
+        "wasm.preview.allocOutput": {
+          "n": 1,
+          "ms": 0.0021329999981389847,
+          "bytes": 65536
+        },
+        "wasm.preview.dispatch": {
+          "n": 1,
+          "ms": 0.05964999999923748,
+          "bytes": 1177
+        },
+        "wasm.preview.utf8Decode": {
+          "n": 1,
+          "ms": 0.004125999999814667,
+          "bytes": 108
+        },
+        "wasm.preview.jsonParse": {
+          "n": 1,
+          "ms": 0.014201000001776265,
+          "bytes": 108
+        },
+        "wasm.preview.freeOutput": {
+          "n": 1,
+          "ms": 0.001211999999213731,
+          "bytes": 0
+        },
+        "wasm.preview.freeInput": {
+          "n": 1,
+          "ms": 0.0010320000001229346,
+          "bytes": 0
+        }
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "arm": "baseline",
+      "blocked": true,
+      "freshState": true,
+      "originalSavedRawPreserved": true
+    },
+    {
+      "arm": "candidate",
+      "blocked": true,
+      "freshState": true,
+      "originalSavedRawPreserved": true
+    }
+  ],
+  "rulesFingerprint": "sha256-4dc965c4ae9c07dc4c6503c0d3004013a0a411759b118a094da855c0cbbd4885",
+  "result": "all-parity-passed",
+  "wasmResourceFetches": 17
+}

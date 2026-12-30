@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
 import { routeForShortcut } from '@/lib/constants';
 import type { SoundName } from '@/lib/sound';
 import type { GameEvent, GameMachineState } from '@/state/game-machine';
@@ -16,52 +16,36 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
   const previous = useRef({
     route: state.route, witness: state.witness, reset: state.scrollResetToken,
   });
-  const pendingFocus = useRef(0);
+  const pendingFocus = useRef<{ reset: number; route: NavRoute; targetId?: string } | null>(null);
 
-  const focusPanel = useCallback((targetId?: string) => {
-    if (pendingFocus.current) cancelAnimationFrame(pendingFocus.current);
-    pendingFocus.current = requestAnimationFrame(() => {
-      pendingFocus.current = 0;
-      const panel = panelRef.current;
-      const target = targetId ? document.getElementById(targetId) : null;
-      if (!panel || !target || !panel.contains(target)) {
-        panel?.focus({ preventScroll: true });
-        return;
-      }
-      target.focus({ preventScroll: true });
-      const viewport = panel.getBoundingClientRect();
-      const bounds = target.getBoundingClientRect();
-      if (bounds.top < viewport.top) panel.scrollTop -= viewport.top - bounds.top;
-      else if (bounds.bottom > viewport.bottom) panel.scrollTop += bounds.bottom - viewport.bottom;
-    });
-  }, [panelRef]);
-
-  useEffect(() => () => {
-    if (pendingFocus.current) cancelAnimationFrame(pendingFocus.current);
-  }, []);
+  const dispatchWithFocus = useCallback((event: GameEvent, targetId?: string) => {
+    const previousRequest = pendingFocus.current;
+    const route = event.type === 'NAVIGATE' ? event.route : event.type === 'ESCAPE_PRESSED' ? 'establishing' : stateRef.current.route;
+    pendingFocus.current = { reset: stateRef.current.scrollResetToken + 1, route, targetId };
+    if (!dispatch(event)) pendingFocus.current = previousRequest;
+  }, [dispatch, stateRef]);
 
   const navigate = useCallback((route: NavRoute, focus = false, targetId?: string) => {
     if (route !== stateRef.current.route) play('tab');
-    dispatch({ type: 'NAVIGATE', route, resetScroll: focus });
-    if (focus) focusPanel(targetId);
-  }, [dispatch, focusPanel, play, stateRef]);
+    const event: GameEvent = { type: 'NAVIGATE', route, resetScroll: focus };
+    if (focus) dispatchWithFocus(event, targetId);
+    else dispatch(event);
+  }, [dispatch, dispatchWithFocus, play, stateRef]);
 
   const advanceIntro = useCallback(() => {
     const step = stateRef.current.introStep;
     if (step === null) return;
     play(step === 1 ? 'token' : 'paper');
-    dispatch({ type: 'INTRO_NEXT' });
-    focusPanel();
-  }, [dispatch, focusPanel, play, stateRef]);
+    dispatchWithFocus({ type: 'INTRO_NEXT' });
+  }, [dispatchWithFocus, play, stateRef]);
 
   const skipIntro = useCallback(() => {
     if (stateRef.current.introStep === null) return;
     play('paper');
-    dispatch({ type: 'INTRO_SKIP' });
-    focusPanel();
-  }, [dispatch, focusPanel, play, stateRef]);
+    dispatchWithFocus({ type: 'INTRO_SKIP' });
+  }, [dispatchWithFocus, play, stateRef]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
     const old = previous.current;
@@ -69,6 +53,25 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
     const reset = old.reset !== state.scrollResetToken || old.route !== state.route ||
       state.route === 'witness' && old.witness !== state.witness;
     if (reset) panel.scrollTop = 0;
+
+    const request = pendingFocus.current;
+    if (!request || state.scrollResetToken < request.reset) return;
+    pendingFocus.current = null;
+    if (state.scrollResetToken !== request.reset || state.route !== request.route) return;
+    if (panel.closest('[inert]')) {
+      document.getElementById('reopen-panel')?.focus({ preventScroll: true });
+      return;
+    }
+    const target = request.targetId ? document.getElementById(request.targetId) : null;
+    if (!target || !panel.contains(target)) {
+      panel.focus({ preventScroll: true });
+      return;
+    }
+    target.focus({ preventScroll: true });
+    const viewport = panel.getBoundingClientRect();
+    const bounds = target.getBoundingClientRect();
+    if (bounds.top < viewport.top) panel.scrollTop -= viewport.top - bounds.top;
+    else if (bounds.bottom > viewport.bottom) panel.scrollTop += bounds.bottom - viewport.bottom;
   }, [panelRef, state.scrollResetToken, state.route, state.witness]);
 
   useEffect(() => {
@@ -100,14 +103,13 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
         } else if (current.route !== 'establishing') {
           event.preventDefault();
           play('tab');
-          dispatch({ type: 'ESCAPE_PRESSED' });
-          focusPanel();
+          dispatchWithFocus({ type: 'ESCAPE_PRESSED' });
         }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [advanceIntro, dispatch, focusPanel, navigate, play, skipIntro, stateRef]);
+  }, [advanceIntro, dispatch, dispatchWithFocus, navigate, play, skipIntro, stateRef]);
 
   return { navigate, advanceIntro, skipIntro };
 }

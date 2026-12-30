@@ -14,6 +14,43 @@ import {
 import { sampleNotebook } from './notebook-fixture';
 
 describe('gameReducer finite state machine', () => {
+  it('reopens the collapsed notebook when deliberate route navigation requests panel focus', () => {
+    const initial = createInitialState(false, 'static');
+    const collapsed = gameReducer(initial, { type: 'SET_PANEL_LAYOUT', layout: 'collapsed' });
+
+    const opened = gameReducer(collapsed, { type: 'NAVIGATE', route: 'evidence', resetScroll: true });
+    expect(opened.route).toBe('evidence');
+    expect(opened.panelLayout).toBe('open');
+    expect(opened.scrollResetToken).toBe(collapsed.scrollResetToken + 1);
+
+    const sameRoute = gameReducer(collapsed, { type: 'NAVIGATE', route: collapsed.route, resetScroll: true });
+    expect(sameRoute.panelLayout).toBe('open');
+
+    const passive = gameReducer(collapsed, { type: 'NAVIGATE', route: 'leads', resetScroll: false });
+    expect(passive.route).toBe('leads');
+    expect(passive.panelLayout).toBe('collapsed');
+
+    const expanded = gameReducer(initial, { type: 'SET_PANEL_LAYOUT', layout: 'sheet_expanded' });
+    const expandedNavigation = gameReducer(expanded, { type: 'NAVIGATE', route: 'board', resetScroll: true });
+    expect(expandedNavigation.panelLayout).toBe('sheet_expanded');
+  });
+
+  it('returns to the desk without reopening a deliberately collapsed notebook on Escape', () => {
+    const initial = createInitialState(false, 'static');
+    const evidence = gameReducer(initial, { type: 'NAVIGATE', route: 'evidence', resetScroll: true });
+    const collapsed = gameReducer(evidence, { type: 'SET_PANEL_LAYOUT', layout: 'collapsed' });
+    const returned = gameReducer(collapsed, { type: 'ESCAPE_PRESSED' });
+
+    expect(returned.route).toBe('establishing');
+    expect(returned.panelLayout).toBe('collapsed');
+    expect(returned.scrollResetToken).toBe(collapsed.scrollResetToken + 1);
+
+    const expanded = gameReducer(evidence, { type: 'SET_PANEL_LAYOUT', layout: 'sheet_expanded' });
+    const expandedReturn = gameReducer(expanded, { type: 'ESCAPE_PRESSED' });
+    expect(expandedReturn.route).toBe('establishing');
+    expect(expandedReturn.panelLayout).toBe('sheet_expanded');
+  });
+
   it('announces the recorded witness response instead of stale draft-ready text', () => {
     const notebook = sampleNotebook();
     const ready = gameReducer(createInitialState(false, 'static'), { type: 'ENGINE_READY', notebook });

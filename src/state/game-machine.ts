@@ -414,6 +414,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return {
         ...state,
         route: event.route,
+        panelLayout: event.resetScroll && state.panelLayout === 'collapsed' ? 'open' : state.panelLayout,
         introStep: event.route === 'establishing' ? state.introStep : null,
         pinOpen: false,
         toast: null,

@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /workspace/scratch/26ebbbd6b481/restore-highwater-candidate/candidate
+
+
+ Test Files  3 passed (3)
+      Tests  27 passed (27)
+   Start at  04:49:10
+   Duration  5.05s (tests 74%, transform 19%, import 6%, worker 1%)
+
+    Isolate  3 workers spawned · ~230ms startup each (spawn + environment, per file)
+             at least ~460ms faster with isolate: false — reuses workers across files instead of one per file
+
