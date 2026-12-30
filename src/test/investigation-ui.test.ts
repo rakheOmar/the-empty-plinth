@@ -88,22 +88,28 @@ describe('investigation affordances', () => {
     notebook.leads.push(
       { id: 'maintenance', title: 'Check maintenance records' },
       { id: 'press', title: 'Check the press list' },
-      { id: 'panel', title: 'Private fixture title' },
+      { id: 'panel', title: 'Test the recessed hold-to-mute switch.' },
+      { id: 'annex', title: 'Compare the candidate crates in the Annex and basement.' },
+      { id: 'crate-11', title: 'Private fixture title' },
     );
     const html = renderLeads({ notebook });
     const searchActions = html.match(/<button[^>]*data-action="search"[^>]*>[\s\S]*?<\/button>/g) ?? [];
-    expect(searchActions).toHaveLength(3);
+    expect(searchActions).toHaveLength(5);
     expect(searchActions.map(action => action.match(/aria-label="([^"]+)"/)?.[1])).toEqual([
       'Search: Check door records',
+      'Search: Test the recessed hold-to-mute switch.',
       'Search: Check maintenance records',
+      'Search: Compare the candidate crates in the Annex and basement.',
       'Search: Check the press list',
     ]);
     for (const action of searchActions) expect(action).toMatch(/Search<\/button>$/);
-    expect(html).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Verify the log, then inspect the recessed switch\.")(?=[^>]*aria-expanded="false")[^>]*>Verify<\/button>/);
+    expect(html).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Inspect the matching Annex crate\.")(?=[^>]*aria-expanded="false")[^>]*>Verify<\/button>/);
     expect(html).not.toContain('Private fixture title');
     const busy = renderLeads({ notebook, busy: true });
     expect(busy).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*aria-label="Search: Check door records")(?=[^>]*disabled="")[^>]*>/);
-    expect(busy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Verify the log, then inspect the recessed switch\.")(?=[^>]*disabled="")[^>]*>/);
+    expect(busy).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*aria-label="Search: Test the recessed hold-to-mute switch\.")(?=[^>]*disabled="")[^>]*>/);
+    expect(busy).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*aria-label="Search: Compare the candidate crates in the Annex and basement\.")(?=[^>]*disabled="")[^>]*>/);
+    expect(busy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Inspect the matching Annex crate\.")(?=[^>]*disabled="")[^>]*>/);
   });
 
   it('opens a single found record immediately but collapses multi-record discoveries', () => {

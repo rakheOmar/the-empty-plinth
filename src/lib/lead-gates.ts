@@ -52,21 +52,7 @@ const LEAD_PRESENTATION: Record<string, LeadPresentation> = {
   maintenance: { group: 'capsule' },
   press: { group: 'custody' },
   donor: { group: 'custody' },
-  panel: {
-    group: 'door',
-    title: 'Verify the log, then inspect the recessed switch.',
-    gate: defineGate({
-      prompt: 'Which interval in the west door log records the override itself?',
-      sourceIds: ['door'],
-      reviewHint: 'Separate the badge scans, the door propped interval and the hold-to-mute entry.',
-      options: [
-        { id: 'full', label: '18:42:00–18:46:00' },
-        { id: 'overnight', label: '20:00–07:30' },
-        { id: 'short', label: '18:44:02–18:45:01' },
-      ],
-      answers: { 'short': ['door'] },
-    }),
-  },
+  panel: { group: 'door' },
   'coat-rack': {
     group: 'door',
     title: 'Trace the marked carton seen outside.',
@@ -113,20 +99,7 @@ const LEAD_PRESENTATION: Record<string, LeadPresentation> = {
       bypassTip: { id: 'runner-tip', label: 'Tip from June' },
     }),
   },
-  annex: {
-    group: 'capsule',
-    gate: defineGate({
-      prompt: 'Where did the 17:40 work order say the capsule went?',
-      sourceIds: ['transfer'],
-      reviewHint: 'Follow the recorded destination. The work-order carbon does not identify the actual crate number.',
-      options: [
-        { id: 'basement', label: 'Basement crate #19' },
-        { id: 'red-annex', label: 'A dry, red-tagged Annex crate' },
-        { id: 'coat-rack', label: 'Behind the lobby coat rack' },
-      ],
-      answers: { 'red-annex': ['transfer'] },
-    }),
-  },
+  annex: { group: 'capsule' },
   'crate-11': {
     group: 'capsule',
     title: 'Inspect the matching Annex crate.',

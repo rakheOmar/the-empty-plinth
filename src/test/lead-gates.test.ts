@@ -46,9 +46,6 @@ describe('lead-gates', () => {
       cards: ['door', 'accession', 'transfer', 'crates'].map(id => ({ id, title: id, text: 'Collected source', facts: [] })),
     });
 
-    expect(LEAD_GATES.panel.validate('short', nb)).toBe(true);
-    expect(LEAD_GATES.panel.validate('full', nb)).toBe(false);
-
     expect(LEAD_GATES['crate-11'].validate('crate-11', nb)).toBe(true);
     expect(LEAD_GATES['crate-11'].validate('crate-14', nb)).toBe(false);
     expect(LEAD_GATES['crate-11'].validate('crate-19', nb)).toBe(false);
@@ -57,6 +54,18 @@ describe('lead-gates', () => {
     expect(LEAD_GATES.clerk.validate('transfer', nb)).toBe(true);
     expect(LEAD_GATES.clerk.validate('bulletin', nb)).toBe(false);
     expect(LEAD_GATES.clerk.validate('accession', nb)).toBe(false);
+  });
+
+  it('leaves the panel inspection and crate search to actual source-gated Blood lead availability', () => {
+    const nb = notebookWith({
+      cards: ['door', 'transfer'].map(id => ({ id, title: id, text: 'Collected source', facts: [] })),
+    });
+    for (const id of ['panel', 'annex']) {
+      expect(LEAD_GATES[id]).toBeUndefined();
+      expect(resolveLeadStatus(id, nb)).toEqual({ gate: null, bypassLabel: null });
+    }
+    expect(resolveLeadStatus('crate-11', nb).gate).not.toBeNull();
+    expect(resolveLeadStatus('coat-rack', nb).gate).not.toBeNull();
   });
 
   it('cannot verify an answer by ID alone, and source review contains only collected exhibits', () => {

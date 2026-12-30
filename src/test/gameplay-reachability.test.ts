@@ -52,6 +52,7 @@ describe('documentary recovery and verification', () => {
       if (open.length === 0) terminal.push(ready);
       for (const lead of open) {
         const { gate } = resolveLeadStatus(lead.id, notebook);
+        if (lead.id === 'panel' || lead.id === 'annex') expect(gate).toBeNull();
         if (gate) {
           gatedEdges++;
           expect(gate.options.some(option => gate.validate(option.id, notebook)), lead.id + ' after ' + path.join(',')).toBe(true);
@@ -80,6 +81,49 @@ describe('documentary recovery and verification', () => {
       'public-june': ['security', 'panel', 'alley', 'roster', 'runner'],
     });
   }, 30000);
+
+  it('allows direct inspection and candidate-crate search only after their actual source leads, without an early finding', async () => {
+    const run = await openBloodWasm(bytes());
+    const send = <T>(state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<T>({ case_file: caseFile, state, command }, 'investigation\n');
+    const start = send<EngineState>(undefined, { op: 'start' });
+    const open = (state: EngineState) => send<EngineListItem[]>(state, { op: 'leads' }).map(lead => lead.id);
+    const available = (state: EngineState) => send<Report>(state, { op: 'preview' }).available;
+    expect(open(start)).not.toContain('panel');
+    expect(open(start)).not.toContain('annex');
+    expect(send<EngineState>(start, { op: 'search', id: 'panel' }).error).toMatch(/not an active lead/);
+    expect(send<EngineState>(start, { op: 'search', id: 'annex' }).error).toMatch(/not an active lead/);
+
+    const withDoor = send<EngineState>(start, { op: 'search', id: 'security' });
+    expect(open(withDoor)).toContain('panel');
+    expect(open(withDoor)).not.toContain('annex');
+    expect(resolveLeadStatus('panel', makeNotebook(withDoor)).gate).toBeNull();
+    const inspected = send<EngineState>(withDoor, { op: 'search', id: 'panel' });
+    expect(inspected.error).toBeUndefined();
+    expect(inspected.evidence?.filter(id => !withDoor.evidence?.includes(id))).toEqual(['panel']);
+    expect(makeNotebook(inspected).cards.find(card => card.id === 'panel')?.text).toMatch(/apprentice cuff but no face/);
+    expect(available(inspected)).not.toContain('door');
+    expect(available(inspected)).not.toContain('public-june');
+
+    const withTransfer = send<EngineState>(start, { op: 'search', id: 'maintenance' });
+    expect(open(withTransfer)).toContain('annex');
+    expect(open(withTransfer)).not.toContain('panel');
+    expect(open(withTransfer)).not.toContain('crate-11');
+    expect(resolveLeadStatus('annex', makeNotebook(withTransfer)).gate).toBeNull();
+    const withCrates = send<EngineState>(withTransfer, { op: 'search', id: 'annex' });
+    expect(withCrates.error).toBeUndefined();
+    expect(withCrates.evidence?.filter(id => !withTransfer.evidence?.includes(id))).toEqual(['crates']);
+    expect(available(withCrates)).not.toContain('recovery');
+    expect(open(withCrates)).toContain('crate-11');
+    const notebook = makeNotebook(withCrates);
+    const gate = resolveLeadStatus('crate-11', notebook).gate!;
+    expect(collectedGateSources(gate, notebook).map(card => card.id)).toEqual(['accession', 'transfer', 'crates']);
+    expect(gate.validate('crate-11', notebook)).toBe(true);
+    expect(gate.validate('crate-14', notebook)).toBe(false);
+    expect(gate.validate('crate-19', notebook)).toBe(false);
+    const withSeal = send<EngineState>(withCrates, { op: 'search', id: 'crate-11' });
+    expect(available(withSeal)).toContain('recovery');
+  });
 
   it('preserves witness tip shortcuts and the handoff-based Annex route', async () => {
     const run = await openBloodWasm(bytes());

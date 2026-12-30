@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, type Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CaretRight, Check, Lock } from '@/components/Icons';
@@ -76,13 +77,13 @@ function ReportEntry({ line }: { line: string }) {
   );
 }
 
-function ReportDocument({ report }: { report: Report }) {
+function ReportDocument({ report, previewHeadingRef }: { report: Report; previewHeadingRef?: Ref<HTMLHeadingElement> }) {
   const heading = report.filed ? 'Official record' : 'Last draft preview';
   return (
     <article className="narrative-paper case-report-document" aria-label={heading}>
       <header className="case-document-masthead">
         <p className="case-document-office">Alderbrook Civic Hall</p>
-        <h2>{heading}</h2>
+        <h2 ref={previewHeadingRef} tabIndex={previewHeadingRef ? -1 : undefined}>{heading}</h2>
         <div className="case-document-status" data-filed={Boolean(report.filed)}>
           {report.filed && <Check size={14} aria-hidden="true" />}
           {report.filed ? 'Filed public report' : 'Draft — not filed'}
@@ -103,6 +104,14 @@ function ReportDocument({ report }: { report: Report }) {
   );
 }
 
+export function focusFreshReportPreview(previous: ReportDraft | null, draft: ReportDraft | null, heading: HTMLElement | null) {
+  if (!draft || draft.report.filed || draft === previous || !heading || heading.closest('[inert]')) return;
+  const panel = heading.closest<HTMLElement>('#panel');
+  if (!panel || panel.clientHeight === 0) return;
+  panel.scrollTop = 0;
+  heading.focus({ preventScroll: true });
+}
+
 export function ReportView({
   notebook,
   selectedFindings,
@@ -119,6 +128,20 @@ export function ReportView({
   // A validated filed snapshot is the final document, never a regenerated draft.
   const report = archivedReport?.filed ? archivedReport : notebook?.report;
   const closed = Boolean(report?.filed || notebook?.filed);
+  const preview = !closed && notebook && draftReport && !draftReport.report.filed && draftReport.findings.length > 0 &&
+    draftReport.findings.length === selectedFindings.length &&
+    draftReport.findings.every(id => selectedFindings.includes(id) && available.some(finding => finding.id === id))
+    ? draftReport.report : null;
+  const hasReportBody = Boolean(preview && ((preview.headline?.length ?? 0) > 0 || preview.private_note));
+
+  const previewHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousDraft = useRef(draftReport);
+  useLayoutEffect(() => {
+    const previous = previousDraft.current;
+    previousDraft.current = draftReport;
+    focusFreshReportPreview(previous, draftReport, hasReportBody ? previewHeadingRef.current : null);
+  }, [draftReport, hasReportBody]);
+
   if (closed) {
     return (
       <section className="narrative-view narrative-report case-report" aria-label="Filed public report">
@@ -129,15 +152,9 @@ export function ReportView({
       </section>
     );
   }
-  const preview = notebook && draftReport && !draftReport.report.filed && draftReport.findings.length > 0 &&
-    draftReport.findings.length === selectedFindings.length &&
-    draftReport.findings.every(id => selectedFindings.includes(id) && available.some(finding => finding.id === id))
-    ? draftReport.report : null;
-  const hasReportBody = Boolean(preview && ((preview.headline?.length ?? 0) > 0 || preview.private_note));
-
   return (
     <section className="narrative-view narrative-report case-report" aria-label="Public report findings and document">
-      {hasReportBody && preview && <ReportDocument report={preview} />}
+      {hasReportBody && preview && <ReportDocument report={preview} previewHeadingRef={previewHeadingRef} />}
       {!hasReportBody && notebook?.report?.private_note && (
         <section className="case-private-addendum" aria-label="Private addendum">
           <header><Lock size={16} aria-hidden="true" /><h3>Private addendum (not public)</h3></header>

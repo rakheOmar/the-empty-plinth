@@ -80,7 +80,7 @@ export function InterviewComposer({
     .map((id) => cards.find((c) => c.id === id))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const reply = mode === 'reply' ? getCustodyReplyGuidance(notebook, witness, pinned) : null;
-  const sendReady = canSend && (mode !== 'reply' || reply?.ready === true);
+  const sendReady = canSend && !interviewBusy && (mode !== 'reply' || reply?.ready === true);
   const actionLabel = mode === 'reply' && !reply ? 'Reply unavailable' : describeAction(mode, confrontSlot);
   const displayedChips = reply ? pinChips.filter(chip => !reply.records.some(card => card.id === chip.id)) : pinChips;
   const availableAttachments = reply ? reply.records : cards;
@@ -98,7 +98,7 @@ export function InterviewComposer({
     previous.current = { witness, mode, stance, pinned };
   }, [witness, mode, stance, pinned]);
 
-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       if (sendReady) onSend();
@@ -267,18 +267,22 @@ export function InterviewComposer({
 
       <div className="composer-pill" data-over-budget={overBudget || undefined}>
         {mode === 'ask' ? (
-          <input
-            id="question"
-            type="text"
-            className="pill-input"
-            aria-label={`Question for ${firstName}`}
-            aria-describedby={showBudget ? 'question-budget' : undefined}
-            aria-invalid={overBudget || undefined}
-            placeholder={`Ask ${firstName}…`}
-            value={question}
-            onChange={(e) => onChangeQuestion(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
+          <>
+            <textarea
+              id="question"
+              rows={2}
+              enterKeyHint="send"
+              className="pill-input"
+              aria-label={`Question for ${firstName}`}
+              aria-describedby={showBudget ? 'question-keyboard-hint question-budget' : 'question-keyboard-hint'}
+              aria-invalid={overBudget || undefined}
+              placeholder={`Ask ${firstName}…`}
+              value={question}
+              onChange={(e) => onChangeQuestion(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+            <span className="sr-only" id="question-keyboard-hint">Enter sends the question. Shift+Enter adds a new line.</span>
+          </>
         ) : (
           <div className="interview-composer-action" aria-label="Selected interview action" title={actionLabel}>
             {actionLabel}

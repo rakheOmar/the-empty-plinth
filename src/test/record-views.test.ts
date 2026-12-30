@@ -4,7 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { CompareView } from '@/components/CompareView';
-import { ReportActions, ReportView } from '@/components/ReportView';
+import { focusFreshReportPreview, ReportActions, ReportView } from '@/components/ReportView';
 import { TimelineView } from '@/components/TimelineView';
 import { ALL_SLOT_IDS } from '@/lib/constants';
 import { caseFile, openBloodWasm } from '@/lib/blood-engine';
@@ -120,6 +120,7 @@ describe('record notebook views', () => {
     } });
     const html = renderToStaticMarkup(createElement(ReportView, { notebook, selectedFindings: [], archivedReport: null, onToggleFinding: vi.fn() }));
     expect(html).toContain('Official record');
+    expect(html).not.toMatch(/<h2[^>]*tabindex="-1"[^>]*>Official record<\/h2>/);
     expect(html).toContain('Filed public report');
     expect(html).toContain('Physically verified');
     expect(html).toContain('Locate the capsule');
@@ -139,11 +140,39 @@ describe('record notebook views', () => {
     const explicitDraft = { findings: ['recovery'], report: { filed: false, headline: ['Draft content.'] } };
     const draft = renderToStaticMarkup(createElement(ReportView, { ...baseProps, draftReport: explicitDraft }));
     expect(draft).toContain('Draft content.');
+    expect(draft).toContain('<h2 tabindex="-1">Last draft preview</h2>');
     expect(renderToStaticMarkup(createElement(ReportView, { ...baseProps, selectedFindings: [], draftReport: explicitDraft }))).not.toContain('Draft content.');
     expect(draft).toContain('Draft — not filed');
     expect(draft).not.toContain('Filed public report');
     expect(draft).not.toContain('Signed admission');
     expect(draft).toContain('Findings for publication');
+  });
+
+  it('focuses and scrolls only distinct visible accepted draft previews', () => {
+    const draft = { findings: ['recovery'], report: { filed: false, headline: ['Draft content.'] } };
+    const panel = { clientHeight: 320, scrollTop: 430 };
+    const focus = vi.fn();
+    const closest = vi.fn((selector: string) => selector === '#panel' ? panel : null);
+    const heading = { closest, focus } as unknown as HTMLElement;
+    focusFreshReportPreview(null, draft, heading);
+    expect(panel.scrollTop).toBe(0);
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+    expect(focus).toHaveBeenCalledTimes(1);
+    panel.scrollTop = 180;
+    focusFreshReportPreview(draft, draft, heading);
+    focusFreshReportPreview(draft, null, heading);
+    focusFreshReportPreview(draft, { ...draft }, null);
+    focusFreshReportPreview(draft, { ...draft, report: { ...draft.report, filed: true } }, heading);
+    expect(panel.scrollTop).toBe(180);
+    expect(focus).toHaveBeenCalledTimes(1);
+    closest.mockImplementation(selector => selector === '[inert]' ? panel : null);
+    focusFreshReportPreview(null, draft, heading);
+    expect(panel.scrollTop).toBe(180);
+    expect(focus).toHaveBeenCalledTimes(1);
+    closest.mockImplementation(selector => selector === '#panel' ? panel : null);
+    panel.clientHeight = 0;
+    focusFreshReportPreview(null, draft, heading);
+    expect(focus).toHaveBeenCalledTimes(1);
   });
 
   it('keeps a fresh private addendum reviewable without requiring any public finding', () => {

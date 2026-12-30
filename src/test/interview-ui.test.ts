@@ -73,6 +73,9 @@ describe('interview presentation states', () => {
   it('keeps the normal composer quiet and labels its real controls', () => {
     const html = composer();
     expect(html).toContain('aria-label="Question for Arthur"');
+    expect(html).toMatch(/<textarea[^>]*id="question"[^>]*rows="2"/);
+    expect(html).toMatch(/enterkeyhint="send"/i);
+    expect(html).toContain('Shift+Enter adds a new line.');
     expect(html).toContain('aria-label="Interview mode"');
     expect(html).toContain('aria-label="Interview stance"');
     expect(html).toContain('aria-label="Attach exhibits (0 attached)"');
@@ -85,7 +88,7 @@ describe('interview presentation states', () => {
   it('shows the actual UTF-8 boundary before exceeding it without changing the send guard', () => {
     const near = composer({ question: '例'.repeat(140), canSend: true });
     expect(near).toContain('420/500');
-    expect(near).toContain('aria-describedby="question-budget"');
+    expect(near).toContain('aria-describedby="question-keyboard-hint question-budget"');
     expect(near).not.toContain('aria-invalid="true"');
     const exact = composer({ question: 'é'.repeat(250), canSend: true });
     expect(exact).toContain('500/500');
@@ -114,7 +117,7 @@ describe('interview presentation states', () => {
   });
 
   it('uses genuine pending state and keeps the submit control disabled', () => {
-    const html = composer({ question: 'A question', interviewBusy: true, canSend: false });
+    const html = composer({ question: 'A question', interviewBusy: true, canSend: true });
     expect(html).toContain('aria-busy="true"');
     expect(html).toContain('data-pending="true"');
     expect(html).toMatch(/aria-label="Interview action in progress"[^>]*disabled/);

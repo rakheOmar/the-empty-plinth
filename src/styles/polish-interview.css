@@ -687,9 +687,18 @@
 }
 
 .interview-composer .pill-input {
+  height: 38px;
+  min-height: 38px;
+  padding-block: 2px;
   border-radius: 6px;
   background: transparent;
   caret-color: var(--recorder-text);
+  resize: none;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  scrollbar-width: thin;
+  scrollbar-color: var(--recorder-brass) transparent;
 }
 
 .interview-composer .pill-input::placeholder {
@@ -1026,8 +1035,16 @@
     padding: 0;
   }
   .interview-composer .pill-input {
+    height: 44px;
     min-height: 44px;
     font-size: 16px;
+    line-height: 19px;
+  }
+  .case-shell[data-route="witness"] .wb-composer-wrap:has(.interview-composer) {
+    padding-block: 5px 6px;
+  }
+  .case-shell[data-route="witness"] .interview-pending-control + .interview-composer {
+    margin-top: 4px;
   }
   .interview-composer .floating-chip {
     height: 44px;

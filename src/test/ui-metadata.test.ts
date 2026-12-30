@@ -28,9 +28,9 @@ describe('case presentation metadata', () => {
     expect(TIMELINE_HINTS['reyes-draft'].chronology).toBeLessThan(TIMELINE_HINTS.bulletin.chronology);
   });
 
-  it('keeps all lead groups and the eight deduction prompt definitions', () => {
+  it('keeps all lead groups and the six remaining deduction prompt definitions', () => {
     expect(Object.keys(LEAD_GROUP_MAP)).toHaveLength(14);
-    expect(Object.keys(LEAD_GATES)).toHaveLength(8);
+    expect(Object.keys(LEAD_GATES).sort()).toEqual(['archive', 'clerk', 'coat-rack', 'crate-11', 'roster', 'runner']);
     expect(LEAD_GROUP_MAP['runner-tip']).toBe('door');
     expect(LEAD_GROUP_MAP['crate-11']).toBe('capsule');
     expect(LEAD_GROUP_MAP.clerk).toBe('custody');
