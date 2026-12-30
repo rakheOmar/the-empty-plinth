@@ -1,0 +1,1914 @@
+[
+  {
+    "label": "control",
+    "trial": 0,
+    "target": "witness",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7653.520317999999,
+    "readyWall": 5116.6173579999995,
+    "routeClick": 5831.310296,
+    "routeNavigationMs": 1822.2100219999993,
+    "actionWall": 7805.819309,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.3,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 10,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5838/?render=static",
+        "type": "Document",
+        "time": 7661.692721,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7662.04549,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-CTnfm56S.js",
+        "type": "Script",
+        "time": 7662.032517,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 216339,
+        "path": "/assets/index-CTnfm56S.js"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/icon.svg",
+        "type": "Image",
+        "time": 7664.730431,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7664.264801,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7664.276249,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7664.601213,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7664.730091,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5838/minico/health",
+        "type": "Fetch",
+        "time": 7664.612244,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 7669.14212,
+        "finished": false,
+        "status": 200,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 3036.699999999255,
+        "interactReady": 4737.199999999255
+      },
+      "longTasks": [
+        134,
+        962,
+        115,
+        60,
+        51,
+        61,
+        53,
+        132,
+        102,
+        61,
+        315,
+        52,
+        1330
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7669.586817,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 825,
+      "LayoutObjects": 572,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 734,
+      "Resources": 19,
+      "ContextLifecycleStateObservers": 15,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 52,
+      "LayoutCount": 16,
+      "RecalcStyleCount": 37,
+      "LayoutDuration": 0.975061,
+      "RecalcStyleDuration": 0.503745,
+      "DevToolsCommandDuration": 0.483974,
+      "ScriptDuration": 1.948642,
+      "V8CompileDuration": 0,
+      "TaskDuration": 5.299793,
+      "TaskOtherDuration": 1.388371,
+      "ThreadTime": 7.07736,
+      "ProcessTime": 9.47,
+      "JSHeapUsedSize": 6685136,
+      "JSHeapTotalSize": 10559488,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7663.754713,
+      "NavigationStart": 7661.692385
+    }
+  },
+  {
+    "label": "candidate",
+    "trial": 0,
+    "target": "witness",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7235.447597,
+    "readyWall": 4587.472763,
+    "routeClick": 5328.659898,
+    "routeNavigationMs": 1906.7876990000004,
+    "actionWall": 7621.024001,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.35,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 190266,
+      "scripts": [
+        "/assets/index-6evLajRU.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 11,
+      "scriptBytes": 220143,
+      "scripts": [
+        "/assets/index-6evLajRU.js",
+        "/assets/action-routes-D52m5Uyv.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5839/?render=static",
+        "type": "Document",
+        "time": 7673.70218,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7674.015712,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-6evLajRU.js",
+        "type": "Script",
+        "time": 7674.003301,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 190266,
+        "path": "/assets/index-6evLajRU.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/icon.svg",
+        "type": "Image",
+        "time": 7676.441578,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7676.026176,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7676.044298,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7676.3334,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7676.43639,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7679.365933,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 29877,
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 7679.370128,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/minico/health",
+        "type": "Fetch",
+        "time": 7676.352703,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 2734.2999999998137,
+        "interactReady": 4368.5
+      },
+      "longTasks": [
+        63,
+        144,
+        827,
+        79,
+        83,
+        110,
+        83,
+        69,
+        254,
+        70,
+        173,
+        63,
+        658,
+        51,
+        185
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7681.34747,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 825,
+      "LayoutObjects": 575,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 737,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 15,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 52,
+      "LayoutCount": 21,
+      "RecalcStyleCount": 38,
+      "LayoutDuration": 0.891009,
+      "RecalcStyleDuration": 0.469617,
+      "DevToolsCommandDuration": 0.623424,
+      "ScriptDuration": 1.863787,
+      "V8CompileDuration": 0,
+      "TaskDuration": 5.3145,
+      "TaskOtherDuration": 1.466663,
+      "ThreadTime": 6.898324,
+      "ProcessTime": 8.99,
+      "JSHeapUsedSize": 7012268,
+      "JSHeapTotalSize": 11345920,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7675.599945,
+      "NavigationStart": 7673.700817
+    }
+  },
+  {
+    "label": "control",
+    "trial": 0,
+    "target": "board",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7484.652276000001,
+    "readyWall": 5305.840853999998,
+    "routeClick": 5659.094725999999,
+    "routeNavigationMs": 1825.5575500000014,
+    "actionWall": 9793.942671999997,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.5,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 10,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5838/?render=static",
+        "type": "Document",
+        "time": 7683.759484,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7684.01333,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-CTnfm56S.js",
+        "type": "Script",
+        "time": 7683.999042,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 216339,
+        "path": "/assets/index-CTnfm56S.js"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/icon.svg",
+        "type": "Image",
+        "time": 7686.935871,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7686.337239,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7686.346421,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7686.693572,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7686.928423,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/board.webp",
+        "type": "Image",
+        "time": 7691.091223,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 75470,
+        "path": "/fallback/board.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5838/minico/health",
+        "type": "Fetch",
+        "time": 7686.711611,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 3156.600000000559,
+        "interactReady": 4795.4000000003725
+      },
+      "longTasks": [
+        52,
+        164,
+        1004,
+        164,
+        99,
+        99,
+        63,
+        200,
+        135,
+        172,
+        1599,
+        63,
+        88,
+        54,
+        76,
+        633,
+        392
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7693.572748,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 2187,
+      "LayoutObjects": 440,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 907,
+      "Resources": 19,
+      "ContextLifecycleStateObservers": 31,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 48,
+      "LayoutCount": 22,
+      "RecalcStyleCount": 55,
+      "LayoutDuration": 0.775502,
+      "RecalcStyleDuration": 0.750797,
+      "DevToolsCommandDuration": 0.786506,
+      "ScriptDuration": 3.026857,
+      "V8CompileDuration": 0,
+      "TaskDuration": 7.166404,
+      "TaskOtherDuration": 1.826742,
+      "ThreadTime": 9.033882,
+      "ProcessTime": 12.39,
+      "JSHeapUsedSize": 7867348,
+      "JSHeapTotalSize": 15015936,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7685.915452,
+      "NavigationStart": 7683.75927
+    }
+  },
+  {
+    "label": "candidate",
+    "trial": 0,
+    "target": "board",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7997.345866000003,
+    "readyWall": 4786.2441400000025,
+    "routeClick": 5642.464854999998,
+    "routeNavigationMs": 2354.881011000005,
+    "actionWall": 9555.101567999998,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.35,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 190266,
+      "scripts": [
+        "/assets/index-6evLajRU.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 11,
+      "scriptBytes": 220143,
+      "scripts": [
+        "/assets/index-6evLajRU.js",
+        "/assets/action-routes-D52m5Uyv.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5839/?render=static",
+        "type": "Document",
+        "time": 7695.206087,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7695.526095,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-6evLajRU.js",
+        "type": "Script",
+        "time": 7695.5201,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 190266,
+        "path": "/assets/index-6evLajRU.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/icon.svg",
+        "type": "Image",
+        "time": 7698.150695,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7697.773334,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7697.796699,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7698.084599,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7698.148843,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7701.363612,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 29877,
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/board.webp",
+        "type": "Image",
+        "time": 7701.363841,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 75470,
+        "path": "/fallback/board.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/minico/health",
+        "type": "Fetch",
+        "time": 7698.099588,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 2940.7000000001863,
+        "interactReady": 4596
+      },
+      "longTasks": [
+        71,
+        133,
+        227,
+        85,
+        195,
+        831,
+        262,
+        77,
+        59,
+        53,
+        461,
+        398,
+        567,
+        750,
+        348
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7704.776895,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 2187,
+      "LayoutObjects": 425,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 901,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 31,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 50,
+      "LayoutCount": 22,
+      "RecalcStyleCount": 51,
+      "LayoutDuration": 0.675398,
+      "RecalcStyleDuration": 0.918009,
+      "DevToolsCommandDuration": 0.820474,
+      "ScriptDuration": 2.963813,
+      "V8CompileDuration": 0,
+      "TaskDuration": 7.28987,
+      "TaskOtherDuration": 1.912176,
+      "ThreadTime": 8.839124,
+      "ProcessTime": 12.35,
+      "JSHeapUsedSize": 7974376,
+      "JSHeapTotalSize": 15278080,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7697.297183,
+      "NavigationStart": 7695.205819
+    }
+  },
+  {
+    "label": "candidate",
+    "trial": 1,
+    "target": "witness",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7125.632224000001,
+    "readyWall": 4671.5372759999955,
+    "routeClick": 5433.963896999994,
+    "routeNavigationMs": 1691.6683270000067,
+    "actionWall": 7265.945058999998,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.35,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 190266,
+      "scripts": [
+        "/assets/index-6evLajRU.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 11,
+      "scriptBytes": 220143,
+      "scripts": [
+        "/assets/index-6evLajRU.js",
+        "/assets/action-routes-D52m5Uyv.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5839/?render=static",
+        "type": "Document",
+        "time": 7705.620061,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7705.903497,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-6evLajRU.js",
+        "type": "Script",
+        "time": 7705.902757,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 190266,
+        "path": "/assets/index-6evLajRU.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/icon.svg",
+        "type": "Image",
+        "time": 7708.526044,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7708.111023,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7708.113746,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7708.419942,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7708.520945,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7711.480573,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 29877,
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 7711.481185,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/minico/health",
+        "type": "Fetch",
+        "time": 7708.43195,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 2901.600000000559,
+        "interactReady": 4492.800000000745
+      },
+      "longTasks": [
+        97,
+        133,
+        184,
+        344,
+        601,
+        57,
+        52,
+        107,
+        67,
+        282,
+        339,
+        61,
+        348
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7712.900153,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 825,
+      "LayoutObjects": 575,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 737,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 15,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 50,
+      "LayoutCount": 21,
+      "RecalcStyleCount": 38,
+      "LayoutDuration": 0.684363,
+      "RecalcStyleDuration": 0.291019,
+      "DevToolsCommandDuration": 0.626283,
+      "ScriptDuration": 1.701095,
+      "V8CompileDuration": 0,
+      "TaskDuration": 5.023899,
+      "TaskOtherDuration": 1.721139,
+      "ThreadTime": 6.523474,
+      "ProcessTime": 9.21,
+      "JSHeapUsedSize": 7029848,
+      "JSHeapTotalSize": 10559488,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7707.907703,
+      "NavigationStart": 7705.619074
+    }
+  },
+  {
+    "label": "control",
+    "trial": 1,
+    "target": "witness",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 5867.071932999999,
+    "readyWall": 4799.746849999996,
+    "routeClick": 5212.407173,
+    "routeNavigationMs": 654.6647599999997,
+    "actionWall": 6025.152697999998,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.55,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 10,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5838/?render=static",
+        "type": "Document",
+        "time": 7713.961491,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7714.192482,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-CTnfm56S.js",
+        "type": "Script",
+        "time": 7714.190158,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 216339,
+        "path": "/assets/index-CTnfm56S.js"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/icon.svg",
+        "type": "Image",
+        "time": 7716.902218,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7716.516169,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7716.536589,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7716.812296,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7716.90188,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5838/minico/health",
+        "type": "Fetch",
+        "time": 7716.855244,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 7719.59482,
+        "finished": false,
+        "status": 200,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 2938.7999999998137,
+        "interactReady": 4606.0999999996275
+      },
+      "longTasks": [
+        65,
+        65,
+        109,
+        83,
+        134,
+        833,
+        68,
+        111,
+        53,
+        175,
+        385,
+        62,
+        76
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7720.000733,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 825,
+      "LayoutObjects": 572,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 734,
+      "Resources": 19,
+      "ContextLifecycleStateObservers": 15,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 50,
+      "LayoutCount": 20,
+      "RecalcStyleCount": 34,
+      "LayoutDuration": 0.527132,
+      "RecalcStyleDuration": 0.280693,
+      "DevToolsCommandDuration": 0.622504,
+      "ScriptDuration": 1.232187,
+      "V8CompileDuration": 0,
+      "TaskDuration": 3.902,
+      "TaskOtherDuration": 1.239484,
+      "ThreadTime": 5.363703,
+      "ProcessTime": 7.25,
+      "JSHeapUsedSize": 6751680,
+      "JSHeapTotalSize": 10821632,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7716.041521,
+      "NavigationStart": 7713.959365
+    }
+  },
+  {
+    "label": "candidate",
+    "trial": 1,
+    "target": "board",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7218.968176000002,
+    "readyWall": 5093.346848000001,
+    "routeClick": 5673.275268999998,
+    "routeNavigationMs": 1545.6929070000042,
+    "actionWall": 8917.066713999993,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.35,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 190266,
+      "scripts": [
+        "/assets/index-6evLajRU.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 11,
+      "scriptBytes": 220143,
+      "scripts": [
+        "/assets/index-6evLajRU.js",
+        "/assets/action-routes-D52m5Uyv.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5839/?render=static",
+        "type": "Document",
+        "time": 7720.429764,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7720.69313,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-6evLajRU.js",
+        "type": "Script",
+        "time": 7720.690918,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 190266,
+        "path": "/assets/index-6evLajRU.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/icon.svg",
+        "type": "Image",
+        "time": 7723.429753,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7722.980824,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7722.998335,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7723.344301,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7723.426782,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7726.540902,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 29877,
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/board.webp",
+        "type": "Image",
+        "time": 7726.545283,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 75470,
+        "path": "/fallback/board.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/minico/health",
+        "type": "Fetch",
+        "time": 7723.359201,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 2994.9000000003725,
+        "interactReady": 4690.700000000186
+      },
+      "longTasks": [
+        202,
+        982,
+        132,
+        63,
+        412,
+        103,
+        113,
+        77,
+        63,
+        344,
+        275,
+        56,
+        59,
+        230,
+        916,
+        176
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7729.440075,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 2187,
+      "LayoutObjects": 425,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 901,
+      "Resources": 20,
+      "ContextLifecycleStateObservers": 31,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 50,
+      "LayoutCount": 21,
+      "RecalcStyleCount": 51,
+      "LayoutDuration": 0.71958,
+      "RecalcStyleDuration": 0.858012,
+      "DevToolsCommandDuration": 0.681108,
+      "ScriptDuration": 2.321908,
+      "V8CompileDuration": 0,
+      "TaskDuration": 6.330734,
+      "TaskOtherDuration": 1.750126,
+      "ThreadTime": 8.149025,
+      "ProcessTime": 10.81,
+      "JSHeapUsedSize": 7929488,
+      "JSHeapTotalSize": 15015936,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 7722.409548,
+      "NavigationStart": 7720.42954
+    }
+  },
+  {
+    "label": "control",
+    "trial": 1,
+    "target": "board",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "routeReady": 7990.890816999992,
+    "readyWall": 5169.801158999995,
+    "routeClick": 5788.782680999997,
+    "routeNavigationMs": 2202.1081359999953,
+    "actionWall": 11117.417503000004,
+    "network": {
+      "effectiveType": "4g",
+      "downlink": 1.35,
+      "rtt": 150,
+      "saveData": false
+    },
+    "initial": {
+      "requests": 9,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "after": {
+      "requests": 10,
+      "scriptBytes": 216339,
+      "scripts": [
+        "/assets/index-CTnfm56S.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": []
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5838/?render=static",
+        "type": "Document",
+        "time": 7730.791264,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7731.050115,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/index-CTnfm56S.js",
+        "type": "Script",
+        "time": 7731.045288,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 216339,
+        "path": "/assets/index-CTnfm56S.js"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/icon.svg",
+        "type": "Image",
+        "time": 7733.47785,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7733.198725,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7733.207568,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5838/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7733.401467,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7733.476784,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5838/fallback/board.webp",
+        "type": "Image",
+        "time": 7738.512216,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 75470,
+        "path": "/fallback/board.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5838/minico/health",
+        "type": "Fetch",
+        "time": 7733.415847,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "startup": {
+      "marks": {
+        "shell": 2673.699999999255,
+        "interactReady": 4601.199999999255
+      },
+      "longTasks": [
+        62,
+        186,
+        565,
+        59,
+        76,
+        107,
+        201,
+        66,
+        238,
+        56,
+        1557,
+        65,
+        60,
+        932,
+        138,
+        921
+      ]
+    },
+    "metrics": {
+      "Timestamp": 7741.932693,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 6,
+      "Frames": 5,
+      "JSEventListeners": 2187,
+      "LayoutObjects": 440,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 907,
+      "Resources": 19,
+      "ContextLifecycleStateObservers": 31,
+      "V8PerContextDatas": 4,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 6,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 2,
+      "ArrayBufferContents": 50,
+      "LayoutCount": 22,
+      "RecalcStyleCount": 52,
+      "LayoutDuration": 0.736414,
+      "RecalcStyleDuration": 1.374391,
+      "DevToolsCommandDuration": 0.763823,
+      "ScriptDuration": 2.767909,
+      "V8CompileDuration": 0,
+      "TaskDuration": 7.685584,
+      "TaskOtherDuration": 2.043047,
+      "ThreadTime": 9.875987,
+      "ProcessTime": 13.4,
+      "JSHeapUsedSize": 7839064,
+      "JSHeapTotalSize": 14229504,
+      "FirstMeaningfulPaint": 7733.571028,
+      "DomContentLoaded": 7732.893705,
+      "NavigationStart": 7730.790944
+    }
+  },
+  {
+    "label": "candidate-fault-restore",
+    "errors": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "ActionRouteLoadError: Investigation view could not load.\n    at http://127.0.0.1:5839/assets/index-6evLajRU.js:79:18680",
+      "ActionRouteLoadError: Investigation view could not load.\n    at http://127.0.0.1:5839/assets/index-6evLajRU.js:79:18680",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "failed": {
+      "requests": 12,
+      "scriptBytes": 190266,
+      "scripts": [
+        "/assets/index-6evLajRU.js",
+        "/assets/action-routes-D52m5Uyv.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": [
+        {
+          "path": "/assets/action-routes-D52m5Uyv.js",
+          "failed": "net::ERR_INTERNET_DISCONNECTED"
+        }
+      ]
+    },
+    "retry": {
+      "requests": 13,
+      "scriptBytes": 220143,
+      "scripts": [
+        "/assets/index-6evLajRU.js",
+        "/assets/action-routes-D52m5Uyv.js",
+        "/assets/action-routes-D52m5Uyv.js"
+      ],
+      "manifest": 0,
+      "glbs": [],
+      "failed": [
+        {
+          "path": "/assets/action-routes-D52m5Uyv.js",
+          "failed": "net::ERR_INTERNET_DISCONNECTED"
+        }
+      ]
+    },
+    "focus": "question",
+    "savedRouteReady": 6051.109121999994,
+    "savedCommands": [
+      {
+        "op": "search",
+        "id": "maintenance"
+      }
+    ],
+    "savedLocation": {
+      "route": "witness",
+      "witness": "arthur",
+      "selectedCard": "transfer",
+      "selectedCast": "arthur",
+      "introStep": null
+    },
+    "requests": [
+      {
+        "url": "http://127.0.0.1:5839/?render=static",
+        "type": "Document",
+        "time": 7743.268251,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7743.752574,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-6evLajRU.js",
+        "type": "Script",
+        "time": 7743.729239,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 190266,
+        "path": "/assets/index-6evLajRU.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/icon.svg",
+        "type": "Image",
+        "time": 7747.975706,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7747.385848,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7747.446489,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7747.831664,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7747.965313,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7752.35576,
+        "finished": true,
+        "failed": "net::ERR_INTERNET_DISCONNECTED",
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/evidence.webp",
+        "type": "Image",
+        "time": 7751.850092,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 82486,
+        "path": "/fallback/evidence.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 7752.3445,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7754.406445,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 29877,
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/leads.webp",
+        "type": "Image",
+        "time": 7757.019716,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 77142,
+        "path": "/fallback/leads.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/?render=static",
+        "type": "Document",
+        "time": 7758.316429,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 540,
+        "path": "/"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-w-x6dlj7.css",
+        "type": "Stylesheet",
+        "time": 7758.788594,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 42257,
+        "path": "/assets/index-w-x6dlj7.css"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/index-6evLajRU.js",
+        "type": "Script",
+        "time": 7758.783036,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 190266,
+        "path": "/assets/index-6evLajRU.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/icon.svg",
+        "type": "Image",
+        "time": 7760.676924,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 538,
+        "path": "/assets/icon.svg"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "type": "Font",
+        "time": 7760.577514,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 49284,
+        "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "type": "Font",
+        "time": 7760.580929,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 61904,
+        "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/engine-cQvF486H.wasm",
+        "type": "Fetch",
+        "time": 7760.607041,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 100133,
+        "path": "/assets/engine-cQvF486H.wasm"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/establishing.webp",
+        "type": "Image",
+        "time": 7760.673651,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 169233,
+        "path": "/fallback/establishing.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/assets/action-routes-D52m5Uyv.js",
+        "type": "Script",
+        "time": 7762.721838,
+        "finished": true,
+        "status": 200,
+        "encoding": "gzip",
+        "encodedBytes": 29877,
+        "path": "/assets/action-routes-D52m5Uyv.js"
+      },
+      {
+        "url": "http://127.0.0.1:5839/fallback/witness-arthur-neutral.webp",
+        "type": "Image",
+        "time": 7762.846022,
+        "finished": true,
+        "status": 200,
+        "encodedBytes": 53418,
+        "path": "/fallback/witness-arthur-neutral.webp"
+      },
+      {
+        "url": "http://127.0.0.1:5839/minico/health",
+        "type": "Fetch",
+        "time": 7747.85684,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      },
+      {
+        "url": "http://127.0.0.1:5839/minico/health",
+        "type": "Fetch",
+        "time": 7760.609254,
+        "finished": false,
+        "status": 503,
+        "path": "/minico/health"
+      }
+    ],
+    "result": "pass"
+  }
+]

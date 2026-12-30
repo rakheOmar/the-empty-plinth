@@ -3,6 +3,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import type { Notebook, WitnessId } from '@/types/game';
 import { ALL_SLOT_IDS, SLOT_ROWS, SLOT_TIMES, slotDescription, WITNESS_NAME } from '@/lib/constants';
 import { ArrowClockwise, Lock } from '@/components/Icons';
+import { VerbalPassComparison } from '@/components/VerbalPassComparison';
 import '@/styles/polish-records.css';
 
 export interface CompareViewProps {
@@ -32,13 +33,30 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
 
   return (
     <section className="narrative-view narrative-compare case-compare" aria-label="Compare witness statements">
+      {canRewind ? (
+        <div className="case-rewind-panel" data-status="available">
+          <div className="case-rewind-info">
+            <h3>Second pass: {witnessName}</h3>
+            <p>Unverified witness placements reset; your saved sketch, exhibits and signed statements stay. Ask the same question again to compare what the witness says.</p>
+          </div>
+          <Button type="button" variant="secondary" disabled={busy} onClick={() => onRequestRewind(witness)}>
+            <ArrowClockwise size={15} aria-hidden="true" /> Start second pass for {firstName}
+          </Button>
+        </div>
+      ) : rewindLockedReason && (
+        <div className="case-rewind-panel case-rewind-locked" data-status={currentW?.signed ? 'signed' : 'second-pass'}>
+          <Lock size={16} aria-hidden="true" />
+          <div className="case-rewind-info"><h3>Second pass: {witnessName}</h3><p>{rewindLockedReason}</p></div>
+        </div>
+      )}
+      <VerbalPassComparison notebook={notebook} witness={witness} closed={closed} />
       {keys.length > 0 ? (
         <div className="narrative-paper case-pass-folio">
           <header className="case-record-heading">
-            <h2>Recorded door placements</h2>
+            <h2>Recorded door placements · Arthur Bell</h2>
             <span className="case-record-count">{passStatus}</span>
           </header>
-          <Table className="case-pass-table" aria-label="Recorded door placements by time and pass">
+          <Table className="case-pass-table" aria-label="Recorded door placements · Arthur Bell by time and pass">
             <TableHeader>
               <TableRow>
                 <TableHead scope="col">Subject</TableHead>
@@ -85,7 +103,7 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
       ) : (
         <div className="narrative-paper case-pass-folio" aria-busy={!notebook}>
           <header className="case-record-heading">
-            <h2>Recorded door placements</h2>
+            <h2>Recorded door placements · Arthur Bell</h2>
             {notebook && <span className="case-record-count">No placements recorded</span>}
           </header>
           {notebook && (
@@ -99,22 +117,6 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
             <p>{closed ? 'No reconstruction was recorded before filing.' : notebook ? 'Ask Arthur for a reconstruction on the board; saved investigator sketches are not witness accounts.' : 'Recorded reconstructions will appear here.'}</p>
             {notebook && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenBoard}>Open reconstruction board</Button>}
           </div>
-        </div>
-      )}
-      {canRewind ? (
-        <div className="case-rewind-panel" data-status="available">
-          <div className="case-rewind-info">
-            <h3>Second pass: {witnessName}</h3>
-            <p>Unverified witness placements reset; your saved sketch, exhibits and signed statements stay.</p>
-          </div>
-          <Button type="button" variant="secondary" disabled={busy} onClick={() => onRequestRewind(witness)}>
-            <ArrowClockwise size={15} aria-hidden="true" /> Start second pass for {firstName}
-          </Button>
-        </div>
-      ) : rewindLockedReason && (
-        <div className="case-rewind-panel case-rewind-locked" data-status={currentW?.signed ? 'signed' : 'second-pass'}>
-          <Lock size={16} aria-hidden="true" />
-          <div className="case-rewind-info"><h3>Second pass: {witnessName}</h3><p>{rewindLockedReason}</p></div>
         </div>
       )}
     </section>

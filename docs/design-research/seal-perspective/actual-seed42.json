@@ -1,0 +1,165 @@
+{
+  "snapshot": {
+    "wasm": "bfc13074048d68d4ef61463b92e6b5fcaa67924a50f0683094ae718ced8357a9",
+    "baselineCase": "f8c0efd8ca56d8df9fd671ad031c6984a14fa71c9135ba6b2f2cdf4f19869dd1",
+    "candidateCase": "61022366b263056bfabc7c53750fc2222518d945786b0ad23a5443771f1f5c32",
+    "policy": "9fe88b573f4a888a8a09b81eea86dcd16136d4dfc72acc03212e1712a6cd3e8d"
+  },
+  "exactChangedProperty": "cards[seal].text",
+  "oldText": "The window shows brass accession TC-1976. Security tie S-441 is intact. You did not open the crate.",
+  "newText": "The investigator observed brass accession TC-1976 through the inspection window. Security tie S-441 is intact. The investigator did not open the crate.",
+  "baselineContextHash": "122f02a87e8ab9111a075664ef3d5709575a6501e3ec4014b93eaa988ef3d85d",
+  "candidateContextHash": "fb8e582991d3cfc2d2876a5cf1b050b6e3cfcc4b317897d115b7bd001e6cc3a6",
+  "baselinePromptHash": "995e402942dc70a5ec2d39f36f640944636c92341de299936572b5b27151b4f2",
+  "candidatePromptHash": "a4b032e51a867da83d784fb6b04fb2a7b4c7b4f53e2018fb73f3d36e5293041b",
+  "matchingArchivedActualBaseline": true,
+  "schemaUnchanged": true,
+  "samplingUnchanged": true,
+  "onlyPromptChangeIsExhibitText": true,
+  "contextShown": [
+    "program",
+    "seal",
+    "handoff"
+  ],
+  "prior": [
+    {
+      "question": "Why did you want Edna Reyes’s sealed reel to wait until after the press left? What do you know about the capsule?",
+      "answer": "The clerk owns the running order. I can't speak for what the donor meant."
+    },
+    {
+      "question": "Who keeps the official custody papers for this opening?",
+      "answer": "The clerk has the official custody copy. Ask to see the ceremony packet."
+    }
+  ],
+  "allowed": [
+    "statement"
+  ],
+  "proofParity": [
+    {
+      "op": "leads",
+      "equal": true
+    },
+    {
+      "op": "cards",
+      "equal": true
+    },
+    {
+      "op": "preview",
+      "equal": true
+    }
+  ],
+  "visibleSeal": {
+    "id": "seal",
+    "title": "Crate #11 inspection",
+    "text": "The investigator observed brass accession TC-1976 through the inspection window. Security tie S-441 is intact. The investigator did not open the crate.",
+    "facts": []
+  },
+  "earlyLeads": [
+    "security",
+    "maintenance",
+    "press"
+  ],
+  "earlyEvidence": [
+    "accession",
+    "program",
+    "shelf",
+    "seal",
+    "handoff"
+  ],
+  "archivedActualBaseline": {
+    "variant": "baseline",
+    "seed": 42,
+    "contextHash": "122f02a87e8ab9111a075664ef3d5709575a6501e3ec4014b93eaa988ef3d85d",
+    "promptHash": "995e402942dc70a5ec2d39f36f640944636c92341de299936572b5b27151b4f2",
+    "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+    "promptBytes": 2104,
+    "allowed": [
+      "statement"
+    ],
+    "http": 200,
+    "status": "committed",
+    "choice": "statement",
+    "record": {
+      "option": "statement",
+      "line": "",
+      "board": {},
+      "shown": [
+        "seal",
+        "handoff"
+      ],
+      "pass": 1,
+      "question": "The crate window shows TC-1976 and the same intact tie S-441 as the record you acknowledged at 07:42. Why did you say the capsule was missing when we can find it there? What did you know at 07:42?",
+      "answer": "The crate window and tie S-441 are on record at 07:42; I saw them there."
+    },
+    "signed": [],
+    "tips": [
+      "ask-clerk"
+    ],
+    "stateHash": "0f487e40f55a0ac0116878addc555da00cf36941e1fa3f33c7a8b2bb20b42e45",
+    "wallMs": 12780.33121,
+    "native": {
+      "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"The crate window and tie S-441 are on record at 07:42; I saw them there.\"}",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 477,
+        "prompt_ms": 7751.752,
+        "prompt_per_token_ms": 16.25105241090147,
+        "prompt_per_second": 61.53447633515623,
+        "predicted_n": 42,
+        "predicted_ms": 5014.649,
+        "predicted_per_token_ms": 122.30851219512196,
+        "predicted_per_second": 8.17604582095377
+      },
+      "stop_type": "eos"
+    }
+  },
+  "method": "Only authored seal.text third-person wording changed. Exact archived baseline context and prompt hashes reproduced. Fresh candidate official Minico inference, 4 threads, context8192, fixed seeds, cold cache. Compare seed42 quality to archived actual baseline; seed43 variation is unpaired. No throughput claim.",
+  "rows": [
+    {
+      "seed": 42,
+      "contextHash": "fb8e582991d3cfc2d2876a5cf1b050b6e3cfcc4b317897d115b7bd001e6cc3a6",
+      "promptHash": "a4b032e51a867da83d784fb6b04fb2a7b4c7b4f53e2018fb73f3d36e5293041b",
+      "schemaHash": "b4557e54d6445ccd29c99e789d8a4ad94418fbed4e46af737685b03abb7a0815",
+      "promptBytes": 2156,
+      "allowed": [
+        "statement"
+      ],
+      "http": 200,
+      "status": "committed",
+      "choice": "statement",
+      "record": {
+        "option": "statement",
+        "line": "",
+        "board": {},
+        "shown": [
+          "seal",
+          "handoff"
+        ],
+        "pass": 1,
+        "question": "The crate window shows TC-1976 and the same intact tie S-441 as the record you acknowledged at 07:42. Why did you say the capsule was missing when we can find it there? What did you know at 07:42?",
+        "answer": "The crate window shows TC-1976 and tie S-441, as I signed at 07:42. Why did you say missing when it is there?"
+      },
+      "signed": [],
+      "tips": [
+        "ask-clerk"
+      ],
+      "stateHash": "689671fbf0f28f83803922af5ae0dda9dafadb8ed599b7d3bdef079ec82351dc",
+      "wallMs": 11076.38814,
+      "native": {
+        "content": "{\"option\": \"statement\", \"placements\": {}, \"answer\": \"The crate window shows TC-1976 and tie S-441, as I signed at 07:42. Why did you say missing when it is there?\"}",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 482,
+          "prompt_ms": 7845.648,
+          "prompt_per_token_ms": 16.277278008298754,
+          "prompt_per_second": 61.43533332109725,
+          "predicted_n": 55,
+          "predicted_ms": 3211.414,
+          "predicted_per_token_ms": 59.470629629629634,
+          "predicted_per_second": 16.81502291513956
+        },
+        "stop_type": "eos"
+      }
+    }
+  ]
+}

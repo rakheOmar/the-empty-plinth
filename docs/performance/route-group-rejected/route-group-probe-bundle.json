@@ -1,0 +1,3096 @@
+{
+  "label": "route-group-probe",
+  "buildMs": 4740,
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <meta name=\"theme-color\" content=\"#f8f8f6\">\n  <title>The Empty Plinth</title>\n  <link rel=\"icon\" type=\"image/svg+xml\" href=\"/assets/icon.svg\">\n  <script type=\"module\" crossorigin src=\"/assets/index-CDTNvqZ0.js\"></script>\n  <link rel=\"stylesheet\" crossorigin href=\"/assets/index-w-x6dlj7.css\">\n</head>\n<body>\n  <div id=\"root\"></div>\n</body>\n</html>\n",
+  "manifest": {
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2": {
+      "file": "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-cyrillic-ext-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2": {
+      "file": "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-cyrillic-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-extra-wght-normal.woff2": {
+      "file": "assets/inter-extra-wght-normal-DV7v7bcN.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-extra-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2": {
+      "file": "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-greek-ext-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2": {
+      "file": "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-greek-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+      "file": "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+      "file": "assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2": {
+      "file": "assets/inter-vietnamese-wght-normal-BnELliOh.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/inter/files/inter-vietnamese-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-extra-wght-normal.woff2": {
+      "file": "assets/newsreader-extra-wght-normal-UxcxArHv.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-extra-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2": {
+      "file": "assets/newsreader-latin-ext-wght-normal-D_zciI3b.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-ext-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2": {
+      "file": "assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2"
+    },
+    "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-wght-normal.woff2": {
+      "file": "assets/newsreader-vietnamese-wght-normal-Cens6pJH.woff2",
+      "src": "../the-empty-plinth/node_modules/@fontsource-variable/newsreader/files/newsreader-vietnamese-wght-normal.woff2"
+    },
+    "engine/build/engine.wasm": {
+      "file": "assets/engine-cQvF486H.wasm",
+      "src": "engine/build/engine.wasm"
+    },
+    "index.html": {
+      "file": "assets/index-CDTNvqZ0.js",
+      "name": "index",
+      "src": "index.html",
+      "isEntry": true,
+      "dynamicImports": [
+        "src/lib/stage.ts",
+        "src/components/action-routes.ts"
+      ],
+      "css": [
+        "assets/index-w-x6dlj7.css"
+      ],
+      "assets": [
+        "assets/engine-cQvF486H.wasm",
+        "assets/inter-cyrillic-wght-normal-D0yUc97B.woff2",
+        "assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+        "assets/inter-greek-wght-normal-BtSaepdR.woff2",
+        "assets/inter-greek-ext-wght-normal-C3crNfvN.woff2",
+        "assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+        "assets/inter-vietnamese-wght-normal-BnELliOh.woff2",
+        "assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "assets/inter-extra-wght-normal-DV7v7bcN.woff2",
+        "assets/newsreader-latin-ext-wght-normal-D_zciI3b.woff2",
+        "assets/newsreader-vietnamese-wght-normal-Cens6pJH.woff2",
+        "assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "assets/newsreader-extra-wght-normal-UxcxArHv.woff2"
+      ]
+    },
+    "src/components/action-routes.ts": {
+      "file": "assets/action-routes-DouWMmto.js",
+      "name": "action-routes",
+      "src": "src/components/action-routes.ts",
+      "isDynamicEntry": true,
+      "imports": [
+        "index.html"
+      ]
+    },
+    "src/lib/stage.ts": {
+      "file": "assets/stage-D7LgeN4A.js",
+      "name": "stage",
+      "src": "src/lib/stage.ts",
+      "isDynamicEntry": true,
+      "imports": [
+        "index.html"
+      ]
+    }
+  },
+  "chunks": [
+    {
+      "file": "assets/index-CDTNvqZ0.js",
+      "name": "index",
+      "entry": true,
+      "dynamic": false,
+      "imports": [],
+      "dynamicImports": [
+        "assets/stage-D7LgeN4A.js",
+        "assets/action-routes-DouWMmto.js"
+      ],
+      "bytes": 618518,
+      "gzip": 189274,
+      "groups": {
+        "other vendor": 875681,
+        "app source": 284440,
+        "icons": 110821,
+        "stage source": 8842,
+        "other": 5958
+      },
+      "modules": [
+        {
+          "id": "node_modules/react-dom/cjs/react-dom-client.production.js",
+          "group": "other vendor",
+          "renderedLength": 528221,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/scheduler/index.js",
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/cn/dist/engine.js",
+          "group": "other vendor",
+          "renderedLength": 30502,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/testimony-policy.ts",
+          "group": "app source",
+          "renderedLength": 29881,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/minico-contract.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-tooltip/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 26618,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-scope/dist/index.mjs",
+            "node_modules/@radix-ui/react-id/dist/index.mjs",
+            "node_modules/@radix-ui/react-popper/dist/index.mjs",
+            "node_modules/@radix-ui/react-portal/dist/index.mjs",
+            "node_modules/@radix-ui/react-presence/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/react-visually-hidden/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/aria.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/App.tsx",
+          "group": "app source",
+          "renderedLength": 24900,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/tooltip.tsx",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/lib/game-audio-feedback.ts",
+            "[PROJECT]/src/lib/evidence-access.ts",
+            "[PROJECT]/src/lib/witness-referrals.ts",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/state/game-machine.ts",
+            "[PROJECT]/src/state/use-game-state.ts",
+            "[PROJECT]/src/hooks/use-game-runtime.ts",
+            "[PROJECT]/src/hooks/use-notebook-navigation.ts",
+            "[PROJECT]/src/components/CanvasHud.tsx",
+            "[PROJECT]/src/components/DeskTooltip.tsx",
+            "[PROJECT]/src/components/Workbench.tsx",
+            "[PROJECT]/src/components/DeskView.tsx",
+            "[PROJECT]/src/components/LeadsView.tsx",
+            "[PROJECT]/src/components/EvidenceView.tsx",
+            "[PROJECT]/src/components/InterviewPendingControl.tsx",
+            "[PROJECT]/src/components/ToastBanner.tsx",
+            "[PROJECT]/src/components/CompareView.tsx",
+            "[PROJECT]/src/components/TimelineView.tsx",
+            "[PROJECT]/src/components/CastView.tsx",
+            "[PROJECT]/src/components/ConfirmDialog.tsx",
+            "node_modules/react/jsx-runtime.js",
+            "\u0000vite/preload-helper.js"
+          ],
+          "dynamicallyImportedIds": [
+            "[PROJECT]/src/components/action-routes.ts"
+          ]
+        },
+        {
+          "id": "[PROJECT]/src/state/game-machine.ts",
+          "group": "app source",
+          "renderedLength": 21356,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/case-journal.ts",
+            "[PROJECT]/src/lib/investigation-guidance.ts",
+            "[PROJECT]/src/lib/evidence-comparison.ts",
+            "[PROJECT]/src/lib/evidence-access.ts",
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 20153,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/can-use-dom.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/EvidenceView.tsx",
+          "group": "app source",
+          "renderedLength": 19978,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/lib/evidence-access.ts",
+            "[PROJECT]/src/lib/evidence-comparison.ts",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/components/ephemera/receipt.tsx",
+            "[PROJECT]/src/components/ephemera/rubber-stamp.tsx",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs",
+          "group": "other vendor",
+          "renderedLength": 19337,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@floating-ui/core/dist/floating-ui.core.mjs",
+            "node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs",
+            "node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-collection/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 18933,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@floating-ui/core/dist/floating-ui.core.mjs",
+          "group": "other vendor",
+          "renderedLength": 18362,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-dialog/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 17982,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/aria.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-id/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-scope/dist/index.mjs",
+            "node_modules/@radix-ui/react-portal/dist/index.mjs",
+            "node_modules/@radix-ui/react-presence/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-guards/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/react-remove-scroll/dist/es2015/index.js",
+            "node_modules/@radix-ui/utils/dist/aria-hidden.mjs",
+            "node_modules/@radix-ui/utils/dist/warning.mjs",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/data/empty-plinth.json",
+          "group": "app source",
+          "renderedLength": 16543,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/aria-hidden.mjs",
+          "group": "other vendor",
+          "renderedLength": 16363,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react/cjs/react.production.js",
+          "group": "other vendor",
+          "renderedLength": 15891,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/sound.ts",
+          "group": "app source",
+          "renderedLength": 15565,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/LeadsView.tsx",
+          "group": "app source",
+          "renderedLength": 14629,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/lib/lead-gates.ts",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "[PROJECT]/src/components/ephemera/rubber-stamp.tsx",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-focus-scope/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 13742,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/array.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/blood-engine.ts",
+          "group": "app source",
+          "renderedLength": 13526,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/data/empty-plinth.json",
+            "[PROJECT]/engine/build/engine.wasm?url",
+            "[PROJECT]/src/lib/case-journal.ts",
+            "[PROJECT]/src/lib/testimony-policy.ts",
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/cn/dist/tables.js",
+          "group": "other vendor",
+          "renderedLength": 13197,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-roving-focus/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 12617,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js",
+            "node_modules/@radix-ui/utils/dist/array.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/react-collection/dist/index.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-id/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-direction/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/DeskView.tsx",
+          "group": "app source",
+          "renderedLength": 12052,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/lib/investigation-guidance.ts",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "[PROJECT]/src/styles/polish-desk-cast.css",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/SealCheck.es.js",
+          "group": "icons",
+          "renderedLength": 11953,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-popper/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 11711,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs",
+            "node_modules/@radix-ui/react-arrow/dist/index.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-size/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/case-journal.ts",
+          "group": "app source",
+          "renderedLength": 10772,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/dom.mjs",
+          "group": "other vendor",
+          "renderedLength": 9890,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@radix-ui/utils/dist/can-use-dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/scheduler/cjs/scheduler.production.js",
+          "group": "other vendor",
+          "renderedLength": 8974,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/CompareView.tsx",
+          "group": "app source",
+          "renderedLength": 8286,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/table.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/components/Icons.tsx",
+            "[PROJECT]/src/styles/polish-records.css",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/CastView.tsx",
+          "group": "app source",
+          "renderedLength": 8281,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/toggle-group.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/hooks/use-game-runtime.ts",
+          "group": "app source",
+          "renderedLength": 7977,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/blood-engine.ts",
+            "[PROJECT]/src/lib/case-journal.ts",
+            "[PROJECT]/src/lib/minico-client.ts",
+            "[PROJECT]/src/lib/sound.ts",
+            "[PROJECT]/src/lib/game-audio-feedback.ts",
+            "[PROJECT]/src/lib/stage-host.ts",
+            "[PROJECT]/src/state/game-operations.ts",
+            "[PROJECT]/src/state/game-machine.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/Workbench.tsx",
+          "group": "app source",
+          "renderedLength": 7295,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/tooltip.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/components/Icons.tsx",
+            "[PROJECT]/src/components/ToastBanner.tsx",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-presence/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 6966,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/state/game-operations.ts",
+          "group": "app source",
+          "renderedLength": 6932,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/minico-client.ts",
+            "[PROJECT]/src/lib/game-audio-feedback.ts",
+            "[PROJECT]/src/state/game-machine.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/lead-gates.ts",
+          "group": "app source",
+          "renderedLength": 6734,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@floating-ui/react-dom/dist/floating-ui.react-dom.mjs",
+          "group": "other vendor",
+          "renderedLength": 6534,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs",
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/SideEffect.js",
+          "group": "other vendor",
+          "renderedLength": 6408,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/tslib/tslib.es6.mjs",
+            "node_modules/react/index.js",
+            "node_modules/react-remove-scroll-bar/dist/es2015/index.js",
+            "node_modules/react-style-singleton/dist/es2015/index.js",
+            "node_modules/react-remove-scroll/dist/es2015/aggresiveCapture.js",
+            "node_modules/react-remove-scroll/dist/es2015/handleScroll.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/investigation-guidance.ts",
+          "group": "app source",
+          "renderedLength": 6403,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/lib/evidence-access.ts",
+            "[PROJECT]/src/data/empty-plinth.json"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-toggle-group/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 6297,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-roving-focus/dist/index.mjs",
+            "node_modules/@radix-ui/react-toggle/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-direction/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-dom/cjs/react-dom.production.js",
+          "group": "other vendor",
+          "renderedLength": 6235,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/constants.ts",
+          "group": "app source",
+          "renderedLength": 5284,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-slot/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 5001,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/aria.mjs",
+            "node_modules/@radix-ui/utils/dist/react.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs",
+          "group": "other vendor",
+          "renderedLength": 5001,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/TimelineView.tsx",
+          "group": "app source",
+          "renderedLength": 4946,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/styles/polish-records.css",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/SpeakerSlash.es.js",
+          "group": "icons",
+          "renderedLength": 4619,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/minico-transport.ts",
+          "group": "app source",
+          "renderedLength": 4613,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/minico-contract.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/stage-stills.ts",
+          "group": "stage source",
+          "renderedLength": 4515,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/stage-assets.ts",
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/SquaresFour.es.js",
+          "group": "icons",
+          "renderedLength": 4490,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/CanvasHud.tsx",
+          "group": "app source",
+          "renderedLength": 4387,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/toggle-group.tsx",
+            "[PROJECT]/src/components/ui/tooltip.tsx",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/hooks/use-notebook-navigation.ts",
+          "group": "app source",
+          "renderedLength": 4250,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-context/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 4150,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/SpeakerHigh.es.js",
+          "group": "icons",
+          "renderedLength": 3806,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Files.es.js",
+          "group": "icons",
+          "renderedLength": 3801,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ShieldCheck.es.js",
+          "group": "icons",
+          "renderedLength": 3797,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ShieldWarning.es.js",
+          "group": "icons",
+          "renderedLength": 3661,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "\u0000vite/preload-helper.js",
+          "group": "other",
+          "renderedLength": 3524,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-portal/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 3486,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/can-use-dom.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs",
+          "group": "other vendor",
+          "renderedLength": 3450,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/stage-host.ts",
+          "group": "stage source",
+          "renderedLength": 3447,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/stage-stills.ts",
+            "\u0000vite/preload-helper.js"
+          ],
+          "dynamicallyImportedIds": [
+            "[PROJECT]/src/lib/stage.ts"
+          ]
+        },
+        {
+          "id": "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 3352,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs",
+            "node_modules/@radix-ui/utils/dist/warning.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-effect-event/dist/index.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/FolderOpen.es.js",
+          "group": "icons",
+          "renderedLength": 3349,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ChatCircleDots.es.js",
+          "group": "icons",
+          "renderedLength": 3317,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ChatCircleText.es.js",
+          "group": "icons",
+          "renderedLength": 3205,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Cube.es.js",
+          "group": "icons",
+          "renderedLength": 3114,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/FileText.es.js",
+          "group": "icons",
+          "renderedLength": 3044,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/handleScroll.js",
+          "group": "other vendor",
+          "renderedLength": 3035,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Paperclip.es.js",
+          "group": "icons",
+          "renderedLength": 2932,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ListBullets.es.js",
+          "group": "icons",
+          "renderedLength": 2869,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Columns.es.js",
+          "group": "icons",
+          "renderedLength": 2796,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Info.es.js",
+          "group": "icons",
+          "renderedLength": 2631,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Desk.es.js",
+          "group": "icons",
+          "renderedLength": 2600,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Lock.es.js",
+          "group": "icons",
+          "renderedLength": 2592,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll-bar/dist/es2015/component.js",
+          "group": "other vendor",
+          "renderedLength": 2590,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-style-singleton/dist/es2015/index.js",
+            "node_modules/react-remove-scroll-bar/dist/es2015/constants.js",
+            "node_modules/react-remove-scroll-bar/dist/es2015/utils.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/FolderSimple.es.js",
+          "group": "icons",
+          "renderedLength": 2568,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/User.es.js",
+          "group": "icons",
+          "renderedLength": 2540,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ArrowCounterClockwise.es.js",
+          "group": "icons",
+          "renderedLength": 2524,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ChatCircle.es.js",
+          "group": "icons",
+          "renderedLength": 2524,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/CheckCircle.es.js",
+          "group": "icons",
+          "renderedLength": 2514,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/dialog.tsx",
+          "group": "app source",
+          "renderedLength": 2501,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ArrowClockwise.es.js",
+          "group": "icons",
+          "renderedLength": 2432,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/toggle-group.tsx",
+          "group": "app source",
+          "renderedLength": 2378,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "[PROJECT]/src/components/ui/toggle.tsx",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/X.es.js",
+          "group": "icons",
+          "renderedLength": 2356,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/WarningCircle.es.js",
+          "group": "icons",
+          "renderedLength": 2276,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Clock.es.js",
+          "group": "icons",
+          "renderedLength": 2227,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ConfirmDialog.tsx",
+          "group": "app source",
+          "renderedLength": 2172,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/dialog.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/MagnifyingGlass.es.js",
+          "group": "icons",
+          "renderedLength": 2058,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/class-variance-authority/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 2034,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/clsx/dist/clsx.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Check.es.js",
+          "group": "icons",
+          "renderedLength": 1964,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/CaretUp.es.js",
+          "group": "icons",
+          "renderedLength": 1876,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/UI.js",
+          "group": "other vendor",
+          "renderedLength": 1862,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/tslib/tslib.es6.mjs",
+            "node_modules/react/index.js",
+            "node_modules/react-remove-scroll-bar/dist/es2015/constants.js",
+            "node_modules/use-callback-ref/dist/es2015/index.js",
+            "node_modules/react-remove-scroll/dist/es2015/medium.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/CaretRight.es.js",
+          "group": "icons",
+          "renderedLength": 1808,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-use-size/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 1800,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/CaretDown.es.js",
+          "group": "icons",
+          "renderedLength": 1793,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/game-audio-feedback.ts",
+          "group": "app source",
+          "renderedLength": 1788,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/Icons.tsx",
+          "group": "app source",
+          "renderedLength": 1776,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ephemera/receipt.tsx",
+          "group": "app source",
+          "renderedLength": 1770,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/minico-client.ts",
+          "group": "app source",
+          "renderedLength": 1768,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/blood-engine.ts",
+            "[PROJECT]/src/lib/minico-transport.ts",
+            "[PROJECT]/src/lib/testimony-policy.ts",
+            "[PROJECT]/src/lib/minico-contract.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/use-sidecar/dist/es2015/medium.js",
+          "group": "other vendor",
+          "renderedLength": 1757,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/tslib/tslib.es6.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/CaretLeft.es.js",
+          "group": "icons",
+          "renderedLength": 1734,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/tooltip.tsx",
+          "group": "app source",
+          "renderedLength": 1732,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/evidence-comparison.ts",
+          "group": "app source",
+          "renderedLength": 1677,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/evidence-access.ts",
+            "[PROJECT]/src/lib/investigation-guidance.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/button.tsx",
+          "group": "app source",
+          "renderedLength": 1653,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/class-variance-authority/dist/index.mjs",
+            "node_modules/radix-ui/dist/index.mjs",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-focus-guards/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 1619,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/table.tsx",
+          "group": "app source",
+          "renderedLength": 1610,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/alert.tsx",
+          "group": "app source",
+          "renderedLength": 1385,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/class-variance-authority/dist/index.mjs",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ToastBanner.tsx",
+          "group": "app source",
+          "renderedLength": 1305,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/alert.tsx",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "\u0000vite/modulepreload-polyfill.js",
+          "group": "other",
+          "renderedLength": 1201,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 1188,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/toggle.tsx",
+          "group": "app source",
+          "renderedLength": 1187,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/class-variance-authority/dist/index.mjs",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/witness-referrals.ts",
+          "group": "app source",
+          "renderedLength": 1158,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/data/empty-plinth.json",
+            "[PROJECT]/src/lib/lead-gates.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "\u0000rolldown/runtime.js",
+          "group": "other",
+          "renderedLength": 1148,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/tslib/tslib.es6.mjs",
+          "group": "other vendor",
+          "renderedLength": 1038,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 1032,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/InterviewPendingControl.tsx",
+          "group": "app source",
+          "renderedLength": 1026,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-style-singleton/dist/es2015/singleton.js",
+          "group": "other vendor",
+          "renderedLength": 988,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/get-nonce/dist/es2015/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll-bar/dist/es2015/utils.js",
+          "group": "other vendor",
+          "renderedLength": 958,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-toggle/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 952,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 944,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/use-callback-ref/dist/es2015/useMergeRef.js",
+          "group": "other vendor",
+          "renderedLength": 936,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/use-callback-ref/dist/es2015/assignRef.js",
+            "node_modules/use-callback-ref/dist/es2015/useRef.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/react.mjs",
+          "group": "other vendor",
+          "renderedLength": 934,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/type-checking.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-use-effect-event/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 921,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/stage-assets.ts",
+          "group": "stage source",
+          "renderedLength": 880,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ephemera/rubber-stamp.tsx",
+          "group": "app source",
+          "renderedLength": 879,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react/cjs/react-jsx-runtime.production.js",
+          "group": "other vendor",
+          "renderedLength": 846,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-id/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 801,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-visually-hidden/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 753,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+          "group": "icons",
+          "renderedLength": 750,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/context.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/array.mjs",
+          "group": "other vendor",
+          "renderedLength": 738,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 715,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-arrow/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 690,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/aria.mjs",
+          "group": "other vendor",
+          "renderedLength": 534,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/DeskTooltip.tsx",
+          "group": "app source",
+          "renderedLength": 533,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/use-sidecar/dist/es2015/exports.js",
+          "group": "other vendor",
+          "renderedLength": 520,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/tslib/tslib.es6.mjs",
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/clsx/dist/clsx.mjs",
+          "group": "other vendor",
+          "renderedLength": 517,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-direction/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 497,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/type-checking.mjs",
+          "group": "other vendor",
+          "renderedLength": 486,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/state/use-game-state.ts",
+          "group": "app source",
+          "renderedLength": 482,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/sound.ts",
+            "[PROJECT]/src/state/game-machine.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/use-callback-ref/dist/es2015/useRef.js",
+          "group": "other vendor",
+          "renderedLength": 478,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/aggresiveCapture.js",
+          "group": "other vendor",
+          "renderedLength": 476,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-dom/client.js",
+          "group": "other vendor",
+          "renderedLength": 453,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react-dom/cjs/react-dom-client.production.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-dom/index.js",
+          "group": "other vendor",
+          "renderedLength": 448,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react-dom/cjs/react-dom.production.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/minico-contract.ts",
+          "group": "app source",
+          "renderedLength": 346,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/evidence-access.ts",
+          "group": "app source",
+          "renderedLength": 334,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-style-singleton/dist/es2015/hook.js",
+          "group": "other vendor",
+          "renderedLength": 315,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-style-singleton/dist/es2015/singleton.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/Combination.js",
+          "group": "other vendor",
+          "renderedLength": 305,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/tslib/tslib.es6.mjs",
+            "node_modules/react/index.js",
+            "node_modules/react-remove-scroll/dist/es2015/UI.js",
+            "node_modules/react-remove-scroll/dist/es2015/sidecar.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll-bar/dist/es2015/constants.js",
+          "group": "other vendor",
+          "renderedLength": 289,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ArrowCounterClockwise.es.js",
+          "group": "icons",
+          "renderedLength": 269,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ArrowCounterClockwise.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ArrowClockwise.es.js",
+          "group": "icons",
+          "renderedLength": 257,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ArrowClockwise.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ChatCircleDots.es.js",
+          "group": "icons",
+          "renderedLength": 257,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ChatCircleDots.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/MagnifyingGlass.es.js",
+          "group": "icons",
+          "renderedLength": 256,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/MagnifyingGlass.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ShieldWarning.es.js",
+          "group": "icons",
+          "renderedLength": 255,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ShieldWarning.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ChatCircle.es.js",
+          "group": "icons",
+          "renderedLength": 252,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ChatCircle.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/WarningCircle.es.js",
+          "group": "icons",
+          "renderedLength": 252,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/WarningCircle.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ChatCircleText.es.js",
+          "group": "icons",
+          "renderedLength": 251,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ChatCircleText.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ListBullets.es.js",
+          "group": "icons",
+          "renderedLength": 251,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ListBullets.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/CheckCircle.es.js",
+          "group": "icons",
+          "renderedLength": 250,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/CheckCircle.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/FolderSimple.es.js",
+          "group": "icons",
+          "renderedLength": 250,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/FolderSimple.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/SpeakerHigh.es.js",
+          "group": "icons",
+          "renderedLength": 250,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/SpeakerHigh.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/FolderOpen.es.js",
+          "group": "icons",
+          "renderedLength": 249,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/FolderOpen.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ShieldCheck.es.js",
+          "group": "icons",
+          "renderedLength": 249,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ShieldCheck.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/CaretRight.es.js",
+          "group": "icons",
+          "renderedLength": 248,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/CaretRight.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/CaretLeft.es.js",
+          "group": "icons",
+          "renderedLength": 247,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/CaretLeft.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Paperclip.es.js",
+          "group": "icons",
+          "renderedLength": 247,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Paperclip.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/CaretDown.es.js",
+          "group": "icons",
+          "renderedLength": 246,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/CaretDown.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/CaretUp.es.js",
+          "group": "icons",
+          "renderedLength": 246,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/CaretUp.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/SealCheck.es.js",
+          "group": "icons",
+          "renderedLength": 246,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/SealCheck.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/SpeakerSlash.es.js",
+          "group": "icons",
+          "renderedLength": 244,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/SpeakerSlash.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/SquaresFour.es.js",
+          "group": "icons",
+          "renderedLength": 244,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/SquaresFour.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Columns.es.js",
+          "group": "icons",
+          "renderedLength": 243,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Columns.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/FileText.es.js",
+          "group": "icons",
+          "renderedLength": 243,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/FileText.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Check.es.js",
+          "group": "icons",
+          "renderedLength": 241,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Check.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Desk.es.js",
+          "group": "icons",
+          "renderedLength": 240,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Desk.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Files.es.js",
+          "group": "icons",
+          "renderedLength": 239,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Files.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Clock.es.js",
+          "group": "icons",
+          "renderedLength": 238,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Clock.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Cube.es.js",
+          "group": "icons",
+          "renderedLength": 237,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Cube.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Lock.es.js",
+          "group": "icons",
+          "renderedLength": 237,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Lock.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Info.es.js",
+          "group": "icons",
+          "renderedLength": 236,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Info.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-style-singleton/dist/es2015/component.js",
+          "group": "other vendor",
+          "renderedLength": 235,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react-style-singleton/dist/es2015/hook.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/User.es.js",
+          "group": "icons",
+          "renderedLength": 230,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/User.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/X.es.js",
+          "group": "icons",
+          "renderedLength": 222,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/X.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/main.tsx",
+          "group": "app source",
+          "renderedLength": 212,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-dom/client.js",
+            "[PROJECT]/src/index.css",
+            "[PROJECT]/src/styles/polish-shell.css",
+            "[PROJECT]/src/styles/polish-narrative.css",
+            "[PROJECT]/src/styles/polish-investigation.css",
+            "[PROJECT]/src/styles/polish-interview.css",
+            "[PROJECT]/src/styles/polish-overlays.css",
+            "[PROJECT]/src/styles/cinematic-theme.css",
+            "[PROJECT]/src/App.tsx",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/get-nonce/dist/es2015/index.js",
+          "group": "other vendor",
+          "renderedLength": 209,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/cn/dist/index.js",
+          "group": "other vendor",
+          "renderedLength": 201,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/cn/dist/tables.js",
+            "node_modules/cn/dist/engine.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/use-callback-ref/dist/es2015/assignRef.js",
+          "group": "other vendor",
+          "renderedLength": 186,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react/jsx-runtime.js",
+          "group": "other vendor",
+          "renderedLength": 180,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/cjs/react-jsx-runtime.production.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/lib/context.es.js",
+          "group": "icons",
+          "renderedLength": 179,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/index.css",
+          "group": "app source",
+          "renderedLength": 178,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/scheduler/index.js",
+          "group": "other vendor",
+          "renderedLength": 168,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/scheduler/cjs/scheduler.production.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react/index.js",
+          "group": "other vendor",
+          "renderedLength": 156,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/cjs/react.production.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/can-use-dom.mjs",
+          "group": "other vendor",
+          "renderedLength": 156,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 143,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/can-use-dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/sidecar.js",
+          "group": "other vendor",
+          "renderedLength": 128,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/use-sidecar/dist/es2015/index.js",
+            "node_modules/react-remove-scroll/dist/es2015/SideEffect.js",
+            "node_modules/react-remove-scroll/dist/es2015/medium.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll/dist/es2015/medium.js",
+          "group": "other vendor",
+          "renderedLength": 97,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/use-sidecar/dist/es2015/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/engine/build/engine.wasm?url",
+          "group": "other",
+          "renderedLength": 85,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-shell.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-narrative.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-investigation.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-interview.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-overlays.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/cinematic-theme.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-style-singleton/dist/es2015/index.js",
+          "group": "other vendor",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react-style-singleton/dist/es2015/component.js",
+            "node_modules/react-style-singleton/dist/es2015/singleton.js",
+            "node_modules/react-style-singleton/dist/es2015/hook.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/react-remove-scroll-bar/dist/es2015/index.js",
+          "group": "other vendor",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react-remove-scroll-bar/dist/es2015/component.js",
+            "node_modules/react-remove-scroll-bar/dist/es2015/constants.js",
+            "node_modules/react-remove-scroll-bar/dist/es2015/utils.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-desk-cast.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/styles/polish-records.css",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/index.html",
+          "group": "other",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [
+            "\u0000vite/modulepreload-polyfill.js",
+            "[PROJECT]/src/main.tsx"
+          ],
+          "dynamicallyImportedIds": []
+        }
+      ]
+    },
+    {
+      "file": "assets/action-routes-DouWMmto.js",
+      "name": "action-routes",
+      "entry": false,
+      "dynamic": true,
+      "imports": [
+        "assets/index-CDTNvqZ0.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 101294,
+      "gzip": 29614,
+      "groups": {
+        "other vendor": 118511,
+        "app source": 85798,
+        "icons": 4356
+      },
+      "modules": [
+        {
+          "id": "node_modules/@radix-ui/react-select/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 52392,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js",
+            "node_modules/@radix-ui/utils/dist/array.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled.mjs",
+            "node_modules/@radix-ui/utils/dist/react/use-sync-after-form-reset.mjs",
+            "node_modules/@radix-ui/react-collection/dist/index.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-direction/dist/index.mjs",
+            "node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-guards/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-scope/dist/index.mjs",
+            "node_modules/@radix-ui/react-id/dist/index.mjs",
+            "node_modules/@radix-ui/react-popper/dist/index.mjs",
+            "node_modules/@radix-ui/react-portal/dist/index.mjs",
+            "node_modules/@radix-ui/react-presence/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/react-visually-hidden/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/aria-hidden.mjs",
+            "node_modules/@radix-ui/utils/dist/math.mjs",
+            "node_modules/react-remove-scroll/dist/es2015/index.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-scroll-area/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 30629,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-presence/dist/index.mjs",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/react-direction/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/utils/dist/conditional/is-development.false.mjs",
+            "node_modules/@radix-ui/utils/dist/math.mjs",
+            "node_modules/@radix-ui/utils/dist/warning.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-popover/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 22119,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-use-layout-effect/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/aria.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/react-dismissable-layer/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-guards/dist/index.mjs",
+            "node_modules/@radix-ui/react-focus-scope/dist/index.mjs",
+            "node_modules/@radix-ui/react-id/dist/index.mjs",
+            "node_modules/@radix-ui/react-popper/dist/index.mjs",
+            "node_modules/@radix-ui/react-portal/dist/index.mjs",
+            "node_modules/@radix-ui/react-presence/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/@radix-ui/react-slot/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-visually-hidden/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/aria-hidden.mjs",
+            "node_modules/react-remove-scroll/dist/es2015/index.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/BoardView.tsx",
+          "group": "app source",
+          "renderedLength": 20663,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/select.tsx",
+            "[PROJECT]/src/components/ui/table.tsx",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/lib/board-proof.ts",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/InterviewView.tsx",
+          "group": "app source",
+          "renderedLength": 19639,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/toggle-group.tsx",
+            "[PROJECT]/src/components/ui/tooltip.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/lib/investigation-guidance.ts",
+            "[PROJECT]/src/lib/witness-referrals.ts",
+            "[PROJECT]/src/lib/interview-follow.ts",
+            "[PROJECT]/src/components/DitherAvatar.tsx",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/InterviewComposer.tsx",
+          "group": "app source",
+          "renderedLength": 14641,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/components/ui/badge.tsx",
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/checkbox.tsx",
+            "[PROJECT]/src/components/ui/popover.tsx",
+            "[PROJECT]/src/components/ui/scroll-area.tsx",
+            "[PROJECT]/src/components/ui/select.tsx",
+            "[PROJECT]/src/lib/investigation-guidance.ts",
+            "[PROJECT]/src/lib/evidence-access.ts",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/components/Icons.tsx",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ReportView.tsx",
+          "group": "app source",
+          "renderedLength": 14180,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/ui/button.tsx",
+            "[PROJECT]/src/components/ui/checkbox.tsx",
+            "[PROJECT]/src/components/Icons.tsx",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/styles/polish-records.css",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/react-checkbox/dist/index.mjs",
+          "group": "other vendor",
+          "renderedLength": 8684,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/react-compose-refs/dist/index.mjs",
+            "node_modules/@radix-ui/react-context/dist/index.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs",
+            "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled.mjs",
+            "node_modules/@radix-ui/utils/dist/react/use-sync-after-form-reset.mjs",
+            "node_modules/@radix-ui/react-use-callback-ref/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-controllable-state/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-is-hydrated/dist/index.mjs",
+            "node_modules/@radix-ui/react-use-size/dist/index.mjs",
+            "node_modules/@radix-ui/react-presence/dist/index.mjs",
+            "node_modules/@radix-ui/react-primitive/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/select.tsx",
+          "group": "app source",
+          "renderedLength": 5280,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/board-proof.ts",
+          "group": "app source",
+          "renderedLength": 3234,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/data/empty-plinth.json",
+            "[PROJECT]/src/lib/constants.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/ArrowUp.es.js",
+          "group": "icons",
+          "renderedLength": 1985,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/defs/Plus.es.js",
+          "group": "icons",
+          "renderedLength": 1923,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/DitherAvatar.tsx",
+          "group": "app source",
+          "renderedLength": 1881,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/react/use-sync-after-form-reset.mjs",
+          "group": "other vendor",
+          "renderedLength": 1759,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/react-dom/index.js",
+            "node_modules/@radix-ui/utils/dist/dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/badge.tsx",
+          "group": "app source",
+          "renderedLength": 1489,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/class-variance-authority/dist/index.mjs",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/checkbox.tsx",
+          "group": "app source",
+          "renderedLength": 1388,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/@phosphor-icons/react/dist/index.es.js",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/scroll-area.tsx",
+          "group": "app source",
+          "renderedLength": 1385,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled/use-fieldset-disabled-legacy.mjs",
+          "group": "other vendor",
+          "renderedLength": 1368,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/can-use-dom.mjs",
+            "node_modules/@radix-ui/utils/dist/dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/ui/popover.tsx",
+          "group": "app source",
+          "renderedLength": 1151,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "[PROJECT]/src/lib/utils.ts",
+            "node_modules/radix-ui/dist/index.mjs",
+            "node_modules/react/jsx-runtime.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/interview-follow.ts",
+          "group": "app source",
+          "renderedLength": 867,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled/use-fieldset-disabled-modern.mjs",
+          "group": "other vendor",
+          "renderedLength": 781,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/dom.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/math.mjs",
+          "group": "other vendor",
+          "renderedLength": 556,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/ArrowUp.es.js",
+          "group": "icons",
+          "renderedLength": 228,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/ArrowUp.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled.mjs",
+          "group": "other vendor",
+          "renderedLength": 223,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled/use-fieldset-disabled-legacy.mjs",
+            "node_modules/@radix-ui/utils/dist/react/use-fieldset-disabled/use-fieldset-disabled-modern.mjs"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/@phosphor-icons/react/dist/csr/Plus.es.js",
+          "group": "icons",
+          "renderedLength": 220,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/react/index.js",
+            "node_modules/@phosphor-icons/react/dist/lib/IconBase.es.js",
+            "node_modules/@phosphor-icons/react/dist/defs/Plus.es.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/components/action-routes.ts",
+          "group": "app source",
+          "renderedLength": 0,
+          "originalLength": 0,
+          "importedIds": [
+            "[PROJECT]/src/components/BoardView.tsx",
+            "[PROJECT]/src/components/InterviewView.tsx",
+            "[PROJECT]/src/components/InterviewComposer.tsx",
+            "[PROJECT]/src/components/ReportView.tsx"
+          ],
+          "dynamicallyImportedIds": []
+        }
+      ]
+    },
+    {
+      "file": "assets/stage-D7LgeN4A.js",
+      "name": "stage",
+      "entry": false,
+      "dynamic": true,
+      "imports": [
+        "assets/index-CDTNvqZ0.js"
+      ],
+      "dynamicImports": [],
+      "bytes": 660048,
+      "gzip": 165828,
+      "groups": {
+        "three": 1042334,
+        "stage source": 34602
+      },
+      "modules": [
+        {
+          "id": "node_modules/three/build/three.module.js",
+          "group": "three",
+          "renderedLength": 551414,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.core.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/three/build/three.core.js",
+          "group": "three",
+          "renderedLength": 398132,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+          "group": "three",
+          "renderedLength": 86546,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.module.js",
+            "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+            "node_modules/three/examples/jsm/utils/SkeletonUtils.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/stage.ts",
+          "group": "stage source",
+          "renderedLength": 32759,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.module.js",
+            "node_modules/three/examples/jsm/loaders/GLTFLoader.js",
+            "node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+            "[PROJECT]/src/lib/constants.ts",
+            "[PROJECT]/src/lib/stage-assets.ts",
+            "[PROJECT]/src/lib/stage-animations.ts",
+            "[PROJECT]/src/lib/stage-resources.ts",
+            "[PROJECT]/src/lib/stage-stills.ts"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/three/examples/jsm/environments/RoomEnvironment.js",
+          "group": "three",
+          "renderedLength": 3404,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.module.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js",
+          "group": "three",
+          "renderedLength": 1819,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.module.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "node_modules/three/examples/jsm/utils/SkeletonUtils.js",
+          "group": "three",
+          "renderedLength": 1019,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.module.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/stage-animations.ts",
+          "group": "stage source",
+          "renderedLength": 978,
+          "originalLength": 0,
+          "importedIds": [
+            "node_modules/three/build/three.module.js"
+          ],
+          "dynamicallyImportedIds": []
+        },
+        {
+          "id": "[PROJECT]/src/lib/stage-resources.ts",
+          "group": "stage source",
+          "renderedLength": 865,
+          "originalLength": 0,
+          "importedIds": [],
+          "dynamicallyImportedIds": []
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "name": "action-routes-DouWMmto.js",
+      "size": 101294,
+      "gzip": 29614
+    },
+    {
+      "name": "anchors.json",
+      "size": 1373,
+      "gzip": 338
+    },
+    {
+      "name": "desk-desktop.glb",
+      "size": 4069256,
+      "gzip": 2292901
+    },
+    {
+      "name": "desk-mobile.glb",
+      "size": 3966976,
+      "gzip": 2026292
+    },
+    {
+      "name": "engine-cQvF486H.wasm",
+      "size": 329620,
+      "gzip": 99903
+    },
+    {
+      "name": "icon.svg",
+      "size": 625,
+      "gzip": 313
+    },
+    {
+      "name": "index-CDTNvqZ0.js",
+      "size": 618426,
+      "gzip": 189197
+    },
+    {
+      "name": "index-w-x6dlj7.css",
+      "size": 229708,
+      "gzip": 42020
+    },
+    {
+      "name": "inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2",
+      "size": 25008,
+      "gzip": 25036
+    },
+    {
+      "name": "inter-cyrillic-wght-normal-D0yUc97B.woff2",
+      "size": 18084,
+      "gzip": 18112
+    },
+    {
+      "name": "inter-extra-wght-normal-DV7v7bcN.woff2",
+      "size": 105648,
+      "gzip": 105701
+    },
+    {
+      "name": "inter-greek-ext-wght-normal-C3crNfvN.woff2",
+      "size": 10532,
+      "gzip": 10555
+    },
+    {
+      "name": "inter-greek-wght-normal-BtSaepdR.woff2",
+      "size": 18308,
+      "gzip": 18336
+    },
+    {
+      "name": "inter-latin-ext-wght-normal-DZcvxkTI.woff2",
+      "size": 81768,
+      "gzip": 81811
+    },
+    {
+      "name": "inter-latin-wght-normal-CYcOjjCb.woff2",
+      "size": 49084,
+      "gzip": 49080
+    },
+    {
+      "name": "inter-vietnamese-wght-normal-BnELliOh.woff2",
+      "size": 9448,
+      "gzip": 9471
+    },
+    {
+      "name": "newsreader-extra-wght-normal-UxcxArHv.woff2",
+      "size": 5736,
+      "gzip": 5759
+    },
+    {
+      "name": "newsreader-latin-ext-wght-normal-D_zciI3b.woff2",
+      "size": 35332,
+      "gzip": 35365
+    },
+    {
+      "name": "newsreader-latin-wght-normal-CdQabY9l.woff2",
+      "size": 61704,
+      "gzip": 61466
+    },
+    {
+      "name": "newsreader-vietnamese-wght-normal-Cens6pJH.woff2",
+      "size": 11388,
+      "gzip": 11411
+    },
+    {
+      "name": "stage-D7LgeN4A.js",
+      "size": 660048,
+      "gzip": 165828
+    }
+  ]
+}
