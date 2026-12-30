@@ -187,9 +187,15 @@ export interface Card {
   facts: string[];
 }
 
+export interface ReferralPassCue {
+  witnessId: WitnessId;
+  turnIndex: number;
+}
+
 export interface LeadDiscovery {
   leadId: string;
   cards: Card[];
+  referralPassCue?: ReferralPassCue;
 }
 
 export interface WitnessSummary {

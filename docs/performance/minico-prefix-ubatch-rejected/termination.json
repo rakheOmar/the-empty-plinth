@@ -1,0 +1,14 @@
+{
+  "decision": "external halt on unmatched same-pass actual B body per root",
+  "exitCode": 130,
+  "completedBeforeExternalInterrupt": 4,
+  "lastPersistedElapsedMs": 62515.541996,
+  "lastPersistedInterruptedFlag": false,
+  "partialTwoPassBStarted": true,
+  "partialNativeCheckpointRestoredTokens": 90,
+  "completedTwoPassBResponse": false,
+  "ownStaleLockRemovedAfterTermination": true,
+  "samePassBaselineBBodyHash": "bc8da7b60776147884f28876b84ca680b9c3ce151e018ff3ae497b7d1613c067",
+  "samePassCandidateBBodyHash": "67fc0766f983aefdf8e6b3dd3077fea790e6c3c285226012d74d952e29f1ace7",
+  "runtimeChange": false
+}

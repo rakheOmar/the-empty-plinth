@@ -1,0 +1,144 @@
+From 31c85e4281894534bc277cc8760c16146b4c0853 Mon Sep 17 00:00:00 2001
+From: Choom <choom@local.invalid>
+Date: Wed, 30 Dec 2026 05:12:38 +0530
+Subject: [PATCH] Give mobile question drafts two readable lines without
+ enlarging the composer
+
+---
+ src/components/InterviewComposer.tsx | 32 ++++++++++++++++------------
+ src/styles/polish-interview.css      | 17 +++++++++++++++
+ src/test/interview-ui.test.ts        |  7 ++++--
+ 3 files changed, 40 insertions(+), 16 deletions(-)
+
+diff --git a/src/components/InterviewComposer.tsx b/src/components/InterviewComposer.tsx
+index e7a3bcd..dae88cd 100644
+--- a/src/components/InterviewComposer.tsx
++++ b/src/components/InterviewComposer.tsx
+@@ -80,7 +80,7 @@ export function InterviewComposer({
+     .map((id) => cards.find((c) => c.id === id))
+     .filter((c): c is NonNullable<typeof c> => Boolean(c));
+   const reply = mode === 'reply' ? getCustodyReplyGuidance(notebook, witness, pinned) : null;
+-  const sendReady = canSend && (mode !== 'reply' || reply?.ready === true);
++  const sendReady = canSend && !interviewBusy && (mode !== 'reply' || reply?.ready === true);
+   const actionLabel = mode === 'reply' && !reply ? 'Reply unavailable' : describeAction(mode, confrontSlot);
+   const displayedChips = reply ? pinChips.filter(chip => !reply.records.some(card => card.id === chip.id)) : pinChips;
+   const availableAttachments = reply ? reply.records : cards;
+@@ -98,7 +98,7 @@ export function InterviewComposer({
+     previous.current = { witness, mode, stance, pinned };
+   }, [witness, mode, stance, pinned]);
+ 
+-  const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
++  const handleKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+       e.preventDefault();
+       if (sendReady) onSend();
+@@ -267,18 +267,22 @@ export function InterviewComposer({
+ 
+       <div className="composer-pill" data-over-budget={overBudget || undefined}>
+         {mode === 'ask' ? (
+-          <input
+-            id="question"
+-            type="text"
+-            className="pill-input"
+-            aria-label={`Question for ${firstName}`}
+-            aria-describedby={showBudget ? 'question-budget' : undefined}
+-            aria-invalid={overBudget || undefined}
+-            placeholder={`Ask ${firstName}…`}
+-            value={question}
+-            onChange={(e) => onChangeQuestion(e.target.value)}
+-            onKeyDown={handleKeyDown}
+-          />
++          <>
++            <textarea
++              id="question"
++              rows={2}
++              enterKeyHint="send"
++              className="pill-input"
++              aria-label={`Question for ${firstName}`}
++              aria-describedby={showBudget ? 'question-keyboard-hint question-budget' : 'question-keyboard-hint'}
++              aria-invalid={overBudget || undefined}
++              placeholder={`Ask ${firstName}…`}
++              value={question}
++              onChange={(e) => onChangeQuestion(e.target.value)}
++              onKeyDown={handleKeyDown}
++            />
++            <span className="sr-only" id="question-keyboard-hint">Enter sends the question. Shift+Enter adds a new line.</span>
++          </>
+         ) : (
+           <div className="interview-composer-action" aria-label="Selected interview action" title={actionLabel}>
+             {actionLabel}
+diff --git a/src/styles/polish-interview.css b/src/styles/polish-interview.css
+index 9582cf4..e45bea2 100644
+--- a/src/styles/polish-interview.css
++++ b/src/styles/polish-interview.css
+@@ -687,9 +687,18 @@
+ }
+ 
+ .interview-composer .pill-input {
++  height: 38px;
++  min-height: 38px;
++  padding-block: 2px;
+   border-radius: 6px;
+   background: transparent;
+   caret-color: var(--recorder-text);
++  resize: none;
++  overflow-y: auto;
++  overflow-wrap: anywhere;
++  line-height: 1.25;
++  scrollbar-width: thin;
++  scrollbar-color: var(--recorder-brass) transparent;
+ }
+ 
+ .interview-composer .pill-input::placeholder {
+@@ -1026,8 +1035,16 @@
+     padding: 0;
+   }
+   .interview-composer .pill-input {
++    height: 44px;
+     min-height: 44px;
+     font-size: 16px;
++    line-height: 19px;
++  }
++  .case-shell[data-route="witness"] .wb-composer-wrap:has(.interview-composer) {
++    padding-block: 5px 6px;
++  }
++  .case-shell[data-route="witness"] .interview-pending-control + .interview-composer {
++    margin-top: 4px;
+   }
+   .interview-composer .floating-chip {
+     height: 44px;
+diff --git a/src/test/interview-ui.test.ts b/src/test/interview-ui.test.ts
+index 9fedbe8..991f7f2 100644
+--- a/src/test/interview-ui.test.ts
++++ b/src/test/interview-ui.test.ts
+@@ -73,6 +73,9 @@ describe('interview presentation states', () => {
+   it('keeps the normal composer quiet and labels its real controls', () => {
+     const html = composer();
+     expect(html).toContain('aria-label="Question for Arthur"');
++    expect(html).toMatch(/<textarea[^>]*id="question"[^>]*rows="2"/);
++    expect(html).toMatch(/enterkeyhint="send"/i);
++    expect(html).toContain('Shift+Enter adds a new line.');
+     expect(html).toContain('aria-label="Interview mode"');
+     expect(html).toContain('aria-label="Interview stance"');
+     expect(html).toContain('aria-label="Attach exhibits (0 attached)"');
+@@ -85,7 +88,7 @@ describe('interview presentation states', () => {
+   it('shows the actual UTF-8 boundary before exceeding it without changing the send guard', () => {
+     const near = composer({ question: '例'.repeat(140), canSend: true });
+     expect(near).toContain('420/500');
+-    expect(near).toContain('aria-describedby="question-budget"');
++    expect(near).toContain('aria-describedby="question-keyboard-hint question-budget"');
+     expect(near).not.toContain('aria-invalid="true"');
+     const exact = composer({ question: 'é'.repeat(250), canSend: true });
+     expect(exact).toContain('500/500');
+@@ -114,7 +117,7 @@ describe('interview presentation states', () => {
+   });
+ 
+   it('uses genuine pending state and keeps the submit control disabled', () => {
+-    const html = composer({ question: 'A question', interviewBusy: true, canSend: false });
++    const html = composer({ question: 'A question', interviewBusy: true, canSend: true });
+     expect(html).toContain('aria-busy="true"');
+     expect(html).toContain('data-pending="true"');
+     expect(html).toMatch(/aria-label="Interview action in progress"[^>]*disabled/);
+-- 
+2.56.1
+

@@ -1,0 +1,39 @@
+Actual completions 4 /8; legal 4 elapsed 62.52 s
+samePass baseline A legal wall 7993.4 prompt 325 4683.7 decode 35 3302.8 cache_n 0 LCP 0 steal% 14.36 HWM KiB 2028308
+  actual record: {"witness": "arthur", "pass": 1, "option": "statement", "question": "What time was badge #04 logged out and in?", "answer": "18:42:00 out and 18:46:00 in.", "line": "", "shown": ["door"], "board": {}}
+samePass baseline B legal wall 14894.3 prompt 358 10281.2 decode 28 4604.3 cache_n 0 LCP 255 steal% 25.44 HWM KiB 2037140
+  actual record: {"witness": "arthur", "pass": 1, "option": "statement", "question": "Does the badge log identify its bearer?", "answer": "It does not say who wore it.", "line": "", "shown": ["door"], "board": {}}
+samePass micro224 A legal wall 11541.9 prompt 325 4502.0 decode 42 7028.2 cache_n 0 LCP 0 steal% 17.73 HWM KiB 2014720
+  actual record: {"witness": "arthur", "pass": 1, "option": "statement", "question": "What time was badge #04 logged out and in?", "answer": "Badge #04 was logged out at 18:42 and in at 18:46.", "line": "", "shown": ["door"], "board": {}}
+twoPass micro224 A legal wall 8701.3 prompt 318 5556.6 decode 35 3139.7 cache_n 0 LCP 0 steal% 13.77 HWM KiB 2010880
+  actual record: {"witness": "arthur", "pass": 1, "option": "hold-line", "question": "Walk me through your evening shift. Where were you?", "answer": "I stayed at the desk from six until eight. That's what I signed.", "line": "I stayed at the desk from six until eight. That's what I signed.", "shown": [], "board": {}}
+
+ samePass
+INCOMPLETE/UNMATCHED; no wall claim
+
+ twoPass
+INCOMPLETE/UNMATCHED; no wall claim
+
+server samePass baseline status complete None startup 10254.265595 tokenizer {'aTokens': 325, 'bTokens': 358, 'lcp': 255, 'predicted224Checkpoint': 97}
+  0.09.154.601 I llama_context: n_ubatch              = 512
+  0.10.026.362 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+  0.14.555.870 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 320, pos_max = 320, n_tokens = 321, size = 3.113 MiB)
+  0.18.243.499 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.712 (> 0.100 thold), f_keep = 0.710
+  0.18.244.711 I slot   operator(): id  0 | task 37 | forcing full prompt re-processing due to lack of cache data (likely due to SWA or hybrid/recurrent memory, see https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+  0.28.273.816 I slot create_check: id  0 | task 37 | created context checkpoint 1 of 32 (pos_min = 353, pos_max = 353, n_tokens = 354, size = 3.113 MiB)
+
+server samePass micro224 status unmatched-real-A-record-produced-different-B None startup 3983.6646400000027 tokenizer {'aTokens': 325, 'bTokens': 363, 'lcp': 255, 'predicted224Checkpoint': 97}
+  0.03.220.369 I llama_context: n_ubatch              = 224
+  0.03.869.967 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+  0.05.790.182 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 96, pos_max = 96, n_tokens = 97, size = 1.558 MiB)
+  0.08.382.293 I slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 320, pos_max = 320, n_tokens = 321, size = 3.113 MiB)
+
+server twoPass micro224 status None None startup 3962.8367999999973 tokenizer None
+  0.03.341.237 I llama_context: n_ubatch              = 224
+  0.03.781.710 I srv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+  0.05.154.965 I slot create_check: id  0 | task 0 | created context checkpoint 1 of 32 (pos_min = 89, pos_max = 89, n_tokens = 90, size = 1.490 MiB)
+  0.08.954.528 I slot create_check: id  0 | task 0 | created context checkpoint 2 of 32 (pos_min = 313, pos_max = 313, n_tokens = 314, size = 3.113 MiB)
+  0.12.697.229 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.251 (> 0.100 thold), f_keep = 0.412
+  0.12.700.388 I slot   operator(): id  0 | task 38 | restored context checkpoint (pos_min = 89, pos_max = 89, n_tokens = 90, n_past = 90, size = 1.490 MiB)
+
+Native cache count is actual evidence only; one matched pair per scenario screens mechanism, not a deployable speed claim. Require positive cache on both B, matched body, legal/semantically relevant outputs, no first-turn regression, comparable host steal/RSS, lower total sequence wall; otherwise reject. No app change unless robust follow-up.

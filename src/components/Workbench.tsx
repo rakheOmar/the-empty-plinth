@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { CaretDown, CaretUp } from '@phosphor-icons/react';
+import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import type { NavRoute, PanelLayout, ToastState } from '@/types/game';
@@ -41,6 +41,7 @@ export function Workbench({
   children,
 }: WorkbenchProps) {
   const navRef = useRef<HTMLElement | null>(null);
+  const navFrameRef = useRef<HTMLDivElement | null>(null);
   const reopenRef = useRef<HTMLButtonElement | null>(null);
   const collapsed = layout === 'collapsed';
   const expanded = layout === 'sheet_expanded';
@@ -51,7 +52,7 @@ export function Workbench({
     if (nav.scrollWidth <= nav.clientWidth) return;
     const viewport = nav.getBoundingClientRect();
     const bounds = tab.getBoundingClientRect();
-    const inset = 10;
+    const inset = 16;
     // Keep keyboard and route changes immediate, without a distracting scroll animation.
     if (bounds.left < viewport.left + inset) nav.scrollLeft += bounds.left - viewport.left - inset;
     else if (bounds.right > viewport.right - inset) nav.scrollLeft += bounds.right - viewport.right + inset;
@@ -59,14 +60,27 @@ export function Workbench({
 
   useEffect(() => {
     const nav = navRef.current;
-    if (!nav || collapsed) return;
+    const frame = navFrameRef.current;
+    if (!nav || !frame || collapsed) return;
+    const updateOverflow = () => {
+      const max = nav.scrollWidth - nav.clientWidth;
+      frame.toggleAttribute('data-more-before', nav.scrollLeft > 1);
+      frame.toggleAttribute('data-more-after', max - nav.scrollLeft > 1);
+      if (max > 1) nav.setAttribute('aria-describedby', 'views-overflow-hint');
+      else nav.removeAttribute('aria-describedby');
+    };
     const keepActiveVisible = () => {
       const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
       if (active) alignTab(nav, active);
+      updateOverflow();
     };
     keepActiveVisible();
+    nav.addEventListener('scroll', updateOverflow, { passive: true });
     window.addEventListener('resize', keepActiveVisible);
-    return () => window.removeEventListener('resize', keepActiveVisible);
+    return () => {
+      nav.removeEventListener('scroll', updateOverflow);
+      window.removeEventListener('resize', keepActiveVisible);
+    };
   }, [route, collapsed]);
 
   return (
@@ -154,35 +168,40 @@ export function Workbench({
           </div>
         </header>
 
-        <nav ref={navRef} className="wb-nav" aria-label="Views"
-          onFocusCapture={(event) => {
-            const tab = (event.target as HTMLElement).closest<HTMLElement>('.nav-tab');
-            if (tab) alignTab(event.currentTarget, tab);
-          }}
-        >
-          {NAV_ITEMS.map(({ id, label, key }) => {
-            const active = route === id;
-            return (
-              <Button
-                key={id}
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="nav-tab"
-                data-nav={id}
-                aria-label={label}
-                aria-current={active ? 'page' : undefined}
-                aria-keyshortcuts={key === '0' ? '0 Escape' : key}
-                title={`${label} · ${key === '0' ? '0 or Esc' : key}`}
-                onClick={() => onNavigate(id, true)}
-              >
-                <NavIcon route={id} active={active} />
-                <span className="nav-label">{label}</span>
-                <span className="nav-key" aria-hidden="true">{key}</span>
-              </Button>
-            );
-          })}
-        </nav>
+        <div ref={navFrameRef} className="wb-nav-frame">
+          <nav ref={navRef} className="wb-nav" aria-label="Views"
+            onFocusCapture={(event) => {
+              const tab = (event.target as HTMLElement).closest<HTMLElement>('.nav-tab');
+              if (tab) alignTab(event.currentTarget, tab);
+            }}
+          >
+            {NAV_ITEMS.map(({ id, label, key }) => {
+              const active = route === id;
+              return (
+                <Button
+                  key={id}
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="nav-tab"
+                  data-nav={id}
+                  aria-label={label}
+                  aria-current={active ? 'page' : undefined}
+                  aria-keyshortcuts={key === '0' ? '0 Escape' : key}
+                  title={`${label} · ${key === '0' ? '0 or Esc' : key}`}
+                  onClick={() => onNavigate(id, true)}
+                >
+                  <NavIcon route={id} active={active} />
+                  <span className="nav-label">{label}</span>
+                  <span className="nav-key" aria-hidden="true">{key}</span>
+                </Button>
+              );
+            })}
+          </nav>
+          <span className="wb-nav-more wb-nav-more-before" aria-hidden="true"><CaretLeft size={12} weight="bold" /></span>
+          <span className="wb-nav-more wb-nav-more-after" aria-hidden="true"><CaretRight size={12} weight="bold" /></span>
+          <span className="sr-only" id="views-overflow-hint">More views are available by scrolling horizontally or moving focus through the view controls.</span>
+        </div>
 
         <main ref={panelRef} className="wb-body" id="panel" tabIndex={-1}>
           <div className="view-header">

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import type { LeadDiscovery, Notebook } from '@/types/game';
-import { TIMELINE_HINTS } from '@/lib/constants';
+import type { LeadDiscovery, Notebook, ReferralPassCue } from '@/types/game';
+import { TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
+import { getReferralPassCue } from '@/lib/witness-referrals';
 import {
   collectedGateSources,
   LEAD_GROUP_LABELS,
@@ -24,6 +25,7 @@ export interface LeadsViewProps {
   onDismissDiscovery: () => void;
   onOpenEvidence: (cardId: string) => void;
   onAttachAndInterview: (cardIds: string[]) => void;
+  onReviewReferralPass?: (discovery: LeadDiscovery, cue: ReferralPassCue) => void;
 }
 
 export function LeadsView({
@@ -36,6 +38,7 @@ export function LeadsView({
   onDismissDiscovery,
   onOpenEvidence,
   onAttachAndInterview,
+  onReviewReferralPass,
 }: LeadsViewProps) {
   const [openGateId, setOpenGateId] = useState<string | null>(null);
   const [wrongOption, setWrongOption] = useState<string | null>(null);
@@ -45,6 +48,8 @@ export function LeadsView({
   const previousDiscovery = useRef(lastDiscovery);
 
   const rows = notebook?.leads ?? [];
+  const passCue = closed || !onReviewReferralPass ? null : getReferralPassCue(notebook, lastDiscovery);
+  const cueName = passCue ? WITNESS_NAME[passCue.witnessId].split(' ')[0] : null;
   const grouped = LEAD_GROUP_ORDER.map((group) => ({
     key: group,
     label: LEAD_GROUP_LABELS[group],
@@ -146,6 +151,14 @@ export function LeadsView({
               Attach &amp; ask
             </Button>
           </div>
+          {passCue && cueName && (
+            <div className="discovery-pass-cue">
+              <p>{cueName}’s earlier answer pointed you here. You can revisit that question with the new exhibit{lastDiscovery.cards.length === 1 ? '' : 's'} in a second pass.</p>
+              <Button type="button" variant="ghost" disabled={busy} onClick={() => onReviewReferralPass?.(lastDiscovery, passCue)}>
+                Review {cueName}’s first pass <CaretRight size={14} aria-hidden="true" />
+              </Button>
+            </div>
+          )}
         </section>
       )}
 

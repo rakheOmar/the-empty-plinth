@@ -1,5 +1,6 @@
 import type { BloodEngine } from '@/lib/blood-engine';
 import { isMinicoConnectivityError } from '@/lib/minico-client';
+import { captureReferralPassCue } from '@/lib/witness-referrals';
 import type { SoundName } from '@/lib/sound';
 import { playCueSafely, type CueSink } from '@/lib/game-audio-feedback';
 import type { EngineState, InterviewCommand, Notebook, Report } from '@/types/game';
@@ -110,9 +111,11 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
           const leadId = request.leadId;
           complete = notebook => {
             const cards = addedIds.flatMap(cardId => notebook.cards.filter(card => card.id === cardId));
+            const discovery = cards.length ? { leadId, cards } : null;
+            const referralPassCue = discovery && captureReferralPassCue(before.notebook, notebook, discovery);
             return {
               selectedCard: firstAddedId ?? undefined,
-              discovery: cards.length ? { leadId, cards } : null,
+              discovery: discovery && referralPassCue ? { ...discovery, referralPassCue } : discovery,
               toast: null,
             };
           };

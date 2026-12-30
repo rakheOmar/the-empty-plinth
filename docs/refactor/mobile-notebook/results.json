@@ -1,0 +1,4775 @@
+{
+  "status": "passed",
+  "fixture": "real fresh Blood notebook, held local completion HTTP transport (no model inference)",
+  "source": {
+    "control": "12c6e6c",
+    "candidate": "5a12a43"
+  },
+  "runs": [
+    {
+      "name": "control",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 157,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": -141,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": -69,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 314,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": -298,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": -226,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 314,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": -298,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": -226,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": false,
+            "focused": "cast",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": 12,
+            "y": 966,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 1371.265625
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 909,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 966
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 913,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 959
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 232.265625,
+            "right": 378,
+            "bottom": 659
+          },
+          "bodyClientHeight": 232,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 659,
+            "w": 366,
+            "h": 173,
+            "right": 378,
+            "bottom": 832
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 774,
+              "w": 246,
+              "h": 44,
+              "right": 272,
+              "bottom": 818
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 232,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 675,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 719
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 675,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 719
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 726,
+                "w": 113,
+                "h": 44,
+                "right": 139,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 143,
+                "y": 726,
+                "w": 113,
+                "h": 44,
+                "right": 256,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 260,
+                "y": 726,
+                "w": 104,
+                "h": 44,
+                "right": 364,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 276,
+                "y": 774,
+                "w": 88,
+                "h": 44,
+                "right": 364,
+                "bottom": 818
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 17,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "witness",
+            "activeRect": {
+              "x": 299,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 371,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 181.265625,
+            "right": 378,
+            "bottom": 608
+          },
+          "bodyClientHeight": 181,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 608,
+            "w": 366,
+            "h": 224,
+            "right": 378,
+            "bottom": 832
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 774,
+              "w": 246,
+              "h": 44,
+              "right": 272,
+              "bottom": 818
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 232,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 234.125,
+                "y": 617,
+                "w": 134.875,
+                "h": 44,
+                "right": 369,
+                "bottom": 661
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 675,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 719
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 675,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 719
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 726,
+                "w": 113,
+                "h": 44,
+                "right": 139,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 143,
+                "y": 726,
+                "w": 113,
+                "h": 44,
+                "right": 256,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 260,
+                "y": 726,
+                "w": 104,
+                "h": 44,
+                "right": 364,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 276,
+                "y": 774,
+                "w": 88,
+                "h": 44,
+                "right": 364,
+                "bottom": 818
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 17,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "witness",
+            "activeRect": {
+              "x": 299,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 371,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "expandedPending": {
+          "body": {
+            "x": 12,
+            "y": 210,
+            "w": 366,
+            "h": 398,
+            "right": 378,
+            "bottom": 608
+          },
+          "bodyClientHeight": 398,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 608,
+            "w": 366,
+            "h": 224,
+            "right": 378,
+            "bottom": 832
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 774,
+              "w": 246,
+              "h": 44,
+              "right": 272,
+              "bottom": 818
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 232,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 234.125,
+                "y": 617,
+                "w": 134.875,
+                "h": 44,
+                "right": 369,
+                "bottom": 661
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 675,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 719
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 675,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 719
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 726,
+                "w": 113,
+                "h": 44,
+                "right": 139,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 143,
+                "y": 726,
+                "w": 113,
+                "h": 44,
+                "right": 256,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 260,
+                "y": 726,
+                "w": 104,
+                "h": 44,
+                "right": 364,
+                "bottom": 770
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 276,
+                "y": 774,
+                "w": 88,
+                "h": 44,
+                "right": 364,
+                "bottom": 818
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 153,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 210
+            },
+            "scrollLeft": 17,
+            "scrollWidth": 686,
+            "clientWidth": 372,
+            "active": "witness",
+            "activeRect": {
+              "x": 299,
+              "y": 157,
+              "w": 72,
+              "h": 46,
+              "right": 371,
+              "bottom": 203
+            },
+            "activeFullyVisible": true,
+            "focused": "sheet-toggle",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": true,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "control-390x844-rail-start.png",
+        "control-390x844-rail-mid.png",
+        "control-390x844-rail-end.png",
+        "control-390x844-draft.png",
+        "control-390x844-pending.png",
+        "control-390x844-expanded-pending.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5317/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "pendingEnterBlocked": true,
+      "cancelledDraftPreserved": true,
+      "passed": true
+    },
+    {
+      "name": "candidate",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": 25,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 97,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 166,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": -141,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": -69,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 332,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": -307,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": -235,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": true,
+            "after": false,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 332,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": -307,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": -235,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": false,
+            "focused": "cast",
+            "before": true,
+            "after": false,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 832
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": 25,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 97,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": true,
+            "after": false,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": 12,
+            "y": 966,
+            "w": 366,
+            "h": 405.265625,
+            "right": 378,
+            "bottom": 1371.265625
+          },
+          "bodyClientHeight": 405,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 909,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 966
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "establishing",
+            "activeRect": {
+              "x": 25,
+              "y": 913,
+              "w": 72,
+              "h": 46,
+              "right": 97,
+              "bottom": 959
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 238.265625,
+            "right": 378,
+            "bottom": 665
+          },
+          "bodyClientHeight": 238,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 665,
+            "w": 366,
+            "h": 167,
+            "right": 378,
+            "bottom": 832
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 26,
+              "y": 777,
+              "w": 246,
+              "h": 44,
+              "right": 272,
+              "bottom": 821
+            },
+            "clientHeight": 44,
+            "scrollHeight": 118,
+            "scrollWidth": 246,
+            "clientWidth": 246,
+            "scrollTop": 0,
+            "lineHeight": "19px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 678,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 722
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 678,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 722
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 729,
+                "w": 113,
+                "h": 44,
+                "right": 139,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 143,
+                "y": 729,
+                "w": 113,
+                "h": 44,
+                "right": 256,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 260,
+                "y": 729,
+                "w": 104,
+                "h": 44,
+                "right": 364,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 276,
+                "y": 777,
+                "w": 88,
+                "h": 44,
+                "right": 364,
+                "bottom": 821
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 32,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "witness",
+            "activeRect": {
+              "x": 293,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 365,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 12,
+            "y": 426.734375,
+            "w": 366,
+            "h": 190.265625,
+            "right": 378,
+            "bottom": 617
+          },
+          "bodyClientHeight": 190,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 617,
+            "w": 366,
+            "h": 215,
+            "right": 378,
+            "bottom": 832
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 26,
+              "y": 777,
+              "w": 246,
+              "h": 44,
+              "right": 272,
+              "bottom": 821
+            },
+            "clientHeight": 44,
+            "scrollHeight": 118,
+            "scrollWidth": 246,
+            "clientWidth": 246,
+            "scrollTop": 0,
+            "lineHeight": "19px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 234.125,
+                "y": 623,
+                "w": 134.875,
+                "h": 44,
+                "right": 369,
+                "bottom": 667
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 678,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 722
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 678,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 722
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 729,
+                "w": 113,
+                "h": 44,
+                "right": 139,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 143,
+                "y": 729,
+                "w": 113,
+                "h": 44,
+                "right": 256,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 260,
+                "y": 729,
+                "w": 104,
+                "h": 44,
+                "right": 364,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 276,
+                "y": 777,
+                "w": 88,
+                "h": 44,
+                "right": 364,
+                "bottom": 821
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 369.734375,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 426.734375
+            },
+            "scrollLeft": 32,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "witness",
+            "activeRect": {
+              "x": 293,
+              "y": 373.734375,
+              "w": 72,
+              "h": 46,
+              "right": 365,
+              "bottom": 419.734375
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "expandedPending": {
+          "body": {
+            "x": 12,
+            "y": 210,
+            "w": 366,
+            "h": 407,
+            "right": 378,
+            "bottom": 617
+          },
+          "bodyClientHeight": 407,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 617,
+            "w": 366,
+            "h": 215,
+            "right": 378,
+            "bottom": 832
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 390,
+            "h": 844,
+            "right": 390,
+            "bottom": 844
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 26,
+              "y": 777,
+              "w": 246,
+              "h": 44,
+              "right": 272,
+              "bottom": 821
+            },
+            "clientHeight": 44,
+            "scrollHeight": 118,
+            "scrollWidth": 246,
+            "clientWidth": 246,
+            "scrollTop": 0,
+            "lineHeight": "19px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 234.125,
+                "y": 623,
+                "w": 134.875,
+                "h": 44,
+                "right": 369,
+                "bottom": 667
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 678,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 722
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 678,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 722
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 729,
+                "w": 113,
+                "h": 44,
+                "right": 139,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 143,
+                "y": 729,
+                "w": 113,
+                "h": 44,
+                "right": 256,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 260,
+                "y": 729,
+                "w": 104,
+                "h": 44,
+                "right": 364,
+                "bottom": 773
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 276,
+                "y": 777,
+                "w": 88,
+                "h": 44,
+                "right": 364,
+                "bottom": 821
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 153,
+              "w": 372,
+              "h": 57,
+              "right": 381,
+              "bottom": 210
+            },
+            "scrollLeft": 32,
+            "scrollWidth": 704,
+            "clientWidth": 372,
+            "active": "witness",
+            "activeRect": {
+              "x": 293,
+              "y": 157,
+              "w": 72,
+              "h": 46,
+              "right": 365,
+              "bottom": 203
+            },
+            "activeFullyVisible": true,
+            "focused": "sheet-toggle",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": true,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "candidate-390x844-rail-start.png",
+        "candidate-390x844-rail-mid.png",
+        "candidate-390x844-rail-end.png",
+        "candidate-390x844-draft.png",
+        "candidate-390x844-pending.png",
+        "candidate-390x844-expanded-pending.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5318/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5318/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5318/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "shiftEnterValue": "First line\n",
+      "composingEnterNoSend": true,
+      "pendingEnterBlocked": true,
+      "cancelledDraftPreserved": true,
+      "passed": true
+    },
+    {
+      "name": "control",
+      "viewport": {
+        "width": 320,
+        "height": 568,
+        "mobile": true
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -176,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -104,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 384,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -368,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -296,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 384,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -368,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -296,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "cast",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": 12,
+            "y": 690,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 1015.03125
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 633,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 690
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 637,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 683
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 152.03125,
+            "right": 308,
+            "bottom": 383
+          },
+          "bodyClientHeight": 152,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 383,
+            "w": 296,
+            "h": 173,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 498,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 542
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 168,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 399,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 399,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 450,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 212,
+                "y": 498,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 542
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 101.03125,
+            "right": 308,
+            "bottom": 332
+          },
+          "bodyClientHeight": 101,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 332,
+            "w": 296,
+            "h": 224,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 498,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 542
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 168,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 164.125,
+                "y": 341,
+                "w": 134.875,
+                "h": 44,
+                "right": 299,
+                "bottom": 385
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 399,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 399,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 450,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 212,
+                "y": 498,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 542
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "expandedPending": {
+          "body": {
+            "x": 12,
+            "y": 210,
+            "w": 296,
+            "h": 122,
+            "right": 308,
+            "bottom": 332
+          },
+          "bodyClientHeight": 122,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 332,
+            "w": 296,
+            "h": 224,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 498,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 542
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 168,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 164.125,
+                "y": 341,
+                "w": 134.875,
+                "h": 44,
+                "right": 299,
+                "bottom": 385
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 399,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 399,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 450,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 212,
+                "y": 498,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 542
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 153,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 210
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 157,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 203
+            },
+            "activeFullyVisible": true,
+            "focused": "sheet-toggle",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": true,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "control-320x568-rail-start.png",
+        "control-320x568-rail-mid.png",
+        "control-320x568-rail-end.png",
+        "control-320x568-draft.png",
+        "control-320x568-pending.png",
+        "control-320x568-expanded-pending.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5317/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "pendingEnterBlocked": true,
+      "cancelledDraftPreserved": true,
+      "passed": true
+    },
+    {
+      "name": "candidate",
+      "viewport": {
+        "width": 320,
+        "height": 568,
+        "mobile": true
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 25,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 97,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 201,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -176,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -104,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 402,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -377,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -305,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": true,
+            "after": false,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 402,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -377,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -305,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "cast",
+            "before": true,
+            "after": false,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 25,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 97,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": false,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": 12,
+            "y": 690,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 1015.03125
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 633,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 690
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 25,
+              "y": 637,
+              "w": 72,
+              "h": 46,
+              "right": 97,
+              "bottom": 683
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 158.03125,
+            "right": 308,
+            "bottom": 389
+          },
+          "bodyClientHeight": 158,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 389,
+            "w": 296,
+            "h": 167,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 26,
+              "y": 501,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 545
+            },
+            "clientHeight": 44,
+            "scrollHeight": 175,
+            "scrollWidth": 182,
+            "clientWidth": 182,
+            "scrollTop": 0,
+            "lineHeight": "19px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 402,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 446
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 402,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 446
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 453,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 453,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 453,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 212,
+                "y": 501,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 545
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 201,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 110.03125,
+            "right": 308,
+            "bottom": 341
+          },
+          "bodyClientHeight": 110,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 341,
+            "w": 296,
+            "h": 215,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 26,
+              "y": 501,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 545
+            },
+            "clientHeight": 44,
+            "scrollHeight": 175,
+            "scrollWidth": 182,
+            "clientWidth": 182,
+            "scrollTop": 0,
+            "lineHeight": "19px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 164.125,
+                "y": 347,
+                "w": 134.875,
+                "h": 44,
+                "right": 299,
+                "bottom": 391
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 402,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 446
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 402,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 446
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 453,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 453,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 453,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 212,
+                "y": 501,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 545
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 201,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "expandedPending": {
+          "body": {
+            "x": 12,
+            "y": 210,
+            "w": 296,
+            "h": 131,
+            "right": 308,
+            "bottom": 341
+          },
+          "bodyClientHeight": 131,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 341,
+            "w": 296,
+            "h": 215,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 26,
+              "y": 501,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 545
+            },
+            "clientHeight": 44,
+            "scrollHeight": 175,
+            "scrollWidth": 182,
+            "clientWidth": 182,
+            "scrollTop": 0,
+            "lineHeight": "19px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 164.125,
+                "y": 347,
+                "w": 134.875,
+                "h": 44,
+                "right": 299,
+                "bottom": 391
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 402,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 446
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 402,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 446
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 453,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 453,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 453,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 497
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 212,
+                "y": 501,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 545
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 153,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 210
+            },
+            "scrollLeft": 201,
+            "scrollWidth": 704,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 157,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 203
+            },
+            "activeFullyVisible": true,
+            "focused": "sheet-toggle",
+            "before": true,
+            "after": true,
+            "description": "views-overflow-hint",
+            "anchors": 9
+          },
+          "expanded": true,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "candidate-320x568-rail-start.png",
+        "candidate-320x568-rail-mid.png",
+        "candidate-320x568-rail-end.png",
+        "candidate-320x568-draft.png",
+        "candidate-320x568-pending.png",
+        "candidate-320x568-expanded-pending.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5318/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5318/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5318/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "shiftEnterValue": "First line\n",
+      "composingEnterNoSend": true,
+      "pendingEnterBlocked": true,
+      "cancelledDraftPreserved": true,
+      "passed": true
+    },
+    {
+      "name": "control",
+      "viewport": {
+        "width": 1365,
+        "height": 840,
+        "mobile": false
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "cast",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": -391.1875,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": -19,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": -395.1875,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": -15,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": -383.1875,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": -266.46875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 445,
+            "right": 391.1875,
+            "bottom": 667
+          },
+          "bodyClientHeight": 445,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 19,
+            "y": 667,
+            "w": 372.1875,
+            "h": 154,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 37,
+              "y": 767,
+              "w": 244.1875,
+              "h": 36,
+              "right": 281.1875,
+              "bottom": 803
+            },
+            "clientHeight": 36,
+            "scrollHeight": 36,
+            "scrollWidth": 978,
+            "clientWidth": 230,
+            "scrollTop": 0,
+            "lineHeight": "17.55px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 39,
+                "y": 685,
+                "w": 122.75,
+                "h": 32,
+                "right": 161.75,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 166.75,
+                "y": 685,
+                "w": 87.75,
+                "h": 32,
+                "right": 254.5,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 37,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 149.09375,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 153.09375,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 265.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 269.1875,
+                "y": 724,
+                "w": 104,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 285.1875,
+                "y": 766,
+                "w": 88,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 804
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "witness",
+            "activeRect": {
+              "x": 146.71875,
+              "y": 138,
+              "w": 116.734375,
+              "h": 35,
+              "right": 263.453125,
+              "bottom": 173
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 394,
+            "right": 391.1875,
+            "bottom": 616
+          },
+          "bodyClientHeight": 394,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 19,
+            "y": 616,
+            "w": 372.1875,
+            "h": 205,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 37,
+              "y": 767,
+              "w": 244.1875,
+              "h": 36,
+              "right": 281.1875,
+              "bottom": 803
+            },
+            "clientHeight": 36,
+            "scrollHeight": 36,
+            "scrollWidth": 978,
+            "clientWidth": 230,
+            "scrollTop": 0,
+            "lineHeight": "17.55px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 243.3125,
+                "y": 627,
+                "w": 134.875,
+                "h": 44,
+                "right": 378.1875,
+                "bottom": 671
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 39,
+                "y": 685,
+                "w": 122.75,
+                "h": 32,
+                "right": 161.75,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 166.75,
+                "y": 685,
+                "w": 87.75,
+                "h": 32,
+                "right": 254.5,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 37,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 149.09375,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 153.09375,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 265.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 269.1875,
+                "y": 724,
+                "w": 104,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 285.1875,
+                "y": 766,
+                "w": 88,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 804
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "witness",
+            "activeRect": {
+              "x": 146.71875,
+              "y": 138,
+              "w": 116.734375,
+              "h": 35,
+              "right": 263.453125,
+              "bottom": 173
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "control-1365x840-draft.png",
+        "control-1365x840-pending.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5317/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "pendingEnterBlocked": true,
+      "cancelledDraftPreserved": true,
+      "passed": true
+    },
+    {
+      "name": "candidate",
+      "viewport": {
+        "width": 1365,
+        "height": 840,
+        "mobile": false
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "cast",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": 27,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": 143.71875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": -391.1875,
+            "y": 222,
+            "w": 372.1875,
+            "h": 599,
+            "right": -19,
+            "bottom": 821
+          },
+          "bodyClientHeight": 599,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": -395.1875,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": -15,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "establishing",
+            "activeRect": {
+              "x": -383.1875,
+              "y": 100,
+              "w": 116.71875,
+              "h": 35,
+              "right": -266.46875,
+              "bottom": 135
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 445,
+            "right": 391.1875,
+            "bottom": 667
+          },
+          "bodyClientHeight": 445,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 19,
+            "y": 667,
+            "w": 372.1875,
+            "h": 154,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 37,
+              "y": 766,
+              "w": 244.1875,
+              "h": 38,
+              "right": 281.1875,
+              "bottom": 804
+            },
+            "clientHeight": 38,
+            "scrollHeight": 85,
+            "scrollWidth": 244,
+            "clientWidth": 244,
+            "scrollTop": 0,
+            "lineHeight": "16.25px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 39,
+                "y": 685,
+                "w": 122.75,
+                "h": 32,
+                "right": 161.75,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 166.75,
+                "y": 685,
+                "w": 87.75,
+                "h": 32,
+                "right": 254.5,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 37,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 149.09375,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 153.09375,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 265.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 269.1875,
+                "y": 724,
+                "w": 104,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 285.1875,
+                "y": 766,
+                "w": 88,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 804
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "witness",
+            "activeRect": {
+              "x": 146.71875,
+              "y": 138,
+              "w": 116.734375,
+              "h": 35,
+              "right": 263.453125,
+              "bottom": 173
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 19,
+            "y": 222,
+            "w": 372.1875,
+            "h": 394,
+            "right": 391.1875,
+            "bottom": 616
+          },
+          "bodyClientHeight": 394,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 19,
+            "y": 616,
+            "w": 372.1875,
+            "h": 205,
+            "right": 391.1875,
+            "bottom": 821
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 1365,
+            "h": 840,
+            "right": 1365,
+            "bottom": 840
+          },
+          "question": {
+            "tag": "TEXTAREA",
+            "rect": {
+              "x": 37,
+              "y": 766,
+              "w": 244.1875,
+              "h": 38,
+              "right": 281.1875,
+              "bottom": 804
+            },
+            "clientHeight": 38,
+            "scrollHeight": 85,
+            "scrollWidth": 244,
+            "clientWidth": 244,
+            "scrollTop": 0,
+            "lineHeight": "16.25px",
+            "paddingTop": "2px",
+            "paddingBottom": "2px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": 2,
+            "enterKeyHint": "send"
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 243.3125,
+                "y": 627,
+                "w": 134.875,
+                "h": 44,
+                "right": 378.1875,
+                "bottom": 671
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 39,
+                "y": 685,
+                "w": 122.75,
+                "h": 32,
+                "right": 161.75,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 166.75,
+                "y": 685,
+                "w": 87.75,
+                "h": 32,
+                "right": 254.5,
+                "bottom": 717
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 37,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 149.09375,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 153.09375,
+                "y": 724,
+                "w": 112.09375,
+                "h": 38,
+                "right": 265.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 269.1875,
+                "y": 724,
+                "w": 104,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 762
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 285.1875,
+                "y": 766,
+                "w": 88,
+                "h": 38,
+                "right": 373.1875,
+                "bottom": 804
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 15,
+              "y": 91,
+              "w": 380.1875,
+              "h": 131,
+              "right": 395.1875,
+              "bottom": 222
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 380,
+            "clientWidth": 380,
+            "active": "witness",
+            "activeRect": {
+              "x": 146.71875,
+              "y": 138,
+              "w": 116.734375,
+              "h": 35,
+              "right": 263.453125,
+              "bottom": 173
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "candidate-1365x840-draft.png",
+        "candidate-1365x840-pending.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5318/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5318/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5318/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "shiftEnterValue": "First line\n",
+      "composingEnterNoSend": true,
+      "pendingEnterBlocked": true,
+      "cancelledDraftPreserved": true,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

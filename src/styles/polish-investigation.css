@@ -2158,3 +2158,24 @@
   .evidence-ledger .exhibit-pair-sheet .exhibit-record > p:not(.exhibit-caveat) { font-size: 16px; }
   .exhibit-pair-sheet { padding-inline: 14px; }
 }
+
+.discovery-pass-cue {
+  display: grid;
+  gap: 5px;
+  padding-top: 9px;
+  border-top: 1px dashed #b6a17a;
+  color: #51402b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.discovery-pass-cue > button {
+  justify-content: flex-start;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  text-align: left;
+  padding: 7px 5px;
+  color: #354136;
+  font-weight: 650;
+}
+.discovery-pass-cue > button svg { flex-shrink: 0; }

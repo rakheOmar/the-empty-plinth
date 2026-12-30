@@ -1,0 +1,13 @@
+$ vitest run "--maxWorkers=1" src/test/shelf-observation-policy.test.ts src/test/narrative-integrity.test.ts src/test/testimony-policy.test.ts src/test/custody-referral-policy.test.ts src/test/case-resume.test.ts
+
+ RUN  v5.1.2 /workspace/scratch/26ebbbd6b481/shelf-observation-candidate/candidate
+
+
+ Test Files  5 passed (5)
+      Tests  33 passed (33)
+   Start at  05:17:11
+   Duration  4.38s (tests 65%, import 18%, transform 12%, worker 5%)
+
+    Isolate  5 workers spawned · ~391ms startup each (spawn + environment, per file)
+             at least ~1.56s faster with isolate: false — reuses workers across files instead of one per file
+

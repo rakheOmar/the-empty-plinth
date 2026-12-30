@@ -48,7 +48,7 @@ export default function App() {
     }
     return accepted;
   }, [dispatch, playSound, stateRef]);
-  const { navigate, advanceIntro, skipIntro } = useNotebookNavigation({
+  const { navigate, advanceIntro, skipIntro, reviewReferralPass } = useNotebookNavigation({
     state, stateRef, panelRef, dispatch, play: playSound,
   });
   const { operations, setRenderMode, clearSavedCase } = useGameRuntime({
@@ -347,6 +347,7 @@ export default function App() {
               onSearch={(leadId) => void operations.execute({ kind: 'search', leadId })}
               onGateMistake={() => playSound('error')}
               onDismissDiscovery={() => dispatch({ type: 'DISMISS_DISCOVERY' })}
+              onReviewReferralPass={reviewReferralPass}
               onOpenEvidence={(cardId) => {
                 dispatchCue({ type: 'SELECT_CARD', cardId });
                 navigate('evidence', true);

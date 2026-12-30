@@ -91,6 +91,14 @@
   display: none;
 }
 
+.case-shell .wb-nav-frame {
+  display: contents;
+}
+
+.case-shell .wb-nav-more {
+  display: none;
+}
+
 .case-shell .wb-nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1405,16 +1413,45 @@
     line-height: 1.02;
   }
 
+  .case-shell .wb-nav-frame {
+    display: block;
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
   .case-shell .wb-nav {
     gap: 3px;
-    padding: 4px 7px 6px;
+    padding: 4px 16px 6px;
+    scroll-padding-inline: 16px;
     scrollbar-color: #89764d transparent;
-    background:
-      linear-gradient(to right, var(--folio-cover) 30%, transparent) left center / 12px 100% no-repeat local,
-      linear-gradient(to left, var(--folio-cover) 30%, transparent) right center / 12px 100% no-repeat local,
-      linear-gradient(to right, rgb(185 155 89 / 0.26), transparent) left center / 9px 100% no-repeat scroll,
-      linear-gradient(to left, rgb(185 155 89 / 0.26), transparent) right center / 9px 100% no-repeat scroll;
-    background-color: var(--folio-cover);
+    background: var(--folio-cover);
+  }
+
+  .case-shell .wb-nav-more {
+    position: absolute;
+    top: 0;
+    bottom: 2px;
+    width: 14px;
+    align-items: center;
+    justify-content: center;
+    color: var(--folio-cover-brass);
+    pointer-events: none;
+  }
+
+  .case-shell .wb-nav-more-before {
+    left: 0;
+    background: linear-gradient(to right, var(--folio-cover) 70%, transparent);
+  }
+
+  .case-shell .wb-nav-more-after {
+    right: 0;
+    background: linear-gradient(to left, var(--folio-cover) 70%, transparent);
+  }
+
+  .case-shell .wb-nav-frame[data-more-before] .wb-nav-more-before,
+  .case-shell .wb-nav-frame[data-more-after] .wb-nav-more-after {
+    display: flex;
   }
 
   .case-shell .nav-tab,

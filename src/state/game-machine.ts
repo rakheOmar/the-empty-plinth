@@ -14,6 +14,7 @@ import type {
   Notebook,
   PanelLayout,
   PendingInterview,
+  ReferralPassCue,
   RenderMode,
   Report,
   SlotId,
@@ -24,6 +25,7 @@ import type {
 import { CHECKING_SAVE, type CaseSaveStatus, type SaveLocation } from '@/lib/case-journal';
 import { isCustodyReplyReady } from '@/lib/investigation-guidance';
 import { getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
+import { getReferralPassCue } from '@/lib/witness-referrals';
 import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
@@ -98,6 +100,7 @@ export type GameEvent =
   | { type: 'ESCAPE_PRESSED' }
   | { type: 'SELECT_CARD'; cardId: string }
   | { type: 'DISMISS_DISCOVERY' }
+  | { type: 'REVIEW_REFERRAL_PASS'; discovery: LeadDiscovery; expected: ReferralPassCue }
   | { type: 'PIN_CARDS'; cardIds: string[] }
   | { type: 'SELECT_CAST'; castId: CastId }
   | { type: 'SELECT_WITNESS'; witnessId: WitnessId }
@@ -464,6 +467,14 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
 
     case 'DISMISS_DISCOVERY': {
       return { ...state, lastDiscovery: null };
+    }
+
+    case 'REVIEW_REFERRAL_PASS': {
+      if (state.route !== 'leads' || state.lastDiscovery !== event.discovery || !canStartAsync(state)) return state;
+      const cue = getReferralPassCue(state.notebook, state.lastDiscovery);
+      if (!cue || cue.witnessId !== event.expected.witnessId || cue.turnIndex !== event.expected.turnIndex) return state;
+      const selected = gameReducer(state, { type: 'SELECT_WITNESS', witnessId: cue.witnessId });
+      return selected === state ? state : gameReducer(selected, { type: 'NAVIGATE', route: 'compare', resetScroll: true });
     }
 
     case 'PIN_CARDS': {

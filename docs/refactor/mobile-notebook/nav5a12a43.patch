@@ -1,0 +1,251 @@
+From 5a12a4390783d2f246ba85ed4fb907004a889aa3 Mon Sep 17 00:00:00 2001
+From: Choom <choom@local.invalid>
+Date: Wed, 30 Dec 2026 05:12:38 +0530
+Subject: [PATCH] Indicate remaining mobile notebook views without changing
+ navigation
+
+---
+ src/components/Workbench.tsx     | 85 +++++++++++++++++++-------------
+ src/styles/polish-shell.css      | 51 ++++++++++++++++---
+ src/test/notebook-nav-ui.test.ts | 29 +++++++++++
+ 3 files changed, 125 insertions(+), 40 deletions(-)
+ create mode 100644 src/test/notebook-nav-ui.test.ts
+
+diff --git a/src/components/Workbench.tsx b/src/components/Workbench.tsx
+index f45abb5..91c7759 100644
+--- a/src/components/Workbench.tsx
++++ b/src/components/Workbench.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+-import { CaretDown, CaretUp } from '@phosphor-icons/react';
++import { CaretDown, CaretLeft, CaretRight, CaretUp } from '@phosphor-icons/react';
+ import { Button } from '@/components/ui/button';
+ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+ import type { NavRoute, PanelLayout, ToastState } from '@/types/game';
+@@ -41,6 +41,7 @@ export function Workbench({
+   children,
+ }: WorkbenchProps) {
+   const navRef = useRef<HTMLElement | null>(null);
++  const navFrameRef = useRef<HTMLDivElement | null>(null);
+   const reopenRef = useRef<HTMLButtonElement | null>(null);
+   const collapsed = layout === 'collapsed';
+   const expanded = layout === 'sheet_expanded';
+@@ -51,7 +52,7 @@ export function Workbench({
+     if (nav.scrollWidth <= nav.clientWidth) return;
+     const viewport = nav.getBoundingClientRect();
+     const bounds = tab.getBoundingClientRect();
+-    const inset = 10;
++    const inset = 16;
+     // Keep keyboard and route changes immediate, without a distracting scroll animation.
+     if (bounds.left < viewport.left + inset) nav.scrollLeft += bounds.left - viewport.left - inset;
+     else if (bounds.right > viewport.right - inset) nav.scrollLeft += bounds.right - viewport.right + inset;
+@@ -59,14 +60,27 @@ export function Workbench({
+ 
+   useEffect(() => {
+     const nav = navRef.current;
+-    if (!nav || collapsed) return;
++    const frame = navFrameRef.current;
++    if (!nav || !frame || collapsed) return;
++    const updateOverflow = () => {
++      const max = nav.scrollWidth - nav.clientWidth;
++      frame.toggleAttribute('data-more-before', nav.scrollLeft > 1);
++      frame.toggleAttribute('data-more-after', max - nav.scrollLeft > 1);
++      if (max > 1) nav.setAttribute('aria-describedby', 'views-overflow-hint');
++      else nav.removeAttribute('aria-describedby');
++    };
+     const keepActiveVisible = () => {
+       const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+       if (active) alignTab(nav, active);
++      updateOverflow();
+     };
+     keepActiveVisible();
++    nav.addEventListener('scroll', updateOverflow, { passive: true });
+     window.addEventListener('resize', keepActiveVisible);
+-    return () => window.removeEventListener('resize', keepActiveVisible);
++    return () => {
++      nav.removeEventListener('scroll', updateOverflow);
++      window.removeEventListener('resize', keepActiveVisible);
++    };
+   }, [route, collapsed]);
+ 
+   return (
+@@ -154,35 +168,40 @@ export function Workbench({
+           </div>
+         </header>
+ 
+-        <nav ref={navRef} className="wb-nav" aria-label="Views"
+-          onFocusCapture={(event) => {
+-            const tab = (event.target as HTMLElement).closest<HTMLElement>('.nav-tab');
+-            if (tab) alignTab(event.currentTarget, tab);
+-          }}
+-        >
+-          {NAV_ITEMS.map(({ id, label, key }) => {
+-            const active = route === id;
+-            return (
+-              <Button
+-                key={id}
+-                type="button"
+-                variant="ghost"
+-                size="sm"
+-                className="nav-tab"
+-                data-nav={id}
+-                aria-label={label}
+-                aria-current={active ? 'page' : undefined}
+-                aria-keyshortcuts={key === '0' ? '0 Escape' : key}
+-                title={`${label} · ${key === '0' ? '0 or Esc' : key}`}
+-                onClick={() => onNavigate(id, true)}
+-              >
+-                <NavIcon route={id} active={active} />
+-                <span className="nav-label">{label}</span>
+-                <span className="nav-key" aria-hidden="true">{key}</span>
+-              </Button>
+-            );
+-          })}
+-        </nav>
++        <div ref={navFrameRef} className="wb-nav-frame">
++          <nav ref={navRef} className="wb-nav" aria-label="Views"
++            onFocusCapture={(event) => {
++              const tab = (event.target as HTMLElement).closest<HTMLElement>('.nav-tab');
++              if (tab) alignTab(event.currentTarget, tab);
++            }}
++          >
++            {NAV_ITEMS.map(({ id, label, key }) => {
++              const active = route === id;
++              return (
++                <Button
++                  key={id}
++                  type="button"
++                  variant="ghost"
++                  size="sm"
++                  className="nav-tab"
++                  data-nav={id}
++                  aria-label={label}
++                  aria-current={active ? 'page' : undefined}
++                  aria-keyshortcuts={key === '0' ? '0 Escape' : key}
++                  title={`${label} · ${key === '0' ? '0 or Esc' : key}`}
++                  onClick={() => onNavigate(id, true)}
++                >
++                  <NavIcon route={id} active={active} />
++                  <span className="nav-label">{label}</span>
++                  <span className="nav-key" aria-hidden="true">{key}</span>
++                </Button>
++              );
++            })}
++          </nav>
++          <span className="wb-nav-more wb-nav-more-before" aria-hidden="true"><CaretLeft size={12} weight="bold" /></span>
++          <span className="wb-nav-more wb-nav-more-after" aria-hidden="true"><CaretRight size={12} weight="bold" /></span>
++          <span className="sr-only" id="views-overflow-hint">More views are available by scrolling horizontally or moving focus through the view controls.</span>
++        </div>
+ 
+         <main ref={panelRef} className="wb-body" id="panel" tabIndex={-1}>
+           <div className="view-header">
+diff --git a/src/styles/polish-shell.css b/src/styles/polish-shell.css
+index 65cd2e9..6e33d76 100644
+--- a/src/styles/polish-shell.css
++++ b/src/styles/polish-shell.css
+@@ -91,6 +91,14 @@
+   display: none;
+ }
+ 
++.case-shell .wb-nav-frame {
++  display: contents;
++}
++
++.case-shell .wb-nav-more {
++  display: none;
++}
++
+ .case-shell .wb-nav {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+@@ -1405,16 +1413,45 @@
+     line-height: 1.02;
+   }
+ 
++  .case-shell .wb-nav-frame {
++    display: block;
++    position: relative;
++    flex: 0 0 auto;
++    min-width: 0;
++  }
++
+   .case-shell .wb-nav {
+     gap: 3px;
+-    padding: 4px 7px 6px;
++    padding: 4px 16px 6px;
++    scroll-padding-inline: 16px;
+     scrollbar-color: #89764d transparent;
+-    background:
+-      linear-gradient(to right, var(--folio-cover) 30%, transparent) left center / 12px 100% no-repeat local,
+-      linear-gradient(to left, var(--folio-cover) 30%, transparent) right center / 12px 100% no-repeat local,
+-      linear-gradient(to right, rgb(185 155 89 / 0.26), transparent) left center / 9px 100% no-repeat scroll,
+-      linear-gradient(to left, rgb(185 155 89 / 0.26), transparent) right center / 9px 100% no-repeat scroll;
+-    background-color: var(--folio-cover);
++    background: var(--folio-cover);
++  }
++
++  .case-shell .wb-nav-more {
++    position: absolute;
++    top: 0;
++    bottom: 2px;
++    width: 14px;
++    align-items: center;
++    justify-content: center;
++    color: var(--folio-cover-brass);
++    pointer-events: none;
++  }
++
++  .case-shell .wb-nav-more-before {
++    left: 0;
++    background: linear-gradient(to right, var(--folio-cover) 70%, transparent);
++  }
++
++  .case-shell .wb-nav-more-after {
++    right: 0;
++    background: linear-gradient(to left, var(--folio-cover) 70%, transparent);
++  }
++
++  .case-shell .wb-nav-frame[data-more-before] .wb-nav-more-before,
++  .case-shell .wb-nav-frame[data-more-after] .wb-nav-more-after {
++    display: flex;
+   }
+ 
+   .case-shell .nav-tab,
+diff --git a/src/test/notebook-nav-ui.test.ts b/src/test/notebook-nav-ui.test.ts
+new file mode 100644
+index 0000000..06be4b1
+--- /dev/null
++++ b/src/test/notebook-nav-ui.test.ts
+@@ -0,0 +1,29 @@
++import { describe, expect, it } from 'vitest';
++import { createElement } from 'react';
++import { renderToStaticMarkup } from 'react-dom/server';
++import { TooltipProvider } from '@/components/ui/tooltip';
++import { Workbench } from '@/components/Workbench';
++import { NAV_ITEMS } from '@/lib/constants';
++
++const noop = () => {};
++
++describe('notebook view rail', () => {
++  it('keeps every real route independently accessible, with a non-interactive overflow cue', () => {
++    const html = renderToStaticMarkup(createElement(TooltipProvider, null, createElement(Workbench, {
++      route: 'witness', layout: 'open', meta: '', toast: null,
++      panelRef: { current: null }, workbenchRef: { current: null },
++      onNavigate: noop, onCollapse: noop, onReopen: noop, onToggleSheet: noop, onDismissToast: noop,
++      children: 'Witness interview',
++    })));
++    for (const item of NAV_ITEMS) {
++      expect(html).toContain(`data-nav="${item.id}"`);
++      expect(html).toContain(`aria-label="${item.label}"`);
++    }
++    expect(html).toMatch(/data-nav="witness"[^>]*aria-current="page"/);
++    expect(html).toContain('class="wb-nav-more wb-nav-more-before" aria-hidden="true"');
++    expect(html).toContain('class="wb-nav-more wb-nav-more-after" aria-hidden="true"');
++    expect(html).toContain('id="views-overflow-hint"');
++    expect(html).not.toContain('data-more-before');
++    expect(html).not.toContain('data-more-after');
++  });
++});
+-- 
+2.56.1
+

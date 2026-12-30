@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 
 import { routeForShortcut } from '@/lib/constants';
 import type { SoundName } from '@/lib/sound';
 import type { GameEvent, GameMachineState } from '@/state/game-machine';
-import type { NavRoute } from '@/types/game';
+import type { LeadDiscovery, NavRoute, ReferralPassCue } from '@/types/game';
 
 interface NavigationProps {
   state: GameMachineState;
@@ -20,9 +20,11 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
 
   const dispatchWithFocus = useCallback((event: GameEvent, targetId?: string) => {
     const previousRequest = pendingFocus.current;
-    const route = event.type === 'NAVIGATE' ? event.route : event.type === 'ESCAPE_PRESSED' ? 'establishing' : stateRef.current.route;
+    const route = event.type === 'NAVIGATE' ? event.route : event.type === 'REVIEW_REFERRAL_PASS' ? 'compare' : event.type === 'ESCAPE_PRESSED' ? 'establishing' : stateRef.current.route;
     pendingFocus.current = { reset: stateRef.current.scrollResetToken + 1, route, targetId };
-    if (!dispatch(event)) pendingFocus.current = previousRequest;
+    const accepted = dispatch(event);
+    if (!accepted) pendingFocus.current = previousRequest;
+    return accepted;
   }, [dispatch, stateRef]);
 
   const navigate = useCallback((route: NavRoute, focus = false, targetId?: string) => {
@@ -31,6 +33,10 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
     if (focus) dispatchWithFocus(event, targetId);
     else dispatch(event);
   }, [dispatch, dispatchWithFocus, play, stateRef]);
+
+  const reviewReferralPass = useCallback((discovery: LeadDiscovery, expected: ReferralPassCue) => {
+    if (dispatchWithFocus({ type: 'REVIEW_REFERRAL_PASS', discovery, expected })) play('tab');
+  }, [dispatchWithFocus, play]);
 
   const advanceIntro = useCallback(() => {
     const step = stateRef.current.introStep;
@@ -111,5 +117,5 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [advanceIntro, dispatch, dispatchWithFocus, navigate, play, skipIntro, stateRef]);
 
-  return { navigate, advanceIntro, skipIntro };
+  return { navigate, advanceIntro, skipIntro, reviewReferralPass };
 }

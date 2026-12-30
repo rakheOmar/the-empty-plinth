@@ -1,0 +1,921 @@
+{
+  "status": "running",
+  "fixture": "real fresh Blood notebook, held local completion HTTP transport (no model inference)",
+  "source": {
+    "control": "12c6e6c",
+    "candidate": "5a12a43"
+  },
+  "runs": [
+    {
+      "name": "control",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "measurements": {},
+      "screenshots": [
+        "control-390x844-failure.png"
+      ],
+      "completionRequests": 0,
+      "pageErrors": [],
+      "requestFailures": [],
+      "error": "page.goto: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5317/?render=static\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at run (/workspace/scratch/26ebbbd6b481/mobile-notebook-live/paired.cjs:44:14)\n    at async /workspace/scratch/26ebbbd6b481/mobile-notebook-live/paired.cjs:129:67"
+    },
+    {
+      "name": "candidate",
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "measurements": {},
+      "screenshots": [
+        "candidate-390x844-failure.png"
+      ],
+      "completionRequests": 0,
+      "pageErrors": [],
+      "requestFailures": [],
+      "error": "page.goto: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5318/?render=static\", waiting until \"domcontentloaded\"\u001b[22m\n\n    at run (/workspace/scratch/26ebbbd6b481/mobile-notebook-live/paired.cjs:44:14)\n    at async /workspace/scratch/26ebbbd6b481/mobile-notebook-live/paired.cjs:129:67"
+    },
+    {
+      "name": "control",
+      "viewport": {
+        "width": 320,
+        "height": 568,
+        "mobile": true
+      },
+      "measurements": {
+        "railStart": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railMid": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -176,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -104,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "railEnd": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 384,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -368,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -296,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusCast": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 384,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": -368,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": -296,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": false,
+            "focused": "cast",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "focusDesk": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 556
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "establishing",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "collapsed": {
+          "body": {
+            "x": 12,
+            "y": 690,
+            "w": 296,
+            "h": 325.03125,
+            "right": 308,
+            "bottom": 1015.03125
+          },
+          "bodyClientHeight": 325,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": null,
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": null,
+          "targets": [],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 633,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 690
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "establishing",
+            "activeRect": {
+              "x": 16,
+              "y": 637,
+              "w": 72,
+              "h": 46,
+              "right": 88,
+              "bottom": 683
+            },
+            "activeFullyVisible": true,
+            "focused": "reopen-panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": true
+        },
+        "draft": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 152.03125,
+            "right": 308,
+            "bottom": 383
+          },
+          "bodyClientHeight": 152,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 383,
+            "w": 296,
+            "h": 173,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 498,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 542
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 168,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 399,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 399,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 450,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Send question",
+              "rect": {
+                "x": 212,
+                "y": 498,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 542
+              },
+              "disabled": false
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "pending": {
+          "body": {
+            "x": 12,
+            "y": 230.96875,
+            "w": 296,
+            "h": 101.03125,
+            "right": 308,
+            "bottom": 332
+          },
+          "bodyClientHeight": 101,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 332,
+            "w": 296,
+            "h": 224,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 498,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 542
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 168,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 164.125,
+                "y": 341,
+                "w": 134.875,
+                "h": 44,
+                "right": 299,
+                "bottom": 385
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 399,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 399,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 450,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 212,
+                "y": 498,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 542
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 173.96875,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 230.96875
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 177.96875,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 223.96875
+            },
+            "activeFullyVisible": true,
+            "focused": "panel",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": false,
+          "inert": false
+        },
+        "expandedPending": {
+          "body": {
+            "x": 12,
+            "y": 210,
+            "w": 296,
+            "h": 122,
+            "right": 308,
+            "bottom": 332
+          },
+          "bodyClientHeight": 122,
+          "panelOverflow": 0,
+          "pageOverflow": 0,
+          "composer": {
+            "x": 12,
+            "y": 332,
+            "w": 296,
+            "h": 224,
+            "right": 308,
+            "bottom": 556
+          },
+          "stage": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 568,
+            "right": 320,
+            "bottom": 568
+          },
+          "question": {
+            "tag": "INPUT",
+            "rect": {
+              "x": 26,
+              "y": 498,
+              "w": 182,
+              "h": 44,
+              "right": 208,
+              "bottom": 542
+            },
+            "clientHeight": 44,
+            "scrollHeight": 44,
+            "scrollWidth": 1188,
+            "clientWidth": 168,
+            "scrollTop": 0,
+            "lineHeight": "21.6px",
+            "paddingTop": "5px",
+            "paddingBottom": "5px",
+            "value": "I noticed the pipe drips right on the capsule shelf. Was it moved last night to keep it dry? Can you explain what you saw and what the accession record says?",
+            "rows": null,
+            "enterKeyHint": ""
+          },
+          "targets": [
+            {
+              "name": "Cancel interview",
+              "rect": {
+                "x": 164.125,
+                "y": 341,
+                "w": 134.875,
+                "h": 44,
+                "right": 299,
+                "bottom": 385
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Accession card",
+              "rect": {
+                "x": 28,
+                "y": 399,
+                "w": 122.75,
+                "h": 44,
+                "right": 150.75,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Detach Shelf B-2",
+              "rect": {
+                "x": 155.75,
+                "y": 399,
+                "w": 87.75,
+                "h": 44,
+                "right": 243.5,
+                "bottom": 443
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview mode",
+              "rect": {
+                "x": 26,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 111,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview stance",
+              "rect": {
+                "x": 115,
+                "y": 450,
+                "w": 85,
+                "h": 44,
+                "right": 200,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Attach exhibits (2 attached)",
+              "rect": {
+                "x": 204,
+                "y": 450,
+                "w": 90,
+                "h": 44,
+                "right": 294,
+                "bottom": 494
+              },
+              "disabled": false
+            },
+            {
+              "name": "Interview action in progress",
+              "rect": {
+                "x": 212,
+                "y": 498,
+                "w": 82,
+                "h": 44,
+                "right": 294,
+                "bottom": 542
+              },
+              "disabled": true
+            }
+          ],
+          "nav": {
+            "rect": {
+              "x": 9,
+              "y": 153,
+              "w": 302,
+              "h": 57,
+              "right": 311,
+              "bottom": 210
+            },
+            "scrollLeft": 192,
+            "scrollWidth": 686,
+            "clientWidth": 302,
+            "active": "witness",
+            "activeRect": {
+              "x": 124,
+              "y": 157,
+              "w": 72,
+              "h": 46,
+              "right": 196,
+              "bottom": 203
+            },
+            "activeFullyVisible": true,
+            "focused": "sheet-toggle",
+            "before": false,
+            "after": false,
+            "description": null,
+            "anchors": 9
+          },
+          "expanded": true,
+          "inert": false
+        }
+      },
+      "screenshots": [
+        "control-320x568-rail-start.png",
+        "control-320x568-rail-mid.png",
+        "control-320x568-rail-end.png",
+        "control-320x568-draft.png",
+        "control-320x568-pending.png",
+        "control-320x568-expanded-pending.png",
+        "control-320x568-failure.png"
+      ],
+      "completionRequests": 1,
+      "pageErrors": [],
+      "requestFailures": [
+        {
+          "url": "http://127.0.0.1:5317/engine/build/engine.wasm",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/health",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:5317/minico/completion",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "pendingEnterBlocked": true,
+      "error": "locator.waitFor: Error: strict mode violation: getByText('Interview cancelled. No testimony was recorded.', { exact: true }) resolved to 2 elements:\n    1) <div data-slot=\"alert-description\" class=\"text-sm text-balance md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4 toast-banner-text text-inherit\">Interview cancelled. No testimony was recorded.</div> aka getByRole('complementary', { name: 'Case notebook' }).getByText('Interview cancelled. No')\n    2) <div class=\"sr-only\" aria-live=\"polite\" aria-atomic=\"true\">Interview cancelled. No testimony was recorded.</div> aka getByText('Interview cancelled. No').nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByText('Interview cancelled. No testimony was recorded.', { exact: true }) to be visible\u001b[22m\n\n    at run (/workspace/scratch/26ebbbd6b481/mobile-notebook-live/paired.cjs:97:88)\n    at async /workspace/scratch/26ebbbd6b481/mobile-notebook-live/paired.cjs:129:67"
+    }
+  ],
+  "errors": [
+    {
+      "name": "control",
+      "spec": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "error": "page.goto: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5317/?render=static\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "name": "candidate",
+      "spec": {
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "error": "page.goto: Timeout 9000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:5318/?render=static\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    },
+    {
+      "name": "control",
+      "spec": {
+        "width": 320,
+        "height": 568,
+        "mobile": true
+      },
+      "error": "locator.waitFor: Error: strict mode violation: getByText('Interview cancelled. No testimony was recorded.', { exact: true }) resolved to 2 elements:\n    1) <div data-slot=\"alert-description\" class=\"text-sm text-balance md:text-pretty [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4 toast-banner-text text-inherit\">Interview cancelled. No testimony was recorded.</div> aka getByRole('complementary', { name: 'Case notebook' }).getByText('Interview cancelled. No')\n    2) <div class=\"sr-only\" aria-live=\"polite\" aria-atomic=\"true\">Interview cancelled. No testimony was recorded.</div> aka getByText('Interview cancelled. No').nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByText('Interview cancelled. No testimony was recorded.', { exact: true }) to be visible\u001b[22m\n"
+    }
+  ]
+}
