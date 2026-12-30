@@ -55,7 +55,7 @@ export default function App() {
     state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef,
   });
 
-  const focusPreparedEvidenceDraft = () => {
+  const focusPreparedDraft = () => {
     const prepared = stateRef.current;
     requestAnimationFrame(() => {
       const current = stateRef.current;
@@ -372,13 +372,13 @@ export default function App() {
               witness={state.witness}
               onPrepareQuestion={(cardId) => {
                 if (dispatchCue({ type: 'PREPARE_SINGLE_EXHIBIT', cardId, witnessId: state.witness })) {
-                  focusPreparedEvidenceDraft();
+                  focusPreparedDraft();
                 }
               }}
               onPreparePair={(action) => {
                 if (dispatchCue({ type: 'PREPARE_EXHIBIT_PAIR', firstId: action.cardIds[0], secondId: action.cardIds[1],
                     expected: { kind: action.kind, witnessId: action.witnessId, mode: action.mode } })) {
-                  focusPreparedEvidenceDraft();
+                  focusPreparedDraft();
                 }
               }}
               onSelectCard={(cardId) => {
@@ -497,6 +497,9 @@ export default function App() {
               witness={state.witness}
               busy={busy}
               onRequestRewind={requestRewind}
+              onPrepareSameQuestion={canStartAsync(state) ? (expected) => {
+                if (dispatchCue({ type: 'PREPARE_PASS_QUESTION', witnessId: state.witness, expected })) focusPreparedDraft();
+              } : undefined}
               onOpenBoard={() => navigate('board', true)}
             />
           )}

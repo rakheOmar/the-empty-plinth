@@ -26,6 +26,7 @@ import { CHECKING_SAVE, type CaseSaveStatus, type SaveLocation } from '@/lib/cas
 import { isCustodyReplyReady } from '@/lib/investigation-guidance';
 import { getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
 import { getReferralPassCue } from '@/lib/witness-referrals';
+import { repeatablePassQuestions, type PassQuestionDraft } from '@/lib/pass-comparison';
 import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
@@ -109,6 +110,7 @@ export type GameEvent =
   | { type: 'SET_CONFRONT_SLOT'; slot: SlotId }
   | { type: 'SET_QUESTION'; question: string }
   | { type: 'PREPARE_INTERVIEW_DRAFT'; witnessId: WitnessId; question: string; cardIds: readonly string[] }
+  | { type: 'PREPARE_PASS_QUESTION'; witnessId: WitnessId; expected: PassQuestionDraft }
   | { type: 'PREPARE_EXHIBIT_PAIR'; firstId: string; secondId: string; expected: Pick<ExhibitPairAction, 'kind' | 'witnessId' | 'mode'> }
   | { type: 'PREPARE_SINGLE_EXHIBIT'; cardId: string; witnessId: WitnessId }
   | { type: 'SET_PIN_OPEN'; open: boolean }
@@ -309,7 +311,7 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
 }
 
 const closedDraftEvents = new Set<GameEvent['type']>([
-  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
+  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_PASS_QUESTION', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
   'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
 ]);
 
@@ -524,6 +526,17 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       };
       if (state.route !== 'witness' || state.witness !== event.witnessId) return state;
       return prepareInterviewDraft(state, command);
+    }
+
+    case 'PREPARE_PASS_QUESTION': {
+      if (state.route !== 'compare' || state.witness !== event.witnessId || !canStartAsync(state)) return state;
+      const draft = repeatablePassQuestions(state.notebook, state.witness).get(event.expected.position);
+      if (!draft || draft.question !== event.expected.question) return state;
+      const next = prepareInterviewDraft(state, {
+        mode: 'ask', id: state.witness, stance: state.stance, show: [], slot: '', question: draft.question,
+      });
+      if (next === state) return state;
+      return gameReducer(next, { type: 'NAVIGATE', route: 'witness', resetScroll: true });
     }
 
     case 'PREPARE_EXHIBIT_PAIR': {

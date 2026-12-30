@@ -29,3 +29,7 @@
   .verbal-pass-grid { grid-template-columns: minmax(0, 1fr); }
   .verbal-pass-matched, .verbal-pass-unmatched { padding: .8rem; }
 }
+
+.verbal-entry-reuse { display: grid; gap: .5rem; border-top: 1px solid var(--record-rule); padding-top: .5rem; }
+.verbal-entry-reuse p { color: var(--record-secondary); font-size: .78rem; }
+.verbal-entry-reuse .verbal-prepare-question { min-height: 44px; height: auto; white-space: normal; padding: .5rem .65rem; }

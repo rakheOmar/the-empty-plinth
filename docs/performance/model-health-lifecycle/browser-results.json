@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "scope": "Production browser with only the 25-second interval callbacks manually advanced and synthetic visibility/connectivity transitions; actual intercepted fetch requests; no wall-time, OS tab/network or Minico inference claim.",
+  "base": "880fffd90f74260f5a751ecfee844f760c1ca6c5",
+  "runs": [
+    {
+      "arm": "control",
+      "snapshots": [
+        {
+          "label": "initial visible",
+          "health": "online",
+          "requests": 1,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "hidden three scheduled opportunities",
+          "health": "offline",
+          "requests": 4,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "visible again before next scheduled opportunity",
+          "health": "offline",
+          "requests": 4,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "visible offline flag still probes actual loopback health",
+          "health": "online",
+          "requests": 5,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "reconnection and duplicate online event",
+          "health": "online",
+          "requests": 5,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "held older request released after visibility recovery",
+          "health": "offline",
+          "requests": 6,
+          "timers": 1,
+          "failures": 0
+        }
+      ],
+      "requests": [
+        {
+          "number": 1,
+          "ok": true,
+          "held": false,
+          "url": "http://127.0.0.1:5347/minico/health"
+        },
+        {
+          "number": 2,
+          "ok": false,
+          "held": false,
+          "url": "http://127.0.0.1:5347/minico/health"
+        },
+        {
+          "number": 3,
+          "ok": true,
+          "held": false,
+          "url": "http://127.0.0.1:5347/minico/health"
+        },
+        {
+          "number": 4,
+          "ok": false,
+          "held": false,
+          "url": "http://127.0.0.1:5347/minico/health"
+        },
+        {
+          "number": 5,
+          "ok": true,
+          "held": false,
+          "url": "http://127.0.0.1:5347/minico/health"
+        },
+        {
+          "number": 6,
+          "ok": false,
+          "held": true,
+          "url": "http://127.0.0.1:5347/minico/health"
+        }
+      ],
+      "failures": [],
+      "pageErrors": [],
+      "completionRequests": 0,
+      "passed": true
+    },
+    {
+      "arm": "candidate",
+      "snapshots": [
+        {
+          "label": "initial visible",
+          "health": "online",
+          "requests": 1,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "hidden three scheduled opportunities",
+          "health": "online",
+          "requests": 1,
+          "timers": 0,
+          "failures": 0
+        },
+        {
+          "label": "visible again before next scheduled opportunity",
+          "health": "offline",
+          "requests": 2,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "visible offline flag still probes actual loopback health",
+          "health": "online",
+          "requests": 3,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "reconnection and duplicate online event",
+          "health": "offline",
+          "requests": 4,
+          "timers": 1,
+          "failures": 0
+        },
+        {
+          "label": "held older request released after visibility recovery",
+          "health": "online",
+          "requests": 6,
+          "timers": 1,
+          "failures": 1
+        }
+      ],
+      "requests": [
+        {
+          "number": 1,
+          "ok": true,
+          "held": false,
+          "url": "http://127.0.0.1:5348/minico/health"
+        },
+        {
+          "number": 2,
+          "ok": false,
+          "held": false,
+          "url": "http://127.0.0.1:5348/minico/health"
+        },
+        {
+          "number": 3,
+          "ok": true,
+          "held": false,
+          "url": "http://127.0.0.1:5348/minico/health"
+        },
+        {
+          "number": 4,
+          "ok": false,
+          "held": false,
+          "url": "http://127.0.0.1:5348/minico/health"
+        },
+        {
+          "number": 5,
+          "ok": false,
+          "held": true,
+          "url": "http://127.0.0.1:5348/minico/health"
+        },
+        {
+          "number": 6,
+          "ok": true,
+          "held": false,
+          "url": "http://127.0.0.1:5348/minico/health"
+        }
+      ],
+      "failures": [
+        {
+          "url": "http://127.0.0.1:5348/minico/health",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "pageErrors": [],
+      "completionRequests": 0,
+      "passed": true
+    }
+  ],
+  "errors": []
+}

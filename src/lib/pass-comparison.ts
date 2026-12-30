@@ -1,4 +1,6 @@
-import type { Testimony, WitnessId } from '@/types/game';
+import type { Notebook, Testimony, WitnessId } from '@/types/game';
+import { MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
+import { isShareableExhibit } from '@/lib/evidence-access';
 
 export interface VerbalRecord {
   testimony: Testimony;
@@ -22,8 +24,7 @@ export interface VerbalComparison {
   secondCount: number;
 }
 
-function comparisonKey(record: VerbalRecord): string | null {
-  const turn = record.testimony;
+function questionKey(turn: Testimony): string | null {
   const question = turn.question?.normalize('NFKC').toLocaleLowerCase('en').trim().replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
   // Historical turns do not store the original mode. An option without an explicit question
   // cannot distinguish a question, confrontation or public response confidently.
@@ -43,7 +44,7 @@ export function compareVerbalRecords(history: readonly Testimony[], witness: Wit
   const index = (entries: VerbalRecord[]) => {
     const groups = new Map<string, VerbalRecord[]>();
     for (const entry of entries) {
-      const key = comparisonKey(entry);
+      const key = questionKey(entry.testimony);
       if (key === null) continue;
       const group = groups.get(key);
       if (group) group.push(entry);
@@ -57,7 +58,7 @@ export function compareVerbalRecords(history: readonly Testimony[], witness: Wit
   const usedFirst = new Set<number>();
   const usedSecond = new Set<number>();
   for (const entry of first) {
-    const key = comparisonKey(entry);
+    const key = questionKey(entry.testimony);
     if (key === null || firstGroups.get(key)?.length !== 1 || secondGroups.get(key)?.length !== 1) continue;
     const other = secondGroups.get(key)![0];
     matched.push({
@@ -76,6 +77,37 @@ export function compareVerbalRecords(history: readonly Testimony[], witness: Wit
     firstCount: first.length,
     secondCount: second.length,
   };
+}
+
+export interface PassQuestionDraft {
+  position: number;
+  question: string;
+}
+
+export function repeatablePassQuestions(notebook: Notebook | null, witness: WitnessId): Map<number, PassQuestionDraft> {
+  const drafts = new Map<number, PassQuestionDraft>();
+  if (!notebook || notebook.filed || notebook.offered || (witness === 'june' && notebook.protected)) return drafts;
+  const current = notebook.witnesses.find(item => item.id === witness);
+  if (!current?.available || current.signed || current.pass !== 2 || !current.modes.includes('ask') || notebook.signed.includes(witness)) return drafts;
+  const history = notebook.transcript[witness] ?? [];
+  const firstCounts = new Map<string, number>();
+  const secondKeys = new Set<string>();
+  for (const turn of history) {
+    if (turn.witness !== witness) continue;
+    const key = questionKey(turn);
+    if (!key) continue;
+    if (turn.pass === 1) firstCounts.set(key, (firstCounts.get(key) ?? 0) + 1);
+    else if (turn.pass === 2) secondKeys.add(key);
+  }
+  history.forEach((turn, position) => {
+    const key = questionKey(turn);
+    if (turn.witness !== witness || turn.pass !== 1 || !key || firstCounts.get(key) !== 1 || secondKeys.has(key) ||
+        !turn.question?.trim() || questionByteLength(turn.question) > MAX_QUESTION_BYTES ||
+        !(turn.answer?.trim() || turn.line?.trim()) ||
+        turn.shown.some(id => id === 'correction' || !isShareableExhibit(notebook, id))) return;
+    drafts.set(position, { position, question: turn.question });
+  });
+  return drafts;
 }
 
 export function differingParts(text: string, other: string): [string, string, string] {

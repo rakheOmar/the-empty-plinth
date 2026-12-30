@@ -4,6 +4,7 @@ import type { Notebook, WitnessId } from '@/types/game';
 import { ALL_SLOT_IDS, SLOT_ROWS, SLOT_TIMES, slotDescription, WITNESS_NAME } from '@/lib/constants';
 import { ArrowClockwise, Lock } from '@/components/Icons';
 import { VerbalPassComparison } from '@/components/VerbalPassComparison';
+import type { PassQuestionDraft } from '@/lib/pass-comparison';
 import '@/styles/polish-records.css';
 
 export interface CompareViewProps {
@@ -13,9 +14,10 @@ export interface CompareViewProps {
   busy: boolean;
   onOpenBoard: () => void;
   onRequestRewind: (witnessId: WitnessId) => void;
+  onPrepareSameQuestion?: (draft: PassQuestionDraft) => void;
 }
 
-export function CompareView({ notebook, closed = Boolean(notebook?.filed), witness, busy, onOpenBoard, onRequestRewind }: CompareViewProps) {
+export function CompareView({ notebook, closed = Boolean(notebook?.filed), witness, busy, onOpenBoard, onRequestRewind, onPrepareSameQuestion }: CompareViewProps) {
   const passes = notebook?.passes ?? [];
   const p1 = passes.find((p) => p.pass === 1);
   const p2 = passes.find((p) => p.pass === 2);
@@ -49,7 +51,7 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
           <div className="case-rewind-info"><h3>Second pass: {witnessName}</h3><p>{rewindLockedReason}</p></div>
         </div>
       )}
-      <VerbalPassComparison notebook={notebook} witness={witness} closed={closed} />
+      <VerbalPassComparison notebook={notebook} witness={witness} closed={closed} busy={busy} onPrepareSameQuestion={onPrepareSameQuestion} />
       {keys.length > 0 ? (
         <div className="narrative-paper case-pass-folio">
           <header className="case-record-heading">
