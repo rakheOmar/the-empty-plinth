@@ -21,7 +21,16 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Use Bun 1.5.0 (the checked-in text lockfile was migrated from the existing npm lock without changing dependencies). Open `http://127.0.0.1:5173`. Add `?render=static` to force offline Cycles stills.
+Use Bun 1.5.0 (the checked-in text lockfile was migrated from the existing npm lock without changing dependencies). Open `http://127.0.0.1:5173`. Add `?render=static` to force the low-bandwidth archive stills.
+
+## Play the investigation (no spoilers)
+
+- Search leads and read the actual records; compare two collected exhibits in Evidence. A clue is not automatically proof of a conclusion.
+- Interview a witness using your own words, choose which exhibits to show, and follow a genuine referral if offered. Minico generates live dialogue; Blood decides which facts and findings are supported.
+- If fresh evidence changes how you read a statement, review Passes. You can explicitly start one second pass and prepare an unmatched earlier question with exactly the same wording, then choose what to show. The two recorded answers are compared honestly; changed wording alone is not proof.
+- Keep a separate investigator sketch if useful, and preview a report with only supported findings. A partial report is valid. Filing is final; a confidentiality promise is respected by the public/private report separation.
+
+On mobile, swipe the notebook tab rail or use Expand for more reading space. Still mode uses lightweight archive frames instead of interactive 3D; evidence, interview and report rules are identical. A local case journal preserves accepted actions; an incompatible or corrupt save is retained for deliberate recovery rather than silently overwritten.
 
 ## Live witness AI (Minico)
 

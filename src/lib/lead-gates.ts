@@ -87,13 +87,13 @@ const LEAD_PRESENTATION: Record<string, LeadPresentation> = {
   runner: {
     group: 'door',
     gate: defineGate({
-      prompt: 'Which key checkout interval overlaps the synchronized override?',
+      prompt: 'What do both camera feeds, the door log and the key register establish together, before checking with the setup runner?',
       sourceIds: ['apprentice-key', 'door', 'panel', 'alley'],
-      reviewHint: 'Match the checkout and return times to the override. A key record alone cannot identify the operator.',
+      reviewHint: 'Compare where the men were while the interior button was held. Then separate what the key window and standard cuff establish from what would identify the hand.',
       options: [
-        { id: '1834', label: '18:34 to 19:01' },
-        { id: '1800', label: '18:00 to 20:00' },
-        { id: '0740', label: '07:40 to 07:42' },
+        { id: '1834', label: 'Both men were outside during the override. June’s key window covers the override and the cuff fits apprentice trim, but the operator is not yet identified.' },
+        { id: '1800', label: 'Arthur could have held the interior button: the badge log does not identify who was outside.' },
+        { id: '0740', label: 'June’s key window covers the override and the cuff is apprentice trim, so together those records identify her at the panel.' },
       ],
       answers: { '1834': ['apprentice-key', 'panel', 'alley'] },
       bypassTip: { id: 'runner-tip', label: 'Tip from June' },

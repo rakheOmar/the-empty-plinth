@@ -1,0 +1,6854 @@
+{
+  "arm": "candidate",
+  "viewport": [
+    390,
+    844
+  ],
+  "status": "passed",
+  "checks": [
+    "Desk-object crossfade is retained in normal motion",
+    "Actual controlled delayed desk→Arthur load; semantic overlap measured",
+    "Arthur→Sato never presents both people; candidate incoming is immediate after load",
+    "Offline/online reattempt recovers correct preferred portrait once without stale witness"
+  ],
+  "screenshots": [
+    "candidate-arthur-pending-safe-desk.png",
+    "candidate-arthur-transition.png",
+    "candidate-arthur-settled.png",
+    "candidate-sato-settled.png",
+    "candidate-recovered-sato.png"
+  ],
+  "samples": {
+    "generic-desk": [
+      {
+        "t": 2578.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": null,
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2581.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": null,
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2597.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": null,
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2611.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": null,
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2628.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": null,
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2689.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2697.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2731,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2748.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2767.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2782.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2797.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.949718,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.0502822,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2816.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.847182,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.152818,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2853.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.555087,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.444913,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2863.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.424482,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.575518,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2879,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.317545,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.682455,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2906.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.232766,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.767234,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2930.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.114811,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.885189,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2949.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.0753442,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.924656,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2964,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.045648,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.954352,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2979.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.0243903,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.97561,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 2998,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.0103869,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.989613,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3024,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0.00245586,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0.997544,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3030.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1.92007e-9,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3050.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3092,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3108.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3123.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      }
+    ],
+    "object-to-portrait": [
+      {
+        "t": 3172.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3173.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3188.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3199.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3215,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3232,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3263.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3282.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3295.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0.25s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3443.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3457.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3467.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3484.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3502.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3558.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3575.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3580.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3596.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3615.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3628.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3644.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3669.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3680,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3697.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3715.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3735.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3747.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3764.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3778.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3797.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3813.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3832.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3844.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3863.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3878.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3894.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3918.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3929.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3947.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3966.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3981.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 3999.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4013.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4028.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4051.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4061.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4079,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4095.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4115.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4135.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4153,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4173.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4182,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4203,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4217.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4230.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4252.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4261.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4281,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4296.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4312.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4328.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4347.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4362.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4381.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4398.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4413.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4429.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4445.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4463,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4478.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4498.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4513.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4531.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4547,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4562.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4584.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4609.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4612.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4648.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4661,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4661.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4679.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4694.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4711.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4729.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4746.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4766.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4783,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4796.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4814.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4830.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4847.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4861.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4882.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4895.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4911.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4932.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4948.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4966,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4979,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 4994.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5011.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5030,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5049.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5061.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5085,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5096.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5124,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5133.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5145,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5161.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5178,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5204.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5212.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5228.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5247.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5261.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5278.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5295.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0.25s"
+          }
+        ]
+      },
+      {
+        "t": 5311.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5331.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5344.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5361.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5378.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5395.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5412.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5436.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5447.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5466.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5478,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5496.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5511.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5528.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5545.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5562.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5579.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5594.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5611.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5628.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5644.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5661.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5678,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5694.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5711.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5728.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5745,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5761.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5778,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5795.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5811.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5828.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5844.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5861.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5878.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5895.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5911.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5928,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5944.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5961.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5987.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 5995.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6011.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6028.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6060.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6071.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6078,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6094.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6111.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6128.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      }
+    ],
+    "witness-switch": [
+      {
+        "t": 6185.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6195.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6212,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6229.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/evidence.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6273,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6276.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6283.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6298.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6315.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6344.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6364.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6378.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6395.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6411.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6429.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6445.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6461.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6478.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6494.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6511.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6529.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6547.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6561.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6578.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6595.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6611.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6628.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6645.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6661.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6678.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6698.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6722.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6746.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6750.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6761.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6782.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6794.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6814.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6828.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6847.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6865.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6878,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6900,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6914.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6930.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6946.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6962.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 6980.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7002,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7020.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7033.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7045.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7065.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7081.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7095.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7113,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7128.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7147.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7163.89999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7184.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7202.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7218.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7228.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7249.5,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7265.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7279.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7311.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7322.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7343.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7376.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7420.39999999851,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7422.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7427.799999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7444.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7462.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7478.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7495,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7512.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 7529.299999998882,
+        "frames": [
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      }
+    ],
+    "recovery": [
+      {
+        "t": 2890.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2902.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2912.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-arthur-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2923.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2956.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2963.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2972,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 2988,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3010.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3021.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3038.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3057.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3080.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3094.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3113.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3123.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3138.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3158.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3172.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3187.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3205,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3227.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3238.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3257,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3271.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3290.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3307.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3323.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3339.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3364.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3383.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3400.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3427,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3448.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3461.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3474.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3504.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3505.5999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3527.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3541,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3563.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3580.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3594.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3605,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3623.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3641.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3656.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3675.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3692.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3706.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3723.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3746.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3754.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3773.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3787.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3804.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3821.0999999996275,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3842.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3855.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3874.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3888.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3908.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3922.199999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3940.699999999255,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3954.2999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3971.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 3987.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 4004.9000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 4021.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 4042.4000000003725,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 4057.7999999988824,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 4074.5,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      },
+      {
+        "t": 4088,
+        "frames": [
+          {
+            "src": "/fallback/establishing.webp",
+            "opacity": 0,
+            "visible": false,
+            "hidden": "true",
+            "transition": "0s"
+          },
+          {
+            "src": "/fallback/witness-sato-neutral.webp",
+            "opacity": 1,
+            "visible": true,
+            "hidden": null,
+            "transition": "0s"
+          }
+        ]
+      }
+    ]
+  },
+  "requests": [
+    {
+      "phase": "start",
+      "path": "/fallback/establishing.webp"
+    },
+    {
+      "phase": "desk-motion",
+      "path": "/fallback/evidence.webp"
+    },
+    {
+      "phase": "delayed-arthur",
+      "path": "/fallback/witness-arthur-neutral.webp"
+    },
+    {
+      "phase": "witness-switch",
+      "path": "/fallback/witness-sato-neutral.webp"
+    },
+    {
+      "phase": "new-context",
+      "path": "/fallback/establishing.webp"
+    },
+    {
+      "phase": "new-context",
+      "path": "/fallback/witness-arthur-neutral.webp"
+    },
+    {
+      "phase": "offline",
+      "path": "/fallback/witness-sato-neutral.webp"
+    },
+    {
+      "phase": "offline",
+      "path": "/fallback/witness.webp"
+    },
+    {
+      "phase": "reconnected",
+      "path": "/fallback/witness-sato-neutral.webp"
+    }
+  ],
+  "failures": [
+    {
+      "phase": "offline",
+      "path": "/fallback/witness-sato-neutral.webp",
+      "error": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "phase": "offline",
+      "path": "/fallback/witness.webp",
+      "error": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "responses": [
+    {
+      "phase": "start",
+      "path": "/fallback/establishing.webp",
+      "status": 200
+    },
+    {
+      "phase": "desk-motion",
+      "path": "/fallback/evidence.webp",
+      "status": 200
+    },
+    {
+      "phase": "delayed-arthur",
+      "path": "/fallback/witness-arthur-neutral.webp",
+      "status": 200
+    },
+    {
+      "phase": "witness-switch",
+      "path": "/fallback/witness-sato-neutral.webp",
+      "status": 200
+    },
+    {
+      "phase": "new-context",
+      "path": "/fallback/establishing.webp",
+      "status": 200
+    },
+    {
+      "phase": "new-context",
+      "path": "/fallback/witness-arthur-neutral.webp",
+      "status": 200
+    },
+    {
+      "phase": "reconnected",
+      "path": "/fallback/witness-sato-neutral.webp",
+      "status": 200
+    }
+  ],
+  "externalAttempts": [],
+  "pageErrors": [],
+  "completionRequests": 0,
+  "healthRequests": 3,
+  "deskOverlap": 11,
+  "delayed": [
+    {
+      "src": "/fallback/witness-arthur-neutral.webp",
+      "alt": "",
+      "opacity": 0,
+      "transition": "0s",
+      "visible": false,
+      "hidden": "true",
+      "width": 0
+    },
+    {
+      "src": "/fallback/evidence.webp",
+      "alt": "Investigation desk view",
+      "opacity": 1,
+      "transition": "0.25s",
+      "visible": true,
+      "hidden": null,
+      "width": 1286
+    }
+  ],
+  "semanticOverlap": 0,
+  "witnessOverlap": 0,
+  "offline": [
+    {
+      "src": "/fallback/establishing.webp",
+      "alt": "Investigation desk view",
+      "opacity": 1,
+      "transition": "0s",
+      "visible": true,
+      "hidden": null,
+      "width": 1920
+    },
+    {
+      "src": "/fallback/witness-arthur-neutral.webp",
+      "alt": "Archive still of Arthur Bell seated across the investigation desk",
+      "opacity": 0,
+      "transition": "0s",
+      "visible": false,
+      "hidden": "true",
+      "width": 1920
+    }
+  ],
+  "reconnected": [
+    {
+      "src": "/fallback/establishing.webp",
+      "alt": "Investigation desk view",
+      "opacity": 0,
+      "transition": "0s",
+      "visible": false,
+      "hidden": "true",
+      "width": 1920
+    },
+    {
+      "src": "/fallback/witness-sato-neutral.webp",
+      "alt": "Archive still of Mina Sato seated across the investigation desk",
+      "opacity": 1,
+      "transition": "0s",
+      "visible": true,
+      "hidden": null,
+      "width": 1920
+    }
+  ]
+}

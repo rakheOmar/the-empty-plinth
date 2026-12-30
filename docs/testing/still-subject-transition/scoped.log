@@ -1,0 +1,10 @@
+$ tsc -p tsconfig.app.json --noEmit
+
+ RUN  v5.1.2 /workspace/scratch/26ebbbd6b481/still-transition-candidate/run-20261230T002003Z/candidate
+
+
+ Test Files  2 passed (2)
+      Tests  24 passed (24)
+   Start at  05:50:14
+   Duration  1.32s (transform 65%, tests 16%, import 16%, worker 3%)
+

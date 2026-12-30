@@ -1,0 +1,8 @@
+control PASS Desk-object crossfade is retained in normal motion
+control PASS Actual controlled delayed desk→Arthur load; semantic overlap measured
+control PASS Arthur→Sato never presents both people; candidate incoming is immediate after load
+control PASS Offline/online reattempt recovers correct preferred portrait once without stale witness
+candidate PASS Desk-object crossfade is retained in normal motion
+candidate PASS Actual controlled delayed desk→Arthur load; semantic overlap measured
+candidate PASS Arthur→Sato never presents both people; candidate incoming is immediate after load
+candidate PASS Offline/online reattempt recovers correct preferred portrait once without stale witness

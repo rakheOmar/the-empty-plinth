@@ -56,6 +56,56 @@ describe('witness-specific still fallback', () => {
     expect(second.requests).toHaveLength(1);
   });
 
+  it('cuts both layers when changing between desk and witness subjects, only after a safe incoming frame loads', () => {
+    const { first, second, swap } = setup();
+    swap.show(stillFrames('witness', 'arthur'));
+    expect(first.classes.has('visible')).toBe(true);
+    expect(second.classes.has('instant')).toBe(true);
+    expect(second.classes.has('visible')).toBe(false);
+    second.image.onload?.();
+    expect(first.classes.has('instant')).toBe(true);
+    expect(second.classes.has('instant')).toBe(true);
+    expect(first.classes.has('visible')).toBe(false);
+    expect(second.classes.has('visible')).toBe(true);
+    swap.show(stillFrames('witness', 'june'));
+    expect(second.classes.has('visible')).toBe(false);
+    expect(second.attrs.get('aria-hidden')).toBe('true');
+    first.image.onload?.();
+    expect(first.classes.has('instant')).toBe(true);
+    expect(second.classes.has('instant')).toBe(true);
+    expect(first.image.alt).toContain('June Bell');
+    swap.show(stillFrames('evidence', 'june'));
+    second.image.onload?.();
+    expect(first.classes.has('instant')).toBe(true);
+    expect(second.classes.has('instant')).toBe(true);
+    expect(second.image.alt).toBe('Investigation desk view');
+  });
+
+  it('keeps object-to-object motion and hides a fading spare before any rapid replacement', () => {
+    const { first, second, swap } = setup();
+    swap.show(stillFrames('evidence', 'arthur'));
+    second.image.onload?.();
+    expect(first.classes.has('instant')).toBe(false);
+    expect(second.classes.has('instant')).toBe(false);
+    swap.show(stillFrames('witness', 'arthur'));
+    expect(first.classes.has('instant')).toBe(true);
+    expect(first.classes.has('visible')).toBe(false);
+    expect(second.classes.has('visible')).toBe(true);
+    first.image.onload?.();
+    expect(first.classes.has('instant')).toBe(true);
+    expect(second.classes.has('instant')).toBe(true);
+  });
+
+  it('cuts both layers under reduced motion or an explicit instant request even for desk views', () => {
+    for (const reduced of [true, false]) {
+      const { first, second, swap } = setup(reduced);
+      swap.show(stillFrames('evidence', 'arthur'), !reduced);
+      second.image.onload?.();
+      expect(first.classes.has('instant')).toBe(true);
+      expect(second.classes.has('instant')).toBe(true);
+    }
+  });
+
   it('cannot show a stale witness or follow an obsolete error callback', () => {
     const { first, second, swap } = setup();
     swap.show(stillFrames('witness', 'arthur'));
@@ -172,6 +222,8 @@ describe('witness-specific still fallback', () => {
     first.image.onload?.();
     expect(first.classes.has('visible')).toBe(true);
     expect(first.image.alt).toContain('Mina Sato');
+    expect(first.classes.has('instant')).toBe(true);
+    expect(second.classes.has('instant')).toBe(true);
     expect(second.classes.has('visible')).toBe(false);
     online.dispatchEvent(new Event('online'));
     swap.show(frames);

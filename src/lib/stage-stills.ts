@@ -80,6 +80,8 @@ export function createStillSwap(
     const oldImage = images[imageIndex];
     const targetIndex = 1 - imageIndex;
     const target = images[targetIndex];
+    target.classList.add('instant');
+    target.classList.remove('visible');
     if (visibleWitness && visibleWitness !== frames[0].witness) {
       // A previous witness must never be presented under a newly selected witness's name.
       oldImage.classList.add('instant');
@@ -133,7 +135,9 @@ export function createStillSwap(
         target.alt = frame.alt;
         target.removeAttribute('aria-hidden');
         oldImage.setAttribute('aria-hidden', 'true');
-        target.classList.toggle('instant', instant || reducedMotion());
+        const cut = instant || reducedMotion() || visibleWitness !== frame.witness || !oldImage.classList.contains('visible');
+        target.classList.toggle('instant', cut);
+        oldImage.classList.toggle('instant', cut);
         target.classList.add('visible');
         oldImage.classList.remove('visible');
         imageIndex = targetIndex;

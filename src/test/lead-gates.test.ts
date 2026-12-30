@@ -56,6 +56,19 @@ describe('lead-gates', () => {
     expect(LEAD_GATES.clerk.validate('accession', nb)).toBe(false);
   });
 
+  it('requires joint feed and key evidence without treating opportunity as identification', () => {
+    const gate = LEAD_GATES.runner;
+    expect(gate.sourceIds).toEqual(['apprentice-key', 'door', 'panel', 'alley']);
+    const cards = gate.sourceIds.map(id => ({ id, title: id, text: 'Collected source', facts: [] }));
+    const nb = notebookWith({ cards });
+    expect(gate.options.filter(option => gate.validate(option.id, nb)).map(option => option.id)).toEqual(['1834']);
+    expect(gate.options.find(option => option.id === '1834')?.label).toContain('the operator is not yet identified');
+    for (const missing of ['apprentice-key', 'panel', 'alley']) {
+      expect(gate.validate('1834', notebookWith({ cards: cards.filter(card => card.id !== missing) }))).toBe(false);
+    }
+    expect(resolveLeadStatus('runner', notebookWith({ tips: ['runner-tip'] }))).toEqual({ gate: null, bypassLabel: 'Tip from June' });
+  });
+
   it('leaves the panel inspection and crate search to actual source-gated Blood lead availability', () => {
     const nb = notebookWith({
       cards: ['door', 'transfer'].map(id => ({ id, title: id, text: 'Collected source', facts: [] })),

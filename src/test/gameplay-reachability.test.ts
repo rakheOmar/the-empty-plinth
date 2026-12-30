@@ -125,6 +125,33 @@ describe('documentary recovery and verification', () => {
     expect(available(withSeal)).toContain('recovery');
   });
 
+  it('lets the runner deduction guide a search, not substitute for independent identification', async () => {
+    const run = await openBloodWasm(bytes());
+    const send = <T>(state: EngineState | undefined, command: Record<string, unknown>) =>
+      run<T>({ case_file: caseFile, state, command }, 'investigation\n');
+    const started = send<EngineState>(undefined, { op: 'start' });
+    const door = send<EngineState>(started, { op: 'search', id: 'security' });
+    const panel = send<EngineState>(door, { op: 'search', id: 'panel' });
+    const key = send<EngineState>(panel, { op: 'search', id: 'roster' });
+    const open = (state: EngineState) => send<EngineListItem[]>(state, { op: 'leads' }).map(lead => lead.id);
+    const available = (state: EngineState) => send<Report>(state, { op: 'preview' }).available;
+    expect(open(key)).not.toContain('runner');
+    expect(send<EngineState>(key, { op: 'search', id: 'runner' }).error).toMatch(/not an active lead/);
+
+    const joined = send<EngineState>(key, { op: 'search', id: 'alley' });
+    expect(open(joined)).toContain('runner');
+    const notebook = makeNotebook(joined);
+    const gate = resolveLeadStatus('runner', notebook).gate!;
+    expect(collectedGateSources(gate, notebook).map(card => card.id)).toEqual(['apprentice-key', 'door', 'panel', 'alley']);
+    expect(gate.validate('1834', notebook)).toBe(true);
+    expect(gate.validate('1800', notebook)).toBe(false);
+    expect(gate.validate('0740', notebook)).toBe(false);
+    expect(available(joined)).not.toContain('public-june');
+    const corroborated = send<EngineState>(joined, { op: 'search', id: 'runner' });
+    expect(corroborated.evidence?.filter(id => !joined.evidence?.includes(id))).toEqual(['runner']);
+    expect(available(corroborated)).toContain('public-june');
+  });
+
   it('preserves witness tip shortcuts and the handoff-based Annex route', async () => {
     const run = await openBloodWasm(bytes());
     const send = (state: EngineState | undefined, command: Record<string, unknown>) =>
