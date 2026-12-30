@@ -1,0 +1,642 @@
+[
+  {
+    "id": "arthur",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 18,
+    "dpr": 1,
+    "pixels": 324,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 24,
+    "dpr": 1,
+    "pixels": 576,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 28,
+    "dpr": 1,
+    "pixels": 784,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 40,
+    "dpr": 1,
+    "pixels": 1600,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "arthur",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "june",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "sato",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "mara",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "tom",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "clerk",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "reporter",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "edna",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "daria",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 18,
+    "dpr": 2,
+    "pixels": 1296,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 24,
+    "dpr": 2,
+    "pixels": 2304,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 28,
+    "dpr": 2,
+    "pixels": 3136,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  },
+  {
+    "id": "runner",
+    "size": 40,
+    "dpr": 2,
+    "pixels": 6400,
+    "differentPixels": 0,
+    "maxChannelDiff": 0
+  }
+]

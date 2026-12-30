@@ -8,7 +8,7 @@ import { createBloodEngine } from '@/lib/blood-engine';
 import { comparisonPair, getExhibitPairAction } from '@/lib/evidence-comparison';
 import { canSendInterview, createInitialState, gameReducer, type GameEvent } from '@/state/game-machine';
 import { createGameOperations } from '@/state/game-operations';
-import type { InterviewCommand, Notebook } from '@/types/game';
+import type { InterviewCommand, Notebook, WitnessId } from '@/types/game';
 import { sampleNotebook } from './notebook-fixture';
 
 const noop = () => {};
@@ -21,9 +21,9 @@ async function realCase() {
   return createBloodEngine();
 }
 
-function renderPair(notebook: Notebook, firstId: string, secondId: string, closed = false, busy = false) {
+function renderPair(notebook: Notebook, firstId: string, secondId: string, closed = false, busy = false, witness: WitnessId = 'arthur') {
   return renderToStaticMarkup(createElement(ExhibitPairView, {
-    notebook, firstId, secondId, closed, busy, onPreparePair: noop,
+    notebook, firstId, secondId, closed, busy, witness, onPreparePair: noop,
   }));
 }
 
@@ -93,6 +93,8 @@ describe('optional comparison of collected exhibits', () => {
     const unrelated = renderPair(notebook, 'accession', 'panel');
     expect(unrelated).toContain(escape(pair[0].text));
     expect(unrelated).not.toContain('Put these records to');
+    expect(unrelated).toContain('Start question with both records');
+    expect(unrelated).toContain('Start a draft for Arthur Bell with only these two exhibits');
     expect(unrelated).not.toContain('No contradiction');
     expect(unrelated).not.toContain('Unmatched');
     expect(renderPair(notebook, 'panel', 'alley', false, true)).toMatch(/<button(?=[^>]*aria-describedby="exhibit-pair-action-note")(?=[^>]*disabled="")[^>]*>/);
@@ -110,15 +112,17 @@ describe('optional comparison of collected exhibits', () => {
     expect(html).toContain('Personnel record.');
     expect(html).toContain('Private personnel record');
     expect(html).not.toContain('Put these records to');
-    expect(getExhibitPairAction(notebook, 'correction', 'panel')).toBeNull();
+    expect(html).not.toContain('Start question with both records');
+    expect(getExhibitPairAction(notebook, 'correction', 'panel', 'arthur')).toBeNull();
     expect(renderPair(notebook, 'panel', 'alley', true)).not.toContain('Put these records to');
-    expect(getExhibitPairAction({ ...notebook, filed: true }, 'panel', 'alley')).toBeNull();
+    expect(renderPair(notebook, 'accession', 'panel', true)).not.toContain('Start question with both records');
+    expect(getExhibitPairAction({ ...notebook, filed: true }, 'panel', 'alley', 'arthur')).toBeNull();
   });
 
   it('prepares exact current custody Reply, independent of old pins, with genuine Blood admission and no operation', async () => {
     const engine = await realCase();
     engine.search('press');
-    expect(getExhibitPairAction(engine.getNotebook('arthur', null), 'handoff', 'bulletin')).toBeNull();
+    expect(getExhibitPairAction(engine.getNotebook('arthur', null), 'handoff', 'bulletin', 'arthur')).toBeNull();
     engine.search('clerk');
     const notebook = engine.getNotebook('arthur', null);
     const html = renderPair(notebook, 'handoff', 'bulletin');
@@ -142,7 +146,7 @@ describe('optional comparison of collected exhibits', () => {
       readState: () => state, dispatch, getEngine: () => engine, interview, play: noop,
     });
 
-    expect(dispatch({ type: 'PREPARE_EXHIBIT_PAIR', firstId: 'bulletin', secondId: 'handoff' })).toBe(true);
+    expect(dispatch({ type: 'PREPARE_EXHIBIT_PAIR', firstId: 'bulletin', secondId: 'handoff', expected: { kind: 'specific', witnessId: 'sato', mode: 'reply' } })).toBe(true);
     expect(state.route).toBe('witness');
     expect(state.witness).toBe('sato');
     expect(state.mode).toBe('reply');
@@ -170,7 +174,7 @@ describe('optional comparison of collected exhibits', () => {
     for (const id of ['security', 'panel', 'alley']) engine.search(id);
     const notebook = engine.getNotebook('sato', null);
     const before = evidenceState(notebook, 'alley');
-    const after = gameReducer(before, { type: 'PREPARE_EXHIBIT_PAIR', firstId: 'alley', secondId: 'panel' });
+    const after = gameReducer(before, { type: 'PREPARE_EXHIBIT_PAIR', firstId: 'alley', secondId: 'panel', expected: { kind: 'specific', witnessId: 'arthur', mode: 'ask' } });
     expect(after.witness).toBe('arthur');
     expect(after.mode).toBe('ask');
     expect(after.question.trim()).not.toBe('');
@@ -185,9 +189,49 @@ describe('optional comparison of collected exhibits', () => {
     expect(edited.question).toBe('How did these two feeds line up?');
     expect(canSendInterview(edited)).toBe(true);
     const onlyQuestion: Notebook = { ...notebook, witnesses: notebook.witnesses.map(w => w.id === 'arthur' ? { ...w, modes: ['question'] } : w) };
-    expect(getExhibitPairAction(onlyQuestion, 'panel', 'alley')?.mode).toBe('question');
+    expect(getExhibitPairAction(onlyQuestion, 'panel', 'alley', 'arthur')?.mode).toBe('question');
     const locked: Notebook = { ...notebook, witnesses: notebook.witnesses.map(w => w.id === 'arthur' ? { ...w, available: false } : w) };
-    expect(getExhibitPairAction(locked, 'panel', 'alley')).toBeNull();
+    expect(getExhibitPairAction(locked, 'panel', 'alley', 'arthur')).toBeNull();
+  });
+
+  it('prepares an arbitrary pair for the existing Ask witness without attributing meaning or keeping unrelated pins', async () => {
+    const engine = await realCase();
+    for (const id of ['maintenance', 'annex', 'crate-11', 'press', 'clerk']) engine.search(id);
+    const notebook = engine.getNotebook('sato', null);
+    const html = renderPair(notebook, 'seal', 'handoff', false, false, 'sato');
+    expect(html).toContain('Start question with both records');
+    expect(html).toContain('Start a draft for Mina Sato with only these two exhibits');
+    expect(html).toContain('replaces your current question and attachments');
+    expect(html).not.toContain('Put these records to');
+    expect(html).not.toContain('Contradiction established');
+
+    let before = evidenceState(notebook, 'seal');
+    before = gameReducer(before, { type: 'SELECT_WITNESS', witnessId: 'sato' });
+    before = gameReducer(before, { type: 'SET_MODE', mode: 'reply' });
+    const prepare: GameEvent = { type: 'PREPARE_EXHIBIT_PAIR', firstId: 'seal', secondId: 'handoff',
+      expected: { kind: 'generic', witnessId: 'sato', mode: 'ask' } };
+    const after = gameReducer(before, prepare);
+    expect(after.route).toBe('witness');
+    expect(after.witness).toBe('sato');
+    expect(after.mode).toBe('ask');
+    expect(after.question).toBe('What can you tell me about these two exhibits?');
+    expect(after.pinned).toEqual(['seal', 'handoff']);
+    expect(after.notebook).toBe(before.notebook);
+    expect(after.activeOperationId).toBeNull();
+    expect(after.asyncStatus).toBe('idle');
+    expect(canSendInterview(after)).toBe(true);
+    const context = engine.buildContext({ mode: after.mode, id: after.witness, cards: after.pinned,
+      stance: after.stance, slot: '', question: after.question });
+    expect(context.evidence.map(card => card.id).sort()).toEqual(['handoff', 'seal']);
+    expect(context.question).toBe(after.question);
+    expect(gameReducer(before, { ...prepare, expected: { kind: 'specific', witnessId: 'sato', mode: 'ask' } })).toBe(before);
+    expect(gameReducer(before, { ...prepare, expected: { kind: 'generic', witnessId: 'arthur', mode: 'ask' } })).toBe(before);
+    expect(gameReducer(before, { ...prepare, expected: { kind: 'generic', witnessId: 'sato', mode: 'reply' } })).toBe(before);
+    expect(renderPair(notebook, 'seal', 'handoff', false, false, 'june')).not.toContain('Start question with both records');
+    expect(getExhibitPairAction(notebook, 'seal', 'handoff', 'june')).toBeNull();
+    const wrongMode: Notebook = { ...notebook, witnesses: notebook.witnesses.map(w => w.id === 'sato' ? { ...w, modes: ['question'] } : w) };
+    const unavailable = { ...before, notebook: wrongMode };
+    expect(gameReducer(unavailable, prepare)).toBe(unavailable);
   });
 
   it('rejects stale routes/cards, arbitrary pairs, duplicates, blocked state and filed cases atomically', async () => {
@@ -195,7 +239,7 @@ describe('optional comparison of collected exhibits', () => {
     for (const id of ['security', 'panel', 'alley']) engine.search(id);
     const notebook = engine.getNotebook('arthur', null);
     const state = evidenceState(notebook, 'panel');
-    const prepare: GameEvent = { type: 'PREPARE_EXHIBIT_PAIR', firstId: 'panel', secondId: 'alley' };
+    const prepare: GameEvent = { type: 'PREPARE_EXHIBIT_PAIR', firstId: 'panel', secondId: 'alley', expected: { kind: 'specific', witnessId: 'arthur', mode: 'ask' } };
     expect(gameReducer(state, { ...prepare, firstId: 'alley', secondId: 'panel' })).toBe(state);
     expect(gameReducer(state, { ...prepare, secondId: 'panel' })).toBe(state);
     expect(gameReducer(state, { ...prepare, secondId: 'handoff' })).toBe(state);

@@ -374,8 +374,9 @@ export default function App() {
                   focusPreparedEvidenceDraft();
                 }
               }}
-              onPreparePair={(firstId, secondId) => {
-                if (dispatchCue({ type: 'PREPARE_EXHIBIT_PAIR', firstId, secondId })) {
+              onPreparePair={(action) => {
+                if (dispatchCue({ type: 'PREPARE_EXHIBIT_PAIR', firstId: action.cardIds[0], secondId: action.cardIds[1],
+                    expected: { kind: action.kind, witnessId: action.witnessId, mode: action.mode } })) {
                   focusPreparedEvidenceDraft();
                 }
               }}

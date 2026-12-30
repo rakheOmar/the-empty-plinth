@@ -23,7 +23,7 @@ import type {
 } from '@/types/game';
 import { CHECKING_SAVE, type CaseSaveStatus, type SaveLocation } from '@/lib/case-journal';
 import { isCustodyReplyReady } from '@/lib/investigation-guidance';
-import { getExhibitPairAction } from '@/lib/evidence-comparison';
+import { getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
 import { isShareableExhibit, shareableExhibitIds } from '@/lib/evidence-access';
 import { ALL_SLOT_IDS, asArray, isNavRoute, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 
@@ -106,7 +106,7 @@ export type GameEvent =
   | { type: 'SET_CONFRONT_SLOT'; slot: SlotId }
   | { type: 'SET_QUESTION'; question: string }
   | { type: 'PREPARE_INTERVIEW_DRAFT'; witnessId: WitnessId; question: string; cardIds: readonly string[] }
-  | { type: 'PREPARE_EXHIBIT_PAIR'; firstId: string; secondId: string }
+  | { type: 'PREPARE_EXHIBIT_PAIR'; firstId: string; secondId: string; expected: Pick<ExhibitPairAction, 'kind' | 'witnessId' | 'mode'> }
   | { type: 'PREPARE_SINGLE_EXHIBIT'; cardId: string; witnessId: WitnessId }
   | { type: 'SET_PIN_OPEN'; open: boolean }
   | { type: 'TOGGLE_PIN'; cardId: string }
@@ -515,8 +515,9 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'PREPARE_EXHIBIT_PAIR': {
-      const action = getExhibitPairAction(state.notebook, event.firstId, event.secondId);
-      if (!action) return state;
+      const action = getExhibitPairAction(state.notebook, event.firstId, event.secondId, state.witness);
+      if (!action || action.kind !== event.expected.kind || action.witnessId !== event.expected.witnessId ||
+          action.mode !== event.expected.mode) return state;
       return prepareEvidenceInterviewDraft(state, event.firstId, {
         mode: action.mode, id: action.witnessId, stance: state.stance, show: action.cardIds, slot: '', question: action.question,
       });

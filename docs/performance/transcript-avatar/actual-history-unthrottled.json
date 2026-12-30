@@ -1,0 +1,192 @@
+[
+  {
+    "label": "control",
+    "cpuThrottle": 1,
+    "activation": "Actual native DOM button.click; no Playwright pointer waiting",
+    "synthetic": "Actual legal deterministic 512 journal actions, no live model",
+    "errors": [],
+    "failed": [
+      {
+        "url": "http://127.0.0.1:5848/fallback/witness-arthur-neutral.webp",
+        "error": "net::ERR_INTERNET_DISCONNECTED"
+      },
+      {
+        "url": "http://127.0.0.1:5848/fallback/witness.webp",
+        "error": "net::ERR_INTERNET_DISCONNECTED"
+      },
+      {
+        "url": "http://127.0.0.1:5848/fallback/establishing.webp",
+        "error": "net::ERR_INTERNET_DISCONNECTED"
+      }
+    ],
+    "calls": [],
+    "restoreWallMs": 4790.215115999999,
+    "navWallMs": 2737.296765000001,
+    "nav": {
+      "domMountedMs": 2387.9000000003725,
+      "layoutReadyMs": 2409.7999999988824,
+      "secondFrameMs": 2514.0999999996275,
+      "elements": 41108,
+      "rects": 32896,
+      "avatars": 514,
+      "avatarPaths": 0,
+      "records": 511,
+      "scrollHeight": 151003,
+      "totalDocumentElements": 41248
+    },
+    "scroll": {
+      "first": {
+        "visible": true,
+        "scrollTop": 310,
+        "label": "Record entry 1, pass 1",
+        "text": "01Investigator · QuestionFor record 001, what can you tell me about your own account?Arthur Bell · DialogueI can only sp"
+      },
+      "last": {
+        "visible": true,
+        "scrollTop": 150679,
+        "label": "Record entry 511, pass 2",
+        "text": "511Investigator · QuestionFor record 256, what can you tell me about your own account?Arthur Bell · DialogueI can only s"
+      }
+    },
+    "performance": {
+      "Timestamp": 8938.333524,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 2,
+      "Frames": 2,
+      "JSEventListeners": 698,
+      "LayoutObjects": 58470,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 61197,
+      "Resources": 18,
+      "ContextLifecycleStateObservers": 9,
+      "V8PerContextDatas": 2,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 2,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 38,
+      "LayoutCount": 14,
+      "RecalcStyleCount": 31,
+      "LayoutDuration": 1.103513,
+      "RecalcStyleDuration": 1.046281,
+      "DevToolsCommandDuration": 0.35232,
+      "ScriptDuration": 1.473544,
+      "V8CompileDuration": 0,
+      "TaskDuration": 7.81632,
+      "TaskOtherDuration": 3.840662,
+      "ThreadTime": 7.531127,
+      "ProcessTime": 11.62,
+      "JSHeapUsedSize": 28475156,
+      "JSHeapTotalSize": 40120320,
+      "FirstMeaningfulPaint": 0,
+      "DomContentLoaded": 8930.058833,
+      "NavigationStart": 8929.794303
+    },
+    "savedCommands": 512,
+    "server": {
+      "health": 1,
+      "completion": 0,
+      "glb": 0
+    },
+    "status": "pass"
+  },
+  {
+    "label": "candidate",
+    "cpuThrottle": 1,
+    "activation": "Actual native DOM button.click; no Playwright pointer waiting",
+    "synthetic": "Actual legal deterministic 512 journal actions, no live model",
+    "errors": [],
+    "failed": [
+      {
+        "url": "http://127.0.0.1:5849/fallback/witness-arthur-neutral.webp",
+        "error": "net::ERR_INTERNET_DISCONNECTED"
+      },
+      {
+        "url": "http://127.0.0.1:5849/fallback/witness.webp",
+        "error": "net::ERR_INTERNET_DISCONNECTED"
+      },
+      {
+        "url": "http://127.0.0.1:5849/fallback/establishing.webp",
+        "error": "net::ERR_INTERNET_DISCONNECTED"
+      }
+    ],
+    "calls": [],
+    "restoreWallMs": 4051.9974459999994,
+    "navWallMs": 597.4793529999988,
+    "nav": {
+      "domMountedMs": 418.2000000011176,
+      "layoutReadyMs": 426.90000000037253,
+      "secondFrameMs": 484,
+      "elements": 9754,
+      "rects": 0,
+      "avatars": 514,
+      "avatarPaths": 1542,
+      "records": 511,
+      "scrollHeight": 151003,
+      "totalDocumentElements": 9894
+    },
+    "scroll": {
+      "first": {
+        "visible": true,
+        "scrollTop": 310,
+        "label": "Record entry 1, pass 1",
+        "text": "01Investigator · QuestionFor record 001, what can you tell me about your own account?Arthur Bell · DialogueI can only sp"
+      },
+      "last": {
+        "visible": true,
+        "scrollTop": 150679,
+        "label": "Record entry 511, pass 2",
+        "text": "511Investigator · QuestionFor record 256, what can you tell me about your own account?Arthur Bell · DialogueI can only s"
+      }
+    },
+    "performance": {
+      "Timestamp": 8943.892745,
+      "AudioHandlers": 0,
+      "AudioWorkletProcessors": 0,
+      "Documents": 2,
+      "Frames": 2,
+      "JSEventListeners": 724,
+      "LayoutObjects": 30437,
+      "MediaKeySessions": 0,
+      "MediaKeys": 0,
+      "Nodes": 29842,
+      "Resources": 18,
+      "ContextLifecycleStateObservers": 11,
+      "V8PerContextDatas": 2,
+      "WorkerGlobalScopes": 0,
+      "UACSSResources": 0,
+      "RTCPeerConnections": 0,
+      "ResourceFetchers": 2,
+      "AdSubframes": 0,
+      "DetachedScriptStates": 0,
+      "ArrayBufferContents": 39,
+      "LayoutCount": 16,
+      "RecalcStyleCount": 31,
+      "LayoutDuration": 0.386406,
+      "RecalcStyleDuration": 0.184589,
+      "DevToolsCommandDuration": 0.187947,
+      "ScriptDuration": 0.495602,
+      "V8CompileDuration": 0,
+      "TaskDuration": 4.646787,
+      "TaskOtherDuration": 3.392243,
+      "ThreadTime": 4.547664,
+      "ProcessTime": 6.62,
+      "JSHeapUsedSize": 21752272,
+      "JSHeapTotalSize": 24129536,
+      "FirstMeaningfulPaint": 8942.616342,
+      "DomContentLoaded": 8938.790027,
+      "NavigationStart": 8938.596779
+    },
+    "savedCommands": 512,
+    "server": {
+      "health": 1,
+      "completion": 0,
+      "glb": 0
+    },
+    "status": "pass"
+  }
+]

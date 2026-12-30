@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { Card as CaseCardView, CastId, Notebook, WitnessId } from '@/types/game';
 import { isShareableExhibit } from '@/lib/evidence-access';
-import { comparisonPair, getExhibitPairAction } from '@/lib/evidence-comparison';
+import { comparisonPair, getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
 import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
 import { Receipt, type ReceiptLine, type ReceiptMetaRow } from '@/components/ephemera/receipt';
 import { RubberStamp } from '@/components/ephemera/rubber-stamp';
@@ -18,7 +18,7 @@ export interface EvidenceViewProps {
   onTogglePin: (cardId: string) => void;
   witness: WitnessId;
   onPrepareQuestion: (cardId: string) => void;
-  onPreparePair: (firstId: string, secondId: string) => void;
+  onPreparePair: (action: ExhibitPairAction) => void;
   onSelectCard: (cardId: string) => void;
   onViewCast: (castId: CastId) => void;
 }
@@ -151,18 +151,19 @@ function ExhibitRecordSummary({ card, receipt = false }: { card: CaseCardView; r
 }
 
 export function ExhibitPairView({
-  notebook, firstId, secondId, closed, busy, onPreparePair,
+  notebook, firstId, secondId, witness, closed, busy, onPreparePair,
 }: {
   notebook: Notebook | null;
   firstId: string;
   secondId: string;
+  witness: WitnessId;
   closed: boolean;
   busy: boolean;
-  onPreparePair: (firstId: string, secondId: string) => void;
+  onPreparePair: (action: ExhibitPairAction) => void;
 }) {
   const pair = comparisonPair(notebook, firstId, secondId);
   if (!pair) return null;
-  const action = closed ? null : getExhibitPairAction(notebook, firstId, secondId);
+  const action = closed ? null : getExhibitPairAction(notebook, firstId, secondId, witness);
   const modeLabel = action?.mode === 'reply' ? 'Reply' : action?.mode === 'question' ? 'Question' : 'Ask';
   return (
     <section id="selected-exhibit" className="exhibit-pair" aria-label="Compared exhibits">
@@ -185,11 +186,13 @@ export function ExhibitPairView({
       </div>
       {action && (
         <div className="exhibit-pair-action">
-          <p id="exhibit-pair-action-note">Prepare {modeLabel} with these two exhibits. This replaces your current draft and attachments; nothing is sent yet.</p>
+          <p id="exhibit-pair-action-note">{action.kind === 'generic'
+            ? `Start a draft for ${WITNESS_NAME[action.witnessId]} with only these two exhibits. This replaces your current question and attachments; nothing is sent yet.`
+            : `Prepare ${modeLabel} with these two exhibits. This replaces your current draft and attachments; nothing is sent yet.`}</p>
           <Button type="button" className="exhibit-ask-action" disabled={busy} aria-describedby="exhibit-pair-action-note"
-            onClick={() => onPreparePair(firstId, secondId)}>
+            onClick={() => onPreparePair(action)}>
             <ChatCircleText size={16} aria-hidden="true" />
-            <span>Put these records to {WITNESS_NAME[action.witnessId]}</span>
+            <span>{action.kind === 'generic' ? 'Start question with both records' : `Put these records to ${WITNESS_NAME[action.witnessId]}`}</span>
           </Button>
         </div>
       )}
@@ -356,7 +359,7 @@ export function EvidenceView({
         </section>
       )}
 
-      {pair ? <ExhibitPairView notebook={notebook} firstId={pair[0].id} secondId={pair[1].id}
+      {pair ? <ExhibitPairView notebook={notebook} firstId={pair[0].id} secondId={pair[1].id} witness={witness}
         closed={closed} busy={busy} onPreparePair={onPreparePair} /> : chosen && (
         <article id="selected-exhibit" className="exhibit-document" data-artifact={artifact} key={chosen.id} aria-labelledby="exhibit-document-title">
           <span className="exhibit-paper-clip" aria-hidden="true" />

@@ -34,44 +34,49 @@ export interface DitherAvatarProps {
   className?: string;
 }
 
-export function DitherAvatar({ id, size = 28, className }: DitherAvatarProps) {
+const GRID = 8;
+const cachedPaths = new Map<CastId, readonly { fill: string; d: string }[]>();
+
+function pathsFor(id: CastId) {
+  const cached = cachedPaths.get(id);
+  if (cached) return cached;
   const [c0, c1, c2] = PALETTES[id] ?? PALETTES.mara;
   const shift = (hashSeed(id) % 5) * 0.08 - 0.16;
-  const grid = 8;
-
-  const cells: Array<{ key: string; x: number; y: number; fill: string }> = [];
-  for (let y = 0; y < grid; y++) {
-    for (let x = 0; x < grid; x++) {
-      const grad = (x * 0.65 + (grid - 1 - y) * 0.35) / (grid - 1) + shift;
+  const paths = new Map<string, string>();
+  for (let y = 0; y < GRID; y++) {
+    function fillAt(x: number) {
+      const grad = (x * 0.65 + (GRID - 1 - y) * 0.35) / (GRID - 1) + shift;
       const b = BAYER[y % 4][x % 4] / 16;
       const t = grad * 2;
-      let fill = c0;
-      if (t >= 1) fill = t - 1 > b ? c2 : c1;
-      else fill = t > b ? c1 : c0;
-      cells.push({ key: `${x}-${y}`, x, y, fill });
+      return t >= 1 ? t - 1 > b ? c2 : c1 : t > b ? c1 : c0;
+    }
+    for (let start = 0; start < GRID;) {
+      const fill = fillAt(start);
+      let end = start + 1;
+      while (end < GRID && fillAt(end) === fill) end++;
+      // Row-major opaque rectangles cover their predecessors' .04 overlap inside this viewBox.
+      // The final visible regions are whole cells; retain crisp edges and combine same-color runs.
+      paths.set(fill, (paths.get(fill) ?? '') + `M${start} ${y}H${end}V${y + 1}H${start}Z`);
+      start = end;
     }
   }
+  const result = [...paths].map(([fill, d]) => ({ fill, d }));
+  cachedPaths.set(id, result);
+  return result;
+}
 
+export function DitherAvatar({ id, size = 28, className }: DitherAvatarProps) {
   return (
     <svg
       className={className ? `dither-avatar ${className}` : 'dither-avatar'}
       width={size}
       height={size}
       style={{ width: size, height: size, flexShrink: 0 }}
-      viewBox={`0 0 ${grid} ${grid}`}
+      viewBox={`0 0 ${GRID} ${GRID}`}
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
-      {cells.map((cell) => (
-        <rect
-          key={cell.key}
-          x={cell.x}
-          y={cell.y}
-          width={1.04}
-          height={1.04}
-          fill={cell.fill}
-        />
-      ))}
+      {pathsFor(id).map(({ fill, d }) => <path key={fill} fill={fill} d={d} />)}
     </svg>
   );
 }
