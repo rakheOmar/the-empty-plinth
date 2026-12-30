@@ -31,6 +31,35 @@ describe('closed-case read-only views', () => {
     expect(html).not.toContain('role="combobox"');
   });
 
+  it('distinguishes an empty current pass from having never recorded a reconstruction', () => {
+    const notebook = sampleNotebook();
+    notebook.filed = true;
+    notebook.pass = 2;
+    notebook.witnesses[0].pass = 2;
+    notebook.passes = [{ pass: 1, board: { '1842-arthur': 'desk' } }];
+    const render = () => renderToStaticMarkup(createElement(BoardView, {
+      notebook, closed: true, busy: false, draftBoard: {}, confrontSlot: '1844-arthur',
+      pinned: [], onTogglePin: noop, onOpenLeads: noop, onChangeSlot: noop, onChangeConfrontSlot: noop,
+      onConfront: noop, onAskArthurReconstruct: noop, onSubmitBoard: noop, onRequestRewind: noop,
+    }));
+    const earlier = render();
+    expect(earlier).toContain('No reconstruction in the current pass');
+    expect(earlier).toContain('Earlier recorded account remains in Passes.');
+    expect(earlier).not.toContain('filed without recording');
+    expect(earlier).not.toContain('Challenge slot');
+    expect(earlier).not.toContain('Save sketch');
+    const comparison = renderToStaticMarkup(createElement(CompareView, {
+      notebook, closed: true, witness: 'arthur', busy: false, onOpenBoard: noop, onRequestRewind: noop,
+    }));
+    expect(comparison).toContain('Recorded door placements');
+    expect(comparison).toContain('desk');
+
+    notebook.passes = [];
+    expect(render()).toContain('The case was filed without recording a door reconstruction.');
+    notebook.passes = [{ pass: 1, board: {} }];
+    expect(render()).not.toContain('Earlier recorded account remains in Passes.');
+  });
+
   it('shows an unopened lead as unpursued rather than searchable and omits stale discovery actions', () => {
     const notebook = sampleNotebook();
     const html = renderToStaticMarkup(createElement(LeadsView, {

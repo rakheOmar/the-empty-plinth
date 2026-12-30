@@ -19,7 +19,7 @@ export const NAV_ITEMS = [
   { id: 'evidence', label: 'Evidence', title: 'Evidence', key: '2' },
   { id: 'board', label: 'Board', title: 'Reconstruction', key: '3' },
   { id: 'witness', label: 'Interview', title: 'Interview', key: '4' },
-  { id: 'compare', label: 'Compare', title: 'Pass comparison', key: '5' },
+  { id: 'compare', label: 'Passes', title: 'Witness pass comparison', key: '5' },
   { id: 'timeline', label: 'Timeline', title: 'Timeline', key: '6' },
   { id: 'report', label: 'Report', title: 'Public report', key: '7' },
   { id: 'cast', label: 'Cast', title: 'Case cast', key: '8' },

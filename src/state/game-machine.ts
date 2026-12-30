@@ -637,6 +637,12 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       const archive = state.archivedReport?.filed ? state.archivedReport : event.archivedReport?.filed ? event.archivedReport : event.notebook.filed && event.notebook.report?.filed ? event.notebook.report : null;
       const notebook = archive ? { ...event.notebook, filed: true, report: archive } : event.notebook;
       const newlyFiled = Boolean(event.archivedReport?.filed || notebook.filed && !isCaseClosed(state));
+      const draftReport = event.draftReport && !event.draftReport.report.filed && !archive && event.draftReport.findings.length === state.selectedFindings.length &&
+        event.draftReport.findings.every(id => state.selectedFindings.includes(id) && validFindingIds.has(id)) ? event.draftReport : null;
+      const announcement = event.toast?.text ?? (state.asyncStatus === 'interviewing' ? 'Witness response recorded.'
+        : state.notebookRefreshRequired ? 'Notebook refreshed.'
+        : event.discovery?.cards.length ? 'New evidence collected.'
+        : draftReport ? 'Draft preview ready.' : '');
       return {
         ...state,
         asyncStatus: 'idle',
@@ -645,8 +651,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         notebook,
         pinned: shareableExhibitIds(notebook, state.pinned),
         archivedReport: archive,
-        draftReport: event.draftReport && !event.draftReport.report.filed && !archive && event.draftReport.findings.length === state.selectedFindings.length &&
-          event.draftReport.findings.every(id => state.selectedFindings.includes(id) && validFindingIds.has(id)) ? event.draftReport : null,
+        draftReport,
         boardView: !state.notebook?.hasReconstruction && notebook.hasReconstruction ? 'account' : state.boardView,
         lastInterview: state.asyncStatus === 'interviewing' ? null : state.lastInterview,
         mode: clampModeForWitness(event.notebook, state.witness, state.mode),
@@ -656,7 +661,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
         question: clearQuestion ? '' : state.question,
         questionRevision: clearQuestion ? state.questionRevision + 1 : state.questionRevision,
         toast: event.toast !== undefined ? event.toast : state.toast,
-        announcement: event.toast?.text ?? state.announcement,
+        announcement,
         modelHealth: state.asyncStatus === 'interviewing' ? 'online' : state.modelHealth,
         modelHealthRevision: state.modelHealthRevision + Number(state.asyncStatus === 'interviewing'),
         modelMessage: state.asyncStatus === 'interviewing' ? 'Minico ready' : state.modelMessage,

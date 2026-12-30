@@ -157,11 +157,15 @@ export function BoardView({
   }).length;
 
   if (closed && !hasAccount && !hasSavedSketch) {
+    const earlierAccount = notebook?.passes.some(record =>
+      record.pass < pass && ALL_SLOT_IDS.some(slot => record.board[slot] !== undefined));
     return (
       <div className="investigation-view reconstruction-ledger">
         <section className="reconstruction-sheet" aria-label="Filed reconstruction record">
-          <div className="reconstruction-sheet-heading"><h2>No reconstruction recorded</h2></div>
-          <p className="reconstruction-origin-note">The case was filed without recording a door reconstruction. This record is read-only.</p>
+          <div className="reconstruction-sheet-heading"><h2>{earlierAccount ? 'No reconstruction in the current pass' : 'No reconstruction recorded'}</h2></div>
+          <p className="reconstruction-origin-note">{earlierAccount
+            ? 'Earlier recorded account remains in Passes. This record is read-only.'
+            : 'The case was filed without recording a door reconstruction. This record is read-only.'}</p>
         </section>
       </div>
     );

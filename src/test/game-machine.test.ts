@@ -14,6 +14,14 @@ import {
 import { sampleNotebook } from './notebook-fixture';
 
 describe('gameReducer finite state machine', () => {
+  it('announces the recorded witness response instead of stale draft-ready text', () => {
+    const notebook = sampleNotebook();
+    const ready = gameReducer(createInitialState(false, 'static'), { type: 'ENGINE_READY', notebook });
+    const prepared = { ...ready, announcement: 'Question prepared. Review or edit the draft before sending.', asyncStatus: 'interviewing' as const, activeOperationId: 91 };
+    const completed = gameReducer(prepared, { type: 'OP_SUCCEEDED', id: 91, notebook, toast: null });
+    expect(completed.announcement).toBe('Witness response recorded.');
+    expect(completed.asyncStatus).toBe('idle');
+  });
   it('preserves the renderer reason while showing a recoverable still and clears it on live recovery', () => {
     const failed = gameReducer(createInitialState(), {
       type: 'SET_RENDER_MODE', mode: 'static', reason: 'Room loading timed out',

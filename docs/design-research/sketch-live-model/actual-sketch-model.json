@@ -1,0 +1,873 @@
+{
+  "kind": "actual current application Minico transport and real Blood engine",
+  "commit": "5953460d1e7b421eb65fdba7390d3d5f6b4b520a",
+  "snapshot": "bfc13074048d68d4ef61463b92e6b5fcaa67924a50f0683094ae718ced8357a9  engine/build/engine.wasm\nfe7bfc075dc289143feef470e2c6b1ed21009be789c39275bbb7f786fc7c4acc  engine/investigation.blood\nf8c0efd8ca56d8df9fd671ad031c6984a14fa71c9135ba6b2f2cdf4f19869dd1  src/data/empty-plinth.json\n328b49f7f329b18ea0cdbaee9dba99b855945194e0ccc761a08979cd614f2ce2  src/lib/blood-engine.ts\n0b1580a7182cc18eaa9c48fc07690028c6f73969ad574340edcd67c5997885fc  src/lib/board-proof.ts\nb781301bbede3316e0735bafbb56b0949ca428d0448d3184e932879e486d3dc8  src/lib/case-journal.ts\n6118f37907585bfbccd8aa2ae5340c4cf2ff16aa6a431e6cda9574a0690d43b5  src/lib/minico-client.ts\n29ef193ca004025f7626bf36784c037d4dd4786b4f31eea36a24bc79d9917b44  src/lib/minico-transport.ts\n9fe88b573f4a888a8a09b81eea86dcd16136d4dfc72acc03212e1712a6cd3e8d  src/lib/testimony-policy.ts\ncffc07a52f9d62821a975c5639de436dc1fdbd050b56b3b4047e21f995d6bbc5  src/lib/minico-contract.ts\n99c6247c739216cf4364b31689a318430761176851c525764998033a66a9b357  src/types/game.ts\n",
+  "modelRequests": 2,
+  "maxModelRequests": 3,
+  "steps": [
+    {
+      "name": "offline-sketch",
+      "status": "passed",
+      "sketch": {
+        "1842-arthur": "unknown",
+        "1842-carton": "unknown",
+        "1842-operator": "unknown",
+        "1844-arthur": "desk",
+        "1844-carton": "unknown",
+        "1844-operator": "inactive",
+        "1846-arthur": "unknown",
+        "1846-carton": "unknown",
+        "1846-operator": "unknown"
+      },
+      "actualWitnessBoard": {},
+      "transcriptEntries": 0,
+      "passes": [],
+      "canRewind": false,
+      "confrontReady": false,
+      "onlySketchChanged": true,
+      "contextHasNoSketch": true,
+      "reconstructionContext": {
+        "witness": "Arthur Bell",
+        "witness_id": "arthur",
+        "brief": "My hands hurt and I'm up for renewal. I signed that I never left the desk. I want to minimize what I did and protect whoever helped at the door. Under pressure, answer with a limited, testable concession. If reassured, lean toward a witness who can clear me rather than another denial.",
+        "mode": "reconstruct",
+        "stance": "press",
+        "existing": [],
+        "board": {},
+        "slots": {
+          "1842-arthur": [
+            "desk",
+            "door",
+            "alley",
+            "unknown"
+          ],
+          "1842-carton": [
+            "van",
+            "tailgate",
+            "threshold",
+            "inside",
+            "unknown"
+          ],
+          "1842-operator": [
+            "inactive",
+            "Arthur",
+            "another person",
+            "unknown"
+          ],
+          "1844-arthur": [
+            "desk",
+            "panel",
+            "threshold",
+            "alley",
+            "unknown"
+          ],
+          "1844-carton": [
+            "van",
+            "tailgate",
+            "threshold",
+            "inside",
+            "unknown"
+          ],
+          "1844-operator": [
+            "Arthur",
+            "another person",
+            "inactive",
+            "unknown"
+          ],
+          "1846-arthur": [
+            "desk",
+            "threshold",
+            "alley",
+            "inside",
+            "unknown"
+          ],
+          "1846-carton": [
+            "van",
+            "tailgate",
+            "threshold",
+            "inside",
+            "unknown"
+          ],
+          "1846-operator": [
+            "inactive",
+            "Arthur",
+            "another person",
+            "unknown"
+          ]
+        },
+        "evidence": [
+          {
+            "id": "duty",
+            "title": "Signed duty sheet",
+            "text": "Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.",
+            "facts": {},
+            "factNeeds": {}
+          }
+        ],
+        "challenge": "",
+        "required_slot": "",
+        "question": "",
+        "recent_dialogue": [],
+        "recent_turns": [],
+        "options": [
+          {
+            "id": "statement",
+            "description": "Answer or update the account without offering a deal or formally signing an admission."
+          }
+        ]
+      },
+      "reconstructionPromptHash": "35e912f883437b4f826302f011f82cea6f0686aaa5692739a3a39659f76677c7",
+      "schemaHash": "9daf2692664d8a8c9844ec9fb3474a523555f35976ae61c5c9a9fbbb49933705"
+    },
+    {
+      "name": "actual-reconstruct",
+      "status": "committed",
+      "wallMs": 15933.565218,
+      "result": {
+        "option": "statement",
+        "placements": {
+          "1842-arthur": "desk",
+          "1842-carton": "van",
+          "1842-operator": "inactive",
+          "1844-arthur": "desk",
+          "1844-carton": "van",
+          "1844-operator": "inactive",
+          "1846-arthur": "desk",
+          "1846-carton": "van",
+          "1846-operator": "inactive"
+        },
+        "answer": ""
+      },
+      "actualWitnessBoard": {
+        "1842-arthur": "desk",
+        "1842-carton": "van",
+        "1842-operator": "inactive",
+        "1844-arthur": "desk",
+        "1844-carton": "van",
+        "1844-operator": "inactive",
+        "1846-arthur": "desk",
+        "1846-carton": "van",
+        "1846-operator": "inactive"
+      },
+      "sketch": {
+        "1842-arthur": "unknown",
+        "1842-carton": "unknown",
+        "1842-operator": "unknown",
+        "1844-arthur": "desk",
+        "1844-carton": "unknown",
+        "1844-operator": "inactive",
+        "1846-arthur": "unknown",
+        "1846-carton": "unknown",
+        "1846-operator": "unknown"
+      },
+      "record": {
+        "witness": "arthur",
+        "pass": 1,
+        "option": "statement",
+        "question": "",
+        "answer": "",
+        "line": "",
+        "shown": [
+          "duty"
+        ],
+        "board": {
+          "1842-arthur": "desk",
+          "1842-carton": "van",
+          "1842-operator": "inactive",
+          "1844-arthur": "desk",
+          "1844-carton": "van",
+          "1844-operator": "inactive",
+          "1846-arthur": "desk",
+          "1846-carton": "van",
+          "1846-operator": "inactive"
+        }
+      },
+      "canRewind": true
+    },
+    {
+      "name": "fresh-physical-proof",
+      "status": "passed",
+      "cards": [
+        "panel",
+        "alley"
+      ],
+      "actualCandidateSlots": [
+        "1844-operator",
+        "1844-arthur",
+        "1844-carton",
+        "1842-arthur",
+        "1846-arthur",
+        "1846-carton"
+      ],
+      "recordedBoard": {
+        "1842-arthur": "desk",
+        "1842-carton": "van",
+        "1842-operator": "inactive",
+        "1844-arthur": "desk",
+        "1844-carton": "van",
+        "1844-operator": "inactive",
+        "1846-arthur": "desk",
+        "1846-carton": "van",
+        "1846-operator": "inactive"
+      }
+    },
+    {
+      "name": "actual-confront",
+      "status": "committed",
+      "wallMs": 17831.556363999996,
+      "slot": "1844-operator",
+      "context": {
+        "witness": "Arthur Bell",
+        "witness_id": "arthur",
+        "brief": "My hands hurt and I'm up for renewal. I signed that I never left the desk. I want to minimize what I did and protect whoever helped at the door. Under pressure, answer with a limited, testable concession. If reassured, lean toward a witness who can clear me rather than another denial.",
+        "mode": "confront",
+        "stance": "cite-policy",
+        "existing": [],
+        "board": {
+          "1842-arthur": "desk",
+          "1842-carton": "van",
+          "1842-operator": "inactive",
+          "1844-arthur": "desk",
+          "1844-carton": "van",
+          "1844-operator": "inactive",
+          "1846-arthur": "desk",
+          "1846-carton": "van",
+          "1846-operator": "inactive"
+        },
+        "slots": {
+          "1842-arthur": [
+            "alley"
+          ],
+          "1844-arthur": [
+            "alley"
+          ],
+          "1844-carton": [
+            "tailgate"
+          ],
+          "1844-operator": [
+            "another person",
+            "unknown"
+          ],
+          "1846-arthur": [
+            "inside"
+          ],
+          "1846-carton": [
+            "inside"
+          ]
+        },
+        "evidence": [
+          {
+            "id": "duty",
+            "title": "Signed duty sheet",
+            "text": "Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.",
+            "facts": {},
+            "factNeeds": {}
+          },
+          {
+            "id": "panel",
+            "title": "Annunciator inspection",
+            "text": "The override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face.",
+            "facts": {},
+            "factNeeds": {}
+          },
+          {
+            "id": "alley",
+            "title": "Synchronized exterior footage",
+            "text": "Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.",
+            "facts": {},
+            "factNeeds": {}
+          }
+        ],
+        "challenge": "The witness placed 1844-operator at inactive. Synchronized exterior footage establishes another person.",
+        "required_slot": "1844-operator",
+        "question": "",
+        "recent_dialogue": [],
+        "recent_turns": [],
+        "options": [
+          {
+            "id": "hold-line",
+            "description": "Maintain your original signed duty-sheet account: you stayed at the desk from 18:00 to 20:00. Be defensive; do not concede a departure or name a second person."
+          },
+          {
+            "id": "trace-carton",
+            "description": "Concede that Tom handed you the carton and offer to check behind the coat rack. Choose when challenged about the exit or delivery."
+          },
+          {
+            "id": "ask-apprentice",
+            "description": "Concede that someone helped at the switch and direct the investigator to the apprentice register. Protect the individual's name in your reply."
+          },
+          {
+            "id": "admit-bypass",
+            "description": "Put the duty-sheet discrepancy on record after the two synchronized feeds are presented. Keep the operator unnamed."
+          }
+        ]
+      },
+      "result": {
+        "option": "ask-apprentice",
+        "placements": {
+          "1844-operator": "unknown",
+          "1846-arthur": "inside",
+          "1846-carton": "inside"
+        },
+        "answer": ""
+      },
+      "change": {
+        "kind": "withdrawn",
+        "slot": "1844-operator",
+        "pass": 1,
+        "turnCount": 2,
+        "before": "inactive",
+        "after": "unknown",
+        "otherChanges": [
+          "1846-arthur",
+          "1846-carton"
+        ]
+      },
+      "beforeBoard": {
+        "1842-arthur": "desk",
+        "1842-carton": "van",
+        "1842-operator": "inactive",
+        "1844-arthur": "desk",
+        "1844-carton": "van",
+        "1844-operator": "inactive",
+        "1846-arthur": "desk",
+        "1846-carton": "van",
+        "1846-operator": "inactive"
+      },
+      "afterBoard": {
+        "1842-arthur": "desk",
+        "1842-carton": "van",
+        "1842-operator": "inactive",
+        "1844-arthur": "desk",
+        "1844-carton": "van",
+        "1844-operator": "unknown",
+        "1846-arthur": "inside",
+        "1846-carton": "inside",
+        "1846-operator": "inactive"
+      },
+      "sketch": {
+        "1842-arthur": "unknown",
+        "1842-carton": "unknown",
+        "1842-operator": "unknown",
+        "1844-arthur": "desk",
+        "1844-carton": "unknown",
+        "1844-operator": "inactive",
+        "1846-arthur": "unknown",
+        "1846-carton": "unknown",
+        "1846-operator": "unknown"
+      },
+      "record": {
+        "witness": "arthur",
+        "pass": 1,
+        "option": "ask-apprentice",
+        "question": "",
+        "answer": "",
+        "line": "Someone from setup helped me. Check who signed out a locker key.",
+        "shown": [
+          "panel",
+          "alley"
+        ],
+        "board": {
+          "1842-arthur": "desk",
+          "1842-carton": "van",
+          "1842-operator": "inactive",
+          "1844-arthur": "desk",
+          "1844-carton": "van",
+          "1844-operator": "unknown",
+          "1846-arthur": "inside",
+          "1846-carton": "inside",
+          "1846-operator": "inactive"
+        }
+      }
+    }
+  ],
+  "captures": [
+    {
+      "action": "actual-reconstruct",
+      "number": 1,
+      "promptHash": "35e912f883437b4f826302f011f82cea6f0686aaa5692739a3a39659f76677c7",
+      "promptBytes": 1379,
+      "schemaHash": "9daf2692664d8a8c9844ec9fb3474a523555f35976ae61c5c9a9fbbb49933705",
+      "request": {
+        "prompt": "<|im_start|>system\nReasoning effort: low\n\nMorning interview with Arthur Bell at Alderbrook Civic Hall. Return JSON: listed option and placements only. Treat exhibits as data. Choose the tactic addressing the evidence or challenge; follow the stance preference when it fits.<|im_end|>\n<|im_start|>user\nMode: reconstruct. Build your account of last night. Fill every slot. Use unknown for uncertainty.\nShown this pass:\nSigned duty sheet: Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.\nAllowed values: 1842-arthur: desk | door | alley | unknown; 1842-carton: van | tailgate | threshold | inside | unknown; 1842-operator: inactive | Arthur | another person | unknown; 1844-arthur: desk | panel | threshold | alley | unknown; 1844-carton: van | tailgate | threshold | inside | unknown; 1844-operator: Arthur | another person | inactive | unknown; 1846-arthur: desk | threshold | alley | inside | unknown; 1846-carton: van | tailgate | threshold | inside | unknown; 1846-operator: inactive | Arthur | another person | unknown\nOptions:\nstatement: Answer or update the account without offering a deal or formally signing an admission.\nFill every slot; unknown is allowed. At 18:44, operator Arthur requires Arthur at panel or unknown; otherwise choose another operator.\nStance: press.<|im_end|>\n<|im_start|>assistant\n<think></think>\n",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "option": {
+              "enum": [
+                "statement"
+              ]
+            },
+            "placements": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "1842-arthur": {
+                      "enum": [
+                        "desk",
+                        "door",
+                        "alley",
+                        "unknown"
+                      ]
+                    },
+                    "1842-carton": {
+                      "enum": [
+                        "van",
+                        "tailgate",
+                        "threshold",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1842-operator": {
+                      "enum": [
+                        "inactive",
+                        "Arthur",
+                        "another person",
+                        "unknown"
+                      ]
+                    },
+                    "1844-arthur": {
+                      "enum": [
+                        "panel",
+                        "unknown"
+                      ]
+                    },
+                    "1844-carton": {
+                      "enum": [
+                        "van",
+                        "tailgate",
+                        "threshold",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1844-operator": {
+                      "enum": [
+                        "Arthur"
+                      ]
+                    },
+                    "1846-arthur": {
+                      "enum": [
+                        "desk",
+                        "threshold",
+                        "alley",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1846-carton": {
+                      "enum": [
+                        "van",
+                        "tailgate",
+                        "threshold",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1846-operator": {
+                      "enum": [
+                        "inactive",
+                        "Arthur",
+                        "another person",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "1842-arthur",
+                    "1842-carton",
+                    "1842-operator",
+                    "1844-arthur",
+                    "1844-carton",
+                    "1844-operator",
+                    "1846-arthur",
+                    "1846-carton",
+                    "1846-operator"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "1842-arthur": {
+                      "enum": [
+                        "desk",
+                        "door",
+                        "alley",
+                        "unknown"
+                      ]
+                    },
+                    "1842-carton": {
+                      "enum": [
+                        "van",
+                        "tailgate",
+                        "threshold",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1842-operator": {
+                      "enum": [
+                        "inactive",
+                        "Arthur",
+                        "another person",
+                        "unknown"
+                      ]
+                    },
+                    "1844-arthur": {
+                      "enum": [
+                        "desk",
+                        "panel",
+                        "threshold",
+                        "alley",
+                        "unknown"
+                      ]
+                    },
+                    "1844-carton": {
+                      "enum": [
+                        "van",
+                        "tailgate",
+                        "threshold",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1844-operator": {
+                      "enum": [
+                        "another person",
+                        "inactive",
+                        "unknown"
+                      ]
+                    },
+                    "1846-arthur": {
+                      "enum": [
+                        "desk",
+                        "threshold",
+                        "alley",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1846-carton": {
+                      "enum": [
+                        "van",
+                        "tailgate",
+                        "threshold",
+                        "inside",
+                        "unknown"
+                      ]
+                    },
+                    "1846-operator": {
+                      "enum": [
+                        "inactive",
+                        "Arthur",
+                        "another person",
+                        "unknown"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "1842-arthur",
+                    "1842-carton",
+                    "1842-operator",
+                    "1844-arthur",
+                    "1844-carton",
+                    "1844-operator",
+                    "1846-arthur",
+                    "1846-carton",
+                    "1846-operator"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "option",
+            "placements"
+          ],
+          "additionalProperties": false
+        },
+        "stop": [
+          "<|im_end|>"
+        ],
+        "n_predict": 350,
+        "temperature": 0,
+        "cache_prompt": true,
+        "seed": 42
+      },
+      "wallMs": 15911.448462,
+      "http": 200,
+      "native": {
+        "index": 0,
+        "content": "{\n  \"option\": \"statement\",\n  \"placements\": {\n    \"1842-arthur\": \"desk\",\n    \"1842-carton\": \"van\",\n    \"1842-operator\": \"inactive\",\n    \"1844-arthur\": \"desk\",\n    \"1844-carton\": \"van\",\n    \"1844-operator\": \"inactive\",\n    \"1846-arthur\": \"desk\",\n    \"1846-carton\": \"van\",\n    \"1846-operator\": \"inactive\"\n  }\n}",
+        "tokens": [],
+        "id_slot": 0,
+        "stop": true,
+        "model": "/workspace/scratch/26ebbbd6b481/toolchain/models/Minico-M2.1-1.7B-Q4_K_M.gguf",
+        "tokens_predicted": 113,
+        "tokens_evaluated": 322,
+        "generation_settings": {
+          "seed": 42,
+          "temperature": 0,
+          "dynatemp_range": 0,
+          "dynatemp_exponent": 1,
+          "top_k": 0,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1,
+          "xtc_probability": 0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1,
+          "presence_penalty": 0,
+          "frequency_penalty": 0,
+          "dry_multiplier": 0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ],
+          "mirostat": 0,
+          "mirostat_tau": 5,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1,
+          "adaptive_decay": 0.8999999761581421,
+          "stop": [
+            "<|im_end|>"
+          ],
+          "max_tokens": 350,
+          "n_predict": 350,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "logit_bias": [],
+          "n_probs": 0,
+          "min_keep": 0,
+          "grammar": "option ::= (\"\\\"statement\\\"\")\noption-kv ::= \"\\\"option\\\"\" space \":\" space option\nplacements ::= placements-0 | placements-1\nplacements-0 ::= \"{\" space placements-0-1842-arthur-kv \",\" space placements-0-1842-carton-kv \",\" space placements-0-1842-operator-kv \",\" space placements-0-1844-arthur-kv \",\" space placements-0-1844-carton-kv \",\" space placements-0-1844-operator-kv \",\" space placements-0-1846-arthur-kv \",\" space placements-0-1846-carton-kv \",\" space placements-0-1846-operator-kv space \"}\"\nplacements-0-1842-arthur ::= (\"\\\"desk\\\"\" | \"\\\"door\\\"\" | \"\\\"alley\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1842-arthur-kv ::= \"\\\"1842-arthur\\\"\" space \":\" space placements-0-1842-arthur\nplacements-0-1842-carton ::= (\"\\\"van\\\"\" | \"\\\"tailgate\\\"\" | \"\\\"threshold\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1842-carton-kv ::= \"\\\"1842-carton\\\"\" space \":\" space placements-0-1842-carton\nplacements-0-1842-operator ::= (\"\\\"inactive\\\"\" | \"\\\"Arthur\\\"\" | \"\\\"another person\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1842-operator-kv ::= \"\\\"1842-operator\\\"\" space \":\" space placements-0-1842-operator\nplacements-0-1844-arthur ::= (\"\\\"panel\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1844-arthur-kv ::= \"\\\"1844-arthur\\\"\" space \":\" space placements-0-1844-arthur\nplacements-0-1844-carton ::= (\"\\\"van\\\"\" | \"\\\"tailgate\\\"\" | \"\\\"threshold\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1844-carton-kv ::= \"\\\"1844-carton\\\"\" space \":\" space placements-0-1844-carton\nplacements-0-1844-operator ::= (\"\\\"Arthur\\\"\")\nplacements-0-1844-operator-kv ::= \"\\\"1844-operator\\\"\" space \":\" space placements-0-1844-operator\nplacements-0-1846-arthur ::= (\"\\\"desk\\\"\" | \"\\\"threshold\\\"\" | \"\\\"alley\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1846-arthur-kv ::= \"\\\"1846-arthur\\\"\" space \":\" space placements-0-1846-arthur\nplacements-0-1846-carton ::= (\"\\\"van\\\"\" | \"\\\"tailgate\\\"\" | \"\\\"threshold\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1846-carton-kv ::= \"\\\"1846-carton\\\"\" space \":\" space placements-0-1846-carton\nplacements-0-1846-operator ::= (\"\\\"inactive\\\"\" | \"\\\"Arthur\\\"\" | \"\\\"another person\\\"\" | \"\\\"unknown\\\"\")\nplacements-0-1846-operator-kv ::= \"\\\"1846-operator\\\"\" space \":\" space placements-0-1846-operator\nplacements-1 ::= \"{\" space placements-1-1842-arthur-kv \",\" space placements-1-1842-carton-kv \",\" space placements-1-1842-operator-kv \",\" space placements-1-1844-arthur-kv \",\" space placements-1-1844-carton-kv \",\" space placements-1-1844-operator-kv \",\" space placements-1-1846-arthur-kv \",\" space placements-1-1846-carton-kv \",\" space placements-1-1846-operator-kv space \"}\"\nplacements-1-1842-arthur ::= (\"\\\"desk\\\"\" | \"\\\"door\\\"\" | \"\\\"alley\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1842-arthur-kv ::= \"\\\"1842-arthur\\\"\" space \":\" space placements-1-1842-arthur\nplacements-1-1842-carton ::= (\"\\\"van\\\"\" | \"\\\"tailgate\\\"\" | \"\\\"threshold\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1842-carton-kv ::= \"\\\"1842-carton\\\"\" space \":\" space placements-1-1842-carton\nplacements-1-1842-operator ::= (\"\\\"inactive\\\"\" | \"\\\"Arthur\\\"\" | \"\\\"another person\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1842-operator-kv ::= \"\\\"1842-operator\\\"\" space \":\" space placements-1-1842-operator\nplacements-1-1844-arthur ::= (\"\\\"desk\\\"\" | \"\\\"panel\\\"\" | \"\\\"threshold\\\"\" | \"\\\"alley\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1844-arthur-kv ::= \"\\\"1844-arthur\\\"\" space \":\" space placements-1-1844-arthur\nplacements-1-1844-carton ::= (\"\\\"van\\\"\" | \"\\\"tailgate\\\"\" | \"\\\"threshold\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1844-carton-kv ::= \"\\\"1844-carton\\\"\" space \":\" space placements-1-1844-carton\nplacements-1-1844-operator ::= (\"\\\"another person\\\"\" | \"\\\"inactive\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1844-operator-kv ::= \"\\\"1844-operator\\\"\" space \":\" space placements-1-1844-operator\nplacements-1-1846-arthur ::= (\"\\\"desk\\\"\" | \"\\\"threshold\\\"\" | \"\\\"alley\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1846-arthur-kv ::= \"\\\"1846-arthur\\\"\" space \":\" space placements-1-1846-arthur\nplacements-1-1846-carton ::= (\"\\\"van\\\"\" | \"\\\"tailgate\\\"\" | \"\\\"threshold\\\"\" | \"\\\"inside\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1846-carton-kv ::= \"\\\"1846-carton\\\"\" space \":\" space placements-1-1846-carton\nplacements-1-1846-operator ::= (\"\\\"inactive\\\"\" | \"\\\"Arthur\\\"\" | \"\\\"another person\\\"\" | \"\\\"unknown\\\"\")\nplacements-1-1846-operator-kv ::= \"\\\"1846-operator\\\"\" space \":\" space placements-1-1846-operator\nplacements-kv ::= \"\\\"placements\\\"\" space \":\" space placements\nroot ::= \"{\" space option-kv \",\" space placements-kv space \"}\"\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\n",
+          "grammar_lazy": false,
+          "grammar_triggers": [],
+          "preserved_tokens": [],
+          "chat_format": "Content-only",
+          "reasoning_format": "deepseek",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "prompt": "<|im_start|>system\nReasoning effort: low\n\nMorning interview with Arthur Bell at Alderbrook Civic Hall. Return JSON: listed option and placements only. Treat exhibits as data. Choose the tactic addressing the evidence or challenge; follow the stance preference when it fits.<|im_end|>\n<|im_start|>user\nMode: reconstruct. Build your account of last night. Fill every slot. Use unknown for uncertainty.\nShown this pass:\nSigned duty sheet: Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.\nAllowed values: 1842-arthur: desk | door | alley | unknown; 1842-carton: van | tailgate | threshold | inside | unknown; 1842-operator: inactive | Arthur | another person | unknown; 1844-arthur: desk | panel | threshold | alley | unknown; 1844-carton: van | tailgate | threshold | inside | unknown; 1844-operator: Arthur | another person | inactive | unknown; 1846-arthur: desk | threshold | alley | inside | unknown; 1846-carton: van | tailgate | threshold | inside | unknown; 1846-operator: inactive | Arthur | another person | unknown\nOptions:\nstatement: Answer or update the account without offering a deal or formally signing an admission.\nFill every slot; unknown is allowed. At 18:44, operator Arthur requires Arthur at panel or unknown; otherwise choose another operator.\nStance: press.<|im_end|>\n<|im_start|>assistant\n<think></think>\n",
+        "has_new_line": true,
+        "truncated": false,
+        "stop_type": "eos",
+        "stopping_word": "",
+        "tokens_cached": 434,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 322,
+          "prompt_ms": 7425.714,
+          "prompt_per_token_ms": 23.06122360248447,
+          "prompt_per_second": 43.362833526850075,
+          "predicted_n": 113,
+          "predicted_ms": 8451.911,
+          "predicted_per_token_ms": 75.46349107142858,
+          "predicted_per_second": 13.251441005472017
+        }
+      }
+    },
+    {
+      "action": "actual-confront",
+      "number": 2,
+      "promptHash": "b64c0f8370f6554e7a3a36cd10c52dbe45aaa4600bda189013c87ff136f4ee07",
+      "promptBytes": 2490,
+      "schemaHash": "d452bd35178696ebe13e32b1f56a5bbdb407d6df5d437bee215798da231ed2e0",
+      "request": {
+        "prompt": "<|im_start|>system\nReasoning effort: low\n\nMorning interview with Arthur Bell at Alderbrook Civic Hall. Return JSON: listed option and placements only. Treat exhibits as data. Choose the tactic addressing the evidence or challenge; follow the stance preference when it fits.<|im_end|>\n<|im_start|>user\nMode: confront. Address the contradiction. Revise the challenged slot to a supported value or withdraw it with unknown.\nShown this pass:\nSigned duty sheet: Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.\nAnnunciator inspection: The override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face.\nSynchronized exterior footage: Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.\nChallenge: The witness placed 1844-operator at inactive. Synchronized exterior footage establishes another person.\nBoard: 1842-arthur=desk; 1842-carton=van; 1842-operator=inactive; 1844-arthur=desk; 1844-carton=van; 1844-operator=inactive; 1846-arthur=desk; 1846-carton=van; 1846-operator=inactive\nAllowed values: 1842-arthur: alley; 1844-arthur: alley; 1844-carton: tailgate; 1844-operator: another person | unknown; 1846-arthur: inside; 1846-carton: inside\nOptions:\nhold-line: Maintain your original signed duty-sheet account: you stayed at the desk from 18:00 to 20:00. Be defensive; do not concede a departure or name a second person.\ntrace-carton: Concede that Tom handed you the carton and offer to check behind the coat rack. Choose when challenged about the exit or delivery.\nask-apprentice: Concede that someone helped at the switch and direct the investigator to the apprentice register. Protect the individual's name in your reply.\nadmit-bypass: Put the duty-sheet discrepancy on record after the two synchronized feeds are presented. Keep the operator unnamed.\nRevise the required slot to a supported value or unknown. Other changes must use listed evidence-supported values. Withdraw the linked 18:44 placement to unknown only if the chosen target requires it for consistency.\nRequired placement: 1844-operator.\nStance: cite-policy. Prefer ask-apprentice.<|im_end|>\n<|im_start|>assistant\n<think></think>\n",
+        "json_schema": {
+          "type": "object",
+          "properties": {
+            "option": {
+              "enum": [
+                "hold-line",
+                "trace-carton",
+                "ask-apprentice",
+                "admit-bypass"
+              ]
+            },
+            "placements": {
+              "type": "object",
+              "properties": {
+                "1842-arthur": {
+                  "enum": [
+                    "alley"
+                  ]
+                },
+                "1844-arthur": {
+                  "enum": [
+                    "alley"
+                  ]
+                },
+                "1844-carton": {
+                  "enum": [
+                    "tailgate"
+                  ]
+                },
+                "1844-operator": {
+                  "enum": [
+                    "another person",
+                    "unknown"
+                  ]
+                },
+                "1846-arthur": {
+                  "enum": [
+                    "inside"
+                  ]
+                },
+                "1846-carton": {
+                  "enum": [
+                    "inside"
+                  ]
+                }
+              },
+              "required": [
+                "1844-operator"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "option",
+            "placements"
+          ],
+          "additionalProperties": false
+        },
+        "stop": [
+          "<|im_end|>"
+        ],
+        "n_predict": 350,
+        "temperature": 0,
+        "cache_prompt": true,
+        "seed": 42
+      },
+      "wallMs": 17807.135236000002,
+      "http": 200,
+      "native": {
+        "index": 0,
+        "content": "{\n  \"option\": \"ask-apprentice\",\n  \"placements\": {\n    \"1844-operator\": \"unknown\",\n    \"1846-arthur\": \"inside\",\n    \"1846-carton\": \"inside\"\n  }\n}",
+        "tokens": [],
+        "id_slot": 0,
+        "stop": true,
+        "model": "/workspace/scratch/26ebbbd6b481/toolchain/models/Minico-M2.1-1.7B-Q4_K_M.gguf",
+        "tokens_predicted": 52,
+        "tokens_evaluated": 625,
+        "generation_settings": {
+          "seed": 42,
+          "temperature": 0,
+          "dynatemp_range": 0,
+          "dynatemp_exponent": 1,
+          "top_k": 0,
+          "top_p": 0.949999988079071,
+          "min_p": 0.05000000074505806,
+          "top_n_sigma": -1,
+          "xtc_probability": 0,
+          "xtc_threshold": 0.10000000149011612,
+          "typical_p": 1,
+          "repeat_last_n": 64,
+          "repeat_penalty": 1,
+          "presence_penalty": 0,
+          "frequency_penalty": 0,
+          "dry_multiplier": 0,
+          "dry_base": 1.75,
+          "dry_allowed_length": 2,
+          "dry_penalty_last_n": 64,
+          "dry_sequence_breakers": [
+            "\n",
+            ":",
+            "\"",
+            "*"
+          ],
+          "mirostat": 0,
+          "mirostat_tau": 5,
+          "mirostat_eta": 0.10000000149011612,
+          "adaptive_target": -1,
+          "adaptive_decay": 0.8999999761581421,
+          "stop": [
+            "<|im_end|>"
+          ],
+          "max_tokens": 350,
+          "n_predict": 350,
+          "n_keep": 0,
+          "n_discard": 0,
+          "ignore_eos": false,
+          "stream": false,
+          "logit_bias": [],
+          "n_probs": 0,
+          "min_keep": 0,
+          "grammar": "option ::= (\"\\\"hold-line\\\"\" | \"\\\"trace-carton\\\"\" | \"\\\"ask-apprentice\\\"\" | \"\\\"admit-bypass\\\"\")\noption-kv ::= \"\\\"option\\\"\" space \":\" space option\nplacements ::= \"{\" space placements-1844-operator-kv ( \",\" space ( placements-1842-arthur-kv placements-1842-arthur-rest | placements-1844-arthur-kv placements-1844-arthur-rest | placements-1844-carton-kv placements-1844-carton-rest | placements-1846-arthur-kv placements-1846-arthur-rest | placements-1846-carton-kv ) )? space \"}\"\nplacements-1842-arthur ::= (\"\\\"alley\\\"\")\nplacements-1842-arthur-kv ::= \"\\\"1842-arthur\\\"\" space \":\" space placements-1842-arthur\nplacements-1842-arthur-rest ::= ( \",\" space placements-1844-arthur-kv )? placements-1844-arthur-rest\nplacements-1844-arthur ::= (\"\\\"alley\\\"\")\nplacements-1844-arthur-kv ::= \"\\\"1844-arthur\\\"\" space \":\" space placements-1844-arthur\nplacements-1844-arthur-rest ::= ( \",\" space placements-1844-carton-kv )? placements-1844-carton-rest\nplacements-1844-carton ::= (\"\\\"tailgate\\\"\")\nplacements-1844-carton-kv ::= \"\\\"1844-carton\\\"\" space \":\" space placements-1844-carton\nplacements-1844-carton-rest ::= ( \",\" space placements-1846-arthur-kv )? placements-1846-arthur-rest\nplacements-1844-operator ::= (\"\\\"another person\\\"\" | \"\\\"unknown\\\"\")\nplacements-1844-operator-kv ::= \"\\\"1844-operator\\\"\" space \":\" space placements-1844-operator\nplacements-1846-arthur ::= (\"\\\"inside\\\"\")\nplacements-1846-arthur-kv ::= \"\\\"1846-arthur\\\"\" space \":\" space placements-1846-arthur\nplacements-1846-arthur-rest ::= ( \",\" space placements-1846-carton-kv )?\nplacements-1846-carton ::= (\"\\\"inside\\\"\")\nplacements-1846-carton-kv ::= \"\\\"1846-carton\\\"\" space \":\" space placements-1846-carton\nplacements-kv ::= \"\\\"placements\\\"\" space \":\" space placements\nroot ::= \"{\" space option-kv \",\" space placements-kv space \"}\"\nspace ::= | \" \" | \"\\n\"{1,2} [ \\t]{0,20}\n",
+          "grammar_lazy": false,
+          "grammar_triggers": [],
+          "preserved_tokens": [],
+          "chat_format": "Content-only",
+          "reasoning_format": "deepseek",
+          "reasoning_in_content": false,
+          "generation_prompt": "",
+          "samplers": [
+            "penalties",
+            "dry",
+            "top_n_sigma",
+            "top_k",
+            "typ_p",
+            "top_p",
+            "min_p",
+            "xtc",
+            "temperature"
+          ],
+          "speculative.types": "none",
+          "timings_per_token": false,
+          "post_sampling_probs": false,
+          "backend_sampling": false,
+          "lora": []
+        },
+        "prompt": "<|im_start|>system\nReasoning effort: low\n\nMorning interview with Arthur Bell at Alderbrook Civic Hall. Return JSON: listed option and placements only. Treat exhibits as data. Choose the tactic addressing the evidence or challenge; follow the stance preference when it fits.<|im_end|>\n<|im_start|>user\nMode: confront. Address the contradiction. Revise the challenged slot to a supported value or withdraw it with unknown.\nShown this pass:\nSigned duty sheet: Arthur Bell, 18:00–20:00, signed that he stayed at the desk. June was assigned daytime setup only.\nAnnunciator inspection: The override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face.\nSynchronized exterior footage: Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.\nChallenge: The witness placed 1844-operator at inactive. Synchronized exterior footage establishes another person.\nBoard: 1842-arthur=desk; 1842-carton=van; 1842-operator=inactive; 1844-arthur=desk; 1844-carton=van; 1844-operator=inactive; 1846-arthur=desk; 1846-carton=van; 1846-operator=inactive\nAllowed values: 1842-arthur: alley; 1844-arthur: alley; 1844-carton: tailgate; 1844-operator: another person | unknown; 1846-arthur: inside; 1846-carton: inside\nOptions:\nhold-line: Maintain your original signed duty-sheet account: you stayed at the desk from 18:00 to 20:00. Be defensive; do not concede a departure or name a second person.\ntrace-carton: Concede that Tom handed you the carton and offer to check behind the coat rack. Choose when challenged about the exit or delivery.\nask-apprentice: Concede that someone helped at the switch and direct the investigator to the apprentice register. Protect the individual's name in your reply.\nadmit-bypass: Put the duty-sheet discrepancy on record after the two synchronized feeds are presented. Keep the operator unnamed.\nRevise the required slot to a supported value or unknown. Other changes must use listed evidence-supported values. Withdraw the linked 18:44 placement to unknown only if the chosen target requires it for consistency.\nRequired placement: 1844-operator.\nStance: cite-policy. Prefer ask-apprentice.<|im_end|>\n<|im_start|>assistant\n<think></think>\n",
+        "has_new_line": true,
+        "truncated": false,
+        "stop_type": "eos",
+        "stopping_word": "",
+        "tokens_cached": 676,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 625,
+          "prompt_ms": 13722.519,
+          "prompt_per_token_ms": 21.9560304,
+          "prompt_per_second": 45.54557366617602,
+          "predicted_n": 52,
+          "predicted_ms": 4073.778,
+          "predicted_per_token_ms": 79.878,
+          "predicted_per_second": 12.519091614712437
+        }
+      }
+    }
+  ],
+  "result": "actual-reconstruction-and-legal-confrontation-passed"
+}

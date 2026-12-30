@@ -8,7 +8,7 @@ export const ANCHOR_LABELS: Partial<Record<AnchorId, string>> = {
   evidence: 'Evidence tray',
   board: 'Reconstruction board',
   witness: 'Witness chair · Interview',
-  compare: 'Binder · Compare',
+  compare: 'Binder · Witness passes',
   timeline: 'Log device · Timeline',
   report: 'Clipboard · Report',
 };
