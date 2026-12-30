@@ -55,6 +55,16 @@ export default function App() {
     state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef,
   });
 
+  const focusPreparedEvidenceDraft = () => {
+    const prepared = stateRef.current;
+    requestAnimationFrame(() => {
+      const current = stateRef.current;
+      if (current.route !== 'witness' || current.witness !== prepared.witness || current.mode !== prepared.mode ||
+          current.questionRevision !== prepared.questionRevision || isCaseClosed(current)) return;
+      const target = current.mode === 'ask' ? document.getElementById('question') : panelRef.current;
+      target?.focus({ preventScroll: true });
+    });
+  };
   const executeInterview = (command: InterviewCommand) => operations.execute({ kind: 'interview', command });
   const handleSendComposer = () => {
     const s = stateRef.current;
@@ -358,21 +368,16 @@ export default function App() {
                 if (!canStartAsync(stateRef.current) || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
                 dispatchCue({ type: 'TOGGLE_PIN', cardId });
               }}
-              onAttachAndInterview={(cardId) => {
-                if (!canStartAsync(stateRef.current) || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
-                dispatchCue({ type: 'PIN_CARDS', cardIds: [cardId] });
-                navigate('witness', true);
+              witness={state.witness}
+              onPrepareQuestion={(cardId) => {
+                if (dispatchCue({ type: 'PREPARE_SINGLE_EXHIBIT', cardId, witnessId: state.witness })) {
+                  focusPreparedEvidenceDraft();
+                }
               }}
               onPreparePair={(firstId, secondId) => {
-                if (!dispatchCue({ type: 'PREPARE_EXHIBIT_PAIR', firstId, secondId })) return;
-                const prepared = stateRef.current;
-                requestAnimationFrame(() => {
-                  const current = stateRef.current;
-                  if (current.route !== 'witness' || current.witness !== prepared.witness || current.mode !== prepared.mode ||
-                      isCaseClosed(current)) return;
-                  const target = current.mode === 'ask' ? document.getElementById('question') : panelRef.current;
-                  target?.focus({ preventScroll: true });
-                });
+                if (dispatchCue({ type: 'PREPARE_EXHIBIT_PAIR', firstId, secondId })) {
+                  focusPreparedEvidenceDraft();
+                }
               }}
               onSelectCard={(cardId) => {
                 dispatchCue({ type: 'SELECT_CARD', cardId });

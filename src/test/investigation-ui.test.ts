@@ -103,7 +103,7 @@ describe('investigation affordances', () => {
 function renderEvidence(overrides: Partial<EvidenceViewProps> = {}) {
   return renderToStaticMarkup(createElement(EvidenceView, {
     notebook: sampleNotebook(), selectedCard: 'accession', pinned: [], busy: false,
-    onTogglePin: vi.fn(), onAttachAndInterview: vi.fn(), onPreparePair: vi.fn(), onSelectCard: vi.fn(), onViewCast: vi.fn(),
+    onTogglePin: vi.fn(), witness: 'arthur', onPrepareQuestion: vi.fn(), onPreparePair: vi.fn(), onSelectCard: vi.fn(), onViewCast: vi.fn(),
     ...overrides,
   }));
 }
@@ -114,7 +114,13 @@ describe('evidence-to-action shortcuts', () => {
     notebook.cards.push({ id: 'door', title: 'West door log', text: 'West door record', facts: [] });
     const html = renderEvidence({ notebook, selectedCard: 'door' });
     expect(html).toContain('aria-label="Attach exhibit: West door log"');
-    expect(html).toContain('aria-label="Ask witness about this exhibit: West door log"');
+    expect(html).toContain('aria-label="Start question about this exhibit: West door log"');
+    expect(html).toContain('Starts a draft for Arthur Bell with only this exhibit, replacing your current question and attachments.');
+    const sato = renderEvidence({ notebook, selectedCard: 'door', witness: 'sato' });
+    expect(sato).toContain('Starts a draft for Mina Sato with only this exhibit');
+    const unavailable = renderEvidence({ notebook, selectedCard: 'door', witness: 'june' });
+    expect(unavailable).toContain('Select an available witness in Interview to prepare a question.');
+    expect(unavailable).toMatch(/<button(?=[^>]*aria-label="Start question about this exhibit: West door log")(?=[^>]*disabled="")[^>]*>/);
     expect(html).not.toContain('aria-label="Attach exhibit: Accession card"');
     expect(html).toContain('West door record');
     expect(html).toContain('Limit of proof');
@@ -129,12 +135,12 @@ describe('evidence-to-action shortcuts', () => {
   it('disables busy mutations and removes shortcuts in the filed read-only notebook', () => {
     const busy = renderEvidence({ busy: true });
     expect(busy).toMatch(/aria-label="Attach exhibit: Accession card"[^>]+disabled=""/);
-    expect(busy).toMatch(/aria-label="Ask witness about this exhibit: Accession card"[^>]+disabled=""/);
+    expect(busy).toMatch(/aria-label="Start question about this exhibit: Accession card"[^>]+disabled=""/);
     const notebook = sampleNotebook();
     notebook.filed = true;
     const closed = renderEvidence({ notebook, pinned: ['accession'] });
     expect(closed).not.toContain('exhibit-action-strip');
-    expect(closed).not.toContain('Ask witness about this');
+    expect(closed).not.toContain('Start question about this');
     expect(closed).toContain('Browse exhibit register');
     expect(closed).toContain('Next exhibit');
     expect(closed).toContain('TC-1976');

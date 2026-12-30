@@ -107,6 +107,7 @@ export type GameEvent =
   | { type: 'SET_QUESTION'; question: string }
   | { type: 'PREPARE_INTERVIEW_DRAFT'; witnessId: WitnessId; question: string; cardIds: readonly string[] }
   | { type: 'PREPARE_EXHIBIT_PAIR'; firstId: string; secondId: string }
+  | { type: 'PREPARE_SINGLE_EXHIBIT'; cardId: string; witnessId: WitnessId }
   | { type: 'SET_PIN_OPEN'; open: boolean }
   | { type: 'TOGGLE_PIN'; cardId: string }
   | { type: 'UNPIN'; cardId: string }
@@ -237,6 +238,14 @@ function prepareInterviewDraft(state: GameMachineState, command: InterviewComman
   };
 }
 
+function prepareEvidenceInterviewDraft(state: GameMachineState, selectedId: string, command: InterviewCommand): GameMachineState {
+  const selected = state.notebook?.cards.find(card => card.id === state.selectedCard) ?? state.notebook?.cards[0];
+  if (state.route !== 'evidence' || selected?.id !== selectedId) return state;
+  const next = prepareInterviewDraft(state, command);
+  if (next === state) return state;
+  return { ...next, route: 'witness', introStep: null, scrollResetToken: state.scrollResetToken + 1 };
+}
+
 export function canSendInterview(state: GameMachineState): boolean {
   if (!canStartAsync(state) || !state.pinned.every(id => isShareableExhibit(state.notebook, id))) return false;
   if (state.mode === 'reply' && !isCustodyReplyReady(state.notebook, state.witness, state.pinned)) return false;
@@ -297,7 +306,7 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
 }
 
 const closedDraftEvents = new Set<GameEvent['type']>([
-  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_EXHIBIT_PAIR',
+  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
   'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
 ]);
 
@@ -506,15 +515,19 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'PREPARE_EXHIBIT_PAIR': {
-      const selected = state.notebook?.cards.find(card => card.id === state.selectedCard) ?? state.notebook?.cards[0];
-      if (state.route !== 'evidence' || selected?.id !== event.firstId || !canStartAsync(state)) return state;
       const action = getExhibitPairAction(state.notebook, event.firstId, event.secondId);
       if (!action) return state;
-      const next = prepareInterviewDraft(state, {
+      return prepareEvidenceInterviewDraft(state, event.firstId, {
         mode: action.mode, id: action.witnessId, stance: state.stance, show: action.cardIds, slot: '', question: action.question,
       });
-      if (next === state) return state;
-      return { ...next, route: 'witness', introStep: null, scrollResetToken: state.scrollResetToken + 1 };
+    }
+
+    case 'PREPARE_SINGLE_EXHIBIT': {
+      if (state.witness !== event.witnessId) return state;
+      return prepareEvidenceInterviewDraft(state, event.cardId, {
+        mode: 'ask', id: event.witnessId, stance: state.stance, show: [event.cardId], slot: '',
+        question: 'What can you tell me about this exhibit?',
+      });
     }
 
     case 'SET_QUESTION': {

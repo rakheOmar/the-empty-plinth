@@ -30,7 +30,7 @@ function renderPair(notebook: Notebook, firstId: string, secondId: string, close
 function renderEvidence(notebook: Notebook, selectedCard: string, closed = false) {
   return renderToStaticMarkup(createElement(EvidenceView, {
     notebook, selectedCard, closed, busy: false, pinned: [], onTogglePin: noop,
-    onAttachAndInterview: noop, onPreparePair: noop, onSelectCard: noop, onViewCast: noop,
+    witness: 'arthur', onPrepareQuestion: noop, onPreparePair: noop, onSelectCard: noop, onViewCast: noop,
   }));
 }
 

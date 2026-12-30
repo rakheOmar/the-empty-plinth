@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
-import type { Card as CaseCardView, CastId, Notebook } from '@/types/game';
+import type { Card as CaseCardView, CastId, Notebook, WitnessId } from '@/types/game';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { comparisonPair, getExhibitPairAction } from '@/lib/evidence-comparison';
 import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
@@ -16,7 +16,8 @@ export interface EvidenceViewProps {
   busy: boolean;
   pinned: readonly string[];
   onTogglePin: (cardId: string) => void;
-  onAttachAndInterview: (cardId: string) => void;
+  witness: WitnessId;
+  onPrepareQuestion: (cardId: string) => void;
   onPreparePair: (firstId: string, secondId: string) => void;
   onSelectCard: (cardId: string) => void;
   onViewCast: (castId: CastId) => void;
@@ -203,7 +204,8 @@ export function EvidenceView({
   busy,
   pinned,
   onTogglePin,
-  onAttachAndInterview,
+  witness,
+  onPrepareQuestion,
   onPreparePair,
   onSelectCard,
   onViewCast,
@@ -212,6 +214,8 @@ export function EvidenceView({
   const chosen = rows.find((card) => card.id === selectedCard) ?? rows[0];
   const ordinal = chosen ? rows.indexOf(chosen) + 1 : 0;
   const attached = Boolean(chosen && pinned.includes(chosen.id));
+  const targetWitness = notebook?.witnesses.find(entry => entry.id === witness);
+  const canStartQuestion = Boolean(targetWitness?.available && targetWitness.modes.includes('ask'));
   const privateRecord = Boolean(chosen && !isShareableExhibit(notebook, chosen.id));
   const linked = chosen ? CARD_CHARACTER[chosen.id] : undefined;
   const castObj = linked ? CAST_ROSTER.find((member) => member.id === linked) : undefined;
@@ -386,13 +390,18 @@ export function EvidenceView({
               <Button
                 type="button"
                 className="exhibit-ask-action"
-                aria-label={'Ask witness about this exhibit: ' + chosen.title}
-                disabled={busy}
-                onClick={() => onAttachAndInterview(chosen.id)}
+                aria-label={'Start question about this exhibit: ' + chosen.title}
+                aria-describedby="single-exhibit-draft-note"
+                disabled={busy || !canStartQuestion}
+                onClick={() => onPrepareQuestion(chosen.id)}
               >
                 <ChatCircleText size={16} aria-hidden="true" />
-                <span>Ask witness about this</span>
+                <span>Start question about this</span>
               </Button>
+              <p id="single-exhibit-draft-note" className="exhibit-single-draft-note">
+                {canStartQuestion ? `Starts a draft for ${targetWitness?.title} with only this exhibit, replacing your current question and attachments.`
+                  : 'Select an available witness in Interview to prepare a question.'}
+              </p>
             </div>
           )}
 
