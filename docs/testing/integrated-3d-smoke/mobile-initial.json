@@ -1,0 +1,65 @@
+{
+  "status": "failed",
+  "scope": "exact integrated app 60158c6 actual Chromium WebGL2 software renderer and GLBs",
+  "dimensions": [
+    390,
+    844
+  ],
+  "checks": [
+    "Actual room + Arthur GLB HTTP 200; actual WebGL2 canvas, native draws, and Evidence route"
+  ],
+  "screenshots": [],
+  "responses": [
+    {
+      "path": "/fallback/establishing.webp",
+      "status": 200
+    },
+    {
+      "path": "/fallback/evidence.webp",
+      "status": 200
+    },
+    {
+      "path": "/cast/manifest.json",
+      "status": 200
+    },
+    {
+      "path": "/assets/desk-mobile.glb",
+      "status": 200
+    },
+    {
+      "path": "/cast/witness-arthur-mobile.glb",
+      "status": 200
+    },
+    {
+      "path": "/cast/arthur-mug-anchor.glb",
+      "status": 200
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "console": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "minicoCompletion": 0,
+  "minicoHealth": 2,
+  "evidence-3d": {
+    "route": "evidence",
+    "classes": "stage webgl-active",
+    "canvasOpacity": "1",
+    "canvasSize": [
+      390,
+      844
+    ],
+    "draws": 100,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "visibleStill": [],
+    "progress": ""
+  },
+  "screenshotFailure": {
+    "name": "evidence-3d",
+    "message": "TimeoutError: page.screenshot: Timeout 18000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  "error": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type undefined (undefined)\n    at /workspace/scratch/26ebbbd6b481/integrated-3d-smoke/smoke.cjs:31:117"
+}

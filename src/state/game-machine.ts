@@ -14,6 +14,7 @@ import type {
   Notebook,
   PanelLayout,
   PendingInterview,
+  ReadingLayout,
   ReferralPassCue,
   RenderMode,
   Report,
@@ -59,6 +60,7 @@ export interface GameMachineState {
   renderMode: RenderMode;
   renderReason: string;
   panelLayout: PanelLayout;
+  readingLayout: ReadingLayout;
   route: NavRoute;
   introStep: 0 | 1 | 2 | null;
   witness: WitnessId;
@@ -141,7 +143,7 @@ export type GameEvent =
   | { type: 'SET_PROGRESS'; message: string }
   | { type: 'SET_MUTED'; muted: boolean };
 
-export function createInitialState(muted = false, renderMode: RenderMode = 'static'): GameMachineState {
+export function createInitialState(muted = false, renderMode: RenderMode = 'static', readingLayout: ReadingLayout = 'open'): GameMachineState {
   return {
     engineLifecycle: 'booting',
     saveStatus: CHECKING_SAVE,
@@ -155,7 +157,8 @@ export function createInitialState(muted = false, renderMode: RenderMode = 'stat
     modelMessage: 'Checking Minico',
     renderMode,
     renderReason: '',
-    panelLayout: 'open',
+    panelLayout: readingLayout,
+    readingLayout,
     route: 'establishing',
     introStep: 0,
     witness: 'arthur',
@@ -318,7 +321,7 @@ const closedDraftEvents = new Set<GameEvent['type']>([
 function closeCaseView(state: GameMachineState, report: Report | null) {
   return {
     route: 'report' as const,
-    panelLayout: state.panelLayout === 'collapsed' ? 'open' as const : state.panelLayout,
+    panelLayout: state.panelLayout === 'collapsed' ? state.readingLayout : state.panelLayout,
     introStep: null,
     pinOpen: false,
     pinned: [],
@@ -404,14 +407,12 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'SET_PANEL_LAYOUT': {
-      return { ...state, panelLayout: event.layout };
+      return { ...state, panelLayout: event.layout, readingLayout: event.layout === 'collapsed' ? state.readingLayout : event.layout };
     }
 
     case 'TOGGLE_SHEET_EXPANDED': {
-      return {
-        ...state,
-        panelLayout: state.panelLayout === 'sheet_expanded' ? 'open' : 'sheet_expanded',
-      };
+      const layout: ReadingLayout = state.readingLayout === 'sheet_expanded' ? 'open' : 'sheet_expanded';
+      return { ...state, panelLayout: layout, readingLayout: layout };
     }
 
     case 'NAVIGATE': {
@@ -419,7 +420,7 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
       return {
         ...state,
         route: event.route,
-        panelLayout: event.resetScroll && state.panelLayout === 'collapsed' ? 'open' : state.panelLayout,
+        panelLayout: event.resetScroll && state.panelLayout === 'collapsed' ? state.readingLayout : state.panelLayout,
         introStep: event.route === 'establishing' ? state.introStep : null,
         pinOpen: false,
         toast: null,

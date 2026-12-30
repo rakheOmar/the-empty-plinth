@@ -257,7 +257,7 @@ export default function App() {
           }}
           onReopen={() => {
             playSound('tab');
-            dispatch({ type: 'SET_PANEL_LAYOUT', layout: 'open' });
+            dispatch({ type: 'SET_PANEL_LAYOUT', layout: stateRef.current.readingLayout });
           }}
           onToggleSheet={() => {
             playSound('tab');

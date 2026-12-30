@@ -38,6 +38,7 @@ export type CharacterMood = 'neutral' | 'polite' | 'guarded' | 'concession';
 export type RenderMode = '3d' | 'static';
 
 export type PanelLayout = 'open' | 'collapsed' | 'sheet_expanded';
+export type ReadingLayout = Exclude<PanelLayout, 'collapsed'>;
 
 export type EngineLifecycle = 'booting' | 'ready' | 'fatal_error';
 

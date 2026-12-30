@@ -1,0 +1,119 @@
+{
+  "status": "passed",
+  "scope": "exact integrated app 60158c6 actual Chromium WebGL2 software renderer and GLBs",
+  "dimensions": [
+    390,
+    844
+  ],
+  "checks": [
+    "Actual room + Arthur GLB HTTP 200; actual WebGL2 canvas, native draws, and Evidence route",
+    "Interview UI selected Arthur; next actual WebGL draw after route change",
+    "Still mode hides canvas and displays Arthur-specific decoded archive frame",
+    "Returning to 3D draws live with selected Arthur retained and no still frame visible"
+  ],
+  "screenshots": [
+    "mobile-interview-still.png"
+  ],
+  "responses": [
+    {
+      "path": "/fallback/establishing.webp",
+      "status": 200
+    },
+    {
+      "path": "/fallback/evidence.webp",
+      "status": 200
+    },
+    {
+      "path": "/cast/manifest.json",
+      "status": 200
+    },
+    {
+      "path": "/assets/desk-mobile.glb",
+      "status": 200
+    },
+    {
+      "path": "/cast/witness-arthur-mobile.glb",
+      "status": 200
+    },
+    {
+      "path": "/cast/arthur-mug-anchor.glb",
+      "status": 200
+    },
+    {
+      "path": "/fallback/witness-arthur-neutral.webp",
+      "status": 200
+    }
+  ],
+  "external": [],
+  "pageErrors": [],
+  "console": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "minicoCompletion": 0,
+  "minicoHealth": 2,
+  "evidence-3d": {
+    "route": "evidence",
+    "classes": "stage webgl-active",
+    "canvasOpacity": "1",
+    "canvasSize": [
+      390,
+      844
+    ],
+    "draws": 100,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "visibleStill": [],
+    "progress": ""
+  },
+  "interview-3d": {
+    "route": "witness",
+    "classes": "stage webgl-active",
+    "canvasOpacity": "1",
+    "canvasSize": [
+      390,
+      844
+    ],
+    "draws": 118,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "visibleStill": [],
+    "heading": "Arthur Bell",
+    "progress": ""
+  },
+  "interview-still": {
+    "route": "witness",
+    "classes": "stage static-active",
+    "canvasOpacity": "0",
+    "canvasSize": [
+      390,
+      844
+    ],
+    "draws": 118,
+    "webgl": null,
+    "visibleStill": [
+      {
+        "src": "http://127.0.0.1:5338/fallback/witness-arthur-neutral.webp",
+        "alt": "Archive still of Arthur Bell seated across the investigation desk",
+        "naturalWidth": 1920
+      }
+    ],
+    "heading": "Arthur Bell",
+    "progress": ""
+  },
+  "interview-return-3d": {
+    "route": "witness",
+    "classes": "stage webgl-active",
+    "canvasOpacity": "1",
+    "canvasSize": [
+      390,
+      844
+    ],
+    "draws": 136,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "WebKit WebGL",
+    "visibleStill": [],
+    "heading": "Arthur Bell",
+    "progress": ""
+  }
+}

@@ -1,0 +1,8 @@
+# Actual integrated 3D smoke on 60158c6
+Existing exact committed production Vite build used from independently archived full-current-case-browser/run-20261230T002334Z-60158c6. No source, asset, model, or renderer substitutes. Chromium forced SwiftShader on shared VM, actual WebGL2 methods wrapped for cumulative draw instrumentation only. All non-loopback requests and Minico requests blocked. No speed or pixel/motion/visual quality claims.
+
+Desktop 980×600: Evidence route through actual UI; manifest, desktop desk, Arthur and mug GLBs 200, canvas opacity 1, WebGL2 and 212 native cumulative draws. Page screenshot timed out after 18s. Partial.
+Mobile initial 390×844: Evidence similarly passed (mobile tier GLBs, 100 cumulative draws). Live compositor screenshot timed out after 18s, then actual Interview route was traversed but harness selected nonexistent transcript log in fresh case. Partial, preserved.
+Mobile final 390×844: corrected fresh-case witness heading selector, skipped live screenshots. Actual Evidence route, WebGL2, 100 cumulative draws -> Interview route Arthur Bell visible with 118 draws -> Still mode canvas opacity 0 and exactly Arthur-specific decoded 1920px image visible, screenshot captured -> 3D canvas opacity 1, no still visible, Arthur heading retained and 136 cumulative draws. Zero page errors/external requests/model completions; two intentional offline health checks. Four checks passed. Live visual nonblank/identity is not directly proven by screenshot; real draw and network evidence established. No raycast attempt or claim.
+
+See JSONs and captured Still screenshot. No physical mobile performance claim; this is responsive Chromium at 390×844.
