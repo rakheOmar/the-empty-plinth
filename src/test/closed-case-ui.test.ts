@@ -73,7 +73,7 @@ describe('closed-case read-only views', () => {
     expect(html).toContain('Check door records');
     expect(html).not.toContain('data-action="search"');
     expect(html).not.toContain('data-action="verify"');
-    expect(html).not.toContain('Attach &amp; ask');
+    expect(html).not.toContain('Add exhibits &amp; ask');
     expect(html).not.toContain('Stale discovery');
   });
 

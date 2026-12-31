@@ -1,0 +1,308 @@
+diff --git a/src/App.tsx b/src/App.tsx
+index efbd8a5..89bf30e 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -284,6 +284,8 @@ export default function App() {
+               onSetPinOpen={(open) => dispatch({ type: 'SET_PIN_OPEN', open })}
+               onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
+               onUnpin={(cardId) => dispatchCue({ type: 'UNPIN', cardId })}
++              canClearPins={canStartAsync(state)}
++              onClearPins={() => dispatchCue({ type: 'CLEAR_PINS', witnessId: state.witness, expectedIds: state.pinned })}
+               onSend={handleSendComposer}
+             />
+           ) : showGame && !closed && state.route === 'report' ? (
+diff --git a/src/components/InterviewComposer.tsx b/src/components/InterviewComposer.tsx
+index dae88cd..f5a6a73 100644
+--- a/src/components/InterviewComposer.tsx
++++ b/src/components/InterviewComposer.tsx
+@@ -29,6 +29,8 @@ export interface InterviewComposerProps {
+   onSetPinOpen: (open: boolean) => void;
+   onTogglePin: (cardId: string) => void;
+   onUnpin: (cardId: string) => void;
++  canClearPins: boolean;
++  onClearPins: () => boolean;
+   onSend: () => void;
+ }
+ 
+@@ -70,6 +72,8 @@ export function InterviewComposer({
+   onSetPinOpen,
+   onTogglePin,
+   onUnpin,
++  canClearPins,
++  onClearPins,
+   onSend,
+ }: InterviewComposerProps) {
+   const currentW = notebook?.witnesses.find((w) => w.id === witness);
+@@ -107,8 +111,9 @@ export function InterviewComposer({
+ 
+   return (
+     <div className="interview-composer" role="region" aria-label={`Interview actions for ${firstName}`} aria-busy={interviewBusy}>
+-      {displayedChips.length > 0 && (
+-        <div className="floating-pin-chips" aria-label="Attached exhibits">
++      {pinChips.length > 0 && (
++        <div className="interview-attachments">
++          {displayedChips.length > 0 && <div className="floating-pin-chips" aria-label="Attached exhibits">
+           {displayedChips.map((chip) => (
+             <Badge
+               key={chip.id}
+@@ -132,6 +137,20 @@ export function InterviewComposer({
+               </button>
+             </Badge>
+           ))}
++          </div>}
++          <Button
++            type="button"
++            variant="ghost"
++            className="interview-clear-attachments"
++            disabled={!canClearPins}
++            title="Clear shared attachments. Your question and evidence collection stay unchanged."
++            onClick={(event) => {
++              const focused = document.activeElement === event.currentTarget;
++              if (onClearPins() && focused) attachRef.current?.focus({ preventScroll: true });
++            }}
++          >
++            Clear attachments ({pinChips.length})
++          </Button>
+         </div>
+       )}
+ 
+diff --git a/src/components/LeadsView.tsx b/src/components/LeadsView.tsx
+index fac722e..764ddd9 100644
+--- a/src/components/LeadsView.tsx
++++ b/src/components/LeadsView.tsx
+@@ -185,9 +185,10 @@ export function LeadsView({
+               disabled={busy}
+               onClick={() => onAttachAndInterview(lastDiscovery.cards.map((card) => card.id))}
+             >
+-              Attach &amp; ask
++              Add exhibits &amp; ask
+             </Button>
+           </div>
++          <p className="discovery-attachment-note">Adds these exhibits to your existing attachments. Your question is kept; nothing is sent yet.</p>
+           {passCue && cueName && (
+             <div className="discovery-pass-cue">
+               <p>{cueName}’s earlier answer pointed you here. You can revisit that question with the new exhibit{lastDiscovery.cards.length === 1 ? '' : 's'} in a second pass.</p>
+diff --git a/src/lib/game-audio-feedback.ts b/src/lib/game-audio-feedback.ts
+index b349bd5..50b3baa 100644
+--- a/src/lib/game-audio-feedback.ts
++++ b/src/lib/game-audio-feedback.ts
+@@ -30,6 +30,7 @@ export function cueForAcceptedEvent(
+     case 'PREPARE_EXHIBIT_PAIR':
+     case 'PREPARE_SINGLE_EXHIBIT':
+     case 'PIN_CARDS':
++    case 'CLEAR_PINS':
+     case 'TOGGLE_PIN':
+     case 'UNPIN':
+       return changed(before.pinned, after.pinned) ? 'paper' : null;
+diff --git a/src/state/game-machine.ts b/src/state/game-machine.ts
+index 274f1b7..dd48942 100644
+--- a/src/state/game-machine.ts
++++ b/src/state/game-machine.ts
+@@ -105,6 +105,7 @@ export type GameEvent =
+   | { type: 'DISMISS_DISCOVERY' }
+   | { type: 'REVIEW_REFERRAL_PASS'; discovery: LeadDiscovery; expected: ReferralPassCue }
+   | { type: 'PIN_CARDS'; cardIds: string[] }
++  | { type: 'CLEAR_PINS'; witnessId: WitnessId; expectedIds: readonly string[] }
+   | { type: 'SELECT_CAST'; castId: CastId }
+   | { type: 'SELECT_WITNESS'; witnessId: WitnessId }
+   | { type: 'SET_MODE'; mode: InterviewMode }
+@@ -314,7 +315,7 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
+ }
+ 
+ const closedDraftEvents = new Set<GameEvent['type']>([
+-  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_PASS_QUESTION', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
++  'PIN_CARDS', 'CLEAR_PINS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_PASS_QUESTION', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
+   'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
+ ]);
+ 
+@@ -581,6 +582,13 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
+       return { ...state, pinned: state.pinned.filter((id) => id !== event.cardId) };
+     }
+ 
++    case 'CLEAR_PINS': {
++      if (state.route !== 'witness' || state.witness !== event.witnessId || !canStartAsync(state) ||
++          !state.pinned.length || state.pinned.length !== event.expectedIds.length ||
++          state.pinned.some((id, index) => id !== event.expectedIds[index])) return state;
++      return { ...state, pinned: [], announcement: 'Attachments cleared. Your question and collected evidence are unchanged.' };
++    }
++
+     case 'SET_BOARD_VIEW':
+       return state.boardView === event.view ? state : { ...state, boardView: event.view };
+ 
+diff --git a/src/styles/polish-interview.css b/src/styles/polish-interview.css
+index e45bea2..1a14e84 100644
+--- a/src/styles/polish-interview.css
++++ b/src/styles/polish-interview.css
+@@ -818,8 +818,34 @@
+   flex: 0 0 auto;
+ }
+ 
++.interview-composer .interview-attachments {
++  display: flex;
++  align-items: center;
++  gap: 6px;
++  min-width: 0;
++}
++
++.interview-composer .interview-clear-attachments {
++  margin-inline-start: auto;
++  flex-shrink: 0;
++  min-height: 44px;
++  padding-inline: 8px;
++  color: var(--recorder-paper);
++  font-size: 11.5px;
++}
++
++.interview-composer .interview-clear-attachments:hover:not(:disabled) {
++  color: var(--recorder-paper);
++  background: var(--recorder-hover);
++}
++
++.interview-composer .interview-clear-attachments:focus-visible {
++  outline: 2px solid var(--recorder-brass);
++  outline-offset: 1px;
++}
++
+ .interview-composer .floating-pin-chips {
+-  width: 100%;
++  flex: 1 1 0;
+   display: flex;
+   flex-wrap: nowrap;
+   justify-content: flex-start;
+diff --git a/src/test/closed-case-ui.test.ts b/src/test/closed-case-ui.test.ts
+index 164732d..abc2ee6 100644
+--- a/src/test/closed-case-ui.test.ts
++++ b/src/test/closed-case-ui.test.ts
+@@ -73,7 +73,7 @@ describe('closed-case read-only views', () => {
+     expect(html).toContain('Check door records');
+     expect(html).not.toContain('data-action="search"');
+     expect(html).not.toContain('data-action="verify"');
+-    expect(html).not.toContain('Attach &amp; ask');
++    expect(html).not.toContain('Add exhibits &amp; ask');
+     expect(html).not.toContain('Stale discovery');
+   });
+ 
+diff --git a/src/test/game-audio-feedback.test.ts b/src/test/game-audio-feedback.test.ts
+index 22de886..b436746 100644
+--- a/src/test/game-audio-feedback.test.ts
++++ b/src/test/game-audio-feedback.test.ts
+@@ -54,6 +54,10 @@ describe('audio feedback follows effective recorded UI changes', () => {
+     expect(apply({ type: 'TOGGLE_PIN', cardId: 'door' })).toBe('paper');
+     expect(apply({ type: 'UNPIN', cardId: 'door' })).toBeNull();
+     expect(apply({ type: 'UNPIN', cardId: 'accession' })).toBe('paper');
++    state = gameReducer(state, { type: 'NAVIGATE', route: 'witness' });
++    expect(apply({ type: 'PIN_CARDS', cardIds: ['accession', 'door'] })).toBe('paper');
++    expect(apply({ type: 'CLEAR_PINS', witnessId: 'arthur', expectedIds: ['accession', 'door'] })).toBe('paper');
++    expect(apply({ type: 'CLEAR_PINS', witnessId: 'arthur', expectedIds: [] })).toBeNull();
+   });
+ 
+   it('does not reward closed edits, rejected witness selection, or duplicate choices', () => {
+diff --git a/src/test/game-machine.test.ts b/src/test/game-machine.test.ts
+index 60272a6..08c482a 100644
+--- a/src/test/game-machine.test.ts
++++ b/src/test/game-machine.test.ts
+@@ -69,6 +69,29 @@ describe('gameReducer finite state machine', () => {
+     expect(recovered.renderMode).toBe('3d');
+     expect(recovered.renderReason).toBe('3D ready');
+   });
++  it('clears only the exact current interview attachments, without losing the draft or retry', () => {
++    const notebook = sampleNotebook();
++    let state = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook });
++    state = gameReducer(state, { type: 'NAVIGATE', route: 'witness' });
++    state = gameReducer(state, { type: 'PIN_CARDS', cardIds: ['accession'] });
++    state = gameReducer(state, { type: 'SET_QUESTION', question: 'Where was the box?' });
++    state = { ...state, lastInterview: { command: { mode: 'ask', id: 'arthur', stance: 'press', show: ['accession'], slot: '', question: 'Earlier question' }, status: 'failed', retried: false } };
++    const event = { type: 'CLEAR_PINS', witnessId: 'arthur', expectedIds: ['accession'] } as const;
++    expect(gameReducer({ ...state, route: 'board' }, event).pinned).toBe(state.pinned);
++    const busy = { ...state, asyncStatus: 'interviewing' as const };
++    expect(gameReducer(busy, event)).toBe(busy);
++    const closed = { ...state, notebook: { ...notebook, filed: true } };
++    expect(gameReducer(closed, event)).toBe(closed);
++    const switched = gameReducer(state, { type: 'SELECT_WITNESS', witnessId: 'sato' });
++    expect(gameReducer(switched, event)).toBe(switched);
++    expect(gameReducer(state, { ...event, expectedIds: [] })).toBe(state);
++    const next = gameReducer(state, event);
++    expect(next).toEqual({ ...state, pinned: [], announcement: 'Attachments cleared. Your question and collected evidence are unchanged.' });
++    expect(next.notebook).toBe(state.notebook);
++    expect(next.lastInterview).toBe(state.lastInterview);
++    expect(gameReducer(next, { ...event, expectedIds: [] })).toBe(next);
++  });
++
+   it('blocks async actions while booting and transitions cleanly to ready', () => {
+     let s = createInitialState(false, 'static');
+     expect(s.engineLifecycle).toBe('booting');
+diff --git a/src/test/interview-ui.test.ts b/src/test/interview-ui.test.ts
+index 991f7f2..035d9ee 100644
+--- a/src/test/interview-ui.test.ts
++++ b/src/test/interview-ui.test.ts
+@@ -28,6 +28,8 @@ const composerProps: InterviewComposerProps = {
+   onSetPinOpen: noop,
+   onTogglePin: noop,
+   onUnpin: noop,
++  canClearPins: true,
++  onClearPins: () => true,
+   onSend: noop,
+ };
+ 
+@@ -116,6 +118,16 @@ describe('interview presentation states', () => {
+     expect(html).not.toContain('data-added="true"');
+   });
+ 
++  it('offers one explicit clear control for resolved attachments, not an implicit draft reset', () => {
++    expect(composer()).not.toContain('Clear attachments');
++    const attached = composer({ pinned: ['accession'], question: 'Where was the box?' });
++    expect(attached).toContain('Clear attachments (1)');
++    expect(attached).toContain('Your question and evidence collection stay unchanged.');
++    expect(attached).toContain('Where was the box?');
++    const busy = composer({ pinned: ['accession'], canClearPins: false, interviewBusy: true });
++    expect(busy).toMatch(/<button(?=[^>]*class="[^"]*interview-clear-attachments)(?=[^>]*disabled="")[^>]*>/);
++  });
++
+   it('uses genuine pending state and keeps the submit control disabled', () => {
+     const html = composer({ question: 'A question', interviewBusy: true, canSend: true });
+     expect(html).toContain('aria-busy="true"');
+diff --git a/src/test/investigation-guidance.test.ts b/src/test/investigation-guidance.test.ts
+index 2b205eb..632b98b 100644
+--- a/src/test/investigation-guidance.test.ts
++++ b/src/test/investigation-guidance.test.ts
+@@ -201,7 +201,7 @@ describe('right-of-reply source admission and signed custody followups', () => {
+       notebook, witness: 'sato', mode: 'reply', stance: 'cite-policy', question: '', confrontSlot: '1844-operator',
+       pinned: [], pinOpen: false, canSend: true, interviewBusy: false,
+       onChangeQuestion: noop, onChangeMode: noop, onChangeStance: noop, onSetPinOpen: noop,
+-      onTogglePin: noop, onUnpin: noop, onSend: noop,
++      onTogglePin: noop, onUnpin: noop, canClearPins: true, onClearPins: () => true, onSend: noop,
+     }));
+     const escaped = (text: string) => text.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+     expect(rendered).toContain(escaped(exactProposition!));
+diff --git a/src/test/investigation-ui.test.ts b/src/test/investigation-ui.test.ts
+index f8fec7a..0f42315 100644
+--- a/src/test/investigation-ui.test.ts
++++ b/src/test/investigation-ui.test.ts
+@@ -146,7 +146,7 @@ describe('investigation affordances', () => {
+     expect(verify).toBeDefined();
+     expect(verify).not.toContain('disabled=""');
+     expect(ready).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*disabled="")[^>]*>/);
+-    expect(ready).toMatch(/<button[^>]+disabled=""[^>]*>Attach &amp; ask<\/button>/);
++    expect(ready).toMatch(/<button[^>]+disabled=""[^>]*>Add exhibits &amp; ask<\/button>/);
+     const regularBusy=renderLeads({notebook,busy:true,lastDiscovery:discovery});
+     expect(regularBusy).not.toContain('Witness answering. Review collected records now');
+     expect(regularBusy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*disabled="")[^>]*>/);
+@@ -158,7 +158,8 @@ describe('investigation affordances', () => {
+     expect(html).toContain('1 new exhibit');
+     expect(html).toContain('West door and annunciator log');
+     expect(html).toContain('Open in Evidence');
+-    expect(html).toContain('Attach &amp; ask');
++    expect(html).toContain('Add exhibits &amp; ask');
++    expect(html).toContain('Adds these exhibits to your existing attachments. Your question is kept; nothing is sent yet.');
+     expect(html).toContain('aria-label="Dismiss found exhibit"');
+     expect(html).toContain('<details class="discovery-details" open="">');
+     expect(html).toContain('Collected record');
+@@ -172,7 +173,7 @@ describe('investigation affordances', () => {
+       expect(multi.split(`aria-label="Open exhibit: ${title}"`)).toHaveLength(2);
+     }
+     expect(multi).not.toContain('Open in Evidence');
+-    expect(multi).toContain('Attach &amp; ask');
++    expect(multi).toContain('Add exhibits &amp; ask');
+     expect(multi).toContain('Collected record');
+   });
+ });

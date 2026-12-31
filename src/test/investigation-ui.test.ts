@@ -146,7 +146,7 @@ describe('investigation affordances', () => {
     expect(verify).toBeDefined();
     expect(verify).not.toContain('disabled=""');
     expect(ready).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*disabled="")[^>]*>/);
-    expect(ready).toMatch(/<button[^>]+disabled=""[^>]*>Attach &amp; ask<\/button>/);
+    expect(ready).toMatch(/<button[^>]+disabled=""[^>]*>Add exhibits &amp; ask<\/button>/);
     const regularBusy=renderLeads({notebook,busy:true,lastDiscovery:discovery});
     expect(regularBusy).not.toContain('Witness answering. Review collected records now');
     expect(regularBusy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*disabled="")[^>]*>/);
@@ -158,21 +158,22 @@ describe('investigation affordances', () => {
     expect(html).toContain('1 new exhibit');
     expect(html).toContain('West door and annunciator log');
     expect(html).toContain('Open in Evidence');
-    expect(html).toContain('Attach &amp; ask');
+    expect(html).toContain('Add exhibits &amp; ask');
+    expect(html).toContain('Adds these exhibits to your existing attachments. Your question is kept; nothing is sent yet.');
     expect(html).toContain('aria-label="Dismiss found exhibit"');
     expect(html).toContain('<details class="discovery-details" open="">');
     expect(html).toContain('Collected record');
     expect(html).toContain('Completed searches are filed in Evidence.');
     const multi = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card, { ...card, id: 'duty', title: 'Duty sheet' }, { ...card, id: 'overnight', title: 'Alarm and morning roster' }] } });
     expect(multi).toContain('<details class="discovery-details">');
-    expect(multi).toContain('Read 3 new records');
+    expect(multi).toContain('Review all 3 records');
     const links=multi.split('<details class="discovery-details">')[0];
     for (const title of [card.title,'Duty sheet','Alarm and morning roster']) {
       expect(links).toContain(`aria-label="Open exhibit: ${title}"`);
       expect(multi.split(`aria-label="Open exhibit: ${title}"`)).toHaveLength(2);
     }
     expect(multi).not.toContain('Open in Evidence');
-    expect(multi).toContain('Attach &amp; ask');
+    expect(multi).toContain('Add exhibits &amp; ask');
     expect(multi).toContain('Collected record');
   });
 });

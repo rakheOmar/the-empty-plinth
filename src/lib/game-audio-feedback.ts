@@ -30,6 +30,7 @@ export function cueForAcceptedEvent(
     case 'PREPARE_EXHIBIT_PAIR':
     case 'PREPARE_SINGLE_EXHIBIT':
     case 'PIN_CARDS':
+    case 'CLEAR_PINS':
     case 'TOGGLE_PIN':
     case 'UNPIN':
       return changed(before.pinned, after.pinned) ? 'paper' : null;

@@ -34,6 +34,21 @@ function notebookWith(overrides: Partial<Notebook> = {}): Notebook {
 }
 
 describe('lead-gates', () => {
+  it('requires checking carton identity limits rather than recalling packaging markings', () => {
+    const card = (id: string) => ({ id, title: id, text: 'Collected record', facts: [] });
+    const gate = LEAD_GATES['coat-rack'];
+    expect(gate.sourceIds).toEqual(['accession', 'alley']);
+    for (const id of gate.sourceIds) {
+      expect(gate.validate('yellow-tape', notebookWith({ cards: [card(id)] }))).toBe(false);
+    }
+    const both = notebookWith({ cards: gate.sourceIds.map(card) });
+    expect(gate.validate('yellow-tape', both)).toBe(true);
+    expect(gate.validate('red-tag', both)).toBe(false);
+    expect(gate.validate('tc-1976', both)).toBe(false);
+    expect(gate.options.map(option => option.label).join(' ')).not.toMatch(/coffee urn|M-418|4\.1 kg|Annex/);
+    expect(resolveLeadStatus('coat-rack', notebookWith({ tips: ['ask-tom'] }))).toEqual({ gate: null, bypassLabel: 'Tip from Arthur' });
+  });
+
   it('requires comparing the approved program and disputed bulletin rather than recalling a reel ID', () => {
     const card=(id:string)=>({id,title:id,text:'Collected record',facts:[]});
     const gate=LEAD_GATES.archive;

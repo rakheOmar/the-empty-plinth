@@ -1,0 +1,270 @@
+{
+  "archives": [
+    {
+      "name": "Baku - Cast Sources Handoff.zip",
+      "bytes": 44742552,
+      "sha256": "2da522d8616827c5793a535cab90c708b5c847428d7a53a700d3027fe2bc9974",
+      "blend": [
+        "source/The Empty Plinth - Cast Desk.blend",
+        "characters/out/arthur/arthur-realism-grip-benchmark.blend",
+        "characters/realism_refs/june-photo-projection-candidate.blend",
+        "characters/realism_refs/sato-eye-aperture-candidate.blend",
+        "characters/out/support/clerk/character-clerk.blend",
+        "characters/out/support/daria/character-daria.blend",
+        "characters/out/support/edna/character-edna.blend",
+        "characters/out/support/mara/character-mara.blend",
+        "characters/out/support/reporter/character-reporter.blend",
+        "characters/out/support/runner/character-runner.blend",
+        "characters/out/support/tom/character-tom.blend"
+      ],
+      "glb": [],
+      "python": []
+    },
+    {
+      "name": "Support GLB Optimization and Cast Audit.zip",
+      "bytes": 23017526,
+      "sha256": "f78f4f9e41cf96a1740c5840869a55352da5861b4e3ab57257b92a03e9a050fe",
+      "blend": [],
+      "glb": [
+        "preferred/tom/character-tom-baku-final-single-skin-runtime-compact.glb",
+        "lossless-rollback/tom/character-tom-baku-final-single-skin-lossless-opt.glb",
+        "preferred/clerk/character-clerk-baku-runtime-compact.glb",
+        "lossless-rollback/clerk/character-clerk-baku-lossless-opt.glb",
+        "preferred/reporter/character-reporter-baku-runtime-compact.glb",
+        "lossless-rollback/reporter/character-reporter-baku-lossless-opt.glb",
+        "preferred/edna/character-edna-baku-runtime-compact.glb",
+        "lossless-rollback/edna/character-edna-baku-lossless-opt.glb",
+        "preferred/daria/character-daria-baku-v2-runtime-compact.glb",
+        "lossless-rollback/daria/character-daria-baku-v2-lossless-opt.glb",
+        "preferred/runner/character-runner-baku-v2-runtime-compact.glb",
+        "lossless-rollback/runner/character-runner-baku-v2-lossless-opt.glb"
+      ],
+      "python": []
+    },
+    {
+      "name": "The Empty Plinth - 3D Production.zip",
+      "bytes": 18088265,
+      "sha256": "2225e80b6324429c8b0f4bd1bfd192114400d0a44757b2f56924c525a677bc9b",
+      "blend": [
+        "The Empty Plinth/source/The Empty Plinth.blend"
+      ],
+      "glb": [
+        "The Empty Plinth/webapp/public/assets/desk-desktop.glb",
+        "The Empty Plinth/webapp/public/assets/desk-mobile.glb",
+        "The Empty Plinth/webapp/dist/assets/desk-desktop.glb",
+        "The Empty Plinth/webapp/dist/assets/desk-mobile.glb"
+      ],
+      "python": [
+        "The Empty Plinth/scene/render_export.py",
+        "The Empty Plinth/scene/atlas_glb.py",
+        "The Empty Plinth/scene/build_scene.py",
+        "The Empty Plinth/scene/denoise.py",
+        "The Empty Plinth/scene/optimize_glb.py",
+        "The Empty Plinth/scene/polish_scene.py",
+        "The Empty Plinth/scene/mobile_flat_glb.py",
+        "The Empty Plinth/scene/architecture.py",
+        "The Empty Plinth/scene/props_left.py",
+        "The Empty Plinth/scene/props_right.py",
+        "The Empty Plinth/scene/furniture.py"
+      ]
+    },
+    {
+      "name": "The Empty Plinth - Baku Cast Revision Candidates.zip",
+      "bytes": 84526885,
+      "sha256": "bc44c1fa554048f745f9817f6b608d8c8a9d60f68ee1c3dd46d6a804ef21145e",
+      "blend": [
+        "characters/arthur/source/arthur-baku-candidate.blend",
+        "characters/june/source/june-baku-final.blend",
+        "characters/sato/source/sato-baku-realism.blend",
+        "characters/tom/source/character-tom-baku-final.blend",
+        "characters/clerk/source/character-clerk-baku.blend",
+        "characters/reporter/source/character-reporter-baku.blend",
+        "characters/edna/source/character-edna-baku.blend",
+        "characters/runner/source/character-runner-baku-v2.blend",
+        "characters/mara/source/mara-final-v2.blend",
+        "characters/daria/source/character-daria-baku-v2.blend"
+      ],
+      "glb": [
+        "characters/arthur/runtime/witness-arthur-baku-optimized-single-skin-desktop-compact.glb",
+        "characters/june/runtime/witness-june-baku-compact-single-skin-desktop-compact.glb",
+        "characters/sato/runtime/witness-sato-baku-optimized-single-skin.glb",
+        "characters/tom/runtime/character-tom-baku-final-single-skin.glb",
+        "characters/clerk/runtime/character-clerk-baku.glb",
+        "characters/reporter/runtime/character-reporter-baku.glb",
+        "characters/edna/runtime/character-edna-baku.glb",
+        "characters/runner/runtime/character-runner-baku-v2.glb",
+        "characters/mara/runtime/mara-rigged-v2.glb",
+        "characters/daria/runtime/character-daria-baku-v2.glb"
+      ],
+      "python": []
+    },
+    {
+      "name": "The Empty Plinth - Optimized Room.zip",
+      "bytes": 8783146,
+      "sha256": "ee100c7f9ed972a458a1cdcf05e88055af044bbd49a33ff1594c48af7b8b4a4f",
+      "blend": [
+        "The Empty Plinth - Cast Desk.blend"
+      ],
+      "glb": [
+        "desk-desktop.glb",
+        "desk-mobile.glb"
+      ],
+      "python": [
+        "optimize_room.py"
+      ]
+    },
+    {
+      "name": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "bytes": 25144102,
+      "sha256": "00271188c657c1ffdf38c8bf18e29f032a86f347c713103b8e5db96810dfe033",
+      "blend": [],
+      "glb": [
+        "runtime/arthur-mug-anchor.glb",
+        "runtime/character-clerk.glb",
+        "runtime/character-daria.glb",
+        "runtime/character-edna.glb",
+        "runtime/character-mara.glb",
+        "runtime/character-reporter.glb",
+        "runtime/character-runner.glb",
+        "runtime/character-tom.glb",
+        "runtime/witness-arthur-mobile.glb",
+        "runtime/witness-arthur.glb",
+        "runtime/witness-june-mobile.glb",
+        "runtime/witness-june.glb",
+        "runtime/witness-sato-mobile.glb",
+        "runtime/witness-sato.glb"
+      ],
+      "python": []
+    }
+  ],
+  "matches": [
+    {
+      "archive": "The Empty Plinth - Optimized Room.zip",
+      "member": "desk-desktop.glb",
+      "runtime": "public/assets/desk-desktop.glb",
+      "archive_sha256": "cfa46fb8fdb442ea8e6e36e34de4c4b5f61176b3f403e5c2aed255ac3b104fad",
+      "runtime_sha256": "cfa46fb8fdb442ea8e6e36e34de4c4b5f61176b3f403e5c2aed255ac3b104fad",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Room.zip",
+      "member": "desk-mobile.glb",
+      "runtime": "public/assets/desk-mobile.glb",
+      "archive_sha256": "01580218f3497513b444142eade6eae95c6e1db77265a170cda5f657500bee8b",
+      "runtime_sha256": "01580218f3497513b444142eade6eae95c6e1db77265a170cda5f657500bee8b",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/arthur-mug-anchor.glb",
+      "runtime": "public/cast/arthur-mug-anchor.glb",
+      "archive_sha256": "1cf9e526f9e76d9258f0386c6b88f4f12faa6ed91a2943e63fc19481813604f7",
+      "runtime_sha256": "1cf9e526f9e76d9258f0386c6b88f4f12faa6ed91a2943e63fc19481813604f7",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-clerk.glb",
+      "runtime": "public/cast/character-clerk.glb",
+      "archive_sha256": "12d7e5402f0c8ca659cb1983cb07a21cedac34a12f06a256a49848937bef97cb",
+      "runtime_sha256": "12d7e5402f0c8ca659cb1983cb07a21cedac34a12f06a256a49848937bef97cb",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-daria.glb",
+      "runtime": "public/cast/character-daria.glb",
+      "archive_sha256": "528a8a765e581b82c5be9c375c3ce18050fb2c65e0c68a37c71ca9e74d6a8d8c",
+      "runtime_sha256": "528a8a765e581b82c5be9c375c3ce18050fb2c65e0c68a37c71ca9e74d6a8d8c",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-edna.glb",
+      "runtime": "public/cast/character-edna.glb",
+      "archive_sha256": "8d5757a9d8a9ff931ebbf8b66538bf7f6b2e0e72de163f56c06fb666c07e7d0a",
+      "runtime_sha256": "8d5757a9d8a9ff931ebbf8b66538bf7f6b2e0e72de163f56c06fb666c07e7d0a",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-mara.glb",
+      "runtime": "public/cast/character-mara.glb",
+      "archive_sha256": "943eaf18161e5f68e73285bd3e7fddd742034e26d44b0588165d7f122dbc437e",
+      "runtime_sha256": "943eaf18161e5f68e73285bd3e7fddd742034e26d44b0588165d7f122dbc437e",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-reporter.glb",
+      "runtime": "public/cast/character-reporter.glb",
+      "archive_sha256": "2559af826269afedf080a185b828c713e75646c627554cab6655fa4cf4221dca",
+      "runtime_sha256": "2559af826269afedf080a185b828c713e75646c627554cab6655fa4cf4221dca",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-runner.glb",
+      "runtime": "public/cast/character-runner.glb",
+      "archive_sha256": "41009388d2ff7d37d81587b3d4158bd90d8ab205b2a8f16773c4d780b6776e12",
+      "runtime_sha256": "41009388d2ff7d37d81587b3d4158bd90d8ab205b2a8f16773c4d780b6776e12",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/character-tom.glb",
+      "runtime": "public/cast/character-tom.glb",
+      "archive_sha256": "49b8d0f5ed7b65a82857bec60b945b29d7b6f7465db5c78cc5dd00fab8d63ead",
+      "runtime_sha256": "49b8d0f5ed7b65a82857bec60b945b29d7b6f7465db5c78cc5dd00fab8d63ead",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/witness-arthur-mobile.glb",
+      "runtime": "public/cast/witness-arthur-mobile.glb",
+      "archive_sha256": "1860076e0a31133adbd580b3a0ebafea7d86981832d4da4d45140be95675b6f4",
+      "runtime_sha256": "1860076e0a31133adbd580b3a0ebafea7d86981832d4da4d45140be95675b6f4",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/witness-arthur.glb",
+      "runtime": "public/cast/witness-arthur.glb",
+      "archive_sha256": "9424f0ff56cee2f781d90cb7d1bc4ad971b0aad738af54780c82f4f4121f29f1",
+      "runtime_sha256": "9424f0ff56cee2f781d90cb7d1bc4ad971b0aad738af54780c82f4f4121f29f1",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/witness-june-mobile.glb",
+      "runtime": "public/cast/witness-june-mobile.glb",
+      "archive_sha256": "72729c75d01d2c1e87c524b6aaf14afdd60bff5105531f33c5383130c7c346f4",
+      "runtime_sha256": "72729c75d01d2c1e87c524b6aaf14afdd60bff5105531f33c5383130c7c346f4",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/witness-june.glb",
+      "runtime": "public/cast/witness-june.glb",
+      "archive_sha256": "31d84784bee0736815e8de2b0eef2179b1d5bfa0d27dd87003bdf5139ad64ef3",
+      "runtime_sha256": "31d84784bee0736815e8de2b0eef2179b1d5bfa0d27dd87003bdf5139ad64ef3",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/witness-sato-mobile.glb",
+      "runtime": "public/cast/witness-sato-mobile.glb",
+      "archive_sha256": "fe7d479a9a1e32c7ab6e600e340cdaea0daa3e6dc89b3971505c98cd5c502f53",
+      "runtime_sha256": "fe7d479a9a1e32c7ab6e600e340cdaea0daa3e6dc89b3971505c98cd5c502f53",
+      "exact": true
+    },
+    {
+      "archive": "The Empty Plinth - Optimized Runtime Cast.zip",
+      "member": "runtime/witness-sato.glb",
+      "runtime": "public/cast/witness-sato.glb",
+      "archive_sha256": "7d71a79bf9714564ef84df6122343b58bb2816facf1ea444ac80cebe26b50cff",
+      "runtime_sha256": "7d71a79bf9714564ef84df6122343b58bb2816facf1ea444ac80cebe26b50cff",
+      "exact": true
+    }
+  ]
+}

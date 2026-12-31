@@ -28,6 +28,8 @@ const composerProps: InterviewComposerProps = {
   onSetPinOpen: noop,
   onTogglePin: noop,
   onUnpin: noop,
+  canClearPins: true,
+  onClearPins: () => true,
   onSend: noop,
 };
 
@@ -114,6 +116,16 @@ describe('interview presentation states', () => {
     expect(html).toContain('aria-label="Detach Accession card"');
     expect(html).toContain('class="interview-attach-count">1</span>');
     expect(html).not.toContain('data-added="true"');
+  });
+
+  it('offers one explicit clear control for resolved attachments, not an implicit draft reset', () => {
+    expect(composer()).not.toContain('Clear attachments');
+    const attached = composer({ pinned: ['accession'], question: 'Where was the box?' });
+    expect(attached).toContain('Clear attachments (1)');
+    expect(attached).toContain('Your question and evidence collection stay unchanged.');
+    expect(attached).toContain('Where was the box?');
+    const busy = composer({ pinned: ['accession'], canClearPins: false, interviewBusy: true });
+    expect(busy).toMatch(/<button(?=[^>]*class="[^"]*interview-clear-attachments)(?=[^>]*disabled="")[^>]*>/);
   });
 
   it('uses genuine pending state and keeps the submit control disabled', () => {

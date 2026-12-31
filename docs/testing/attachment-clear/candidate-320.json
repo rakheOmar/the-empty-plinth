@@ -1,0 +1,102 @@
+{
+  "arm": "candidate",
+  "width": 320,
+  "height": 568,
+  "status": "passed",
+  "checks": [
+    "Discovery explicitly says additive and no send",
+    "Discovery adds new pins and preserves typed question by intent",
+    "Witness switching keeps all pins and question; explicit journal untouched",
+    "Clear action normal and hover text contrast >=4.5:1",
+    "One atomic clear preserves question and journal, focuses Attach",
+    "Clear guarded during actual held transport",
+    "Cancel restores clear available with pins intact, zero accepted interview",
+    "No external or page exceptions"
+  ],
+  "errors": [],
+  "external": [],
+  "console": [],
+  "requests": 1,
+  "measurements": [
+    {
+      "name": "retained",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": {
+        "width": 139,
+        "height": 44,
+        "left": 155,
+        "right": 294
+      },
+      "focus": "Mina Sato"
+    },
+    {
+      "name": "cleared",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": null,
+      "focus": "Attach exhibits (0 attached)"
+    },
+    {
+      "name": "cancel-ready",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": {
+        "width": 136,
+        "height": 44,
+        "left": 158,
+        "right": 294
+      },
+      "focus": null
+    }
+  ],
+  "contrast": {
+    "normal": {
+      "fg": [
+        241,
+        234,
+        216,
+        255
+      ],
+      "bg": [
+        23,
+        28,
+        24,
+        255
+      ],
+      "ratio": 14.395432386417275,
+      "fgCss": "rgb(241, 234, 216)",
+      "bgCss": "rgba(0, 0, 0, 0)"
+    },
+    "hover": {
+      "fg": [
+        241,
+        234,
+        216,
+        255
+      ],
+      "bg": [
+        51,
+        55,
+        49,
+        255
+      ],
+      "ratio": 10.106829941135901,
+      "fgCss": "rgb(241, 234, 216)",
+      "bgCss": "color(srgb 0.201333 0.214824 0.192)"
+    }
+  },
+  "detachActions": 1
+}

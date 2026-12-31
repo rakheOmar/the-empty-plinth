@@ -1,0 +1,20 @@
+{
+  "arm": "candidate",
+  "status": "passed",
+  "checks": [
+    "Fresh discovery has three actual collected direct links",
+    "After visiting each actual record, summary remains a review action without new journal",
+    "Expanded action shows all three records, no journal mutation",
+    "No model/external/page errors or width overflow"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "initialSummary": "Review all 3 records",
+  "afterReading": "Review all 3 records",
+  "dim": {
+    "innerWidth": 390,
+    "doc": 390,
+    "body": 390
+  }
+}

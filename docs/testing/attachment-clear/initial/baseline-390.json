@@ -1,0 +1,15 @@
+{
+  "arm": "baseline",
+  "width": 390,
+  "height": 844,
+  "status": "failed",
+  "checks": [
+    "Discovery adds new pins and preserves typed question by intent"
+  ],
+  "errors": [],
+  "external": [],
+  "console": [],
+  "requests": 0,
+  "measurements": [],
+  "error": "locator.tap: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Mina Sato', exact: true })\u001b[22m\n\n    at /workspace/scratch/26ebbbd6b481/attachment-clear-qa/browser.cjs:24:62"
+}

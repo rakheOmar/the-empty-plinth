@@ -1,0 +1,49 @@
+{
+  "arm": "candidate",
+  "width": 390,
+  "height": 844,
+  "status": "passed",
+  "checks": [
+    "Both collected accession and exterior footage compared",
+    "Choices concern contents not revealed by footage; no unseen receipt/urn or Annex detail",
+    "Both opposite overclaims rejected, no journal mutation or reveal",
+    "All wrapped mobile options at least 44px, no clipped width",
+    "Original coat-rack search accepted exactly once",
+    "Actual evidence reveals carton contents only after search",
+    "No model, page errors, external or width overflow"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "measured": [
+    {
+      "height": 55.09375,
+      "width": 302,
+      "scroll": 300,
+      "client": 300
+    },
+    {
+      "height": 90.1875,
+      "width": 302,
+      "scroll": 300,
+      "client": 300
+    },
+    {
+      "height": 55.09375,
+      "width": 302,
+      "scroll": 300,
+      "client": 300
+    }
+  ],
+  "prompt": "Compare the accession card and exterior footage. What is the sound way to pursue the carton?",
+  "sources": [
+    "Accession card\n\nTC-1976. Brass and oak, 8.4 kg. Assigned to shelf B-2.",
+    "Synchronized exterior footage\n\nArthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00."
+  ],
+  "options": [
+    "Treat the carton as TC-1976 because Arthur carried it inside after the override.",
+    "Trace the double yellow tape and FRAGILE-TOP sticker. The footage records movement, not whether the carton contains TC-1976.",
+    "Rule out TC-1976 because the footage shows packaging, not brass and oak."
+  ],
+  "discovery": "1 new exhibit\nFOUND\nCoat-rack carton and receipt\n\nMatching double yellow tape and FRAGILE-TOP sticker. Factory seal intact before inspection. Receipt M-418 and Tom's copy identify the 4.1 kg carton as a coffee urn. The opened carton contains the urn.\n\nOpen in Evidence\nAdd exhibits & ask\n\nAdds these exhibits to your existing attachments. Your question is kept; nothing is sent yet."
+}

@@ -69,6 +69,29 @@ describe('gameReducer finite state machine', () => {
     expect(recovered.renderMode).toBe('3d');
     expect(recovered.renderReason).toBe('3D ready');
   });
+  it('clears only the exact current interview attachments, without losing the draft or retry', () => {
+    const notebook = sampleNotebook();
+    let state = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook });
+    state = gameReducer(state, { type: 'NAVIGATE', route: 'witness' });
+    state = gameReducer(state, { type: 'PIN_CARDS', cardIds: ['accession'] });
+    state = gameReducer(state, { type: 'SET_QUESTION', question: 'Where was the box?' });
+    state = { ...state, lastInterview: { command: { mode: 'ask', id: 'arthur', stance: 'press', show: ['accession'], slot: '', question: 'Earlier question' }, status: 'failed', retried: false } };
+    const event = { type: 'CLEAR_PINS', witnessId: 'arthur', expectedIds: ['accession'] } as const;
+    expect(gameReducer({ ...state, route: 'board' }, event).pinned).toBe(state.pinned);
+    const busy = { ...state, asyncStatus: 'interviewing' as const };
+    expect(gameReducer(busy, event)).toBe(busy);
+    const closed = { ...state, notebook: { ...notebook, filed: true } };
+    expect(gameReducer(closed, event)).toBe(closed);
+    const switched = gameReducer(state, { type: 'SELECT_WITNESS', witnessId: 'sato' });
+    expect(gameReducer(switched, event)).toBe(switched);
+    expect(gameReducer(state, { ...event, expectedIds: [] })).toBe(state);
+    const next = gameReducer(state, event);
+    expect(next).toEqual({ ...state, pinned: [], announcement: 'Attachments cleared. Your question and collected evidence are unchanged.' });
+    expect(next.notebook).toBe(state.notebook);
+    expect(next.lastInterview).toBe(state.lastInterview);
+    expect(gameReducer(next, { ...event, expectedIds: [] })).toBe(next);
+  });
+
   it('blocks async actions while booting and transitions cleanly to ready', () => {
     let s = createInitialState(false, 'static');
     expect(s.engineLifecycle).toBe('booting');

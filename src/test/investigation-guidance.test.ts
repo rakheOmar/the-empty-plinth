@@ -201,7 +201,7 @@ describe('right-of-reply source admission and signed custody followups', () => {
       notebook, witness: 'sato', mode: 'reply', stance: 'cite-policy', question: '', confrontSlot: '1844-operator',
       pinned: [], pinOpen: false, canSend: true, interviewBusy: false,
       onChangeQuestion: noop, onChangeMode: noop, onChangeStance: noop, onSetPinOpen: noop,
-      onTogglePin: noop, onUnpin: noop, onSend: noop,
+      onTogglePin: noop, onUnpin: noop, canClearPins: true, onClearPins: () => true, onSend: noop,
     }));
     const escaped = (text: string) => text.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     expect(rendered).toContain(escaped(exactProposition!));

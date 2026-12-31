@@ -29,6 +29,8 @@ export interface InterviewComposerProps {
   onSetPinOpen: (open: boolean) => void;
   onTogglePin: (cardId: string) => void;
   onUnpin: (cardId: string) => void;
+  canClearPins: boolean;
+  onClearPins: () => boolean;
   onSend: () => void;
 }
 
@@ -70,6 +72,8 @@ export function InterviewComposer({
   onSetPinOpen,
   onTogglePin,
   onUnpin,
+  canClearPins,
+  onClearPins,
   onSend,
 }: InterviewComposerProps) {
   const currentW = notebook?.witnesses.find((w) => w.id === witness);
@@ -107,8 +111,9 @@ export function InterviewComposer({
 
   return (
     <div className="interview-composer" role="region" aria-label={`Interview actions for ${firstName}`} aria-busy={interviewBusy}>
-      {displayedChips.length > 0 && (
-        <div className="floating-pin-chips" aria-label="Attached exhibits">
+      {pinChips.length > 0 && (
+        <div className="interview-attachments">
+          {displayedChips.length > 0 && <div className="floating-pin-chips" aria-label="Attached exhibits">
           {displayedChips.map((chip) => (
             <Badge
               key={chip.id}
@@ -132,6 +137,20 @@ export function InterviewComposer({
               </button>
             </Badge>
           ))}
+          </div>}
+          <Button
+            type="button"
+            variant="ghost"
+            className="interview-clear-attachments"
+            disabled={!canClearPins}
+            title="Clear shared attachments. Your question and evidence collection stay unchanged."
+            onClick={(event) => {
+              const focused = document.activeElement === event.currentTarget;
+              if (onClearPins() && focused) attachRef.current?.focus({ preventScroll: true });
+            }}
+          >
+            Clear attachments ({pinChips.length})
+          </Button>
         </div>
       )}
 

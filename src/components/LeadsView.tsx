@@ -157,7 +157,7 @@ export function LeadsView({
             </div>
           )}
           <details className="discovery-details" open={lastDiscovery.cards.length === 1}>
-            <summary><span>{lastDiscovery.cards.length === 1 ? lastDiscovery.cards[0].title : 'Read ' + lastDiscovery.cards.length + ' new records'}</span><CaretRight size={15} aria-hidden="true" /></summary>
+            <summary><span>{lastDiscovery.cards.length === 1 ? lastDiscovery.cards[0].title : 'Review all ' + lastDiscovery.cards.length + ' records'}</span><CaretRight size={15} aria-hidden="true" /></summary>
             <div className="discovery-records">
               {lastDiscovery.cards.map((card) => {
                 const hint = TIMELINE_HINTS[card.id];
@@ -185,9 +185,10 @@ export function LeadsView({
               disabled={busy}
               onClick={() => onAttachAndInterview(lastDiscovery.cards.map((card) => card.id))}
             >
-              Attach &amp; ask
+              Add exhibits &amp; ask
             </Button>
           </div>
+          <p className="discovery-attachment-note">Adds these exhibits to your existing attachments. Your question is kept; nothing is sent yet.</p>
           {passCue && cueName && (
             <div className="discovery-pass-cue">
               <p>{cueName}’s earlier answer pointed you here. You can revisit that question with the new exhibit{lastDiscovery.cards.length === 1 ? '' : 's'} in a second pass.</p>

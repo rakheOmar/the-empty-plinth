@@ -105,6 +105,7 @@ export type GameEvent =
   | { type: 'DISMISS_DISCOVERY' }
   | { type: 'REVIEW_REFERRAL_PASS'; discovery: LeadDiscovery; expected: ReferralPassCue }
   | { type: 'PIN_CARDS'; cardIds: string[] }
+  | { type: 'CLEAR_PINS'; witnessId: WitnessId; expectedIds: readonly string[] }
   | { type: 'SELECT_CAST'; castId: CastId }
   | { type: 'SELECT_WITNESS'; witnessId: WitnessId }
   | { type: 'SET_MODE'; mode: InterviewMode }
@@ -314,7 +315,7 @@ export function selectModelDisplay(state: GameMachineState): { health: ModelHeal
 }
 
 const closedDraftEvents = new Set<GameEvent['type']>([
-  'PIN_CARDS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_PASS_QUESTION', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
+  'PIN_CARDS', 'CLEAR_PINS', 'SET_MODE', 'SET_STANCE', 'SET_CONFRONT_SLOT', 'SET_QUESTION', 'PREPARE_INTERVIEW_DRAFT', 'PREPARE_PASS_QUESTION', 'PREPARE_EXHIBIT_PAIR', 'PREPARE_SINGLE_EXHIBIT',
   'SET_PIN_OPEN', 'TOGGLE_PIN', 'UNPIN', 'SET_DRAFT_SLOT', 'TOGGLE_FINDING',
 ]);
 
@@ -579,6 +580,13 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
 
     case 'UNPIN': {
       return { ...state, pinned: state.pinned.filter((id) => id !== event.cardId) };
+    }
+
+    case 'CLEAR_PINS': {
+      if (state.route !== 'witness' || state.witness !== event.witnessId || !canStartAsync(state) ||
+          !state.pinned.length || state.pinned.length !== event.expectedIds.length ||
+          state.pinned.some((id, index) => id !== event.expectedIds[index])) return state;
+      return { ...state, pinned: [], announcement: 'Attachments cleared. Your question and collected evidence are unchanged.' };
     }
 
     case 'SET_BOARD_VIEW':

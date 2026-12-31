@@ -284,6 +284,8 @@ export default function App() {
               onSetPinOpen={(open) => dispatch({ type: 'SET_PIN_OPEN', open })}
               onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
               onUnpin={(cardId) => dispatchCue({ type: 'UNPIN', cardId })}
+              canClearPins={canStartAsync(state)}
+              onClearPins={() => dispatchCue({ type: 'CLEAR_PINS', witnessId: state.witness, expectedIds: state.pinned })}
               onSend={handleSendComposer}
             />
           ) : showGame && !closed && state.route === 'report' ? (

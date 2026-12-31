@@ -54,6 +54,10 @@ describe('audio feedback follows effective recorded UI changes', () => {
     expect(apply({ type: 'TOGGLE_PIN', cardId: 'door' })).toBe('paper');
     expect(apply({ type: 'UNPIN', cardId: 'door' })).toBeNull();
     expect(apply({ type: 'UNPIN', cardId: 'accession' })).toBe('paper');
+    state = gameReducer(state, { type: 'NAVIGATE', route: 'witness' });
+    expect(apply({ type: 'PIN_CARDS', cardIds: ['accession', 'door'] })).toBe('paper');
+    expect(apply({ type: 'CLEAR_PINS', witnessId: 'arthur', expectedIds: ['accession', 'door'] })).toBe('paper');
+    expect(apply({ type: 'CLEAR_PINS', witnessId: 'arthur', expectedIds: [] })).toBeNull();
   });
 
   it('does not reward closed edits, rejected witness selection, or duplicate choices', () => {

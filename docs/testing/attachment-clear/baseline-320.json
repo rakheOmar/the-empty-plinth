@@ -1,0 +1,30 @@
+{
+  "arm": "baseline",
+  "width": 320,
+  "height": 568,
+  "status": "passed",
+  "checks": [
+    "Discovery adds new pins and preserves typed question by intent",
+    "Witness switching keeps all pins and question; explicit journal untouched",
+    "Baseline required independent removal of every attachment",
+    "No external or page exceptions"
+  ],
+  "errors": [],
+  "external": [],
+  "console": [],
+  "requests": 0,
+  "measurements": [
+    {
+      "name": "retained",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": null,
+      "focus": "Mina Sato"
+    }
+  ],
+  "detachActions": 4
+}

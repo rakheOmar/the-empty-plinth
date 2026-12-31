@@ -1,0 +1,26 @@
+{
+  "arm": "baseline",
+  "width": 390,
+  "height": 844,
+  "status": "passed",
+  "checks": [
+    "Baseline literal packaging recall: single footage record and three markings",
+    "Original coat-rack search accepted exactly once",
+    "Actual evidence reveals carton contents only after search",
+    "No model, page errors, external or width overflow"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "measured": [],
+  "prompt": "Which marking lets you match the carton from the exterior footage?",
+  "sources": [
+    "Synchronized exterior footage\n\nArthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00."
+  ],
+  "options": [
+    "Red Annex tag",
+    "Double yellow tape",
+    "Brass stencil TC-1976"
+  ],
+  "discovery": "1 new exhibit\nFOUND\nCoat-rack carton and receipt\n\nMatching double yellow tape and FRAGILE-TOP sticker. Factory seal intact before inspection. Receipt M-418 and Tom's copy identify the 4.1 kg carton as a coffee urn. The opened carton contains the urn.\n\nOpen in Evidence\nAdd exhibits & ask\n\nAdds these exhibits to your existing attachments. Your question is kept; nothing is sent yet."
+}

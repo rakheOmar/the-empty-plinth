@@ -1,0 +1,65 @@
+{
+  "arm": "candidate",
+  "width": 320,
+  "height": 568,
+  "status": "passed",
+  "checks": [
+    "Discovery explicitly says additive and no send",
+    "Discovery adds new pins and preserves typed question by intent",
+    "Witness switching keeps all pins and question; explicit journal untouched",
+    "One atomic clear preserves question and journal, focuses Attach",
+    "Clear guarded during actual held transport",
+    "Cancel restores clear available with pins intact, zero accepted interview",
+    "No external or page exceptions"
+  ],
+  "errors": [],
+  "external": [],
+  "console": [],
+  "requests": 1,
+  "measurements": [
+    {
+      "name": "retained",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": {
+        "width": 139,
+        "height": 44,
+        "left": 155,
+        "right": 294
+      },
+      "focus": "Mina Sato"
+    },
+    {
+      "name": "cleared",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": null,
+      "focus": "Attach exhibits (0 attached)"
+    },
+    {
+      "name": "cancel-ready",
+      "doc": 320,
+      "body": 320,
+      "composerWidth": 276,
+      "composerScroll": 276,
+      "panelWidth": 294,
+      "panelScroll": 294,
+      "clear": {
+        "width": 136,
+        "height": 44,
+        "left": 158,
+        "right": 294
+      },
+      "focus": null
+    }
+  ],
+  "detachActions": 1
+}

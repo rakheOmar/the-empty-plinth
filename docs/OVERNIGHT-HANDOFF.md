@@ -1,6 +1,6 @@
 # The Empty Plinth: engineering and demo handoff
 
-Status at verified runtime commit `c5511b6`, 30 December 2026 IST. This is a private working project, not a publicly deployed or submitted entry.
+Status after the seventh blind playtest, attachment-clear and carton deduction checks, 30 December 2026 IST. This is a private working project, not a publicly deployed or submitted entry.
 
 ## What works
 
@@ -42,9 +42,9 @@ See the [performance scorecard](PERFORMANCE-SCORECARD.md) for raw experiment lin
 
 ## Verification and important remaining issues
 
-355 Vitest tests passed (one opt-in stress case skipped in ordinary suite, previously passed separately), TypeScript and local production build passed; seven separate Bun HTTP tests, 83 assertions. Actual player, compressed network, fresh retry, dropped connection, offline filing and restore tests are linked in the [changelog](OVERNIGHT-CHANGELOG.md). Tests are not proof of every device or visual condition.
+358 Vitest tests passed (one opt-in stress case skipped in ordinary suite, previously passed separately), TypeScript and local production build passed; seven separate Bun HTTP tests, 83 assertions. Actual player, compressed network, fresh retry, dropped connection, offline filing and restore tests are linked in the [changelog](OVERNIGHT-CHANGELOG.md). Tests are not proof of every device or visual condition.
 
-The single-player mystery does not have a server account/database workload. CPU inference can be slow and replies can remain evasive; no unmeasured claim that the mystery no longer feels guided. Physical Windows GPU execution and full physical-device visual acceptance remain unverified. Actual native WebGL draws, asset identity and direct desktop mouse/mobile touch raycast through the authored reconstruction board were verified; after the raycast, software compositor screenshots timed out ([direct 3D QA](testing/direct-3d-pointer/README.md)). Runtime GLBs/audio masters and installed design skills are included. Editable Blender authoring scenes/factory are not present in this source snapshot; retain any original separate art archive.
+The single-player mystery does not have a server account/database workload. CPU inference can be slow and replies can remain evasive; no unmeasured claim that the mystery no longer feels guided. Physical Windows GPU execution and full physical-device visual acceptance remain unverified. Actual native WebGL draws, asset identity and direct desktop mouse/mobile touch raycast through the authored reconstruction board were verified; after the raycast, software compositor screenshots timed out ([direct 3D QA](testing/direct-3d-pointer/README.md)). Runtime GLBs/audio masters and installed design skills are included. Editable character and room authoring files are not embedded in this source snapshot; original Baku source/candidate and optimized delivery archives were located separately, recovered, SHA verified, and all 16 runtime GLBs match the optimized delivery exactly. See [editable art recovery](recovery/art-sources/README.md).
 
 ## Submission
 
@@ -55,3 +55,5 @@ Use the [four-minute spoiler-light walkthrough](HACKATHON-DEMO.md), not a script
 A separate clean checkout recovered from the full 1f08d77 and incremental c5511b6 Git bundles was actually rebuilt with the identical locked dependencies, then played from fresh browsers: all five documentary findings filed/reloaded correctly and a genuine separate Minico question accepted in 14.645 seconds. See [recovery QA](testing/handoff-recovery/README.md). The dependency directory was copied from the already installed verified original, not a fresh network install.
 
 Seventh blind mobile player filed four supported findings with two genuine model turns and a real Mina referral; new issue was accidentally carrying prior witness attachments, not a new notebook navigation blocker. [Playtest 07](design-research/playtests/live-novice-07.md).
+
+Seventh-player follow-up: explicit additive discovery action, one guarded attachment clear preserving typed question and accepted journal, actual mobile 390/320 and trusted-touch replay; four removals→one. Reviewed discovery wording and converted the carton recall to a two-record reasoning gate without revealing its contents. See [attachment QA](testing/attachment-clear/README.md), [discovery review QA](testing/discovery-review-label/README.md) and [carton deduction QA](testing/carton-cross-record/README.md).

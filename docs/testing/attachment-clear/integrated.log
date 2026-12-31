@@ -1,0 +1,59 @@
+$ tsc -p tsconfig.app.json --noEmit
+
+ RUN  v5.1.2 /workspace/scratch/26ebbbd6b481/the-empty-plinth
+
+
+ Test Files  45 passed | 1 skipped (46)
+      Tests  357 passed | 1 skipped (358)
+   Start at  08:12:56
+   Duration  35.58s (import 81%, tests 15%, transform 3%, worker 1%)
+
+    Isolate  46 workers spawned · ~430ms startup each (spawn + environment, per file)
+             at least ~6.17s faster with isolate: false — reuses workers across files instead of one per file
+
+bun test v1.5.0 (9749a871a)
+
+tools/deploy/serve.test.mjs:
+(pass) loopback production game server > rejects an unbuilt source tree [1.49ms]
+(pass) loopback production game server > serves only built files with correct MIME and head response [4.19ms]
+(pass) loopback production game server > negotiates precompressed static representations without changing decoded bytes [42.01ms]
+(pass) loopback production game server > serves verified GLB sidecars only through original paths, preserving original size and identity fallback [4.57ms]
+(pass) loopback production game server > preserves live health status and validates completion payloads [5.88ms]
+(pass) loopback production game server > admits only one completion at a time and releases after response [11.33ms]
+(pass) loopback production game server > times out an overdue inference and admits a later request [2041.58ms]
+
+ 7 pass
+ 0 fail
+ 83 expect() calls
+Ran 7 tests across 1 file. [2.19s]
+$ vite build && bun tools/deploy/serve.mjs --precompress-glb
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 4760 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.48 kB │ gzip:   0.30 kB
+dist/assets/newsreader-extra-wght-normal-UxcxArHv.woff2         5.73 kB
+dist/assets/inter-vietnamese-wght-normal-BnELliOh.woff2         9.44 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2         10.53 kB
+dist/assets/newsreader-vietnamese-wght-normal-Cens6pJH.woff2   11.38 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2          18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2             18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2      25.00 kB
+dist/assets/newsreader-latin-ext-wght-normal-D_zciI3b.woff2    35.33 kB
+dist/assets/inter-latin-wght-normal-CYcOjjCb.woff2             49.08 kB
+dist/assets/newsreader-latin-wght-normal-CdQabY9l.woff2        61.70 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2         81.76 kB
+dist/assets/inter-extra-wght-normal-DV7v7bcN.woff2            105.64 kB
+dist/assets/engine-cQvF486H.wasm                              329.62 kB │ gzip: 100.93 kB
+dist/assets/index-D-NoHAym.css                                238.41 kB │ gzip:  43.64 kB
+dist/assets/stage-BWGkIq2T.js                                 662.09 kB │ gzip: 167.63 kB
+dist/assets/index-8tJdWeOd.js                                 741.14 kB │ gzip: 224.88 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.06s
+{"files":16,"originalBytes":42882820,"compressedBytes":25163805}

@@ -15,6 +15,8 @@ bun run test
 bun run build
 ```
 
+Separate [editable 3D source archives](art-sources/README.md) were recovered from the original private Library delivery and verified against all 16 runtime GLBs. The runtime source ZIP deliberately does not duplicate these large separate authoring archives.
+
 The local history begins with reconstructed archived snapshots, not original upstream Git objects. Later verified changes have individual commits. The bundle is not a GitHub remote; clone and work locally without pushing. Use the source ZIP or a newer bundle if its reported commit is newer.
 
 The web game can be explored without connecting the model. For real interviews, restore and run the exact pinned official Minico model and local CPU server with [the verified setup](../../tools/minico/README.md). No model weights or access credentials are included in either project backup. Launch Vite beside llama-server, or configure an appropriate local proxy.
