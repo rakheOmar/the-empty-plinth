@@ -1,9 +1,9 @@
 .claim-test-slip {
   margin: 14px 0 0;
-  border: 1px solid #b6a17a;
-  border-left: 3px solid #a78b56;
-  background: #f5edd9;
-  color: #403727;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--foil-edge);
+  color: var(--ink-secondary);
   min-width: 0;
 }
 .claim-test-slip summary {
@@ -22,7 +22,7 @@
 .claim-test-slip summary > svg { flex: none; margin-left: auto; align-self: center; }
 .claim-test-slip[open] summary > svg { transform: rotate(90deg); }
 .claim-test-slip summary .claim-test-kicker {
-  color: #695e49;
+  color: var(--ink-muted);
   font: 500 11px/1.4 var(--ui-font, sans-serif);
 }
 .claim-test-slip summary:focus-visible {
@@ -33,7 +33,7 @@
   display: grid;
   gap: 12px;
   padding: 0 12px 13px;
-  color: #403727;
+  color: var(--ink-secondary);
 }
 .claim-test-body p {
   margin: 0;
@@ -58,8 +58,8 @@
 }
 .claim-test-choices button[aria-pressed="true"] {
   border-color: #786443;
-  background: #e6d7b2;
-  color: #30271d;
+  background: var(--muted);
+  color: var(--ink);
   box-shadow: inset 0 0 0 1px #786443;
 }
 .claim-test-reading {
@@ -71,10 +71,10 @@
 .claim-test-reading h3 {
   margin: 0;
   font: 550 19px/1.2 var(--reading-font, Georgia, serif);
-  color: #30271d;
+  color: var(--ink);
 }
 .claim-test-body .claim-test-note,
 .claim-test-reading p:last-child {
-  font-size: 11.5px;
-  color: #695e49;
+  font-size: 13px;
+  color: var(--ink-muted);
 }

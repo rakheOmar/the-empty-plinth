@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { LeadDiscovery, Notebook, ReferralPassCue } from '@/types/game';
-import { TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
+import { FIRST_LEAD_ID, FIRST_LEAD_SEARCH_ID, TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
+import { shouldGuideFirstSearch } from '@/lib/investigation-guidance';
 import { getReferralPassCue } from '@/lib/witness-referrals';
 import {
   collectedGateSources,
@@ -52,6 +53,7 @@ export function LeadsView({
   const previousDiscovery = useRef(lastDiscovery);
 
   const rows = notebook?.leads ?? [];
+  const firstSearch = !lastDiscovery && shouldGuideFirstSearch(notebook);
   const preparing = busy && canPrepareWhileInterviewing && !closed;
   const passCue = closed || !onReviewReferralPass ? null : getReferralPassCue(notebook, lastDiscovery);
   const cueName = passCue ? WITNESS_NAME[passCue.witnessId].split(' ')[0] : null;
@@ -68,7 +70,7 @@ export function LeadsView({
   useEffect(() => {
     if (lastDiscovery && lastDiscovery !== previousDiscovery.current && lastDiscovery.cards.length > 0) {
       discoveryRef.current?.focus({ preventScroll: true });
-      discoveryRef.current?.scrollIntoView({ block: 'nearest' });
+      discoveryRef.current?.scrollIntoView({ block: 'start' });
     }
     previousDiscovery.current = lastDiscovery;
   }, [lastDiscovery]);
@@ -147,6 +149,11 @@ export function LeadsView({
               <X size={15} weight="regular" aria-hidden="true" />
             </Button>
           </div>
+          {lastDiscovery.leadId === FIRST_LEAD_ID && lastDiscovery.cards.length > 1 && (
+            <p className="lead-progress-explainer">
+              Read the records below. A <strong>Limit of proof</strong> note tells you what a record can’t establish. Then follow another lead.
+            </p>
+          )}
           {lastDiscovery.cards.length > 1 && (
             <div className="discovery-quick-links" role="group" aria-label="Open newly found exhibits">
               {lastDiscovery.cards.map((card) => (
@@ -210,13 +217,19 @@ export function LeadsView({
         </div>
       ) : (
         <div className="lead-groups" aria-label="Open leads">
-          <p className="lead-progress-explainer">{rows.length} open {rows.length === 1 ? 'lead' : 'leads'}. Completed searches are filed in Evidence.</p>
+          {firstSearch ? (
+            <p className="lead-progress-explainer" id="first-search-hint">
+              Start with <strong>Side door</strong>. Select <strong>Search</strong> to collect the records for Arthur’s shift.
+            </p>
+          ) : (
+            <p className="lead-progress-explainer">{rows.length} open {rows.length === 1 ? 'lead' : 'leads'}. Completed searches are filed in Evidence.</p>
+          )}
           {preparing && <p className="lead-preparation-note" role="status">Witness answering. Review collected records now; searches resume after the reply.</p>}
           {grouped.map((group) => (
             <section key={group.key} className="lead-register-group" aria-label={group.label}>
               <div className="ledger-heading lead-folder-heading">
                 <h2><FolderSimple size={16} weight="regular" aria-hidden="true" /><span>{group.label}</span></h2>
-                <span>{group.items.length} open</span>
+                {group.items.length > 1 && <span>{group.items.length} open</span>}
               </div>
               <ul className="lead-register-list">
                 {group.items.map((lead) => {
@@ -227,6 +240,7 @@ export function LeadsView({
                   const isOpen = openGateId === lead.id && Boolean(status.gate);
                   const err = isOpen && wrongOption !== null;
                   const isSearching = busy && searchingLead === lead.id;
+                  const isFirstSearch = firstSearch && lead.id === FIRST_LEAD_ID;
                   const gateId = `verify-${lead.id}`;
 
                   return (
@@ -260,10 +274,13 @@ export function LeadsView({
                         ) : (
                           <Button
                             type="button"
-                            variant="ghost"
+                            variant={isFirstSearch ? 'default' : 'secondary'}
                             size="sm"
                             className="lead-register-action"
+                            id={isFirstSearch ? FIRST_LEAD_SEARCH_ID : undefined}
                             data-action="search"
+                            data-first-search={isFirstSearch || undefined}
+                            aria-describedby={isFirstSearch ? 'first-search-hint' : undefined}
                             aria-label={`${isSearching ? 'Searching…' : 'Search'}: ${displayTitle}`}
                             disabled={busy}
                             onClick={() => searchLead(lead.id)}

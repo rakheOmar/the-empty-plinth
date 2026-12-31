@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { BrowserModelDialog } from '@/components/BrowserModelDialog';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import type { CastId, InterviewCommand, SlotId, WitnessId } from '@/types/game';
@@ -7,7 +8,7 @@ import { cueForAcceptedEvent, playCueSafely } from '@/lib/game-audio-feedback';
 import { restoreFocusAfterRemoval } from '@/lib/control-focus';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { getWitnessReferrals } from '@/lib/witness-referrals';
-import { WITNESS_NAME, CAST_ROSTER, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
+import { CAST_ROSTER, FIRST_LEAD_SEARCH_ID, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, canReloadSavedCase, canRetryCaseSave, SAVE_RETRY_FAILED_MESSAGE, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
 import { useGameRuntime } from '@/hooks/use-game-runtime';
@@ -32,7 +33,7 @@ import { ConfirmDialog } from '@/components/ConfirmDialog';
 export default function App() {
   const { state, stateRef, dispatch } = useGameState();
   const stageElRef = useRef<HTMLElement | null>(null);
-  const workbenchRef = useRef<HTMLElement | null>(null);
+  const workbenchRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLElement | null>(null);
   const soundRef = useRef<SoundEngine | null>(null);
 
@@ -52,7 +53,8 @@ export default function App() {
   const { navigate, advanceIntro, skipIntro, reviewReferralPass } = useNotebookNavigation({
     state, stateRef, panelRef, dispatch, play: playSound,
   });
-  const { operations, setRenderMode, clearSavedCase, retrySave } = useGameRuntime({
+  const [modelOpen, setModelOpen] = useState(false);
+  const { operations, setRenderMode, clearSavedCase, retrySave, local, modelStatus } = useGameRuntime({
     state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef,
   });
 
@@ -63,10 +65,15 @@ export default function App() {
       if (current.route !== 'witness' || current.witness !== prepared.witness || current.mode !== prepared.mode ||
           current.questionRevision !== prepared.questionRevision || isCaseClosed(current)) return;
       const target = current.mode === 'ask' ? document.getElementById('question') : panelRef.current;
-      target?.focus({ preventScroll: true });
+      target?.focus();
     });
   };
-  const executeInterview = (command: InterviewCommand) => operations.execute({ kind: 'interview', command });
+  const openModel = local ? () => setModelOpen(true) : undefined;
+  const needsModel = local && modelStatus.phase !== 'ready';
+  const executeInterview = (command: InterviewCommand) => {
+    if (needsModel) return openModel?.();
+    return operations.execute({ kind: 'interview', command });
+  };
   const handleSendComposer = () => {
     const s = stateRef.current;
     if (!canSendInterview(s)) return;
@@ -171,6 +178,12 @@ export default function App() {
   const interviewBusy = state.asyncStatus === 'interviewing';
   const canPrepareWhileInterviewing = !closed && interviewBusy && state.lastInterview?.status === 'running' && !state.notebookRefreshRequired;
   const modelDisplay = selectModelDisplay(state);
+  if (local && !interviewBusy) {
+    modelDisplay.health = modelStatus.phase === 'ready' ? 'online' : 'offline';
+    modelDisplay.message = modelStatus.phase === 'ready' ? 'Minico ready'
+      : modelStatus.phase === 'loading' ? modelStatus.percent === 100 ? 'Starting GPU' : `Minico ${modelStatus.percent}%`
+      : modelStatus.phase === 'error' ? 'Retry Minico' : 'Enable AI';
+  }
   const interviewId = interviewBusy ? state.activeOperationId : null;
   const cancelControlRef = useCallback((node: HTMLButtonElement | null) => {
     if (!node) return;
@@ -228,7 +241,6 @@ export default function App() {
           <img className="fallback-frame" alt="" aria-hidden="true" />
           <canvas aria-label="Interactive 3D scene" tabIndex={-1} />
           <div className="stage-grade" aria-hidden="true" />
-          <div className="stage-grain" aria-hidden="true" />
         </section>
 
         <DeskTooltip tooltip={state.hoverTooltip} />
@@ -237,6 +249,7 @@ export default function App() {
           route={state.route}
           modelHealth={modelDisplay.health}
           modelMessage={modelDisplay.message}
+          onModelClick={openModel}
           renderMode={state.renderMode}
           renderReason={state.renderReason}
           muted={state.muted}
@@ -347,7 +360,7 @@ export default function App() {
               renderMode={state.renderMode}
               onIntroNext={advanceIntro}
               onIntroSkip={skipIntro}
-              onNavigate={(r) => navigate(r, true)}
+              onNavigate={(r) => navigate(r, true, r === 'leads' ? FIRST_LEAD_SEARCH_ID : undefined)}
               onStartNewCase={requestNewCase}
               newCaseDisabled={!canStartNewCase(state)}
             />
@@ -456,8 +469,11 @@ export default function App() {
               witness={state.witness}
               busy={busy}
               interviewBusy={isCurrentWitnessInterviewing(state)}
+              pendingQuestion={state.lastInterview?.command.question}
               canRetry={canRetryInterview(state)}
               modelHealth={modelDisplay.health}
+              modelAction={needsModel ? openModel : undefined}
+              modelLabel={modelDisplay.message}
               onOpenLeads={() => navigate('leads', true)}
               onFollowReferral={(leadId) => {
                 const current = stateRef.current;
@@ -478,7 +494,7 @@ export default function App() {
                 requestAnimationFrame(() => {
                   const current = stateRef.current;
                   if (current.route === 'witness' && current.witness === state.witness && current.mode === 'ask' &&
-                      !isCaseClosed(current)) document.getElementById('question')?.focus({ preventScroll: true });
+                      !isCaseClosed(current)) document.getElementById('question')?.focus();
                 });
               }}
               onRequestAccept={() =>
@@ -504,7 +520,7 @@ export default function App() {
                   },
                 })
               }
-              onRetry={() => void operations.execute({ kind: 'retry' })}
+              onRetry={() => needsModel ? openModel?.() : void operations.execute({ kind: 'retry' })}
             />
           )}
           {showGame && state.route === 'compare' && (
@@ -571,6 +587,10 @@ export default function App() {
           {state.announcement}
         </div>
 
+        {local && (
+          <BrowserModelDialog open={modelOpen} onOpenChange={setModelOpen} status={modelStatus}
+            load={local.load} stop={() => local.stop()} busy={interviewBusy} />
+        )}
         <ConfirmDialog
           modal={state.confirmModal}
           onCancel={() => dispatch({ type: 'CANCEL_CONFIRM' })}
@@ -578,7 +598,6 @@ export default function App() {
         />
       </div>
 
-      <span className="sr-only">{WITNESS_NAME[state.witness]}</span>
     </TooltipProvider>
   );
 }

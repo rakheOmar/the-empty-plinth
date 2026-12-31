@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 'react';
-import { routeForShortcut } from '@/lib/constants';
+import { FIRST_LEAD_SEARCH_ID, routeForShortcut } from '@/lib/constants';
 import type { SoundName } from '@/lib/sound';
 import type { GameEvent, GameMachineState } from '@/state/game-machine';
 import type { LeadDiscovery, NavRoute, ReferralPassCue } from '@/types/game';
@@ -41,9 +41,13 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
   const advanceIntro = useCallback(() => {
     const step = stateRef.current.introStep;
     if (step === null) return;
+    if (step === 2) {
+      navigate('leads', true, FIRST_LEAD_SEARCH_ID);
+      return;
+    }
     play(step === 1 ? 'token' : 'paper');
     dispatchWithFocus({ type: 'INTRO_NEXT' });
-  }, [dispatchWithFocus, play, stateRef]);
+  }, [dispatchWithFocus, navigate, play, stateRef]);
 
   const skipIntro = useCallback(() => {
     if (stateRef.current.introStep === null) return;
@@ -58,7 +62,12 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
     previous.current = { reset: state.scrollResetToken, route: state.route, witness: state.witness };
     const reset = old.reset !== state.scrollResetToken || old.route !== state.route ||
       state.route === 'witness' && old.witness !== state.witness;
-    if (reset) panel.scrollTop = 0;
+    if (reset) {
+      panel.scrollTop = 0;
+      // On short screens the whole notebook scrolls, including the composer.
+      const notebook = panel.closest('.workbench');
+      if (notebook) notebook.scrollTop = 0;
+    }
 
     const request = pendingFocus.current;
     if (!request || state.scrollResetToken < request.reset) return;
@@ -74,10 +83,7 @@ export function useNotebookNavigation({ state, stateRef, panelRef, dispatch, pla
       return;
     }
     target.focus({ preventScroll: true });
-    const viewport = panel.getBoundingClientRect();
-    const bounds = target.getBoundingClientRect();
-    if (bounds.top < viewport.top) panel.scrollTop -= viewport.top - bounds.top;
-    else if (bounds.bottom > viewport.bottom) panel.scrollTop += bounds.bottom - viewport.bottom;
+    target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }, [panelRef, state.scrollResetToken, state.route, state.witness]);
 
   useEffect(() => {

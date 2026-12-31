@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import type { NavRoute, Notebook, RenderMode, WitnessId } from '@/types/game';
 import { CAST_ROSTER, FINDING_LABELS, WITNESS_NAME } from '@/lib/constants';
-import { getDeskGuidance } from '@/lib/investigation-guidance';
+import { getDeskGuidance, shouldGuideFirstSearch } from '@/lib/investigation-guidance';
 import { CaretRight, Check } from '@/components/Icons';
 import { ArrowCounterClockwise, CaretDown, ChatCircleDots, Files, FolderOpen } from '@phosphor-icons/react';
 import '@/styles/polish-desk-cast.css';
@@ -22,27 +22,24 @@ export interface DeskViewProps {
 const INTRO_BEATS = [
   {
     id: 'scene' as const,
-    heading: 'The empty plinth',
-    eyebrow: '08:15 · Alderbrook Civic Hall',
-    role: '',
+    heading: 'The missing time capsule',
+    role: 'Alderbrook Civic Hall, 08:15',
     body: 'A cold pipe drips onto Shelf B-2 inside Alderbrook Civic Hall. The 1976 time capsule, TC-1976, should be sitting there for this morning’s ceremony. Instead, only a rectangle in the dust remains.',
     nextLabel: 'Next',
   },
   {
     id: 'mara' as const,
     heading: 'Mara Vale',
-    eyebrow: 'Investigator introduction',
     role: 'Compliance investigator · You',
-    body: 'You are here to verify what happened before the press arrives. Curator Mina Sato already asked whether Edna Reyes’s sealed reel can wait until after lunch. Put only what you can prove on the public record.',
+    body: 'Find the missing time capsule and work out what happened before the press arrives. Use the records to check what people tell you. Put only what you can prove in the report.',
     nextLabel: 'Seat witness',
   },
   {
     id: 'arthur' as const,
     heading: 'Arthur Bell',
-    eyebrow: 'Witness introduction',
     role: 'Evening guard · Across the desk',
-    body: 'Arthur just sat down across from you. He worked the front desk from 18:00 to 20:00 last night and signed that he never left it. Check his account against the records.',
-    nextLabel: 'Begin investigation',
+    body: 'Arthur was on duty from 18:00 to 20:00 last night and signed that he never left the front desk. Start by searching the side-door records to check his account.',
+    nextLabel: 'Open side-door lead',
   },
 ] as const;
 
@@ -64,10 +61,6 @@ export function DeskView({
       <section className="narrative-view cold-open case-dossier-intro" aria-label={`Introduction step ${introStep + 1} of 3`}>
         <article key={beat.id} className="narrative-paper narrative-intro-sheet">
           <header className="cold-open-head">
-            <div className="dossier-kicker">
-              <span>{beat.eyebrow}</span>
-              <span className="dossier-index" aria-hidden="true">{String(introStep + 1).padStart(2, '0')}</span>
-            </div>
             <h2 className="cold-open-heading">{beat.heading}</h2>
             {beat.role && <p className="cold-open-role">{beat.role}</p>}
           </header>
@@ -86,18 +79,15 @@ export function DeskView({
         </article>
 
         <div className="btn-row narrative-actions">
-          <Button type="button" onClick={onIntroNext}>
-            {beat.nextLabel}
+          <Button type="button" onClick={onIntroNext} aria-keyshortcuts="Enter">
+            {beat.nextLabel} <CaretRight size={15} aria-hidden="true" />
           </Button>
           {introStep < 2 && (
-            <Button type="button" variant="secondary" onClick={onIntroSkip}>
+            <Button type="button" variant="secondary" onClick={onIntroSkip} aria-keyshortcuts="Escape">
               Skip intro
             </Button>
           )}
         </div>
-        <p className="view-meta desk-hint">
-          <kbd>Enter</kbd> {introStep === 2 ? 'to begin' : 'to continue'} · <kbd>Esc</kbd> to skip
-        </p>
       </section>
     );
   }
@@ -108,21 +98,23 @@ export function DeskView({
   const verified = findings.filter((finding) => Boolean(finding.available)).length;
   const cardsCount = notebook ? notebook.cards.length : '—';
   const leadsCount = notebook ? notebook.leads.length : '—';
+  const firstSearch = !closed && shouldGuideFirstSearch(notebook);
   const nextStep = closed ? 'The investigation has been filed and closed. The case file remains available to review.' : getDeskGuidance(notebook);
 
   return (
     <section className="narrative-view narrative-desk">
       <header className="desk-dossier-heading">
-        <div className="dossier-kicker">
-          <span>Case briefing</span>
-        </div>
         <h2 className="dossier-title">The missing time capsule</h2>
       </header>
+
+      {firstSearch && (
+        <p className="opening-copy">Find the time capsule and file what the records prove. Start by checking the side-door records against Arthur’s account.</p>
+      )}
 
       <div className="btn-row narrative-actions desk-action-line" aria-label={closed ? 'Review closed case' : 'Continue investigation'}>
         <Button type="button" onClick={() => onNavigate(closed ? 'report' : 'leads')}>
           <FolderOpen size={17} aria-hidden="true" />
-          {closed ? 'Filed report' : <>Check leads ({leadsCount})</>}
+          {closed ? 'Filed report' : firstSearch ? 'Open side-door lead' : <>Check leads ({leadsCount})</>}
           <CaretRight size={13} className="dossier-action-arrow" aria-hidden="true" />
         </Button>
         <Button type="button" variant="secondary" onClick={() => onNavigate(closed ? 'evidence' : 'witness')}>
@@ -134,7 +126,7 @@ export function DeskView({
         )}
       </div>
 
-      {nextStep && <p className="opening-copy desk-next-step">{nextStep}</p>}
+      {!firstSearch && nextStep && <p className="opening-copy desk-next-step">{nextStep}</p>}
 
       <dl className="desk-cast-strip" aria-label="Who is at the desk">
         <div className="desk-cast-item">
@@ -186,10 +178,10 @@ export function DeskView({
         </ul>
       </details>
 
-      <article className="desk-brief" aria-labelledby="desk-brief-title">
-        <h3 id="desk-brief-title">Opening record</h3>
+      <details className="desk-brief">
+        <summary>Opening record <CaretDown size={16} aria-hidden="true" /></summary>
         <p className="opening-copy">{notebook?.opening ?? 'Loading case file…'}</p>
-      </article>
+      </details>
 
       {notebook && (
         <div className="desk-record-footer">

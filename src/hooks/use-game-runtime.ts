@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, type RefObject } from 'react';
+import { createBrowserMinico, type ModelStatus } from '@/lib/browser-minico/client';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
 import { CASE_SAVE_KEY, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
 import { checkMinicoHealth, defaultMinicoBaseUrl, runInterviewTurn } from '@/lib/minico-client';
@@ -56,6 +57,14 @@ interface RuntimeProps {
 }
 
 export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef }: RuntimeProps) {
+  const [modelStatus, setModelStatus] = useState<ModelStatus>({ phase: 'idle' });
+  // Never forward an on-device interview to a server after a failed load.
+  const [local] = useState(() => {
+    const mode = new URLSearchParams(location.search).get('minico');
+    const useServer = mode === 'server' || (mode !== 'browser' && import.meta.env.VITE_MINICO_BASE_URL?.trim());
+    return useServer ? null : createBrowserMinico(setModelStatus);
+  });
+  useEffect(() => () => local?.stop(), [local]);
   const stageRef = useRef<StageHost | null>(null);
   const engineRef = useRef<BloodEngine | null>(null);
   const requestedRenderMode = useRef<RenderMode | null>(null);
@@ -69,9 +78,9 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
     readState: () => stateRef.current,
     dispatch,
     getEngine: () => engineRef.current,
-    interview: (engine, command, signal) => runInterviewTurn(engine, command, defaultMinicoBaseUrl(), signal),
+    interview: (engine, command, signal) => runInterviewTurn(engine, command, defaultMinicoBaseUrl(), signal, local?.complete),
     play,
-  }), [stateRef, dispatch, play]);
+  }), [stateRef, dispatch, play, local]);
 
   const notifyLayout = useCallback(() => {
     const stage = stageRef.current;
@@ -148,11 +157,11 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
   const clearSavedCase = useCallback(() => engineRef.current?.clearSavedCase() ?? false, []);
   const retrySave = useCallback(() => engineRef.current?.retrySave() ?? false, []);
 
-  useEffect(() => startModelHealthMonitor(
+  useEffect(() => local ? undefined : startModelHealthMonitor(
     () => stateRef.current,
     signal => checkMinicoHealth(defaultMinicoBaseUrl(), signal),
     ok => dispatch({ type: 'SET_MODEL_HEALTH', health: ok ? 'online' : 'offline', message: ok ? 'Minico ready' : 'Minico offline' }),
-  ), [dispatch, stateRef]);
+  ), [dispatch, stateRef, local]);
 
   useEffect(() => {
     const element = stageElRef.current;
@@ -205,5 +214,5 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
     stageRef.current?.setRenderMode(mode);
   };
 
-  return { operations, setRenderMode, clearSavedCase, retrySave };
+  return { operations, setRenderMode, clearSavedCase, retrySave, local, modelStatus };
 }

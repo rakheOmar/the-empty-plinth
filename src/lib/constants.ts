@@ -61,6 +61,9 @@ export const CARD_CHARACTER: Record<string, CastMember['id']> = {
   runner: 'runner',
 };
 
+export const FIRST_LEAD_ID = 'security';
+export const FIRST_LEAD_SEARCH_ID = 'search-first-lead';
+
 export const FINDING_LABELS: Record<string, string> = {
   recovery: 'Locate the capsule',
   door: 'Side-door incident',
@@ -130,6 +133,11 @@ export function slotDescription(slot: SlotId) {
 export function formatSlotLabel(slot: SlotId, subjectStyle: 'label' | 'spoken' = 'label'): string {
   const { time, subject } = slotDescription(slot);
   return `${time.precise} · ${subject[subjectStyle]}`;
+}
+
+export function formatSlotValue(value: string, unknownLabel = 'Unknown'): string {
+  if (!value || value === 'unknown') return unknownLabel;
+  return value.charAt(0).toUpperCase() + value.slice(1);
 }
 
 export const WITNESS_NAME = Object.fromEntries(

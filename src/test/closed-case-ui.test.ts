@@ -23,7 +23,7 @@ describe('closed-case read-only views', () => {
       onConfront: noop, onAskArthurReconstruct: noop, onSubmitBoard: noop, onRequestRewind: noop,
     }));
     expect(html).toContain('Recorded placements, read only');
-    expect(html).toContain('alley');
+    expect(html).toContain('Alley');
     expect(html).not.toContain('Challenge slot');
     expect(html).not.toContain('Confront Arthur');
     expect(html).not.toContain('Save sketch');
@@ -52,7 +52,7 @@ describe('closed-case read-only views', () => {
       notebook, closed: true, witness: 'arthur', busy: false, onOpenBoard: noop, onRequestRewind: noop,
     }));
     expect(comparison).toContain('Recorded door placements');
-    expect(comparison).toContain('desk');
+    expect(comparison).toContain('Desk');
 
     notebook.passes = [];
     expect(render()).toContain('The case was filed without recording a door reconstruction.');
@@ -106,7 +106,7 @@ describe('closed-case read-only views', () => {
     expect(html).toContain('Review exhibits');
     expect(html).not.toContain('Talk to Arthur');
     expect(html).not.toContain('Check leads');
-    expect(html).not.toContain('Begin investigation');
+    expect(html).not.toContain('Open side-door lead');
   });
 
   it('lets players read old passes and cast profiles without another witness pass', () => {

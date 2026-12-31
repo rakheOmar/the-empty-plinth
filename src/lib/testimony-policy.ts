@@ -277,9 +277,27 @@ export function witnessCommit(
   };
 }
 
+type PlacementSchema = {
+  type: string;
+  properties: Record<string, { enum: string[] }>;
+  required: string[];
+  additionalProperties: boolean;
+};
+
+export type TestimonySchema = {
+  type: string;
+  properties: {
+    option: { enum: string[] };
+    placements: PlacementSchema | { anyOf: PlacementSchema[] };
+    answer?: { type: string; minLength: number; maxLength: number };
+  };
+  required: string[];
+  additionalProperties: boolean;
+};
+
 export interface TestimonyRequest {
   prompt: string;
-  schema: Record<string, unknown>;
+  schema: TestimonySchema;
   sampling: MinicoSampling;
   parse(output: string): TestimonyModelResult;
 }
@@ -398,7 +416,7 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     additionalProperties: false,
   });
 
-  const variants: Record<string, unknown>[] = [];
+  const variants: PlacementSchema[] = [];
   if (reconstruct && context.slots['1844-operator']?.includes('Arthur')) {
     const compatible = (context.slots['1844-arthur'] ?? []).filter(
       (value) => value === 'panel' || value === 'unknown',
@@ -558,7 +576,7 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     required: [],
     additionalProperties: false,
   };
-  const schema = {
+  const schema: TestimonySchema = {
     type: 'object',
     properties: {
       option: { enum: valid },

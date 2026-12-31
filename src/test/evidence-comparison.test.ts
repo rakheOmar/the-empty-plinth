@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { EvidenceView, ExhibitPairView } from '@/components/EvidenceView';
 import { createBloodEngine } from '@/lib/blood-engine';
-import { comparisonPair, getExhibitPairAction } from '@/lib/evidence-comparison';
+import { comparisonOptions, comparisonPair, getExhibitPairAction } from '@/lib/evidence-comparison';
 import { canSendInterview, createInitialState, gameReducer, type GameEvent } from '@/state/game-machine';
 import { createGameOperations } from '@/state/game-operations';
 import type { InterviewCommand, Notebook, WitnessId } from '@/types/game';
@@ -52,15 +52,19 @@ describe('optional comparison of collected exhibits', () => {
     const first = initial.cards[0];
     const html = renderEvidence(initial, first.id);
     expect(html).toContain('Compare exhibits');
+    expect(html).toContain('id="exhibit-comparison-select"');
+    expect(html).toContain('role="combobox"');
     expect(html).toContain('Choose another collected exhibit');
     expect(html).not.toContain('Put these records to');
-    expect(html).not.toContain(`<option value="${first.id}"`);
+    // Base UI Select renders options in a portal when opened, so verify the option list via the shared helper.
+    const options = comparisonOptions(initial, first.id);
+    expect(options.map(card => card.id)).not.toContain(first.id);
+    expect(options).toEqual(initial.cards.slice(1));
     for (const card of initial.cards.slice(1)) {
-      expect(html).toContain(`<option value="${card.id}">${escape(card.title)}`);
       expect(comparisonPair(initial, first.id, card.id)).toEqual([first, card]);
     }
     for (const hidden of ['panel', 'alley', 'handoff', 'bulletin', 'correction']) {
-      expect(html).not.toContain(`<option value="${hidden}"`);
+      expect(options.map(card => card.id)).not.toContain(hidden);
     }
     expect(comparisonPair(initial, first.id, first.id)).toBeNull();
     expect(comparisonPair(initial, first.id, 'panel')).toBeNull();

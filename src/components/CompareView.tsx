@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { Notebook, WitnessId } from '@/types/game';
-import { ALL_SLOT_IDS, SLOT_ROWS, SLOT_TIMES, slotDescription, WITNESS_NAME } from '@/lib/constants';
+import { ALL_SLOT_IDS, SLOT_ROWS, SLOT_TIMES, formatSlotValue, slotDescription, WITNESS_NAME } from '@/lib/constants';
 import { ArrowClockwise, Lock } from '@/components/Icons';
 import { VerbalPassComparison } from '@/components/VerbalPassComparison';
 import type { PassQuestionDraft } from '@/lib/pass-comparison';
@@ -84,10 +84,10 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
                       <TableRow key={key} className="case-pass-row" data-changed={diff} data-contradiction={contradiction}>
                         <th scope="row">{subject.label}</th>
                         <TableCell className={a === undefined ? 'case-pass-missing' : undefined}>
-                          {a ?? '—'}
+                          {a === undefined ? '—' : formatSlotValue(a)}
                         </TableCell>
                         <TableCell className={b === undefined ? 'case-pass-missing' : undefined}>
-                          <span>{b ?? '—'}</span>
+                          <span>{b === undefined ? '—' : formatSlotValue(b)}</span>
                           {diff && <span className="case-pass-change">{contradiction ? 'Conflicting values' : 'Changed'}</span>}
                         </TableCell>
                       </TableRow>
@@ -106,9 +106,8 @@ export function CompareView({ notebook, closed = Boolean(notebook?.filed), witne
         <div className="narrative-paper case-pass-folio" aria-busy={!notebook}>
           <header className="case-record-heading">
             <h2>Recorded door placements · Arthur Bell</h2>
-            {notebook && <span className="case-record-count">No placements recorded</span>}
           </header>
-          {notebook && (
+          {passes.length > 0 && (
             <div className="case-pass-register" aria-label="Available reconstruction passes">
               <div><strong>Pass 1</strong><span>{p1 ? 'No placements' : 'Not recorded'}</span></div>
               <div><strong>Pass 2</strong><span>{p2 ? 'No placements' : 'Not recorded'}</span></div>

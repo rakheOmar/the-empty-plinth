@@ -301,7 +301,7 @@ export function ReportActions({
 }) {
   if (closed) return null;
   return (
-    <div className="report-actions-dock case-report-actions" role="group" aria-label="Report actions">
+    <div className="report-actions-dock case-report-actions" role="region" aria-label="Report actions">
       <Button type="button" variant="secondary" disabled={busy || !hasNotebook || !hasSelection} onClick={onPreview}>
         Preview
       </Button>

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import type { Card as CaseCardView, CastId, Notebook, WitnessId } from '@/types/game';
 import { isShareableExhibit } from '@/lib/evidence-access';
-import { comparisonPair, getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
+import { comparisonOptions, comparisonPair, getExhibitPairAction, type ExhibitPairAction } from '@/lib/evidence-comparison';
 import { getClaimTestPair } from '@/lib/claim-test';
 import { ClaimTest } from '@/components/ClaimTest';
 import { CARD_CHARACTER, CAST_ROSTER, TIMELINE_HINTS, WITNESS_NAME } from '@/lib/constants';
@@ -141,12 +142,12 @@ function ExhibitRecordSummary({ card, receipt = false }: { card: CaseCardView; r
         <p className="exhibit-caveat"><strong>Limit of proof</strong> {hint.caveat}</p>
       )}
       {card.facts.length > 0 && (
-        <div className="exhibit-facts">
-          <h3>Recorded facts</h3>
+        <details className="exhibit-facts">
+          <summary>Recorded facts <CaretDown size={16} aria-hidden="true" /></summary>
           <ul>
             {card.facts.map(fact => <li key={fact}>{fact}</li>)}
           </ul>
-        </div>
+        </details>
       )}
     </div>
   );
@@ -351,13 +352,20 @@ export function EvidenceView({
           </Button>
           <div id="exhibit-comparison-picker" hidden={!comparing} className="exhibit-comparison-picker">
             <label htmlFor="exhibit-comparison-select">Compare {chosen.title} with</label>
-            <select id="exhibit-comparison-select" value={pair?.[1].id ?? ''}
-              onChange={event => setComparison({ baseId: chosen.id, secondId: event.target.value })}>
-              <option value="">Choose another collected exhibit</option>
-              {rows.filter(card => card.id !== chosen.id).map(card => (
-                <option key={card.id} value={card.id}>{card.title}</option>
-              ))}
-            </select>
+            <Select
+              value={pair?.[1].id ?? ''}
+              onValueChange={value => setComparison({ baseId: chosen.id, secondId: value ?? '' })}
+            >
+              <SelectTrigger id="exhibit-comparison-select">
+                <SelectValue>{pair?.[1].title ?? 'Choose another collected exhibit'}</SelectValue>
+              </SelectTrigger>
+              <SelectContent alignItemWithTrigger={false} align="start">
+                <SelectItem value="">Choose another collected exhibit</SelectItem>
+                {comparisonOptions(notebook, chosen.id).map(card => (
+                  <SelectItem key={card.id} value={card.id}>{card.title}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <p>Read the times, details and limits together.</p>
           </div>
         </section>
@@ -366,7 +374,6 @@ export function EvidenceView({
       {pair ? <ExhibitPairView notebook={notebook} firstId={pair[0].id} secondId={pair[1].id} witness={witness}
         closed={closed} busy={busy} onPreparePair={onPreparePair} /> : chosen && (
         <article id="selected-exhibit" className="exhibit-document" data-artifact={artifact} key={chosen.id} aria-labelledby="exhibit-document-title">
-          <span className="exhibit-paper-clip" aria-hidden="true" />
           <div className="exhibit-document-header">
             <div className="exhibit-document-title">
               <h2 id="exhibit-document-title">{chosen.title}</h2>
@@ -378,6 +385,23 @@ export function EvidenceView({
               </RubberStamp>
             )}
           </div>
+
+          {privateRecord && !closed && <p className="exhibit-private-action-note">Private personnel record. Retain it in the addendum rather than sharing it in an interview.</p>}
+
+          {receipt && (
+            <Receipt
+              className="exhibit-artifact-receipt"
+              title={receipt.title}
+              subtitle={receipt.subtitle}
+              meta={receipt.meta}
+              lines={receipt.lines}
+              footer={receipt.footer}
+              barcode={receipt.barcode}
+              print={false}
+            />
+          )}
+
+          <ExhibitRecordSummary card={chosen} receipt={Boolean(receipt)} />
 
           {!closed && !privateRecord && (
             <div className="exhibit-action-strip" role="group" aria-label="Use selected exhibit">
@@ -412,22 +436,6 @@ export function EvidenceView({
             </div>
           )}
 
-          {privateRecord && !closed && <p className="exhibit-private-action-note">Private personnel record. Retain it in the addendum rather than sharing it in an interview.</p>}
-
-          {receipt && (
-            <Receipt
-              className="exhibit-artifact-receipt"
-              title={receipt.title}
-              subtitle={receipt.subtitle}
-              meta={receipt.meta}
-              lines={receipt.lines}
-              footer={receipt.footer}
-              barcode={receipt.barcode}
-              print={false}
-            />
-          )}
-
-          <ExhibitRecordSummary card={chosen} receipt={Boolean(receipt)} />
           {castObj && (
             <Button
               type="button"

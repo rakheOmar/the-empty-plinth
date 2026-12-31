@@ -12,7 +12,7 @@ bun run build:local
 TOOLCHAIN_ROOT="$(cd .. && pwd)/toolchain" bash tools/deploy/run-local.sh
 ```
 
-Open `http://127.0.0.1:4173`. The launcher starts the built documentary game and the existing local Minico server concurrently, with the same four-thread, one-slot model settings. You can open the game immediately; Minico initially reports offline while loading and becomes ready only after an actual healthy response. The launcher still exits and cleans up both owned processes if startup fails. Ctrl+C terminates only the launcher-owned processes. If you already started your own local Minico server (including Windows), use `bun tools/deploy/serve.mjs` instead. `PORT` and `MINICO_PORT` may select different local ports. `DIST_DIR` must contain a valid built production app.
+Open `http://127.0.0.1:4173/?minico=server` to use the native server. The plain URL uses on-device WebGPU. The launcher starts the built documentary game and the existing local Minico server concurrently, with the same four-thread, one-slot model settings. You can open the game immediately; Minico initially reports offline while loading and becomes ready only after an actual healthy response. The launcher still exits and cleans up both owned processes if startup fails. Ctrl+C terminates only the launcher-owned processes. If you already started your own local Minico server (including Windows), use `bun tools/deploy/serve.mjs` instead. `PORT` and `MINICO_PORT` may select different local ports. `DIST_DIR` must contain a valid built production app.
 
 ## Static delivery
 

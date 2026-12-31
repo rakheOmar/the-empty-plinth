@@ -166,7 +166,7 @@ describe('record notebook views', () => {
     expect(html.match(/data-changed="true"/g)).toHaveLength(1);
     expect(html.indexOf('18:42:00')).toBeLessThan(html.indexOf('18:44:30'));
     expect(html.indexOf('18:44:30')).toBeLessThan(html.indexOf('18:46:00'));
-    expect(html).toContain('unknown');
+    expect(html).toContain('Unknown');
     const onePass = compare(fixture({ passes: [{ pass: 2, board: p2 }] }));
     expect(onePass).toContain('One pass recorded');
     expect(onePass).not.toContain('data-changed="true"');

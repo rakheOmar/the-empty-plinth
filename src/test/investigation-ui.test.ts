@@ -32,8 +32,8 @@ describe('investigation affordances', () => {
     const notebook = sampleNotebook();
     notebook.board = { '1844-arthur': 'alley', '1844-carton': 'tailgate', '1844-operator': 'Arthur' };
     const account = renderBoard({ notebook });
-    expect(account).toContain('aria-label="Challenge 18:44:30 · Arthur: alley"');
-    expect(account).toContain('aria-label="Challenge 18:44:30 · Carton: tailgate"');
+    expect(account).toContain('aria-label="Challenge 18:44:30 · Arthur: Alley"');
+    expect(account).toContain('aria-label="Challenge 18:44:30 · Carton: Tailgate"');
     expect(account).toContain('aria-label="Challenge 18:44:30 · Operator: Arthur"');
     expect(account).toMatch(/<button[^>]*aria-label="Challenge slot"[^>]*>.*?18:44:30 · Operator.*?<\/button>/s);
   });
@@ -87,8 +87,8 @@ describe('investigation affordances', () => {
     expect(modified).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
     const closed = renderBoard({ notebook, closed: true, draftBoard: { '1844-arthur': 'alley' } });
     expect(closed).toContain('Saved investigator sketch · Read only');
-    expect(closed).toContain('desk');
-    expect(closed).not.toContain('alley');
+    expect(closed).toContain('Desk');
+    expect(closed).not.toContain('Alley');
     expect(closed).not.toContain('Ask Arthur');
     expect(closed).not.toContain('Save sketch');
     notebook.board = { '1844-arthur': 'alley' };
@@ -166,6 +166,18 @@ describe('investigation affordances', () => {
     expect(regularBusy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*disabled="")[^>]*>/);
   });
 
+  it('points to the actual search control before the first discovery', () => {
+    const notebook = sampleNotebook();
+    const before = renderLeads({ notebook });
+    expect(before).toContain('Start with <strong>Side door</strong>');
+    expect(before).toMatch(/<button(?=[^>]*id="search-first-lead")(?=[^>]*aria-describedby="first-search-hint")(?=[^>]*data-action="search")[^>]*>/);
+
+    notebook.cards.push({ id: 'transfer', title: 'Maintenance carbon', text: 'Collected record', facts: [] });
+    const after = renderLeads({ notebook });
+    expect(after).not.toContain('search-first-lead');
+    expect(after).toContain('Completed searches are filed in Evidence.');
+  });
+
   it('opens a single found record immediately but collapses multi-record discoveries', () => {
     const card = { id: 'door', title: 'West door and annunciator log', text: 'Collected record', facts: [] };
     const html = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card] } });
@@ -179,6 +191,7 @@ describe('investigation affordances', () => {
     expect(html).toContain('Collected record');
     expect(html).toContain('Completed searches are filed in Evidence.');
     const multi = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card, { ...card, id: 'duty', title: 'Duty sheet' }, { ...card, id: 'overnight', title: 'Alarm and morning roster' }] } });
+    expect(multi).toContain('Read the records below. A <strong>Limit of proof</strong> note tells you what a record can’t establish.');
     expect(multi).toContain('<details class="discovery-details">');
     expect(multi).toContain('Review all 3 records');
     const links=multi.split('<details class="discovery-details">')[0];
@@ -275,8 +288,8 @@ describe('recorded challenge result', () => {
     }));
     expect(html).toContain('Placement revised');
     expect(html).toContain('18:44:30 · Operator');
-    expect(html).toContain('inactive');
-    expect(html).toContain('another person');
+    expect(html).toContain('Inactive');
+    expect(html).toContain('Another person');
     expect(html).toContain('18:46:00 · Operator');
     expect(html).toContain('Next challenge: 18:44:30 · Carton');
     expect(html).not.toContain('verified');

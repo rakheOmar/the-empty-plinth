@@ -10,6 +10,10 @@ export interface ExhibitPairAction {
   cardIds: [string, string];
 }
 
+export function comparisonOptions(notebook: Notebook | null, firstId: string): Card[] {
+  return (notebook?.cards ?? []).filter(card => card.id !== firstId);
+}
+
 export function comparisonPair(notebook: Notebook | null, firstId: string, secondId: string): [Card, Card] | null {
   if (firstId === secondId) return null;
   const first = notebook?.cards.find(card => card.id === firstId);

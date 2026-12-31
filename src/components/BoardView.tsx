@@ -24,6 +24,7 @@ import {
   SLOT_TIMES,
   SLOT_SUBJECTS,
   formatSlotLabel,
+  formatSlotValue,
   SLOT_ROWS,
 } from '@/lib/constants';
 
@@ -47,9 +48,9 @@ export function ChallengeResultNotice({
       </div>
       {result.kind === 'revised' || result.kind === 'withdrawn' ? (
         <p>
-          {formatSlotLabel(result.slot)}: <strong>{result.before}</strong>
+          {formatSlotLabel(result.slot)}: <strong>{formatSlotValue(result.before)}</strong>
           <span aria-hidden="true"> → </span><span className="sr-only"> to </span>
-          <strong>{result.after === 'unknown' ? 'Unknown' : result.after}</strong>
+          <strong>{formatSlotValue(result.after)}</strong>
         </p>
       ) : (
         <p>{result.kind === 'unchanged'
@@ -228,7 +229,7 @@ export function BoardView({
                   const key = `${row}-${col}` as SlotId;
                   const val = locked ? (board[key] ?? 'unknown') : (sketch[key] ?? 'unknown');
                   const choices = opts?.[key] ?? ['unknown'];
-                  const valueLabel = val === 'unknown' ? (locked || closed ? 'Unknown' : 'Not set') : val;
+                  const valueLabel = formatSlotValue(val, locked || closed ? 'Unknown' : 'Not set');
                   return (
                     <TableCell key={key} className="reconstruction-cell">
                       {closed ? (
@@ -255,7 +256,7 @@ export function BoardView({
                       ) : (
                         <Select
                           value={val}
-                          onValueChange={(next) => onChangeSlot(key, next)}
+                          onValueChange={(next) => { if (next !== null) onChangeSlot(key, next); }}
                           disabled={sketchControlsBusy || !notebook}
                         >
                           <SelectTrigger
@@ -268,10 +269,10 @@ export function BoardView({
                             <span className="reconstruction-piece" aria-hidden="true" />
                             <SelectValue>{valueLabel}</SelectValue>
                           </SelectTrigger>
-                          <SelectContent position="popper" className="archival-popover reconstruction-options">
+                          <SelectContent alignItemWithTrigger={false} className="archival-popover reconstruction-options">
                             {choices.map((option) => (
                               <SelectItem key={option} value={option}>
-                                {option === 'unknown' ? 'Not set' : option}
+                                {formatSlotValue(option, 'Not set')}
                               </SelectItem>
                             ))}
                           </SelectContent>
@@ -319,13 +320,13 @@ export function BoardView({
               <label htmlFor="confront-slot">Challenge slot</label>
               <Select
                 value={confrontSlot}
-                onValueChange={(next) => selectChallenge(next as SlotId)}
+                onValueChange={(next) => { if (next) selectChallenge(next); }}
                 disabled={busy}
               >
                 <SelectTrigger id="confront-slot" className="reconstruction-target" aria-label="Challenge slot">
                   <SelectValue>{formatSlotLabel(confrontSlot)}</SelectValue>
                 </SelectTrigger>
-                <SelectContent position="popper" className="archival-popover reconstruction-options">
+                <SelectContent alignItemWithTrigger={false} className="archival-popover reconstruction-options">
                   {ALL_SLOT_IDS.map((slot) => (
                     <SelectItem key={slot} value={slot}>{formatSlotLabel(slot)}</SelectItem>
                   ))}

@@ -6,17 +6,21 @@ import {
   throwIfCancelled,
 } from '@/lib/minico-transport';
 import type { MinicoOptions } from '@/lib/minico-contract';
-import { prepareTestimony, witnessCommit } from '@/lib/testimony-policy';
+import { prepareTestimony, witnessCommit, type TestimonyRequest } from '@/lib/testimony-policy';
 
 export { checkMinicoHealth, defaultMinicoBaseUrl, isMinicoConnectivityError } from '@/lib/minico-transport';
 export { MinicoError, type MinicoOptions } from '@/lib/minico-contract';
 export { witnessCommit } from '@/lib/testimony-policy';
 
+type LocalCompletion = (request: TestimonyRequest, signal?: AbortSignal) => Promise<string>;
+
 export async function generateTestimony(
   context: EngineInterviewContext,
   options: MinicoOptions = {},
+  local?: LocalCompletion,
 ): Promise<TestimonyModelResult> {
   const request = prepareTestimony(context);
+  if (local) return request.parse(await local(request, options.signal));
   const sampling = request.sampling;
   const output = await completeMinico(request.prompt, request.schema, {
     ...options,
@@ -37,6 +41,7 @@ export async function runInterviewTurn(
   command: InterviewCommand,
   baseUrl = defaultMinicoBaseUrl(),
   signal?: AbortSignal,
+  local?: LocalCompletion,
 ): Promise<TestimonyModelResult> {
   throwIfCancelled(signal);
   const context = engine.buildContext({
@@ -49,7 +54,7 @@ export async function runInterviewTurn(
   });
 
   const attempt = async (ctx: EngineInterviewContext): Promise<TestimonyModelResult> => {
-    const result = await generateTestimony(ctx, { baseUrl, signal });
+    const result = await generateTestimony(ctx, { baseUrl, signal }, local);
     throwIfCancelled(signal);
     const commit = witnessCommit(command, ctx, result, { freshGeneration: true });
     const committed = engine.commit(commit);

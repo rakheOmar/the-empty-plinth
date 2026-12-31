@@ -1,35 +1,35 @@
 .verbal-pass-folio { overflow: hidden; }
-.verbal-pass-guidance { padding: .75rem 1rem 0; }
-.verbal-pass-guidance > p, .verbal-unmatched-body > p { margin: 0 0 .75rem; color: var(--record-secondary); font-size: .83rem; line-height: 1.45; }
-.verbal-pass-register { margin-inline: -.25rem; }
-.verbal-pass-matched, .verbal-pass-unmatched { padding: 1rem; }
+.verbal-pass-guidance { padding: 0; }
+.verbal-pass-guidance > p, .verbal-unmatched-body > p { margin: 0 0 .75rem; color: var(--record-secondary); font-size: 13px; line-height: 1.45; }
+.verbal-pass-register { margin-bottom: 14px; }
+.verbal-pass-matched, .verbal-pass-unmatched { padding-block: 1rem; }
 .verbal-pass-matched > header { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; justify-content: space-between; margin-bottom: .8rem; }
-.verbal-pass-matched > header h3, .verbal-unmatched-body h3 { font-size: .9rem; margin: 0; }
-.verbal-pass-matched > header span { color: var(--record-secondary); font-size: .75rem; }
+.verbal-pass-matched > header h3, .verbal-unmatched-body h3 { font-size: 13px; margin: 0; }
+.verbal-pass-matched > header span { color: var(--record-secondary); font-size: 13px; }
 .verbal-pass-pair + .verbal-pass-pair { margin-top: 1rem; }
-.verbal-pair-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; font-size: .75rem; margin: 0 0 .4rem; color: var(--record-secondary); }
+.verbal-pair-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; font-size: 13px; margin: 0 0 .4rem; color: var(--record-secondary); }
 .verbal-pair-label [data-different=true] { color: var(--record-ink); font-weight: 600; }
 .verbal-pass-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .7rem; align-items: start; }
 .verbal-pass-entry { min-width: 0; border: 1px solid var(--record-rule); border-radius: .35rem; padding: .75rem; display: grid; gap: .65rem; background: var(--record-soft); overflow-wrap: anywhere; }
-.verbal-pass-entry h4 { margin: 0; font-size: .84rem; color: var(--record-ink); }
-.verbal-pass-entry h4 span { font-size: .72rem; color: var(--record-secondary); }
-.verbal-pass-entry p { margin: 0; font-size: .84rem; line-height: 1.5; }
-.verbal-pass-entry .verbal-entry-label { font-size: .71rem; text-transform: uppercase; letter-spacing: .025em; font-weight: 600; color: var(--record-secondary); margin: 0 0 .22rem; }
+.verbal-pass-entry h4 { margin: 0; font-size: 13px; color: var(--record-ink); }
+.verbal-pass-entry h4 span { font-size: 13px; color: var(--record-secondary); }
+.verbal-pass-entry p { margin: 0; font-size: 13px; line-height: 1.5; }
+.verbal-pass-entry .verbal-entry-label { font-size: 13px; font-weight: 600; color: var(--record-secondary); margin: 0 0 .22rem; }
 .verbal-pass-entry mark { color: var(--record-ink); background: color-mix(in srgb, #d6a744 28%, transparent); box-decoration-break: clone; border-radius: 2px; }
 .verbal-entry-exhibits { border-top: 1px solid var(--record-rule); padding-top: .5rem; }
-.verbal-entry-exhibits ul { margin: 0; padding-left: 1rem; font-size: .78rem; line-height: 1.45; }
+.verbal-entry-exhibits ul { margin: 0; padding-left: 1rem; font-size: 13px; line-height: 1.45; }
 .verbal-entry-exhibits li span { color: var(--record-secondary); }
 .verbal-pass-unmatched { border-top: 1px solid var(--record-rule); }
-.verbal-pass-unmatched summary { cursor: pointer; font-weight: 600; font-size: .85rem; }
+.verbal-pass-unmatched summary { cursor: pointer; font-weight: 600; font-size: 13px; }
 .verbal-unmatched-body { padding-top: .8rem; }
 .verbal-unmatched-body h3 { margin-bottom: .5rem; }
 .verbal-unmatched-body .verbal-pass-entry + .verbal-pass-entry { margin-top: .65rem; }
-.verbal-unmatched-body > .verbal-pass-grid > div > p { font-size: .8rem; color: var(--record-secondary); }
-@media (max-width: 600px) {
+.verbal-unmatched-body > .verbal-pass-grid > div > p { font-size: 13px; color: var(--record-secondary); }
+@container (max-width: 420px) {
   .verbal-pass-grid { grid-template-columns: minmax(0, 1fr); }
-  .verbal-pass-matched, .verbal-pass-unmatched { padding: .8rem; }
+  .verbal-pass-matched, .verbal-pass-unmatched { padding-block: .8rem; }
 }
 
 .verbal-entry-reuse { display: grid; gap: .5rem; border-top: 1px solid var(--record-rule); padding-top: .5rem; }
-.verbal-entry-reuse p { color: var(--record-secondary); font-size: .78rem; }
+.verbal-entry-reuse p { color: var(--record-secondary); font-size: 13px; }
 .verbal-entry-reuse .verbal-prepare-question { min-height: 44px; height: auto; white-space: normal; padding: .5rem .65rem; }

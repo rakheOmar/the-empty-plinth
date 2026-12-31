@@ -1,4 +1,4 @@
-import { STARTER_QUESTIONS } from '@/lib/constants';
+import { FIRST_LEAD_ID, STARTER_QUESTIONS } from '@/lib/constants';
 import { custodyReplyRecordIds, isShareableExhibit } from '@/lib/evidence-access';
 import rawCase from '@/data/empty-plinth.json';
 import type { Card, CaseFile, Notebook, WitnessId } from '@/types/game';
@@ -164,6 +164,12 @@ export function getInterviewSuggestions(notebook: Notebook | null, witness: Witn
   return [...relevant, ...neutral].filter(unasked).slice(0, 3);
 }
 
+export function shouldGuideFirstSearch(notebook: Notebook | null): boolean {
+  return Boolean(notebook && !notebook.filed &&
+    notebook.leads.some((lead) => lead.id === FIRST_LEAD_ID) &&
+    notebook.cards.every((card) => rawCase.initial.includes(card.id)));
+}
+
 /** A reminder of the next investigative verb, not a clue or a preselected answer. */
 export function getDeskGuidance(notebook: Notebook | null): string | null {
   if (!notebook || notebook.filed) return null;
@@ -179,7 +185,7 @@ export function getDeskGuidance(notebook: Notebook | null): string | null {
   const hasTestimony = Object.values(notebook.transcript).some((turns) => turns.length > 0);
   if (hasTestimony) return 'Follow a testable detail from a witness’s account, and check it against an exhibit.';
 
-  const hasNewExhibit = notebook.cards.some((card) => !['accession', 'program', 'shelf'].includes(card.id));
+  const hasNewExhibit = notebook.cards.some((card) => !rawCase.initial.includes(card.id));
   if (hasNewExhibit) return 'Read a collected exhibit, then take it to a witness or use it to follow a lead.';
 
   return 'Choose a lead to examine or ask a witness for their account. Check what you hear against the records.';

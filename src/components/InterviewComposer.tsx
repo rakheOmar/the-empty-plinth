@@ -1,3 +1,4 @@
+import { InputGroup, InputGroupTextarea, InputGroupButton } from '@/components/ui/input-group';
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -10,7 +11,7 @@ import { getCustodyReplyGuidance } from '@/lib/investigation-guidance';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { MAX_QUESTION_BYTES, questionByteLength, formatSlotLabel, WITNESS_NAME } from '@/lib/constants';
 import { ArrowUp, Plus, X } from '@/components/Icons';
-import { Check, Clock, Paperclip } from '@phosphor-icons/react';
+import { CaretDown, Check, Clock, Paperclip } from '@phosphor-icons/react';
 
 export interface InterviewComposerProps {
   notebook: Notebook | null;
@@ -111,31 +112,36 @@ export function InterviewComposer({
   return (
     <div className="interview-composer" role="region" aria-label={`Interview actions for ${firstName}`} aria-busy={interviewBusy}>
       {pinChips.length > 0 && (
-        <div className="interview-attachments">
+        <details className="interview-attachments">
+          <summary>
+            <Paperclip size={15} aria-hidden="true" />
+            {pinChips.length} {pinChips.length === 1 ? 'exhibit' : 'exhibits'} attached
+            <CaretDown size={14} aria-hidden="true" />
+          </summary>
           {displayedChips.length > 0 && <div className="floating-pin-chips" aria-label="Attached exhibits">
-          {displayedChips.map((chip) => (
-            <Badge
-              key={chip.id}
-              variant="secondary"
-              asChild
-              className="floating-chip"
-              data-added={(sameWitness && !previous.current.pinned.includes(chip.id)) || undefined}
-            >
-              <button
-                type="button"
-                aria-label={`Detach ${chip.title}`}
-                title={chip.title}
-                onClick={(e) => {
-                  const focused = document.activeElement === e.currentTarget;
-                  onUnpin(chip.id);
-                  if (focused) attachRef.current?.focus({ preventScroll: true });
-                }}
+            {displayedChips.map((chip) => (
+              <Badge
+                key={chip.id}
+                variant="secondary"
+                asChild
+                className="floating-chip"
+                data-added={(sameWitness && !previous.current.pinned.includes(chip.id)) || undefined}
               >
-                <span>{chip.title}</span>
-                <X size={11} weight="bold" aria-hidden="true" />
-              </button>
-            </Badge>
-          ))}
+                <button
+                  type="button"
+                  aria-label={`Detach ${chip.title}`}
+                  title={chip.title}
+                  onClick={(e) => {
+                    const focused = document.activeElement === e.currentTarget;
+                    onUnpin(chip.id);
+                    if (focused) attachRef.current?.focus();
+                  }}
+                >
+                  <span>{chip.title}</span>
+                  <X size={11} weight="bold" aria-hidden="true" />
+                </button>
+              </Badge>
+            ))}
           </div>}
           <Button
             type="button"
@@ -145,23 +151,23 @@ export function InterviewComposer({
             title="Clear shared attachments. Your question and evidence collection stay unchanged."
             onClick={(event) => {
               const focused = document.activeElement === event.currentTarget;
-              if (onClearPins() && focused) attachRef.current?.focus({ preventScroll: true });
+              if (onClearPins() && focused) attachRef.current?.focus();
             }}
           >
             Clear attachments ({pinChips.length})
           </Button>
-        </div>
+        </details>
       )}
 
       <div className="interview-composer-tools">
-        <Select value={mode} onValueChange={(next) => onChangeMode(next as InterviewMode)}>
+        <Select<InterviewMode> value={mode} onValueChange={(next) => { if (next) onChangeMode(next); }}>
           <SelectTrigger className="interview-tool-select tool-select" aria-label="Interview mode" title={MODE_LABELS[mode]}>
             <span className="interview-control-stack">
               <span className="interview-control-label">Mode</span>
               <SelectValue data-changing={modeChanged || undefined}>{MODE_LABELS[mode]}</SelectValue>
             </span>
           </SelectTrigger>
-          <SelectContent side="top" align="start" position="popper" className="archival-popover interview-select-popover">
+          <SelectContent side="top" align="start" alignItemWithTrigger={false} className="archival-popover interview-select-popover">
             {modes.map((m) => (
               <SelectItem key={m} value={m} className="interview-select-item">
                 {MODE_LABELS[m]}
@@ -170,14 +176,14 @@ export function InterviewComposer({
           </SelectContent>
         </Select>
 
-        <Select value={stance} onValueChange={(next) => onChangeStance(next as Stance)}>
+        <Select<Stance> value={stance} onValueChange={(next) => { if (next) onChangeStance(next); }}>
           <SelectTrigger className="interview-tool-select tool-select" aria-label="Interview stance" title={STANCE_LABELS[stance]}>
             <span className="interview-control-stack">
               <span className="interview-control-label">Stance</span>
               <SelectValue data-changing={stanceChanged || undefined}>{STANCE_LABELS[stance]}</SelectValue>
             </span>
           </SelectTrigger>
-          <SelectContent side="top" align="start" position="popper" className="archival-popover interview-select-popover">
+          <SelectContent side="top" align="start" alignItemWithTrigger={false} className="archival-popover interview-select-popover">
             {(Object.keys(STANCE_LABELS) as Stance[]).map((s) => (
               <SelectItem key={s} value={s} className="interview-select-item">
                 {STANCE_LABELS[s]}
@@ -197,7 +203,7 @@ export function InterviewComposer({
               aria-expanded={pinOpen}
             >
               <Plus size={15} weight="regular" aria-hidden="true" />
-              <span className="interview-attach-label">
+              <span className="interview-attach-label" aria-hidden="true">
                 <span>Exhibits</span>
                 {pinChips.length > 0 && <span className="interview-attach-count">{pinChips.length}</span>}
               </span>
@@ -211,10 +217,10 @@ export function InterviewComposer({
             className="archival-popover pill-popover-content interview-exhibit-popover"
             aria-label="Attach collected exhibits"
           >
-            <header className="interview-exhibit-header">
+            <div className="interview-exhibit-header">
               <h2>{reply ? 'Custody reply exhibits' : 'Collected exhibits'}</h2>
               <span>{reply ? reply.attached.length : pinChips.length} attached</span>
-            </header>
+            </div>
             {availableAttachments.length > 0 ? (
               <ScrollArea className="interview-exhibit-scroll">
                 <div className="pin-popover-list">
@@ -283,10 +289,10 @@ export function InterviewComposer({
         </section>
       )}
 
-      <div className="composer-pill" data-over-budget={overBudget || undefined}>
+      <InputGroup aria-label="Witness prompt" className="composer-pill" data-over-budget={overBudget || undefined}>
         {mode === 'ask' ? (
           <>
-            <textarea
+            <InputGroupTextarea
               id="question"
               rows={2}
               enterKeyHint="send"
@@ -314,8 +320,9 @@ export function InterviewComposer({
             </span>
           </span>
         )}
-        <button
+        <InputGroupButton
           type="button"
+          size="sm"
           className={sendReady ? 'pill-send-btn ready' : 'pill-send-btn'}
           data-pending={interviewBusy || undefined}
           aria-label={interviewBusy ? 'Interview action in progress' : mode === 'ask' ? 'Send question' : `Send ${MODE_LABELS[mode].toLowerCase()} action`}
@@ -328,8 +335,8 @@ export function InterviewComposer({
           <span className="composer-send-label composer-working-label" aria-hidden="true">
             Working <Clock size={14} weight="regular" />
           </span>
-        </button>
-      </div>
+        </InputGroupButton>
+      </InputGroup>
     </div>
   );
 }

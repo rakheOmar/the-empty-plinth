@@ -61,6 +61,7 @@ export function VerbalPassComparison({ notebook, witness, closed, busy, onPrepar
   if (!notebook) return null;
   const comparison = compareVerbalRecords(notebook.transcript[witness] ?? [], witness);
   const { matched, onlyFirst, onlySecond, firstCount, secondCount } = comparison;
+  const total = firstCount + secondCount;
   const changed = matched.filter(pair => pair.changed).length;
   const current = notebook.witnesses.find(item => item.id === witness);
   const hasUnmatched = onlyFirst.length > 0 || onlySecond.length > 0;
@@ -69,15 +70,17 @@ export function VerbalPassComparison({ notebook, witness, closed, busy, onPrepar
     <section className="narrative-paper verbal-pass-folio" aria-label={`Recorded statements from ${name}`}>
       <header className="case-record-heading">
         <h2>{name}’s witness statements</h2>
-        <span className="case-record-count">{firstCount + secondCount} recorded</span>
+        {total > 0 && <span className="case-record-count">{total} recorded</span>}
       </header>
-      <div className="verbal-pass-guidance">
-        <p>Compare actual responses from this witness. Highlighted wording differs between comparable records; it is not proof of a contradiction.</p>
-        <div className="case-pass-register verbal-pass-register" aria-label="Verbal record counts">
-          <div><strong>Pass 1</strong><span>{firstCount ? `${firstCount} record${firstCount === 1 ? '' : 's'}` : 'No verbal records'}</span></div>
-          <div><strong>Pass 2</strong><span>{secondCount ? `${secondCount} record${secondCount === 1 ? '' : 's'}` : current?.pass === 2 ? 'No verbal records' : 'Not started'}</span></div>
+      {total > 0 && (
+        <div className="verbal-pass-guidance">
+          <p>Compare actual responses from this witness. Highlighted wording differs between comparable records; it is not proof of a contradiction.</p>
+          <div className="case-pass-register verbal-pass-register" aria-label="Verbal record counts">
+            <div><strong>Pass 1</strong><span>{firstCount ? `${firstCount} record${firstCount === 1 ? '' : 's'}` : 'No verbal records'}</span></div>
+            <div><strong>Pass 2</strong><span>{secondCount ? `${secondCount} record${secondCount === 1 ? '' : 's'}` : current?.pass === 2 ? 'No verbal records' : 'Not started'}</span></div>
+          </div>
         </div>
-      </div>
+      )}
       {matched.length > 0 && (
         <div className="verbal-pass-matched" aria-label="Matched witness records">
           <header><h3>Comparable records</h3><span>{changed} of {matched.length} changed wording</span></header>

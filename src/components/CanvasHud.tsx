@@ -9,6 +9,7 @@ export interface CanvasHudProps {
   route: NavRoute;
   modelHealth: ModelHealthState;
   modelMessage: string;
+  onModelClick?: () => void;
   renderMode: RenderMode;
   renderReason: string;
   muted: boolean;
@@ -22,6 +23,7 @@ export function CanvasHud({
   route,
   modelHealth,
   modelMessage,
+  onModelClick,
   renderMode,
   renderReason,
   muted,
@@ -38,7 +40,8 @@ export function CanvasHud({
     : renderReason === 'Static view' ? 'Switched to still for smoother rendering'
     : renderReason === 'WebGL context lost' ? '3D interrupted, waiting to restore'
     : '3D unavailable · choose 3D to retry';
-  const contextVisible = isStill || hasProgress;
+  const showStillNote = isStill && route === 'witness';
+  const contextVisible = showStillNote || hasProgress || Boolean(recoveryNote);
 
   return (
     <section
@@ -49,13 +52,20 @@ export function CanvasHud({
       data-recovery={Boolean(recoveryNote)}
     >
       <div className="hud-main">
+        {onModelClick ? (
+          <Button variant="ghost" className="hud-pill status" id="model-pill" data-health={modelHealth}
+            aria-haspopup="dialog" onClick={onModelClick}>
+            <i className={`status-dot ${modelHealth}`} id="model-dot" aria-hidden="true" />
+            <span id="model-text">{modelMessage}</span>
+          </Button>
+        ) : (
         <div className="hud-pill status" id="model-pill" role="status" data-health={modelHealth} title={modelMessage}>
           <i className={`status-dot ${modelHealth}`} id="model-dot" aria-hidden="true" />
           <span className="hud-readout">
-            <span className="hud-label" aria-hidden="true">Testimony</span>
             <span id="model-text" className="model-status-text">{modelMessage}</span>
           </span>
         </div>
+        )}
 
         <Tooltip>
           <TooltipTrigger asChild>
@@ -87,7 +97,7 @@ export function CanvasHud({
         </ToggleGroup>
       </div>
       <div className="hud-context" data-visible={contextVisible}>
-        {isStill && <span className="hud-scene-note">{route === 'witness' ? 'Archive still, not a live witness' : 'Archive still'}</span>}
+        {showStillNote && <span className="hud-scene-note">Archive still, not a live witness</span>}
         {recoveryNote && <span className="hud-recovery-note" title={renderReason}>{recoveryNote}</span>}
         <div className="stage-progress" id="render-progress" role="status" aria-live="polite" aria-atomic="true">
           {progressMessage}

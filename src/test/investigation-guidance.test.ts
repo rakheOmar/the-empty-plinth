@@ -157,6 +157,25 @@ describe('source-aware interview guidance', () => {
 });
 
 describe('novice desk prompts', () => {
+  it('gives the same first action at the end of the intro and after skipping it', () => {
+    const notebook = freshCase();
+    const props = {
+      notebook, seatedWitness: 'arthur' as const, renderMode: 'static' as const,
+      onIntroNext: vi.fn(), onIntroSkip: vi.fn(), onNavigate: vi.fn(),
+    };
+    const intro = renderToStaticMarkup(createElement(DeskView, { ...props, introStep: 2 }));
+    const desk = renderToStaticMarkup(createElement(DeskView, { ...props, introStep: null }));
+    expect(intro).toContain('Start by searching the side-door records');
+    expect(intro).toContain('Open side-door lead');
+    expect(desk).toContain('Find the time capsule and file what the records prove.');
+    expect(desk).toContain('Open side-door lead');
+
+    addCards(notebook, ['transfer']);
+    const progressed = renderToStaticMarkup(createElement(DeskView, { ...props, introStep: null }));
+    expect(progressed).not.toContain('Open side-door lead');
+    expect(progressed).toContain('Check leads');
+  });
+
   it('moves guidance from exploration to verification, never a hidden answer', () => {
     const notebook = freshCase();
     expect(getDeskGuidance(notebook)).toMatch(/Choose a lead.*ask a witness/);
