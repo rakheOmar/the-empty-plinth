@@ -1,0 +1,13 @@
+# Judge-accessible live hosting: verified constraints, not a deployment
+
+The project currently has a tested local production Bun server and actual loopback Minico inference. The hackathon requires a working judge-accessible link, so static hosting alone is not sufficient. The exact model is 1.10 GB on disk and the shared-VM native runtime observed roughly 2 GB peak RSS, in addition to app/system overhead. A public model endpoint needs a separately approved access, rate and capacity plan. No account was created, provider charged, app uploaded or public endpoint exposed.
+
+Official provider documentation checked 30 December 2026:
+
+| Option | Current documented constraints | Assessment |
+|---|---|---|
+| [Devsky free](https://devsky.cloud/pricing) | 4 shared vCPU / 8 GB / 30 GB, Debian x86 VM, first free per account/IP, free starts may reject datacenter/VPN links; provider warns about idle removal and termination/persistence limits | Conditional fit if the existing account's VM is available and the user approves ingress. Public HTTPS ingress not verified, retention not guaranteed. Never create fake load to evade a provider's idle policy. |
+| [Oracle Cloud Always Free](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) | Ampere A1 2 OCPU / 12 GB Always Free at check, ARM64, capacity not guaranteed, idle reclamation; [signup FAQ](https://www.oracle.com/cloud/free/faq/) describes card verification | RAM is plausible, but require ARM64 compatible runtime, real on-host inference timing and verified availability. Not a guaranteed no-card or deadline-ready option. |
+| [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview) | CPU Basic listed as 2 vCPU / 16 GB and $0 compute, but current new Docker/Gradio CPU Basic Spaces require eligible paid account plan; protected visibility also paid. Free ZeroGPU Gradio is different architecture/quota. | Do not assume a new free Docker Space is available for this exact native Bun + llama.cpp app; no substitute model. |
+
+No guaranteed persistent, no-card, zero-cost judge-ready option was verified. Do not charge or publish without the owner's direction. Once a target is authorized, install the pinned model/runtime on that host, serve the built site and allowlisted same-origin Minico routes behind an approved TLS frontend, keep the raw Minico listener private, enforce appropriate public access/rate budgets and capacity, then test the externally reachable URL with an actual model-backed turn. The tested loopback Bun server deliberately rejects non-loopback Host; it is a local deployment readiness component, not an already public server.

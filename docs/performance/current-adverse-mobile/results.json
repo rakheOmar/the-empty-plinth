@@ -1,0 +1,313 @@
+{
+  "scope": "current 0246774 built runtime, cold actual Chromium 390x844, reduced motion, muted, 4x CPU, 1.5Mbps 150ms network, controlled local health only",
+  "status": "passed",
+  "checks": [
+    "Cold Still loaded without renderer/manifest/GLB",
+    "First actual search accepted before drop",
+    "Actual offline documentary search still accepted",
+    "Reconnect restored health and correctly decoded Arthur still",
+    "Reconnect preserved exact accepted journal",
+    "No renderer/GLB or actual model completion during entire Still run",
+    "No page exceptions"
+  ],
+  "readyWallMs": 4912.4970840000005,
+  "initial": {
+    "requests": 9,
+    "scriptBytes": 221350,
+    "scripts": [
+      "/assets/index-DhmgMiy8.js"
+    ],
+    "manifest": 0,
+    "glbs": [],
+    "failed": []
+  },
+  "initialRequests": [
+    {
+      "url": "http://127.0.0.1:5828/?render=static",
+      "type": "Document",
+      "time": 14445.886739,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 540,
+      "path": "/"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-j4a_9l18.css",
+      "type": "Stylesheet",
+      "time": 14446.144236,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 43263,
+      "path": "/assets/index-j4a_9l18.css"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-DhmgMiy8.js",
+      "type": "Script",
+      "time": 14446.141916,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 221350,
+      "path": "/assets/index-DhmgMiy8.js"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+      "type": "Font",
+      "time": 14448.564655,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 49284,
+      "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+      "type": "Font",
+      "time": 14448.578696,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 61904,
+      "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/icon.svg",
+      "type": "Image",
+      "time": 14449.654577,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 538,
+      "path": "/assets/icon.svg"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/engine-cQvF486H.wasm",
+      "type": "Fetch",
+      "time": 14449.152106,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 100133,
+      "path": "/assets/engine-cQvF486H.wasm"
+    },
+    {
+      "url": "http://127.0.0.1:5828/minico/health",
+      "type": "Fetch",
+      "time": 14449.212946,
+      "finished": false,
+      "status": 503,
+      "path": "/minico/health"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+      "type": "Image",
+      "time": 14449.649981,
+      "finished": false,
+      "status": 200,
+      "path": "/fallback/establishing.webp"
+    }
+  ],
+  "firstEvidenceWallMs": 7145.810382,
+  "journalBeforeOffline": [
+    {
+      "op": "search",
+      "id": "maintenance"
+    }
+  ],
+  "journalOffline": [
+    {
+      "op": "search",
+      "id": "maintenance"
+    },
+    {
+      "op": "search",
+      "id": "annex"
+    }
+  ],
+  "journalAfterReconnect": [
+    {
+      "op": "search",
+      "id": "maintenance"
+    },
+    {
+      "op": "search",
+      "id": "annex"
+    }
+  ],
+  "all": {
+    "requests": 13,
+    "scriptBytes": 221350,
+    "scripts": [
+      "/assets/index-DhmgMiy8.js"
+    ],
+    "manifest": 0,
+    "glbs": [],
+    "failed": []
+  },
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5828/?render=static",
+      "type": "Document",
+      "time": 14445.886739,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 540,
+      "path": "/"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-j4a_9l18.css",
+      "type": "Stylesheet",
+      "time": 14446.144236,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 43263,
+      "path": "/assets/index-j4a_9l18.css"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-DhmgMiy8.js",
+      "type": "Script",
+      "time": 14446.141916,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 221350,
+      "path": "/assets/index-DhmgMiy8.js"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+      "type": "Font",
+      "time": 14448.564655,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 49284,
+      "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+      "type": "Font",
+      "time": 14448.578696,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 61904,
+      "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/icon.svg",
+      "type": "Image",
+      "time": 14449.654577,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 538,
+      "path": "/assets/icon.svg"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/engine-cQvF486H.wasm",
+      "type": "Fetch",
+      "time": 14449.152106,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 100133,
+      "path": "/assets/engine-cQvF486H.wasm"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+      "type": "Image",
+      "time": 14449.649981,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 169233,
+      "path": "/fallback/establishing.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/evidence.webp",
+      "type": "Image",
+      "time": 14452.069809,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 82486,
+      "path": "/fallback/evidence.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/leads.webp",
+      "type": "Image",
+      "time": 14462.117576,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 77142,
+      "path": "/fallback/leads.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/minico/health",
+      "type": "Fetch",
+      "time": 14466.985344,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 213,
+      "path": "/minico/health"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/witness-arthur-neutral.webp",
+      "type": "Image",
+      "time": 14468.141981,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 53418,
+      "path": "/fallback/witness-arthur-neutral.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/minico/health",
+      "type": "Fetch",
+      "time": 14449.212946,
+      "finished": false,
+      "status": 503,
+      "path": "/minico/health"
+    }
+  ],
+  "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "pageErrors": [],
+  "health": [
+    {
+      "path": "/minico/health",
+      "status": 503
+    },
+    {
+      "path": "/minico/health",
+      "status": 200
+    }
+  ],
+  "marks": {
+    "marks": {
+      "shell": 3760,
+      "interactReady": 4529.700000001118
+    },
+    "longTasks": [
+      296,
+      1563,
+      215,
+      50,
+      166,
+      50,
+      277,
+      127,
+      546,
+      62,
+      130,
+      99,
+      53,
+      112,
+      388,
+      111,
+      94,
+      55,
+      924,
+      139,
+      55
+    ]
+  }
+}

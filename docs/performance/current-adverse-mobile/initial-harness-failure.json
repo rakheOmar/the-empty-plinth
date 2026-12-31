@@ -1,0 +1,231 @@
+{
+  "scope": "current 0246774 built runtime, cold actual Chromium 390x844, reduced motion, muted, 4x CPU, 1.5Mbps 150ms network, controlled local health only",
+  "status": "failed",
+  "checks": [
+    "Cold Still loaded without renderer/manifest/GLB"
+  ],
+  "readyWallMs": 5113.236571,
+  "initial": {
+    "requests": 9,
+    "scriptBytes": 221350,
+    "scripts": [
+      "/assets/index-DhmgMiy8.js"
+    ],
+    "manifest": 0,
+    "glbs": [],
+    "failed": []
+  },
+  "initialRequests": [
+    {
+      "url": "http://127.0.0.1:5828/?render=static",
+      "type": "Document",
+      "time": 14408.154045,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 540,
+      "path": "/"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-j4a_9l18.css",
+      "type": "Stylesheet",
+      "time": 14408.337689,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 43263,
+      "path": "/assets/index-j4a_9l18.css"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-DhmgMiy8.js",
+      "type": "Script",
+      "time": 14408.335505,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 221350,
+      "path": "/assets/index-DhmgMiy8.js"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/icon.svg",
+      "type": "Image",
+      "time": 14411.088379,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 538,
+      "path": "/assets/icon.svg"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+      "type": "Font",
+      "time": 14410.624599,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 49284,
+      "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+      "type": "Font",
+      "time": 14410.641755,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 61904,
+      "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/engine-cQvF486H.wasm",
+      "type": "Fetch",
+      "time": 14411.001652,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 100133,
+      "path": "/assets/engine-cQvF486H.wasm"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+      "type": "Image",
+      "time": 14411.080882,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 169233,
+      "path": "/fallback/establishing.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/minico/health",
+      "type": "Fetch",
+      "time": 14411.033116,
+      "finished": false,
+      "status": 503,
+      "path": "/minico/health"
+    }
+  ],
+  "error": "locator.waitFor: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Accession card', { exact: true }).first() to be visible\u001b[22m\n\u001b[2m    24 × locator resolved to hidden <span class=\"exhibit-index-title\">Accession card</span>\u001b[22m\n\n    at /workspace/scratch/26ebbbd6b481/latest-adverse-current/current-adverse.mjs:103:168",
+  "requests": [
+    {
+      "url": "http://127.0.0.1:5828/?render=static",
+      "type": "Document",
+      "time": 14408.154045,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 540,
+      "path": "/"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-j4a_9l18.css",
+      "type": "Stylesheet",
+      "time": 14408.337689,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 43263,
+      "path": "/assets/index-j4a_9l18.css"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/index-DhmgMiy8.js",
+      "type": "Script",
+      "time": 14408.335505,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 221350,
+      "path": "/assets/index-DhmgMiy8.js"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/icon.svg",
+      "type": "Image",
+      "time": 14411.088379,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 538,
+      "path": "/assets/icon.svg"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+      "type": "Font",
+      "time": 14410.624599,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 49284,
+      "path": "/assets/inter-latin-wght-normal-CYcOjjCb.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+      "type": "Font",
+      "time": 14410.641755,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 61904,
+      "path": "/assets/newsreader-latin-wght-normal-CdQabY9l.woff2"
+    },
+    {
+      "url": "http://127.0.0.1:5828/assets/engine-cQvF486H.wasm",
+      "type": "Fetch",
+      "time": 14411.001652,
+      "finished": true,
+      "status": 200,
+      "encoding": "gzip",
+      "encodedBytes": 100133,
+      "path": "/assets/engine-cQvF486H.wasm"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/establishing.webp",
+      "type": "Image",
+      "time": 14411.080882,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 169233,
+      "path": "/fallback/establishing.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/fallback/evidence.webp",
+      "type": "Image",
+      "time": 14414.148279,
+      "finished": true,
+      "status": 200,
+      "encodedBytes": 82486,
+      "path": "/fallback/evidence.webp"
+    },
+    {
+      "url": "http://127.0.0.1:5828/minico/health",
+      "type": "Fetch",
+      "time": 14411.033116,
+      "finished": false,
+      "status": 503,
+      "path": "/minico/health"
+    }
+  ],
+  "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ],
+  "pageErrors": [],
+  "health": [
+    {
+      "path": "/minico/health",
+      "status": 503
+    }
+  ],
+  "marks": {
+    "marks": {
+      "shell": 2926.7999999988824,
+      "interactReady": 4777
+    },
+    "longTasks": [
+      141,
+      963,
+      80,
+      50,
+      57,
+      58,
+      85,
+      232,
+      51,
+      318,
+      255
+    ]
+  }
+}

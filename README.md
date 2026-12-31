@@ -34,7 +34,7 @@ On mobile, swipe the notebook tab rail or use Expand for more reading space. Sti
 
 ## Live witness AI (Minico)
 
-Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline. For reproducible Linux local installation (pinned GGUF and llama.cpp checksums), see [verified Minico setup](tools/minico/README.md). If you choose to play locally on a Windows NVIDIA laptop, see the [optional pinned Windows setup](tools/minico/WINDOWS.md) (upstream artifact hashes verified; physical Windows runtime untested). For production reverse-proxy setup, environment variables, and error handling, see [Minico deployment](docs/refactor/services.md).
+Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline. For reproducible Linux local installation (pinned GGUF and llama.cpp checksums), see [verified Minico setup](tools/minico/README.md). If you choose to play locally on a Windows NVIDIA laptop, see the [optional pinned Windows setup](tools/minico/WINDOWS.md) (upstream artifact hashes verified; physical Windows runtime untested). For production reverse-proxy setup, environment variables, and error handling, see [Minico deployment](docs/refactor/services.md). A bounded [local production Bun server](tools/deploy/README.md) serves the built app and two explicit loopback Minico routes without exposing your project publicly.
 
 ## Tests & build
 

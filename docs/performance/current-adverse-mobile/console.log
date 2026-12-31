@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "checks": [
+    "Cold Still loaded without renderer/manifest/GLB",
+    "First actual search accepted before drop",
+    "Actual offline documentary search still accepted",
+    "Reconnect restored health and correctly decoded Arthur still",
+    "Reconnect preserved exact accepted journal",
+    "No renderer/GLB or actual model completion during entire Still run",
+    "No page exceptions"
+  ],
+  "readyWallMs": 4912.4970840000005,
+  "firstEvidenceWallMs": 7145.810382,
+  "initial": {
+    "requests": 9,
+    "scriptBytes": 221350,
+    "scripts": [
+      "/assets/index-DhmgMiy8.js"
+    ],
+    "manifest": 0,
+    "glbs": [],
+    "failed": []
+  },
+  "all": {
+    "requests": 13,
+    "scriptBytes": 221350,
+    "scripts": [
+      "/assets/index-DhmgMiy8.js"
+    ],
+    "manifest": 0,
+    "glbs": [],
+    "failed": []
+  },
+  "health": [
+    {
+      "path": "/minico/health",
+      "status": 503
+    },
+    {
+      "path": "/minico/health",
+      "status": 200
+    }
+  ]
+}
