@@ -5,6 +5,7 @@ import type { CastManifest } from '@/types/game';
 
 const state = vi.hoisted(() => ({
   load: vi.fn(),
+  actorFetch: vi.fn(),
   roomFetch: vi.fn(),
   roomParse: vi.fn(),
   scene: null as any,
@@ -35,7 +36,7 @@ vi.mock('three', async (importOriginal) => {
   };
 });
 vi.mock('three/addons/loaders/GLTFLoader.js', () => ({
-  GLTFLoader: class { loadAsync(path: string) { return state.load(path); } parseAsync(bytes: ArrayBuffer, path: string) { return state.roomParse(bytes,path); } },
+  GLTFLoader: class { parseAsync(bytes: ArrayBuffer, path: string) { return path === '/assets/' ? state.roomParse(bytes,path) : state.load(new TextDecoder().decode(bytes)); } },
 }));
 vi.mock('three/addons/environments/RoomEnvironment.js', () => ({
   RoomEnvironment: class { dispose() {} },
@@ -93,7 +94,7 @@ function setup(mobile = true, reduced = true) {
   vi.stubGlobal('window', { get innerWidth(){return viewport.width}, get innerHeight(){return viewport.height}, addEventListener() {}, removeEventListener() {}, setTimeout(cb: () => void) {const id=++state.timeoutSeq;state.timeouts.set(id,cb);return id}, clearTimeout(id:number) {state.timeouts.delete(id)} });
   vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => null }) });
   vi.stubGlobal('ResizeObserver', class { constructor(cb:()=>void) { state.frameResize=cb } observe() {} disconnect() {} });
-  vi.stubGlobal('fetch', vi.fn(async (path: string, init: RequestInit) => path.includes('/assets/desk-') ? state.roomFetch(path,init) : { ok: false }));
+  vi.stubGlobal('fetch', vi.fn(async (path: string, init: RequestInit) => path.includes('/assets/desk-') ? state.roomFetch(path,init) : path.startsWith('/cast/') ? state.actorFetch(path,init) : { ok: false }));
   const classes = new Set<string>();
   const canvas = { getContext: () => ({}),style:{cursor:''}, addEventListener(name:string,handler:(event:any)=>void) {state.canvasEvents.set(name,handler)}, removeEventListener(name:string) {state.canvasEvents.delete(name)} };
   const element = {
@@ -118,7 +119,9 @@ async function boot(mobile = true, reduced = true) {
 }
 
 const active = (id: string) => state.scene?.getObjectByName(`character_${id}`) as THREE.Group | undefined;
-const requests = (path: string) => (path.includes('/assets/desk-') ? state.roomFetch : state.load).mock.calls.filter(([arg]) => arg === path).length;
+const requests = (path: string) => (path.includes('/assets/desk-') ? state.roomFetch : state.actorFetch).mock.calls.filter(([arg]) => arg === path).length;
+const parsed = (path: string) => state.load.mock.calls.filter(([arg]) => arg === path).length;
+const actorResponse = (path: string) => new Response(new TextEncoder().encode(path));
 const roomResponse = () => new Response(new Uint8Array([1,2,3]),{headers:{'Content-Length':'3'}});
 
 beforeEach(() => {
@@ -132,6 +135,8 @@ beforeEach(() => {
   state.canvasEvents.clear();
   state.load.mockReset();
   state.load.mockImplementation(async (path: string) => model(path));
+  state.actorFetch.mockReset();
+  state.actorFetch.mockImplementation(async (path: string) => actorResponse(path));
   state.roomFetch.mockReset();
   state.roomFetch.mockImplementation(async () => roomResponse());
   state.roomParse.mockReset();
@@ -198,6 +203,7 @@ describe('stage identity reuse', () => {
     const held = deferred<ReturnType<typeof model>>();
     state.load.mockImplementation((path: string) => path.includes('june-') ? held.promise : Promise.resolve(model(path)));
     const old = stage.showCharacters(['june'], 'cast');
+    await vi.waitFor(()=>expect(parsed('/cast/june-mobile.glb')).toBe(1));
     await stage.showCharacters(['sato'], 'cast');
     const current = active('sato');
     expect(current).toBeDefined();
@@ -205,10 +211,80 @@ describe('stage identity reuse', () => {
     const discarded = vi.spyOn(stale.mesh.geometry, 'dispose');
     held.resolve(stale);
     await old;
-    expect(discarded).toHaveBeenCalledTimes(1);
+    await vi.waitFor(()=>expect(discarded).toHaveBeenCalledTimes(1));
     expect(active('june')).toBeUndefined();
     expect(active('sato')).toBe(current);
     expect([...state.scene.children].filter((node:THREE.Object3D) => node.getObjectByName('character_sato'))).toHaveLength(1);
+    stage.dispose();
+  });
+
+  it('aborts the superseded actor transport without parsing it, sharing same-ID requests until replacement', async () => {
+    const {stage}=await boot();
+    const warn=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    state.actorFetch.mockImplementation((path:string,init:RequestInit)=>path.includes('june-')?new Promise((_resolve,reject)=>init.signal!.addEventListener('abort',()=>reject(new Error('aborted')))):Promise.resolve(actorResponse(path)));
+    const first=stage.showCharacters(['june'],'cast');
+    const shared=stage.showCharacters(['june'],'desk','polite');
+    expect(requests('/cast/june-mobile.glb')).toBe(1);
+    const signal=state.actorFetch.mock.calls.find(([path])=>path==='/cast/june-mobile.glb')![1].signal;
+    await stage.showCharacters(['sato'],'cast');
+    await Promise.all([first,shared]);
+    expect(signal.aborted).toBe(true);
+    expect(parsed('/cast/june-mobile.glb')).toBe(0);
+    expect(active('sato')).toBeDefined();
+    expect(active('june')).toBeUndefined();
+    expect(warn).not.toHaveBeenCalled();
+    stage.dispose();
+  });
+
+  it('aborts Arthur mug transport on replacement and disposes its already-parsed actor once', async () => {
+    const {stage}=await boot();
+    const warn=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const arthur=model('arthur'), cleaned=vi.spyOn(arthur.mesh.geometry,'dispose');
+    state.load.mockImplementation(async path=>path.includes('arthur-')?arthur:model(path));
+    state.actorFetch.mockImplementation((path:string,init:RequestInit)=>path.includes('mug.glb')?new Promise((_resolve,reject)=>init.signal!.addEventListener('abort',()=>reject(new Error('aborted')))):Promise.resolve(actorResponse(path)));
+    const old=stage.showCharacters(['arthur'],'cast');
+    await vi.waitFor(()=>expect(requests('/cast/mug.glb')).toBe(1));
+    const signal=state.actorFetch.mock.calls.find(([path])=>path==='/cast/mug.glb')![1].signal;
+    await stage.showCharacters(['sato'],'cast');
+    await old;
+    expect(signal.aborted).toBe(true);
+    expect(parsed('/cast/mug.glb')).toBe(0);
+    expect(cleaned).toHaveBeenCalledTimes(1);
+    expect(active('arthur')).toBeUndefined();
+    expect(active('sato')).toBeDefined();
+    expect(warn).not.toHaveBeenCalled();
+    stage.dispose();
+  });
+
+  it('discards an aborted late mug parse separately from Arthur and keeps newer Sato', async () => {
+    const {stage}=await boot();
+    const warn=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const arthur=model('arthur'), arthurCleaned=vi.spyOn(arthur.mesh.geometry,'dispose');
+    const delayed=deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation(path=>path.includes('mug.glb')?delayed.promise:Promise.resolve(path.includes('arthur-')?arthur:model(path)));
+    const old=stage.showCharacters(['arthur'],'cast');
+    await vi.waitFor(()=>expect(parsed('/cast/mug.glb')).toBe(1));
+    await stage.showCharacters(['sato'],'cast');
+    await old;
+    const current=active('sato');
+    expect(arthurCleaned).toHaveBeenCalledTimes(1);
+    const mug=model('mug'), mugCleaned=vi.spyOn(mug.mesh.geometry,'dispose');
+    delayed.resolve(mug);
+    await vi.waitFor(()=>expect(mugCleaned).toHaveBeenCalledTimes(1));
+    expect(arthurCleaned).toHaveBeenCalledTimes(1);
+    expect(active('sato')).toBe(current);
+    expect(active('arthur')).toBeUndefined();
+    expect(warn).not.toHaveBeenCalled();
+    stage.dispose();
+  });
+
+  it('keeps the current Arthur actor when the optional mug genuinely fails', async () => {
+    const {stage}=await boot();
+    const warn=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    state.load.mockImplementation(async path=>{if(path.includes('mug.glb'))throw new Error('missing prop');return model(path)});
+    await stage.showCharacters(['arthur'],'cast');
+    expect(active('arthur')?.children).toHaveLength(1);
+    expect(warn).toHaveBeenCalledTimes(1);
     stage.dispose();
   });
 
@@ -218,6 +294,7 @@ describe('stage identity reuse', () => {
     const held = deferred<ReturnType<typeof model>>();
     state.load.mockImplementation((path: string) => path.includes('june-') ? held.promise : Promise.resolve(model(path)));
     const pending = stage.showCharacters(['june'], 'cast');
+    await vi.waitFor(()=>expect(parsed('/cast/june-mobile.glb')).toBe(1));
     held.reject(new Error('Connection lost'));
     await pending;
     expect(progress.at(-1)).toBe('');
@@ -234,13 +311,14 @@ describe('stage identity reuse', () => {
     const held = deferred<ReturnType<typeof model>>();
     state.load.mockImplementation(() => held.promise);
     const pending = stage.showCharacters(['june'], 'cast');
+    await vi.waitFor(()=>expect(parsed('/cast/june-mobile.glb')).toBe(1));
     await stage.showCharacters([], 'desk');
     const asset = model('june');
     const discarded = vi.spyOn(asset.mesh.geometry, 'dispose');
     held.resolve(asset);
     await pending;
     expect(active('june')).toBeUndefined();
-    expect(discarded).toHaveBeenCalledTimes(1);
+    await vi.waitFor(()=>expect(discarded).toHaveBeenCalledTimes(1));
     expect(progress.at(-1)).toBe('');
     stage.dispose();
   });
@@ -552,6 +630,56 @@ describe('stage startup snapshots and shadow safety', () => {
     expect(requests('/cast/june-mobile.glb')).toBe(1);
     const mesh=june!.children[0].children[0] as THREE.Mesh;
     expect(mesh.morphTargetInfluences?.[0]).toBe(.6);
+    stage.dispose();
+  });
+
+  it.each(['current-first','stale-first'] as const)('opens the latest cast actor, not the initial pending actor (%s)', async order => {
+    const june=deferred<ReturnType<typeof model>>(), sato=deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation(path=>path.includes('june-')?june.promise:path.includes('sato-')?sato.promise:Promise.resolve(model(path)));
+    const {stage,modes,progress}=setup(true,false);
+    await stage.updatePresentation({route:'cast',character:'june',mood:'neutral',board:{}});
+    await vi.waitFor(()=>expect(parsed('/cast/june-mobile.glb')).toBe(1));
+    const later=stage.updatePresentation({route:'cast',character:'sato',mood:'neutral',board:{}});
+    await vi.waitFor(()=>expect(parsed('/cast/sato-mobile.glb')).toBe(1));
+    const stale=model('june'), cleanup=vi.spyOn(stale.mesh.geometry,'dispose'), current=model('sato');
+    if(order==='stale-first') {
+      june.resolve(stale);
+      await vi.waitFor(()=>expect(cleanup).toHaveBeenCalledTimes(1));
+      expect(modes).not.toContain('3d');
+      expect(progress.at(-1)).toBe('Loading model…');
+    }
+    sato.resolve(current);
+    await later;
+    await vi.waitFor(()=>expect(modes.at(-1)).toBe('3d'));
+    expect(active('sato')).toBeDefined();
+    expect(active('june')).toBeUndefined();
+    if(order==='current-first') {
+      june.resolve(stale);
+      await vi.waitFor(()=>expect(cleanup).toHaveBeenCalledTimes(1));
+      expect(active('sato')).toBeDefined();
+      expect(modes.at(-1)).toBe('3d');
+    }
+    stage.dispose();
+  });
+
+  it('starts latest actor after two superseded requests and ignores their late failure', async () => {
+    const june=deferred<ReturnType<typeof model>>(), sato=deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation(path=>path.includes('june-')?june.promise:path.includes('sato-')?sato.promise:Promise.resolve(model(path)));
+    const {stage,modes}=setup(true,false);
+    await stage.updatePresentation({route:'cast',character:'june',mood:'neutral',board:{}});
+    await vi.waitFor(()=>expect(parsed('/cast/june-mobile.glb')).toBe(1));
+    const middle=stage.updatePresentation({route:'cast',character:'sato',mood:'neutral',board:{}});
+    await vi.waitFor(()=>expect(parsed('/cast/sato-mobile.glb')).toBe(1));
+    await stage.updatePresentation({route:'cast',character:'arthur',mood:'neutral',board:{}});
+    await vi.waitFor(()=>expect(modes.at(-1)).toBe('3d'));
+    const activeArthur=active('arthur');
+    expect(activeArthur).toBeDefined();
+    june.reject(new Error('stale failed'));
+    sato.resolve(model('sato'));
+    await middle;
+    expect(active('arthur')).toBe(activeArthur);
+    expect(active('june')).toBeUndefined();
+    expect(active('sato')).toBeUndefined();
     stage.dispose();
   });
 

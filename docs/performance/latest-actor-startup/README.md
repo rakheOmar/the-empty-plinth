@@ -1,0 +1,13 @@
+# Latest actor startup ownership
+
+Actual fresh 390×844 mobile Chromium on exact f75351b before edits, then candidate, actual user navigation Still → Cast → June → 3D → Mina Sato. 4× CPU, local production Brotli sidecars, 5MB/s and 20ms CDP; controlled Playwright HTTP response gate held only actual June and Sato model requests. Both orders separately fresh contexts. No model or external HTTP(S), no page exceptions. First attempt harness stopped before measured data because Radix single ToggleGroup exposes radio role (not button); retained script/log, fixed selector. Actual asset HTTP200 Brotli in all completed responses. All four recovered after both gates released.
+
+| Response order and observed moment | Baseline | Candidate |
+|---|---|---|
+| Current Sato response completed, load progress empty, June held | Still, 68 cumulative draws | Live WebGL, 82 cumulative draws |
+| Stale June response completed, current Sato held | Live WebGL, 72 draws, progress prematurely cleared | Still, 68 draws, `Loading model…` remains |
+| Both released | Live after stale completed (B-first), or after current completed (A-first) | Live latest selected Sato, 82 draws both arms |
+
+Baseline B-first Sato HTTP finished at 11.954s absolute harness time, UI still with no progress at 14.680s; June gate released at 17.798s before actual live sampled at 22.379s. Candidate Sato HTTP finished at 18.701s, live while June still held sampled 24.789s; June gate released at 24.796s, live remains. A-first baseline live before Sato HTTP continued; candidate waits for Sato, with accurate progress. User-visible selected heading and accessible radio both Mina Sato for observed moments. This is a controlled order/correctness experiment, not a matched latency benchmark; no visual pixel identity/character recognition claim. State-level tests assert current actor actual scene graph identity, stale geometry disposal, both completion orders, two superseded requests and stale failure; no stale attachment. Existing stage model loading remains; no cancellation of character transport yet. Ready Still warm behavior unchanged; adjacent room-ready Still selection issue not claimed fixed (currently UI Still selected during pending, not independently reproduced). Three geometry/animation files unchanged.
+
+TypeScript clean, 340 Vitest passed (one opt-in stress skipped, earlier separately passed), 7 Bun tests/83 assertions, build:local all 16 sidecars. Actual initial `showCharacters` still starts, startup awaits the latest current pending owner or generation change, not a stale promise; disposal wakes the same wait. Existing character loader owns failures and generation cleanup. Baseline screenshot actual Still state archived with raw. No hosted deployment.

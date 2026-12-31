@@ -1,0 +1,170 @@
+{
+  "arm": "baseline",
+  "status": "passed",
+  "requests": [
+    {
+      "id": "101.24",
+      "path": "/assets/desk-mobile.glb",
+      "start": 11050,
+      "bytes": 1896586,
+      "decoded": 3966976,
+      "status": 200,
+      "encoding": "br",
+      "length": "1896586",
+      "finished": 12541,
+      "wire": 1896934
+    },
+    {
+      "id": "101.39",
+      "path": "/cast/witness-arthur-mobile.glb",
+      "start": 13227,
+      "bytes": 1369429,
+      "decoded": 2193356,
+      "status": 200,
+      "encoding": "br",
+      "length": "1369429",
+      "finished": 13996,
+      "wire": 1369777
+    },
+    {
+      "id": "101.49",
+      "path": "/cast/arthur-mug-anchor.glb",
+      "start": 15328,
+      "bytes": 10941,
+      "decoded": 30104,
+      "status": 200,
+      "encoding": "br",
+      "length": "10941",
+      "finished": 15380,
+      "wire": 11285
+    },
+    {
+      "id": "101.50",
+      "path": "/cast/witness-june-mobile.glb",
+      "start": 19602,
+      "bytes": 1145388,
+      "decoded": 1819612,
+      "status": 200,
+      "encoding": "br",
+      "length": "1145388",
+      "finished": 41645,
+      "wire": 1145736
+    },
+    {
+      "id": "101.51",
+      "path": "/cast/witness-sato-mobile.glb",
+      "start": 21730,
+      "bytes": 808206,
+      "decoded": 1470940,
+      "status": 200,
+      "encoding": "br",
+      "length": "808206",
+      "finished": 38571,
+      "wire": 808553
+    }
+  ],
+  "events": [
+    {
+      "label": "initial live cast",
+      "ms": 19137,
+      "live": true,
+      "draws": 84,
+      "progress": "",
+      "heading": "Arthur Bell",
+      "june": null,
+      "sato": null
+    },
+    {
+      "label": "June partially downloaded, before switching",
+      "ms": 21153,
+      "live": true,
+      "draws": 86,
+      "progress": "Loading model…",
+      "heading": "June Bell",
+      "june": {
+        "bytes": 138000
+      },
+      "sato": null
+    },
+    {
+      "label": "Sato request observed after switch",
+      "ms": 21786,
+      "live": true,
+      "draws": 88,
+      "progress": "Loading model…",
+      "heading": "Mina Sato",
+      "june": {
+        "bytes": 199500
+      },
+      "sato": {
+        "bytes": 0
+      }
+    },
+    {
+      "label": "one second after switch sample",
+      "ms": 22813,
+      "live": true,
+      "draws": 88,
+      "progress": "Loading model…",
+      "heading": "Mina Sato",
+      "june": {
+        "bytes": 252000
+      },
+      "sato": {
+        "bytes": 44249
+      }
+    },
+    {
+      "label": "five seconds after switch sample",
+      "ms": 26901,
+      "live": true,
+      "draws": 88,
+      "progress": "Loading model…",
+      "heading": "Mina Sato",
+      "june": {
+        "bytes": 448060
+      },
+      "sato": {
+        "bytes": 245201
+      }
+    },
+    {
+      "label": "Sato response completed and current portrait ready",
+      "ms": 42060,
+      "live": true,
+      "draws": 95,
+      "progress": "",
+      "heading": "Mina Sato",
+      "june": {
+        "bytes": 1145388,
+        "finished": 41645
+      },
+      "sato": {
+        "bytes": 808206,
+        "finished": 38571
+      }
+    },
+    {
+      "label": "old June request settled",
+      "ms": 42119,
+      "live": true,
+      "draws": 95,
+      "progress": "",
+      "heading": "Mina Sato",
+      "june": {
+        "bytes": 1145388,
+        "finished": 41645
+      },
+      "sato": {
+        "bytes": 808206,
+        "finished": 38571
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+  ]
+}

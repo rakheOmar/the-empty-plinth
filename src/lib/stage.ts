@@ -40,11 +40,11 @@ interface AnchorsJson {
   [key: string]: unknown;
 }
 
-async function downloadRoom(path: string, signal: AbortSignal, progress: (loaded: number, total: number) => void): Promise<ArrayBuffer> {
+async function downloadGLB(path: string, signal: AbortSignal, progress?: (loaded: number, total: number) => void): Promise<ArrayBuffer> {
   const response = await fetch(path, { signal });
-  if (!response.ok) throw new Error(`Room HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`Model HTTP ${response.status}`);
   const total = Number(response.headers.get('X-File-Size') ?? (response.headers.get('Content-Encoding') ? '' : response.headers.get('Content-Length')));
-  if (!response.body || !Number.isFinite(total) || total <= 0 || typeof TransformStream === 'undefined' || typeof response.body.pipeThrough !== 'function') return response.arrayBuffer();
+  if (!progress || !response.body || !Number.isFinite(total) || total <= 0 || typeof TransformStream === 'undefined' || typeof response.body.pipeThrough !== 'function') return response.arrayBuffer();
   let loaded = 0;
   const stream = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
     transform(chunk, controller) {
@@ -192,6 +192,8 @@ export function makeStage(
   let activeCharacterIds: CastId[] = [];
   let activeCharacterKey = '';
   let pendingCharacterLoad: Promise<void> | null = null;
+  let characterAbort: AbortController | null = null;
+  let wakeCharacterStartup: (() => void) | null = null;
   let anchorAbort: AbortController | null = null;
   let roomAttempt: { controller: AbortController; timeout: number } | null = null;
   let characterMood: CharacterMood = 'neutral';
@@ -475,10 +477,36 @@ export function makeStage(
     discard(group);
   };
 
-  async function loadCharacterModel(id: CastId, tier: 'desktop' | 'mobile'): Promise<THREE.Group> {
+  async function loadActorGLB(path: string, signal: AbortSignal) {
+    const canceled = () => new Error('Character loading canceled');
+    const parse = downloadGLB(path, signal).then((bytes) => {
+      if (signal.aborted) throw canceled();
+      return loader.parseAsync(bytes, '/cast/');
+    }).then((result) => {
+      if (signal.aborted) {
+        discard(result.scene);
+        throw canceled();
+      }
+      return result;
+    });
+    let onAbort = () => {};
+    const result = await Promise.race([parse, new Promise<never>((_, reject) => {
+      onAbort = () => reject(canceled());
+      if (signal.aborted) onAbort();
+      else signal.addEventListener('abort', onAbort, { once: true });
+    })]).finally(() => signal.removeEventListener('abort', onAbort));
+    if (signal.aborted) {
+      discard(result.scene);
+      throw canceled();
+    }
+    return result;
+  }
+
+  async function loadCharacterModel(id: CastId, tier: 'desktop' | 'mobile', signal: AbortSignal): Promise<THREE.Group> {
     const entry = modelByTier.get(`${id}:${tier}`) ?? modelByTier.get(`${id}:desktop`);
     if (!entry) throw new Error(`Missing model for ${id}`);
-    const gltf = await loader.loadAsync(assetURL(entry.path));
+    const gltf = await loadActorGLB(assetURL(entry.path), signal);
+    if (signal.aborted) { discard(gltf.scene); throw new Error('Character loading canceled'); }
     const group = new THREE.Group();
     group.name = `character_${id}`;
     group.add(gltf.scene);
@@ -497,7 +525,8 @@ export function makeStage(
     // Seat-local mug prop for Arthur in both Desk and Cast modes
     if (id === 'arthur' && manifest.separateProp?.path) {
       try {
-        const prop = await loader.loadAsync(assetURL(manifest.separateProp.path));
+        const prop = await loadActorGLB(assetURL(manifest.separateProp.path), signal);
+        if (signal.aborted) { discard(prop.scene); throw new Error('Character loading canceled'); }
         prop.scene.traverse((node) => {
           const mesh = node as THREE.Mesh;
           if (mesh.isMesh) {
@@ -508,10 +537,12 @@ export function makeStage(
         });
         group.add(prop.scene);
       } catch (err) {
+        if (signal.aborted) { discardCharacter(group); throw err; }
         console.warn('Arthur mug prop failed to load', err);
       }
     }
 
+    if (signal.aborted) { discardCharacter(group); throw new Error('Character loading canceled'); }
     return group;
   }
 
@@ -558,7 +589,11 @@ export function makeStage(
 
     activeCharacterKey = key;
     const req = ++characterRequestId;
+    const superseded = characterAbort;
+    characterAbort = null;
     pendingCharacterLoad = null;
+    wakeCharacterStartup?.();
+    superseded?.abort();
     if (activeCharacter) {
       activeCharacter.parent?.remove(activeCharacter);
       discardCharacter(activeCharacter);
@@ -575,9 +610,11 @@ export function makeStage(
 
     onProgress(mode === 'cast' ? 'Loading model…' : '');
     const container = new THREE.Group();
+    const controller = new AbortController();
+    characterAbort = controller;
     const load = async () => {
       try {
-        const settled = await Promise.allSettled(ids.map((id) => loadCharacterModel(id, tier)));
+        const settled = await Promise.allSettled(ids.map((id) => loadCharacterModel(id, tier, controller.signal)));
         const results = settled.flatMap((result) => result.status === 'fulfilled' ? [result.value] : []);
         if (req !== characterRequestId || isDisposed()) {
           results.forEach(discardCharacter);
@@ -617,7 +654,10 @@ export function makeStage(
           }
         }
       } finally {
-        if (req === characterRequestId) pendingCharacterLoad = null;
+        if (req === characterRequestId && characterAbort === controller) {
+          pendingCharacterLoad = null;
+          characterAbort = null;
+        }
       }
     };
     pendingCharacterLoad = load();
@@ -839,7 +879,11 @@ export function makeStage(
   const releaseGraphics = () => {
     if (!isDisposed()) phase = 'idle';
     characterRequestId++;
+    const superseded = characterAbort;
+    characterAbort = null;
     pendingCharacterLoad = null;
+    wakeCharacterStartup?.();
+    superseded?.abort();
     if (roomAttempt) {
       const abandoned = roomAttempt;
       roomAttempt = null;
@@ -949,7 +993,7 @@ export function makeStage(
       scene.add(castBackdrop);
 
       const deskPath = `/assets/desk-${lowPower ? 'mobile' : 'desktop'}.glb`;
-      const roomLoad = downloadRoom(deskPath, signal, (loaded, total) => {
+      const roomLoad = downloadGLB(deskPath, signal, (loaded, total) => {
         if (currentAttempt()) onProgress(`Loading room · ${Math.min(99, Math.round((loaded / total) * 100))}%`);
       }).then((bytes) => {
         if (!currentAttempt()) throw new Error('Room loading canceled');
@@ -1103,8 +1147,16 @@ export function makeStage(
       applyVisibility();
       if (viewMode === 'desk') setCamera(activeAnchor, true);
 
-      if (activeCharacterIds.length) {
-        await showCharacters(activeCharacterIds, viewMode, characterMood);
+      if (activeCharacterIds.length) void showCharacters(activeCharacterIds, viewMode, characterMood);
+      while (currentAttempt() && pendingCharacterLoad) {
+        const pending = pendingCharacterLoad;
+        let wake = () => {};
+        const changed = new Promise<void>((resolve) => { wake = resolve; wakeCharacterStartup = wake; });
+        try {
+          await Promise.race([pending, changed]);
+        } finally {
+          if (wakeCharacterStartup === wake) wakeCharacterStartup = null;
+        }
       }
 
       if (!currentAttempt() || !renderer || !scene || !camera) return;

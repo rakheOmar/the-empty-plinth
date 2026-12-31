@@ -1,0 +1,178 @@
+[
+  {
+    "arm": "candidate",
+    "order": "B-first",
+    "status": "passed",
+    "requests": [
+      {
+        "actor": "june",
+        "ms": 16704
+      },
+      {
+        "actor": "sato",
+        "ms": 17852
+      }
+    ],
+    "responses": [
+      {
+        "path": "/cast/witness-sato-mobile.glb",
+        "status": 200,
+        "ms": 18098,
+        "encoding": "br",
+        "end": 18701
+      },
+      {
+        "path": "/cast/witness-june-mobile.glb",
+        "status": 200,
+        "ms": 24883,
+        "encoding": "br",
+        "end": 25329
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "states": [
+      {
+        "label": "initial June gate",
+        "ms": 16908,
+        "stage": "stage static-active",
+        "live": false,
+        "draws": 68,
+        "progress": "Loading model…",
+        "heading": "June Bell",
+        "selected": [
+          "June Bell, Setup apprentice, interview locked"
+        ]
+      },
+      {
+        "label": "both requests gated",
+        "ms": 17984,
+        "stage": "stage static-active",
+        "live": false,
+        "draws": 68,
+        "progress": "Loading model…",
+        "heading": "Mina Sato",
+        "selected": [
+          "Mina Sato, Hall curator"
+        ]
+      },
+      {
+        "label": "current Sato loaded while stale June held",
+        "ms": 24789,
+        "stage": "stage webgl-active",
+        "live": true,
+        "draws": 82,
+        "progress": "",
+        "heading": "Mina Sato",
+        "selected": [
+          "Mina Sato, Hall curator"
+        ]
+      },
+      {
+        "label": "after stale June released",
+        "ms": 25650,
+        "stage": "stage webgl-active",
+        "live": true,
+        "draws": 82,
+        "progress": "",
+        "heading": "Mina Sato",
+        "selected": [
+          "Mina Sato, Hall curator"
+        ]
+      }
+    ],
+    "releaseB": 17984,
+    "releaseA": 24796
+  },
+  {
+    "arm": "candidate",
+    "order": "A-first",
+    "status": "passed",
+    "requests": [
+      {
+        "actor": "june",
+        "ms": 9576
+      },
+      {
+        "actor": "sato",
+        "ms": 10258
+      }
+    ],
+    "responses": [
+      {
+        "path": "/cast/witness-june-mobile.glb",
+        "status": 200,
+        "ms": 10501,
+        "encoding": "br",
+        "end": 11186
+      },
+      {
+        "path": "/cast/witness-sato-mobile.glb",
+        "status": 200,
+        "ms": 16396,
+        "encoding": "br",
+        "end": 16718
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "console": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ],
+    "states": [
+      {
+        "label": "initial June gate",
+        "ms": 9645,
+        "stage": "stage static-active",
+        "live": false,
+        "draws": 68,
+        "progress": "Loading model…",
+        "heading": "June Bell",
+        "selected": [
+          "June Bell, Setup apprentice, interview locked"
+        ]
+      },
+      {
+        "label": "both requests gated",
+        "ms": 10410,
+        "stage": "stage static-active",
+        "live": false,
+        "draws": 68,
+        "progress": "Loading model…",
+        "heading": "Mina Sato",
+        "selected": [
+          "Mina Sato, Hall curator"
+        ]
+      },
+      {
+        "label": "stale June finished while current Sato held",
+        "ms": 16340,
+        "stage": "stage static-active",
+        "live": false,
+        "draws": 68,
+        "progress": "Loading model…",
+        "heading": "Mina Sato",
+        "selected": [
+          "Mina Sato, Hall curator"
+        ]
+      },
+      {
+        "label": "after current Sato released",
+        "ms": 21687,
+        "stage": "stage webgl-active",
+        "live": true,
+        "draws": 82,
+        "progress": "",
+        "heading": "Mina Sato",
+        "selected": [
+          "Mina Sato, Hall curator"
+        ]
+      }
+    ],
+    "releaseA": 10410,
+    "releaseB": 16342
+  }
+]

@@ -1,0 +1,28 @@
+$ tsc -p tsconfig.app.json --noEmit
+
+ RUN  v5.1.2 /workspace/scratch/26ebbbd6b481/the-empty-plinth
+
+
+ Test Files  45 passed | 1 skipped (46)
+      Tests  340 passed | 1 skipped (341)
+   Start at  06:54:34
+   Duration  43.51s (import 83%, tests 14%, transform 2%, worker 1%)
+
+    Isolate  46 workers spawned · ~522ms startup each (spawn + environment, per file)
+             at least ~7.48s faster with isolate: false — reuses workers across files instead of one per file
+
+bun test v1.5.0 (9749a871a)
+
+tools/deploy/serve.test.mjs:
+(pass) loopback production game server > rejects an unbuilt source tree [3.09ms]
+(pass) loopback production game server > serves only built files with correct MIME and head response [12.79ms]
+(pass) loopback production game server > negotiates precompressed static representations without changing decoded bytes [62.57ms]
+(pass) loopback production game server > serves verified GLB sidecars only through original paths, preserving original size and identity fallback [28.70ms]
+(pass) loopback production game server > preserves live health status and validates completion payloads [29.52ms]
+(pass) loopback production game server > admits only one completion at a time and releases after response [19.38ms]
+(pass) loopback production game server > times out an overdue inference and admits a later request [2056.53ms]
+
+ 7 pass
+ 0 fail
+ 83 expect() calls
+Ran 7 tests across 1 file. [2.40s]
