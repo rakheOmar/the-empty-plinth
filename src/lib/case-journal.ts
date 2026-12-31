@@ -27,6 +27,7 @@ export interface SaveLocation {
 export type CaseSaveStatus = {
   kind: 'checking' | 'fresh' | 'saved' | 'unavailable' | 'blocked' | 'conflict';
   message: string;
+  retryable?: true;
 };
 
 export type JournalCommit = {
@@ -216,6 +217,7 @@ export interface CaseJournal {
   disable(message: string): void;
   append(command: JournalCommand, location: SaveLocation | null): void;
   saveLocation(location: SaveLocation): void;
+  retrySave(): boolean;
   checkConflict(): void;
   clear(): boolean;
 }
@@ -238,13 +240,15 @@ export function openCaseJournal(options: {
   let knownSlot = false;
 
   function report(next: CaseSaveStatus) {
-    if (status.kind === next.kind && status.message === next.message) return;
+    if (status.kind === next.kind && status.message === next.message && status.retryable === next.retryable) return;
     status = next;
     try { onStatus?.(next); } catch { /* A status observer cannot invalidate a recorded action. */ }
   }
 
   function unavailable() {
-    report({ kind: 'unavailable', message: 'Local autosave is unavailable. Your current progress is in this tab only; the previous save has not been replaced.' });
+    report(writable && knownSlot
+      ? { kind: 'unavailable', retryable: true, message: 'The local checkpoint could not be confirmed. Your current progress is still in this tab. Retry saving before leaving.' }
+      : { kind: 'unavailable', message: 'Local autosave is unavailable. Your current progress may not be saved outside this tab.' });
   }
 
   function conflict() {
@@ -294,8 +298,8 @@ export function openCaseJournal(options: {
     }
   }
 
-  function persist() {
-    if (!writable || !storage || !slotUnchanged()) return;
+  function persist(): boolean {
+    if (!writable || !storage || !slotUnchanged()) return false;
     const payload: SavePayload = {
       version: CASE_SAVE_VERSION, caseId: CASE_ID, rules, revision: revision + 1, commands, location,
     };
@@ -303,7 +307,7 @@ export function openCaseJournal(options: {
     if (commands.length > MAX_JOURNAL_ACTIONS || encoder.encode(raw).length > MAX_CASE_SAVE_BYTES) {
       writable = false;
       report({ kind: 'unavailable', message: 'This case exceeds the local autosave limit. The last good checkpoint is preserved; new progress is in this tab only.' });
-      return;
+      return false;
     }
     try {
       storage.setItem(CASE_SAVE_KEY, raw);
@@ -311,11 +315,13 @@ export function openCaseJournal(options: {
       revision = payload.revision;
       if (storage.getItem(CASE_SAVE_KEY) !== raw) {
         conflict();
-        return;
+        return false;
       }
       report({ kind: 'saved', message: 'Saved locally' });
+      return true;
     } catch {
       unavailable();
+      return false;
     }
   }
 
@@ -323,7 +329,7 @@ export function openCaseJournal(options: {
     get loaded() { return loaded; },
     status: () => status,
     markRestored() {
-      if (writable) report({ kind: 'saved', message: 'Saved locally' });
+      if (writable && status.kind !== 'unavailable') report({ kind: 'saved', message: 'Saved locally' });
     },
     block,
     disable(message) {
@@ -341,6 +347,10 @@ export function openCaseJournal(options: {
       if (!writable || sameLocation(location, nextLocation)) return;
       try { location = parseLocation(nextLocation, caseFile); } catch { return; }
       persist();
+    },
+    retrySave() {
+      if (status.kind !== 'unavailable' || !status.retryable) return false;
+      return persist();
     },
     checkConflict() {
       if (writable) slotUnchanged();

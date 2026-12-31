@@ -213,6 +213,13 @@ export function canReloadSavedCase(state: GameMachineState): boolean {
     state.asyncStatus === 'idle' && state.confirmModal === null && !state.notebookRefreshRequired;
 }
 
+export const SAVE_RETRY_FAILED_MESSAGE = 'Save is still unavailable. Keep this tab open and retry.';
+
+export function canRetryCaseSave(state: GameMachineState): boolean {
+  return state.saveStatus.kind === 'unavailable' && state.saveStatus.retryable === true && state.engineLifecycle === 'ready' &&
+    state.asyncStatus === 'idle' && state.confirmModal === null;
+}
+
 export function canRefreshNotebook(state: GameMachineState): boolean {
   return state.engineLifecycle === 'ready' && state.asyncStatus === 'idle' && state.notebookRefreshRequired;
 }
@@ -372,8 +379,12 @@ export function gameReducer(state: GameMachineState, event: GameEvent): GameMach
     }
 
     case 'SET_SAVE_STATUS': {
-      if (state.saveStatus.kind === event.status.kind && state.saveStatus.message === event.status.message) return state;
-      return { ...state, saveStatus: event.status };
+      if (state.saveStatus.kind === event.status.kind && state.saveStatus.message === event.status.message &&
+          state.saveStatus.retryable === event.status.retryable) return state;
+      return { ...state, saveStatus: event.status,
+        ...(!event.status.retryable && state.toast?.type === 'error' && state.toast.text === SAVE_RETRY_FAILED_MESSAGE ? { toast: null } : {}),
+        ...(state.saveStatus.kind === 'unavailable' && event.status.kind === 'saved' ? { announcement: 'Saved locally.' } : {}),
+      };
     }
 
     case 'ENGINE_FAILED': {

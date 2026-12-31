@@ -178,6 +178,11 @@ export function ReportView({
   // A validated filed snapshot is the final document, never a regenerated draft.
   const report = archivedReport?.filed ? archivedReport : notebook?.report;
   const closed = Boolean(report?.filed || notebook?.filed);
+  const recoveryProofGap = !closed && notebook !== null &&
+    unavailable.some(finding => finding.id === 'recovery' && !finding.blocked) &&
+    ['handoff', 'seal'].every(id => notebook.cards.some(card => card.id === id)) &&
+    !notebook.cards.some(card => card.id === 'transfer') &&
+    notebook.leads.some(lead => lead.id === 'maintenance');
   const preview = !closed && notebook && draftReport && !draftReport.report.filed && draftReport.findings.length > 0 &&
     draftReport.findings.length === selectedFindings.length &&
     draftReport.findings.every(id => selectedFindings.includes(id) && available.some(finding => finding.id === id))
@@ -251,7 +256,7 @@ export function ReportView({
           </div>
         )}
         {unavailable.length > 0 && (
-          <details className="case-unavailable-findings" open={available.length === 0}>
+          <details className="case-unavailable-findings" open={available.length === 0 || recoveryProofGap}>
             <summary>
               <CaretRight size={14} aria-hidden="true" />
               <span>Unavailable findings</span>
@@ -265,6 +270,9 @@ export function ReportView({
                     {finding.blocked && <Lock size={13} aria-hidden="true" />}
                     {finding.status}
                   </span>
+                  {recoveryProofGap && finding.id === 'recovery' && (
+                    <p className="case-finding-gap">Location and security tie checked. Follow the leak to the work-order board in Leads for an independent record of the transfer.</p>
+                  )}
                 </li>
               ))}
             </ul>

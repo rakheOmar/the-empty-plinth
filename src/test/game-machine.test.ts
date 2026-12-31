@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   canFileReport,
   canStartNewCase,
+  canRetryCaseSave,
+  SAVE_RETRY_FAILED_MESSAGE,
   isCaseClosed,
   canRetryInterview,
   canSendInterview,
@@ -14,6 +16,34 @@ import {
 import { sampleNotebook } from './notebook-fixture';
 
 describe('gameReducer finite state machine', () => {
+  it('offers storage-only retry even for a filed case, preserves the report, and announces successful recovery', () => {
+    const ready = gameReducer(createInitialState(), { type: 'ENGINE_READY', notebook: { ...sampleNotebook(), filed: true } });
+    const unavailable = { kind: 'unavailable' as const, message: 'Saving interrupted' };
+    const terminal = gameReducer(ready, { type: 'SET_SAVE_STATUS', status: unavailable });
+    expect(canRetryCaseSave(terminal)).toBe(false);
+    const recoverable = gameReducer(terminal, { type: 'SET_SAVE_STATUS', status: { ...unavailable, retryable: true } });
+    expect(recoverable).not.toBe(terminal);
+    expect(isCaseClosed(recoverable)).toBe(true);
+    expect(canRetryCaseSave(recoverable)).toBe(true);
+    expect(canRetryCaseSave({ ...recoverable, engineLifecycle: 'booting' })).toBe(false);
+    expect(canRetryCaseSave({ ...recoverable, asyncStatus: 'interviewing' })).toBe(false);
+    const pending = gameReducer(recoverable, { type: 'REQUEST_CONFIRM', modal: { kind: 'new-case', title: 'Start?', message: 'Discard?', okLabel: 'Start' } });
+    expect(canRetryCaseSave(pending)).toBe(false);
+    const failedRetry = gameReducer(recoverable, { type: 'SET_TOAST', toast: { type: 'error', text: SAVE_RETRY_FAILED_MESSAGE } });
+    expect(failedRetry.toast?.text).toBe(SAVE_RETRY_FAILED_MESSAGE);
+    const saved = gameReducer(failedRetry, { type: 'SET_SAVE_STATUS', status: { kind: 'saved', message: 'Saved locally' } });
+    expect(saved.toast).toBeNull();
+    expect(isCaseClosed(saved)).toBe(true);
+    expect(saved.notebook).toBe(recoverable.notebook);
+    expect(saved.route).toBe(recoverable.route);
+    expect(saved.announcement).toBe('Saved locally.');
+    expect(canRetryCaseSave(saved)).toBe(false);
+    const conflict = gameReducer(failedRetry, { type: 'SET_SAVE_STATUS', status: { kind: 'conflict', message: 'Changed' } });
+    expect(conflict.toast).toBeNull();
+    expect(canRetryCaseSave(conflict)).toBe(false);
+    expect(gameReducer({ ...recoverable, toast: { type: 'info', text: 'Filed report' } }, { type: 'SET_SAVE_STATUS', status: { kind: 'saved', message: 'Saved locally' } }).toast?.text).toBe('Filed report');
+  });
+
   it('reopens the collapsed notebook when deliberate route navigation requests panel focus', () => {
     const initial = createInitialState(false, 'static');
     const collapsed = gameReducer(initial, { type: 'SET_PANEL_LAYOUT', layout: 'collapsed' });

@@ -4,10 +4,11 @@ import { Button } from '@/components/ui/button';
 import type { CastId, InterviewCommand, SlotId, WitnessId } from '@/types/game';
 import type { SoundEngine, SoundName } from '@/lib/sound';
 import { cueForAcceptedEvent, playCueSafely } from '@/lib/game-audio-feedback';
+import { restoreFocusAfterRemoval } from '@/lib/control-focus';
 import { isShareableExhibit } from '@/lib/evidence-access';
 import { getWitnessReferrals } from '@/lib/witness-referrals';
 import { WITNESS_NAME, CAST_ROSTER, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
-import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, canReloadSavedCase, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
+import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, canReloadSavedCase, canRetryCaseSave, SAVE_RETRY_FAILED_MESSAGE, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
 import { useGameRuntime } from '@/hooks/use-game-runtime';
 import { useNotebookNavigation } from '@/hooks/use-notebook-navigation';
@@ -51,7 +52,7 @@ export default function App() {
   const { navigate, advanceIntro, skipIntro, reviewReferralPass } = useNotebookNavigation({
     state, stateRef, panelRef, dispatch, play: playSound,
   });
-  const { operations, setRenderMode, clearSavedCase } = useGameRuntime({
+  const { operations, setRenderMode, clearSavedCase, retrySave } = useGameRuntime({
     state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef,
   });
 
@@ -126,6 +127,19 @@ export default function App() {
       },
     });
   };
+  const handleRetrySave = () => {
+    if (!canRetryCaseSave(stateRef.current)) return;
+    const focused = document.activeElement?.id === 'retry-case-save';
+    if (!retrySave() && canRetryCaseSave(stateRef.current)) {
+      dispatch({ type: 'SET_TOAST', toast: { type: 'error', text: SAVE_RETRY_FAILED_MESSAGE } });
+    }
+    if (!focused || stateRef.current.saveStatus.retryable) return;
+    requestAnimationFrame(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      if (stateRef.current.panelLayout === 'collapsed') document.getElementById('reopen-panel')?.focus({ preventScroll: true });
+      else panelRef.current?.focus({ preventScroll: true });
+    });
+  };
   const handleConfirm = () => {
     const current = stateRef.current;
     if (current.confirmModal?.kind === 'new-case') {
@@ -158,20 +172,16 @@ export default function App() {
   const canPrepareWhileInterviewing = !closed && interviewBusy && state.lastInterview?.status === 'running' && !state.notebookRefreshRequired;
   const modelDisplay = selectModelDisplay(state);
   const interviewId = interviewBusy ? state.activeOperationId : null;
-  const cancelActiveInterview = (id: number) => {
-    const focused = Boolean(document.activeElement?.closest('.interview-cancel-button'));
-    if (!operations.cancelInterview(id) || !focused) return;
-    requestAnimationFrame(() => {
-      if (document.activeElement && document.activeElement !== document.body) return;
-      const current = stateRef.current;
-      if (current.panelLayout === 'collapsed') document.getElementById('reopen-panel')?.focus({ preventScroll: true });
-      else panelRef.current?.focus({ preventScroll: true });
-    });
-  };
+  const cancelControlRef = useCallback((node: HTMLButtonElement | null) => {
+    if (!node) return;
+    return () => restoreFocusAfterRemoval(node, () => stateRef.current.panelLayout === 'collapsed'
+      ? node.ownerDocument.getElementById('reopen-panel') : panelRef.current);
+  }, [stateRef]);
   const operationControl = interviewId !== null && state.lastInterview?.status === 'running' ? (
     <InterviewPendingControl
       witness={state.lastInterview.command.id}
-      onCancel={operations.canCancelInterview(interviewId) ? () => cancelActiveInterview(interviewId) : undefined}
+      cancelRef={cancelControlRef}
+      onCancel={operations.canCancelInterview(interviewId) ? () => { operations.cancelInterview(interviewId); } : undefined}
     />
   ) : null;
 
@@ -317,6 +327,7 @@ export default function App() {
               <p>{state.saveStatus.message}</p>
               {saveBlocked && <Button type="button" variant="secondary" disabled={!canStartNewCase(state)} onClick={requestNewCase}>Start new investigation</Button>}
               {state.saveStatus.kind === 'conflict' && <Button type="button" variant="secondary" disabled={!canReloadSavedCase(state)} onClick={requestReloadSaved}>Reload saved case</Button>}
+              {state.saveStatus.kind === 'unavailable' && state.saveStatus.retryable && <Button id="retry-case-save" type="button" variant="secondary" disabled={!canRetryCaseSave(state)} onClick={handleRetrySave}>Retry save</Button>}
             </section>
           )}
           {state.notebookRefreshRequired && (

@@ -57,6 +57,7 @@ describe('local investigation journal', () => {
     values.set(CASE_SAVE_KEY, malformed);
     let journal = open(storage);
     expect(journal.status().kind).toBe('blocked');
+    expect(journal.retrySave()).toBe(false);
     journal.append({ op: 'search', id: 'press' }, location);
     expect(values.get(CASE_SAVE_KEY)).toBe(malformed);
     values.set(CASE_SAVE_KEY, valid);
@@ -91,6 +92,123 @@ describe('local investigation journal', () => {
     expect(open(storage).loaded?.commands).toEqual([search, { op: 'search', id: 'panel' }, { op: 'search', id: 'alley' }]);
   });
 
+  it('never retries an unconfirmed write over a newer tab checkpoint', () => {
+    const { storage, values, failWrites } = memoryCaseStorage();
+    const first = open(storage);
+    first.append(search, location);
+    const other = open(storage);
+    failWrites(true);
+    first.append({ op: 'search', id: 'panel' }, location);
+    expect(first.status()).toMatchObject({ kind: 'unavailable', retryable: true });
+    failWrites(false);
+    other.append({ op: 'search', id: 'press' }, location);
+    const latest = values.get(CASE_SAVE_KEY);
+    const writes = vi.mocked(storage.setItem).mock.calls.length;
+    expect(first.retrySave()).toBe(false);
+    expect(first.status().kind).toBe('conflict');
+    expect(first.status().retryable).toBeUndefined();
+    expect(first.retrySave()).toBe(false);
+    expect(values.get(CASE_SAVE_KEY)).toBe(latest);
+    expect(storage.setItem).toHaveBeenCalledTimes(writes);
+  });
+
+  it.each([false, true])('rechecks an ambiguous successful write before retry (newer tab: %s)', newerTab => {
+    const { storage, values } = memoryCaseStorage();
+    const get = storage.getItem;
+    const set = storage.setItem;
+    let failReadback = true;
+    let nextReadFails = false;
+    storage.getItem = (key) => {
+      if (nextReadFails) {
+        nextReadFails = false;
+        throw new Error('Storage read interrupted');
+      }
+      return get(key);
+    };
+    storage.setItem = vi.fn((key, raw) => {
+      set(key, raw);
+      if (failReadback) {
+        failReadback = false;
+        nextReadFails = true;
+      }
+    });
+    const journal = open(storage);
+    journal.append(search, location);
+    const written = values.get(CASE_SAVE_KEY)!;
+    expect(JSON.parse(written).payload.commands).toEqual([search]);
+    expect(journal.status()).toMatchObject({ kind: 'unavailable', retryable: true });
+    expect(journal.status().message).toContain('could not be confirmed');
+    if (newerTab) open(storage).append({ op: 'search', id: 'press' }, location);
+    const prior = values.get(CASE_SAVE_KEY)!;
+    const writes = vi.mocked(storage.setItem).mock.calls.length;
+    expect(journal.retrySave()).toBe(!newerTab);
+    expect(journal.status().kind).toBe(newerTab ? 'conflict' : 'saved');
+    expect(storage.setItem).toHaveBeenCalledTimes(writes + (newerTab ? 0 : 1));
+    if (newerTab) expect(values.get(CASE_SAVE_KEY)).toBe(prior);
+    else expect(open(storage).loaded?.commands).toEqual([search]);
+    expect(journal.retrySave()).toBe(false);
+  });
+
+  it('retries when checking a known slot temporarily fails before writing', () => {
+    const { storage, values } = memoryCaseStorage();
+    let failReads = false;
+    const get = storage.getItem;
+    storage.getItem = (key) => {
+      if (failReads) throw new Error('Storage read interrupted');
+      return get(key);
+    };
+    const journal = open(storage);
+    journal.append(search, location);
+    const prior = values.get(CASE_SAVE_KEY);
+    failReads = true;
+    journal.append({ op: 'search', id: 'panel' }, location);
+    expect(journal.status()).toMatchObject({ kind: 'unavailable', retryable: true });
+    expect(journal.retrySave()).toBe(false);
+    expect(values.get(CASE_SAVE_KEY)).toBe(prior);
+    expect(storage.setItem).toHaveBeenCalledTimes(1);
+    failReads = false;
+    expect(journal.retrySave()).toBe(true);
+    expect(storage.setItem).toHaveBeenCalledTimes(2);
+    expect(open(storage).loaded?.commands).toEqual([search, { op: 'search', id: 'panel' }]);
+  });
+
+  it('does not mark a replay saved if its final slot verification was interrupted', () => {
+    const { storage, values } = memoryCaseStorage();
+    open(storage).append(search, location);
+    const prior = values.get(CASE_SAVE_KEY);
+    const reopened = open(storage);
+    const get = storage.getItem;
+    storage.getItem = () => { throw new Error('Storage read interrupted'); };
+    reopened.checkConflict();
+    reopened.markRestored();
+    expect(reopened.status()).toMatchObject({ kind: 'unavailable', retryable: true });
+    expect(values.get(CASE_SAVE_KEY)).toBe(prior);
+    storage.getItem = get;
+    expect(reopened.retrySave()).toBe(true);
+    expect(open(storage).loaded?.commands).toEqual([search]);
+  });
+
+  it('does not retry a slot that could not be read on initialization or a disabled journal', () => {
+    const { storage, values } = memoryCaseStorage();
+    const get = storage.getItem;
+    storage.getItem = () => { throw new Error('Storage denied'); };
+    const unknown = open(storage);
+    storage.getItem = get;
+    expect(unknown.status().retryable).toBeUndefined();
+    unknown.append(search, location);
+    expect(unknown.retrySave()).toBe(false);
+    expect(values.has(CASE_SAVE_KEY)).toBe(false);
+    expect(storage.setItem).not.toHaveBeenCalled();
+    const disabled = open(storage);
+    disabled.append(search, location);
+    const prior = values.get(CASE_SAVE_KEY);
+    disabled.disable('Invalid accepted action');
+    expect(disabled.status().retryable).toBeUndefined();
+    expect(disabled.retrySave()).toBe(false);
+    expect(values.get(CASE_SAVE_KEY)).toBe(prior);
+    expect(storage.setItem).toHaveBeenCalledTimes(1);
+  });
+
   it('detects a stale tab and does not replace or clear the newer checkpoint', () => {
     const { storage, values } = memoryCaseStorage();
     const first = open(storage);
@@ -109,6 +227,8 @@ describe('local investigation journal', () => {
     const journal = open(null);
     journal.append(search, location);
     expect(journal.status().kind).toBe('unavailable');
+    expect(journal.status().retryable).toBeUndefined();
+    expect(journal.retrySave()).toBe(false);
     expect(journal.clear()).toBe(true);
   });
 
@@ -122,6 +242,8 @@ describe('local investigation journal', () => {
     expect(journal.status().kind).toBe('unavailable');
     expect(values.get(CASE_SAVE_KEY)).toBe(prior);
     journal.saveLocation({ ...location, route: 'report' });
+    expect(journal.status().retryable).toBeUndefined();
+    expect(journal.retrySave()).toBe(false);
     expect(values.get(CASE_SAVE_KEY)).toBe(prior);
   });
 

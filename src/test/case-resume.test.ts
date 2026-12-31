@@ -50,6 +50,59 @@ function rewriteChecksum(raw: string, mutate: (payload: { commands: unknown[] })
 afterEach(() => vi.unstubAllGlobals());
 
 describe('actual WASM save and replay', () => {
+  it('retries a transient final-report save without reopening the case or adding another filing', async () => {
+    const fetch = onlyWasmFetch();
+    const { storage, values } = memoryStorage();
+    const reportLocation: SaveLocation = { ...location, route: 'report' };
+    let failWrites = false;
+    const setItem = storage.setItem;
+    const write = vi.fn((key: string, value: string) => {
+      if (failWrites) throw new Error('QuotaExceededError');
+      setItem(key, value);
+    });
+    storage.setItem = write;
+    const first = await createBloodEngine({ persistence: { storage, readLocation: () => reportLocation, onStatus: vi.fn() } });
+    first.search('press');
+    first.search('clerk');
+    first.saveLocation(reportLocation);
+    const checkpoint = values.get(CASE_SAVE_KEY)!;
+    const before = JSON.parse(checkpoint).payload;
+    expect(before.location).toEqual(reportLocation);
+    expect(before.commands).toEqual([{ op: 'search', id: 'press' }, { op: 'search', id: 'clerk' }]);
+
+    failWrites = true;
+    const { report } = first.file(['custody']);
+    expect(report.filed).toBe(true);
+    expect(first.getState().filed).toBe(true);
+    expect(first.getResumeInfo().status.kind).toBe('unavailable');
+    expect(values.get(CASE_SAVE_KEY)).toBe(checkpoint);
+    failWrites = false;
+
+    const failedWriteCount = write.mock.calls.length;
+    for (let i = 0; i < 3; i++) first.saveLocation({ ...reportLocation });
+    expect(write).toHaveBeenCalledTimes(failedWriteCount);
+    expect(values.get(CASE_SAVE_KEY)).toBe(checkpoint);
+    const beforeRetry = await engine(storage);
+    expect(beforeRetry.getResumeInfo().filedReport).toBeNull();
+    expect(beforeRetry.getState().filed).not.toBe(true);
+
+    expect(first.getResumeInfo().status.retryable).toBe(true);
+    expect(first.retrySave()).toBe(true);
+    expect(first.getResumeInfo().status.kind).toBe('saved');
+    expect(write).toHaveBeenCalledTimes(failedWriteCount + 1);
+    const persisted = values.get(CASE_SAVE_KEY)!;
+    expect(JSON.parse(persisted).payload.commands).toEqual([...before.commands, { op: 'file', findings: ['custody'] }]);
+    expect(JSON.parse(persisted).payload.location).toEqual(reportLocation);
+    expect(JSON.parse(persisted).payload.rules).toBe(before.rules);
+    expect(first.retrySave()).toBe(false);
+    expect(values.get(CASE_SAVE_KEY)).toBe(persisted);
+    expect(write).toHaveBeenCalledTimes(failedWriteCount + 1);
+    const resumed = await engine(storage);
+    expect(resumed.getResumeInfo().filedReport).toEqual(report);
+    expect(resumed.getState()).toEqual(first.getState());
+    expect(fetch.mock.calls.filter(call => call[1]?.method === 'POST')).toHaveLength(0);
+  });
+
   it('resumes and edits a private investigator sketch without generating witness testimony or challenge eligibility', async () => {
     onlyWasmFetch();
     const { storage, values } = memoryStorage();

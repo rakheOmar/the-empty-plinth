@@ -1,0 +1,12 @@
+{
+  "arm": "baseline",
+  "mode": "Still",
+  "mockTransport": "Health only reports ready; actual completion held and then HTTP503 or explicit cancellation; never a successful testimony",
+  "checks": [],
+  "errors": [],
+  "external": [],
+  "network": [],
+  "console": [],
+  "status": "failed",
+  "error": "Error: server start timeout \n    at Timeout._onTimeout (/workspace/scratch/26ebbbd6b481/cancel-focus-qa/browser.cjs:13:85)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+}

@@ -146,6 +146,7 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
   }, []);
 
   const clearSavedCase = useCallback(() => engineRef.current?.clearSavedCase() ?? false, []);
+  const retrySave = useCallback(() => engineRef.current?.retrySave() ?? false, []);
 
   useEffect(() => startModelHealthMonitor(
     () => stateRef.current,
@@ -204,5 +205,5 @@ export function useGameRuntime({ state, stateRef, dispatch, stageElRef, workbenc
     stageRef.current?.setRenderMode(mode);
   };
 
-  return { operations, setRenderMode, clearSavedCase };
+  return { operations, setRenderMode, clearSavedCase, retrySave };
 }

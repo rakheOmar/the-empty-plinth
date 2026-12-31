@@ -232,6 +232,15 @@
 }
 .case-unavailable-row + .case-unavailable-row { border-top: 1px solid var(--record-rule); }
 .case-unavailable-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.case-finding-gap {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--record-secondary);
+  overflow-wrap: anywhere;
+}
 
 .case-finding-status {
   display: inline-flex;

@@ -281,3 +281,27 @@ it('labels the Desk count as core findings and does not silently count optional 
   const filed = renderToStaticMarkup(createElement(DeskView, { ...props, closed: true }));
   expect(filed).toContain('Core findings at filing');
 });
+
+it('introduces real desk shortcuts beside the main actions only during an open 3D investigation', () => {
+  const props = {
+    notebook: sampleNotebook(), seatedWitness: 'arthur' as const, introStep: null,
+    renderMode: '3d' as const, onIntroNext: vi.fn(), onIntroSkip: vi.fn(), onNavigate: vi.fn(),
+  };
+  const hint = 'In 3D, the file tray opens Leads and the witness chair opens Interview. The notebook tabs work too.';
+  const html = renderToStaticMarkup(createElement(DeskView, props));
+  expect(html).toContain(hint);
+  expect(html.indexOf(hint)).toBeGreaterThan(html.indexOf('Talk to Arthur'));
+  expect(html.indexOf(hint)).toBeLessThan(html.indexOf('Opening record'));
+  expect(html).not.toContain('Select an object on the desk');
+  for (const inactive of [
+    { renderMode: 'static' as const },
+    { introStep: 0 as const },
+    { introStep: 1 as const },
+    { introStep: 2 as const },
+    { closed: true },
+  ]) {
+    const hidden = renderToStaticMarkup(createElement(DeskView, { ...props, ...inactive }));
+    expect(hidden).not.toContain(hint);
+    expect(hidden).not.toContain('Select an object on the desk');
+  }
+});

@@ -1,0 +1,197 @@
+{
+  "runtimeHead": "d9cbb08bc3907172b94d83f4fc31d7674db079cf",
+  "mode": "Still",
+  "viewport": [
+    390,
+    844
+  ],
+  "checks": [
+    "Fresh report has no earned findings or contextual hint.",
+    "Custody earned before inspecting the crate; recovery hint still absent.",
+    "After genuine custody shortcut and crate inspection, recovery remains unavailable with visible contextual next step.",
+    "Following maintenance lead makes recovery selectable, removes contextual hint, adds exactly one search.",
+    "Exactly one final file write throws; Blood still renders in-memory closed official report while previous localStorage bytes remain intact and Retry save is enabled.",
+    "Retry save persists exactly one accepted file command, clears error, marks closed case saved with no second file action.",
+    "Reload restores identical official report and closed outcome, same exact journal and no mutable actions.",
+    "No external requests, page errors, or model completion in either separate clean Still context."
+  ],
+  "errors": [],
+  "console": [
+    {
+      "context": "hint",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "context": "hint",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "context": "retry-save",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "context": "retry-save",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "context": "retry-save",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "context": "retry-save",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "external": [],
+  "healthRequests": 6,
+  "completionRequests": 0,
+  "status": "passed",
+  "server": "http://127.0.0.1:39275",
+  "chromium": "158.0.8127.0",
+  "hint": {
+    "journalBefore": [
+      {
+        "op": "search",
+        "id": "press"
+      },
+      {
+        "op": "search",
+        "id": "clerk"
+      },
+      {
+        "op": "search",
+        "id": "crate-11"
+      }
+    ],
+    "after": [
+      {
+        "op": "search",
+        "id": "press"
+      },
+      {
+        "op": "search",
+        "id": "clerk"
+      },
+      {
+        "op": "search",
+        "id": "crate-11"
+      },
+      {
+        "op": "search",
+        "id": "maintenance"
+      }
+    ],
+    "visibleBeforeMaintenance": true,
+    "absentAfterMaintenance": true,
+    "availableAfter": [
+      "recovery",
+      "custody"
+    ]
+  },
+  "retry": {
+    "fault": {
+      "armed": false,
+      "attempts": 1,
+      "attemptedCommands": [
+        {
+          "op": "search",
+          "id": "maintenance"
+        },
+        {
+          "op": "search",
+          "id": "annex"
+        },
+        {
+          "op": "search",
+          "id": "crate-11"
+        },
+        {
+          "op": "file",
+          "findings": [
+            "recovery"
+          ]
+        }
+      ]
+    },
+    "unchangedBeforeRetry": true,
+    "before": [
+      {
+        "op": "search",
+        "id": "maintenance"
+      },
+      {
+        "op": "search",
+        "id": "annex"
+      },
+      {
+        "op": "search",
+        "id": "crate-11"
+      }
+    ],
+    "closedInMemory": true,
+    "after": [
+      {
+        "op": "search",
+        "id": "maintenance"
+      },
+      {
+        "op": "search",
+        "id": "annex"
+      },
+      {
+        "op": "search",
+        "id": "crate-11"
+      },
+      {
+        "op": "file",
+        "findings": [
+          "recovery"
+        ]
+      }
+    ],
+    "focus": "panel",
+    "meta": "Case closed · Saved",
+    "restored": [
+      {
+        "op": "search",
+        "id": "maintenance"
+      },
+      {
+        "op": "search",
+        "id": "annex"
+      },
+      {
+        "op": "search",
+        "id": "crate-11"
+      },
+      {
+        "op": "file",
+        "findings": [
+          "recovery"
+        ]
+      }
+    ],
+    "rawEqualAfterReload": true,
+    "sameReport": true
+  },
+  "viewportWidths": {
+    "document": 390,
+    "body": 390,
+    "viewport": 390
+  },
+  "serverExit": {
+    "code": null,
+    "signal": "SIGTERM"
+  },
+  "cleanup": {
+    "serverExit": null,
+    "serverSignal": "SIGTERM",
+    "browserClosed": true
+  }
+}

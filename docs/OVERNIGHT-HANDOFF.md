@@ -1,6 +1,6 @@
 # The Empty Plinth: engineering and demo handoff
 
-Status after the seventh blind playtest, attachment-clear and carton deduction checks, 30 December 2026 IST. This is a private working project, not a publicly deployed or submitted entry.
+Status after nine independent blind playtests and final-report save recovery, shortcut proof-gap and cancellation focus updates, 30 December 2026 IST. This is a private working project, not a publicly deployed or submitted entry.
 
 ## What works
 
@@ -42,7 +42,7 @@ See the [performance scorecard](PERFORMANCE-SCORECARD.md) for raw experiment lin
 
 ## Verification and important remaining issues
 
-361 Vitest tests passed (one opt-in stress case skipped in ordinary suite, previously passed separately), TypeScript and local production build passed; seven separate Bun HTTP tests, 83 assertions. Actual player, compressed network, fresh retry, dropped connection, offline filing and restore tests are linked in the [changelog](OVERNIGHT-CHANGELOG.md). Tests are not proof of every device or visual condition.
+376 Vitest tests passed (one opt-in stress case skipped in ordinary suite, previously passed separately), TypeScript and local production build passed; seven separate Bun HTTP tests, 83 assertions. Actual player, compressed network, fresh retry, dropped connection, offline filing and restore tests are linked in the [changelog](OVERNIGHT-CHANGELOG.md). Tests are not proof of every device or visual condition.
 
 The single-player mystery does not have a server account/database workload. CPU inference can be slow and replies can remain evasive; no unmeasured claim that the mystery no longer feels guided. Physical Windows GPU execution and full physical-device visual acceptance remain unverified. Actual native WebGL draws, asset identity and direct desktop mouse/mobile touch raycast through the authored reconstruction board were verified; after the raycast, software compositor screenshots timed out ([direct 3D QA](testing/direct-3d-pointer/README.md)). Runtime GLBs/audio masters and installed design skills are included. Editable character and room authoring files are not embedded in this source snapshot; original Baku source/candidate and optimized delivery archives were located separately, recovered, SHA verified, and all 16 runtime GLBs match the optimized delivery exactly. See [editable art recovery](recovery/art-sources/README.md).
 
@@ -63,3 +63,9 @@ Eighth independent player reasoned from three documents before seeing any report
 After the 08:45 cloud reset, complete b1f2d62 backup restored exact Git state, freshly reinstalled pinned dependencies and official model/runtime, 359-test/build repeated, actual restored native question accepted, and new [Linux recovery bootstrap](../tools/recovery/README.md) verified. Ninth desktop software compositor became unresponsive; physical GPU behavior unverified, Still recovered visible interaction. Report now explicitly distinguishes core findings and optional identification.
 
 Controlled actual desktop software-3D intro acceptance fixed: both normal baseline Begin clicks timed out before dispatch; two actual candidates completed intro and Leads/Interview in live 3D, with background motion paused only while reading intro and same assets. See [intro motion QA](testing/intro-motion/README.md). Physical GPU not benchmarked.
+
+The ninth player also reported that interactive props were not immediately obvious. The Desk now explains the real file tray and witness chair above the opening record; the existing notebook navigation remains unchanged. The [regression](testing/desk-shortcut-discovery/README.md) fails the baseline and passes the candidate, but no additional visual/device claim is made. An optional private walkthrough recording was interrupted by a second cloud reset and was not recovered; exact source and full Git history were recovered and revalidated.
+
+When a temporary known-slot autosave fault happens after filing, the report remains closed in this tab and the player can use Retry save to persist the existing command journal; a stale replacement remains blocked. The alternate custody-to-inspection route now explains the remaining independent proof using the already visible maintenance lead, after inspection only. See [save retry](testing/final-report-save-retry/README.md) and [proof gap](testing/shortcut-proof-gap/README.md). Baseline failures, focused/full tests and eight named actual 390px Still browser checks verified; the final retry preserves a single file operation and byte-identical report on reload.
+
+The [Cancel focus](testing/cancel-settlement-focus/README.md) correction retained keyboard control after natural controlled transport failure, visible panel when open and Case file when collapsed. Actual matched baseline/candidate 4 fresh contexts each, preserved other-input focus and explicit Cancel, no accepted interview or model output.

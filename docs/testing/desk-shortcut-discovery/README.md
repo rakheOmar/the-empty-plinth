@@ -1,0 +1,7 @@
+# Learn the real desk shortcuts
+
+Ninth blind player saw the actual furnished 3D desk but did not immediately recognize the clickable props. On exact 08d03ea, the Desk's only instruction was a generic line after the exhibit footer and opening record. It named no interactive object. Existing authored stage anchors map the file tray to Leads and witness chair to Interview; already-present notebook tabs are the alternative. The baseline markup regression failed as expected because the concrete instruction was absent.
+
+Move the same hint to the existing primary action grid, identify the file tray and witness chair and explain the notebook alternative. The hint spans the two action columns, wraps under existing mobile CSS, and is absent from the introduction, Still mode and closed case. No added scene meshes, overlays, event handlers, render loop, routes or save/model state. Independent static review identified no material blocker. The new regression checks named instructions and DOM reading order, and absence in all five inactive states. 22 focused investigation, closed-case and stage-asset tests pass. This is a copy/placement improvement based on an observed novice issue, not new evidence that another player discovered the props or an actual visual/GPU/mobile acceptance run. Avoided another heavy browser recording after repeated VM resets.
+
+Integrated TypeScript, 362 Vitest and seven Bun HTTP tests (83 assertions) passed; one previously verified opt-in stress case skipped. `build:local` succeeded with all 16 GLB sidecars.

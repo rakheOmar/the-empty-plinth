@@ -129,6 +129,9 @@ export function DeskView({
           <ChatCircleDots size={17} aria-hidden="true" />
           {closed ? 'Review exhibits' : <>Talk to {seatedName.split(' ')[0]}</>}
         </Button>
+        {!closed && renderMode === '3d' && (
+          <p className="desk-hint">In 3D, the file tray opens Leads and the witness chair opens Interview. The notebook tabs work too.</p>
+        )}
       </div>
 
       {nextStep && <p className="opening-copy desk-next-step">{nextStep}</p>}
@@ -200,7 +203,6 @@ export function DeskView({
             <span>{cardsCount} {notebook.cards.length === 1 ? 'exhibit' : 'exhibits'} on file</span>
             <CaretRight size={15} aria-hidden="true" />
           </Button>
-          {renderMode === '3d' && <p className="desk-hint">Select an object on the desk to open its view.</p>}
         </div>
       )}
       {!closed && onStartNewCase && (

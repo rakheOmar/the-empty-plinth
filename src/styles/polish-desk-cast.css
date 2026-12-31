@@ -359,7 +359,9 @@
   min-width: 0;
 }
 
-.narrative-desk .desk-record-footer .desk-hint {
+.narrative-desk .desk-action-line .desk-hint {
+  grid-column: 1 / -1;
+  min-width: 0;
   text-align: left;
 }
 

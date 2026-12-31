@@ -1,0 +1,40 @@
+desktop-open {
+  tag: 'BUTTON',
+  id: '',
+  aria: null,
+  text: 'Cancel interview',
+  visible: true
+} { tag: 'BODY', id: '', aria: null, text: null, visible: true } reproduced-focus-lost
+mobile-collapsed {
+  tag: 'BUTTON',
+  id: '',
+  aria: null,
+  text: 'Cancel interview',
+  visible: true
+} { tag: 'BODY', id: '', aria: null, text: null, visible: true } reproduced-focus-lost
+mobile-other-input {
+  tag: 'TEXTAREA',
+  id: 'question',
+  aria: 'Question for Arthur',
+  text: 'Can you explain what happened at the desk?',
+  visible: true
+} {
+  tag: 'TEXTAREA',
+  id: 'question',
+  aria: 'Question for Arthur',
+  text: 'Can you explain what happened at the desk?',
+  visible: true
+} preserved-or-repaired
+desktop-explicit-cancel {
+  tag: 'BUTTON',
+  id: '',
+  aria: null,
+  text: 'Cancel interview',
+  visible: true
+} {
+  tag: 'MAIN',
+  id: 'panel',
+  aria: null,
+  text: 'TC-1976 / FILE 04Pass 1 · SavedInterviewArthurCurrentJuneLockedMinaAvailableArthur BellNo testimony ',
+  visible: true
+} preserved-or-repaired

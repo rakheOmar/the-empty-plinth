@@ -114,6 +114,7 @@ export interface BloodEngine {
   getState(): EngineState;
   getResumeInfo(): { restored: boolean; hadProgress: boolean; location: SaveLocation | null; filedReport: Report | null; status: CaseSaveStatus };
   saveLocation(location: SaveLocation): void;
+  retrySave(): boolean;
   checkSaveConflict(): void;
   clearSavedCase(): boolean;
   getNotebook(activeWitness: WitnessId, lastReport: Report | null): Notebook;
@@ -457,6 +458,7 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
       status: journal?.status() ?? { kind: 'unavailable', message: 'Local autosave unavailable' },
     }),
     saveLocation: (location) => journal?.saveLocation(location),
+    retrySave: () => journal?.retrySave() ?? false,
     checkSaveConflict: () => journal?.checkConflict(),
     clearSavedCase: () => journal?.clear() ?? true,
     search(leadId) {
