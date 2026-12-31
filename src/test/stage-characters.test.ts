@@ -5,6 +5,8 @@ import type { CastManifest } from '@/types/game';
 
 const state = vi.hoisted(() => ({
   load: vi.fn(),
+  roomFetch: vi.fn(),
+  roomParse: vi.fn(),
   scene: null as any,
   camera: null as THREE.Camera | null,
   render: vi.fn(),
@@ -33,7 +35,7 @@ vi.mock('three', async (importOriginal) => {
   };
 });
 vi.mock('three/addons/loaders/GLTFLoader.js', () => ({
-  GLTFLoader: class { loadAsync(path: string) { return state.load(path); } },
+  GLTFLoader: class { loadAsync(path: string) { return state.load(path); } parseAsync(bytes: ArrayBuffer, path: string) { return state.roomParse(bytes,path); } },
 }));
 vi.mock('three/addons/environments/RoomEnvironment.js', () => ({
   RoomEnvironment: class { dispose() {} },
@@ -91,7 +93,7 @@ function setup(mobile = true, reduced = true) {
   vi.stubGlobal('window', { get innerWidth(){return viewport.width}, get innerHeight(){return viewport.height}, addEventListener() {}, removeEventListener() {}, setTimeout(cb: () => void) {const id=++state.timeoutSeq;state.timeouts.set(id,cb);return id}, clearTimeout(id:number) {state.timeouts.delete(id)} });
   vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => null }) });
   vi.stubGlobal('ResizeObserver', class { constructor(cb:()=>void) { state.frameResize=cb } observe() {} disconnect() {} });
-  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
+  vi.stubGlobal('fetch', vi.fn(async (path: string, init: RequestInit) => path.includes('/assets/desk-') ? state.roomFetch(path,init) : { ok: false }));
   const classes = new Set<string>();
   const canvas = { getContext: () => ({}),style:{cursor:''}, addEventListener(name:string,handler:(event:any)=>void) {state.canvasEvents.set(name,handler)}, removeEventListener(name:string) {state.canvasEvents.delete(name)} };
   const element = {
@@ -116,7 +118,8 @@ async function boot(mobile = true, reduced = true) {
 }
 
 const active = (id: string) => state.scene?.getObjectByName(`character_${id}`) as THREE.Group | undefined;
-const requests = (path: string) => state.load.mock.calls.filter(([arg]) => arg === path).length;
+const requests = (path: string) => (path.includes('/assets/desk-') ? state.roomFetch : state.load).mock.calls.filter(([arg]) => arg === path).length;
+const roomResponse = () => new Response(new Uint8Array([1,2,3]),{headers:{'Content-Length':'3'}});
 
 beforeEach(() => {
   state.scene = null;
@@ -128,7 +131,11 @@ beforeEach(() => {
   state.timeouts.clear();
   state.canvasEvents.clear();
   state.load.mockReset();
-  state.load.mockImplementation(async (path: string) => path.includes('desk-') ? room() : model(path));
+  state.load.mockImplementation(async (path: string) => model(path));
+  state.roomFetch.mockReset();
+  state.roomFetch.mockImplementation(async () => roomResponse());
+  state.roomParse.mockReset();
+  state.roomParse.mockImplementation(async () => room());
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
@@ -436,13 +443,13 @@ describe('stage presentation and lifecycle', () => {
 
   it('releases the failed room renderer and retries without a page reload', async () => {
     vi.spyOn(console,'warn').mockImplementation(()=>{});
-    const dropped=deferred<ReturnType<typeof room>>();
-    state.load.mockImplementation(()=>dropped.promise);
+    const dropped=deferred<Response>();
+    state.roomFetch.mockImplementation(()=>dropped.promise);
     const {stage,modes,live}=setup();
     dropped.reject(new Error('connection dropped'));
     await vi.waitFor(()=>expect(modes.at(-1)).toBe('static'));
     expect(state.dispose).toHaveBeenCalledTimes(1);
-    state.load.mockImplementation(async()=>room());
+    state.roomFetch.mockImplementation(async()=>roomResponse());
     stage.setRenderMode('3d');
     await live.promise;
     expect(modes.at(-1)).toBe('3d');
@@ -450,17 +457,74 @@ describe('stage presentation and lifecycle', () => {
     stage.dispose();
   });
 
+  it('aborts the timed-out room transfer and starts a fresh independent request', async () => {
+    vi.spyOn(console,'warn').mockImplementation(()=>{});
+    state.roomFetch.mockImplementationOnce((_path: string, init: RequestInit) => new Promise((_resolve,reject) => init.signal!.addEventListener('abort',()=>reject(new Error('aborted')))));
+    const {stage,modes,live}=setup();
+    const first=state.roomFetch.mock.calls[0][1].signal;
+    const timer=[...state.timeouts.values()][0];
+    timer();
+    await vi.waitFor(()=>expect(modes.at(-1)).toBe('static'));
+    expect(first.aborted).toBe(true);
+    expect(state.roomParse).not.toHaveBeenCalled();
+    stage.setRenderMode('3d');
+    await live.promise;
+    const second=state.roomFetch.mock.calls[1][1].signal;
+    expect(second).not.toBe(first);
+    expect(second.aborted).toBe(false);
+    expect(state.roomParse).toHaveBeenCalledTimes(1);
+    stage.dispose();
+  });
+
+  it('aborts a pending room download on disposal without publishing fallback', async () => {
+    const warning=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const stopped=deferred<void>();
+    state.roomFetch.mockImplementationOnce((_path: string, init: RequestInit) => new Promise((_resolve,reject) => init.signal!.addEventListener('abort',()=>{stopped.resolve();reject(new Error('aborted'));})));
+    const {stage,modes,progress}=setup();
+    const before=[...progress], beforeModes=[...modes];
+    const signal=state.roomFetch.mock.calls[0][1].signal;
+    stage.dispose();
+    await stopped.promise;
+    await new Promise(resolve=>setTimeout(resolve,0));
+    expect(signal.aborted).toBe(true);
+    expect(state.roomParse).not.toHaveBeenCalled();
+    expect(progress).toEqual(before);
+    expect(modes).toEqual(beforeModes);
+    expect(warning).not.toHaveBeenCalled();
+  });
+
+  it('abandons a pending room parse on disposal and discards its late geometry exactly once', async () => {
+    const warning=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const late=deferred<ReturnType<typeof room>>();
+    state.roomParse.mockImplementation(()=>late.promise);
+    const {stage,modes,progress}=setup();
+    await vi.waitFor(()=>expect(state.roomParse).toHaveBeenCalledTimes(1));
+    const before=[...progress], beforeModes=[...modes];
+    const signal=state.roomFetch.mock.calls[0][1].signal;
+    stage.dispose();
+    expect(signal.aborted).toBe(true);
+    expect(state.timeouts.size).toBe(0);
+    const stale=room();
+    const cleaned=vi.spyOn(stale.mesh.geometry,'dispose');
+    late.resolve(stale);
+    await vi.waitFor(()=>expect(cleaned).toHaveBeenCalledTimes(1));
+    expect(progress).toEqual(before);
+    expect(modes).toEqual(beforeModes);
+    expect(warning).not.toHaveBeenCalled();
+  });
+
   it('discards a late room result after timeout and preserves a newer successful retry', async () => {
     vi.spyOn(console,'warn').mockImplementation(()=>{});
     const late=deferred<ReturnType<typeof room>>();
-    state.load.mockImplementation(()=>late.promise);
+    state.roomParse.mockImplementation(()=>late.promise);
     const {stage,modes,live}=setup();
+    await vi.waitFor(()=>expect(state.roomParse).toHaveBeenCalledTimes(1));
     expect(state.timeouts.size).toBe(1);
     const timer=[...state.timeouts.values()][0];
     timer();
     await vi.waitFor(()=>expect(modes.at(-1)).toBe('static'));
     const good=room();
-    state.load.mockImplementation(async()=>good);
+    state.roomParse.mockImplementation(async()=>good);
     stage.setRenderMode('3d');
     await live.promise;
     const stale=room();
@@ -476,7 +540,7 @@ describe('stage presentation and lifecycle', () => {
 describe('stage startup snapshots and shadow safety', () => {
   it('retains the latest route and actor snapshot supplied while the room is still pending', async () => {
     const held=deferred<ReturnType<typeof room>>();
-    state.load.mockImplementation(path=>path.includes('desk-')?held.promise:Promise.resolve(model(path)));
+    state.roomParse.mockImplementation(()=>held.promise);
     const {stage,live}=setup(true,false);
     await stage.updatePresentation({route:'leads',character:'arthur',mood:'neutral',board:{}});
     await stage.updatePresentation({route:'witness',character:'june',mood:'guarded',board:{}});

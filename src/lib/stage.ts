@@ -40,6 +40,22 @@ interface AnchorsJson {
   [key: string]: unknown;
 }
 
+async function downloadRoom(path: string, signal: AbortSignal, progress: (loaded: number, total: number) => void): Promise<ArrayBuffer> {
+  const response = await fetch(path, { signal });
+  if (!response.ok) throw new Error(`Room HTTP ${response.status}`);
+  const total = Number(response.headers.get('X-File-Size') ?? (response.headers.get('Content-Encoding') ? '' : response.headers.get('Content-Length')));
+  if (!response.body || !Number.isFinite(total) || total <= 0 || typeof TransformStream === 'undefined' || typeof response.body.pipeThrough !== 'function') return response.arrayBuffer();
+  let loaded = 0;
+  const stream = response.body.pipeThrough(new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      loaded += chunk.byteLength;
+      progress(loaded, total);
+      controller.enqueue(chunk);
+    },
+  }));
+  return new Response(stream).arrayBuffer();
+}
+
 export interface StageCallbacks {
   onAnchor?: (id: AnchorId) => void;
   onProgress?: (message: string) => void;
@@ -177,6 +193,7 @@ export function makeStage(
   let activeCharacterKey = '';
   let pendingCharacterLoad: Promise<void> | null = null;
   let anchorAbort: AbortController | null = null;
+  let roomAttempt: { controller: AbortController; timeout: number } | null = null;
   let characterMood: CharacterMood = 'neutral';
   let renderedMood: CharacterMood | null = null;
   let characterRequestId = 0;
@@ -823,6 +840,12 @@ export function makeStage(
     if (!isDisposed()) phase = 'idle';
     characterRequestId++;
     pendingCharacterLoad = null;
+    if (roomAttempt) {
+      const abandoned = roomAttempt;
+      roomAttempt = null;
+      window.clearTimeout(abandoned.timeout);
+      abandoned.controller.abort();
+    }
     stopAnimationLoop();
     anchorAbort?.abort();
     anchorAbort = null;
@@ -860,6 +883,11 @@ export function makeStage(
   async function load(): Promise<void> {
     if (!canvas || renderer || phase !== 'idle') return;
     phase = 'loading';
+    const attempt = { controller: new AbortController(), timeout: 0 };
+    roomAttempt = attempt;
+    const signal = attempt.controller.signal;
+    const ownsAttempt = () => roomAttempt === attempt && !isDisposed();
+    const currentAttempt = () => ownsAttempt() && !signal.aborted;
     onProgress('Loading room…');
     try {
       const context = canvas.getContext('webgl2', {
@@ -921,26 +949,38 @@ export function makeStage(
       scene.add(castBackdrop);
 
       const deskPath = `/assets/desk-${lowPower ? 'mobile' : 'desktop'}.glb`;
-      let timedOut = false;
-      let timeoutId = 0;
-      const roomLoad = loader.loadAsync(deskPath, (event) => {
-        if (event.total && !timedOut && !isDisposed()) {
-          onProgress(`Loading room · ${Math.min(99, Math.round((event.loaded / event.total) * 100))}%`);
-        }
+      const roomLoad = downloadRoom(deskPath, signal, (loaded, total) => {
+        if (currentAttempt()) onProgress(`Loading room · ${Math.min(99, Math.round((loaded / total) * 100))}%`);
+      }).then((bytes) => {
+        if (!currentAttempt()) throw new Error('Room loading canceled');
+        return loader.parseAsync(bytes, '/assets/');
       }).then((result) => {
-        if (timedOut || isDisposed()) discard(result.scene);
+        if (!currentAttempt()) {
+          discard(result.scene);
+          throw new Error('Room loading canceled');
+        }
         return result;
       });
+      let onAbort: () => void = () => {};
       const gltf = await Promise.race([
         roomLoad,
         new Promise<never>((_, reject) => {
-          timeoutId = window.setTimeout(() => {
-            timedOut = true;
+          onAbort = () => reject(new Error('Room loading canceled'));
+          if (signal.aborted) { onAbort(); return; }
+          signal.addEventListener('abort', onAbort, { once: true });
+          attempt.timeout = window.setTimeout(() => {
             reject(new Error('Room loading timed out'));
+            attempt.controller.abort();
           }, 20000);
         }),
-      ]).finally(() => window.clearTimeout(timeoutId));
-      if (isDisposed()) return;
+      ]).finally(() => {
+        signal.removeEventListener('abort', onAbort);
+        window.clearTimeout(attempt.timeout);
+      });
+      if (!currentAttempt()) {
+        discard(gltf.scene);
+        return;
+      }
 
       roomGroup = gltf.scene;
       scene.add(roomGroup);
@@ -980,6 +1020,7 @@ export function makeStage(
         const response = await fetch('/assets/anchors.json', { signal: anchorsController.signal });
         if (response.ok) {
           const raw = (await response.json()) as AnchorsJson;
+          if (!currentAttempt()) return;
           const values = (raw.anchors ?? raw) as Record<
             string,
             { position?: [number, number, number]; target?: [number, number, number]; fov?: number }
@@ -1000,7 +1041,7 @@ export function makeStage(
         if (anchorAbort === anchorsController) anchorAbort = null;
       }
 
-      if (isDisposed()) return;
+      if (!currentAttempt()) return;
       if (!cams.has('establishing')) {
         cams.set('establishing', {
           position: camera.position.clone(),
@@ -1066,7 +1107,7 @@ export function makeStage(
         await showCharacters(activeCharacterIds, viewMode, characterMood);
       }
 
-      if (isDisposed() || !renderer || !scene || !camera) return;
+      if (!currentAttempt() || !renderer || !scene || !camera) return;
       if (!contextLost) {
         renderer.compile(scene, camera);
         renderer.render(scene, camera);
@@ -1075,12 +1116,14 @@ export function makeStage(
       onProgress('');
       if (preferredMode === '3d' && !contextLost) enterLive('3D ready');
     } catch (err) {
-      if (isDisposed()) return;
+      if (!ownsAttempt()) return;
       releaseGraphics();
       onProgress('');
       const msg = err instanceof Error ? err.message : 'Unable to load 3D room';
       enterStatic(msg);
       console.warn('Desk renderer fallback:', err);
+    } finally {
+      if (roomAttempt === attempt) roomAttempt = null;
     }
   }
 

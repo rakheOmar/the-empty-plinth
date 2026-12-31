@@ -1,4 +1,5 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
 import { extname, join, resolve } from 'node:path';
 import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
@@ -9,6 +10,13 @@ const encoder = new TextEncoder();
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.wasm', '.json', '.svg', '.md']);
 const COMPRESSION_MAX = 2 * 1024 * 1024;
 const COMPRESSION_BUDGET = 8 * 1024 * 1024;
+const GLB_MAX = 8 * 1024 * 1024;
+const GLB_BUDGET = 64 * 1024 * 1024;
+const GLB_DIRECTORY = '.glb-brotli';
+const sha = data => createHash('sha256').update(data).digest('hex');
+const hashPattern = /^[a-f0-9]{64}$/;
+const regular = path => { try { const stat = lstatSync(path); return stat.isFile() ? stat : null; } catch { return null; } };
+const directory = path => { try { return lstatSync(path).isDirectory(); } catch { return false; } };
 const STATIC_ROOTS = new Set(['assets', 'cast', 'fallback', 'audio']);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.md': 'text/plain; charset=utf-8' };
 const headers = { 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
@@ -56,6 +64,59 @@ function compressedFiles(files) {
   return variants;
 }
 
+function glbRoutes(files) {
+  return [...files].filter(([route]) => /^\/(?:assets\/desk-(?:desktop|mobile)|cast\/[^/]+)\.glb$/.test(route));
+}
+
+function atomicWrite(path, bytes) {
+  const temporary = `${path}.${randomUUID()}.tmp`;
+  writeFileSync(temporary, bytes, { flag: 'wx' });
+  renameSync(temporary, path);
+}
+
+export function prepareGlbSidecars(dist = 'dist') {
+  const root = resolve(dist), files = staticFiles(root), output = join(root, GLB_DIRECTORY);
+  if (!directory(output)) mkdirSync(output);
+  const manifest = {};
+  let remaining = GLB_BUDGET, originalBytes = 0, compressedBytes = 0;
+  for (const [route, path] of glbRoutes(files)) {
+    const stat = regular(path);
+    if (!stat || stat.size > GLB_MAX || stat.size > remaining) continue;
+    remaining -= stat.size;
+    const original = readFileSync(path);
+    const encoded = brotliCompressSync(original, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } });
+    if (encoded.length >= original.length) continue;
+    const source = sha(original), digest = sha(encoded);
+    atomicWrite(join(output, `${source}.br`), encoded);
+    manifest[route] = { source, digest };
+    originalBytes += original.length; compressedBytes += encoded.length;
+  }
+  atomicWrite(join(output, 'manifest.json'), JSON.stringify(manifest));
+  return { files: Object.keys(manifest).length, originalBytes, compressedBytes };
+}
+
+function glbSidecars(root, files, variants) {
+  const output = join(root, GLB_DIRECTORY), manifestPath = join(output, 'manifest.json');
+  if (!directory(output)) return;
+  const manifestStat = regular(manifestPath);
+  if (!manifestStat || manifestStat.size > 64 * 1024) return;
+  let manifest;
+  try { manifest = JSON.parse(readFileSync(manifestPath, 'utf8')); } catch { return; }
+  if (!object(manifest)) return;
+  let remaining = GLB_BUDGET;
+  for (const [route, path] of glbRoutes(files)) {
+    const saved = manifest[route], stat = regular(path);
+    if (!object(saved) || typeof saved.source !== 'string' || typeof saved.digest !== 'string' || !hashPattern.test(saved.source) || !hashPattern.test(saved.digest) || !stat || stat.size > GLB_MAX || stat.size > remaining) continue;
+    remaining -= stat.size;
+    const encoded = join(output, `${saved.source}.br`), encodedStat = regular(encoded);
+    if (!encodedStat || encodedStat.size >= stat.size) continue;
+    try {
+      if (sha(readFileSync(path)) !== saved.source || sha(readFileSync(encoded)) !== saved.digest) continue;
+      variants.set(path, new Map([['br', Bun.file(encoded)]]));
+    } catch { continue; }
+  }
+}
+
 function negotiateEncoding(header, variants) {
   if (!header?.trim()) return 'identity';
   const quality = new Map();
@@ -87,8 +148,9 @@ function allowedCompletion(value) {
 
 export function startLocalGameServer({ dist = 'dist', port = 4173, minicoPort = 8080, healthTimeout = 2800, completionTimeout = 58000 } = {}) {
   if (!integer(port, 0, 65535) || !integer(minicoPort, 1, 65535)) throw Error('Invalid port.');
-  const files = staticFiles(resolve(dist));
+  const root = resolve(dist), files = staticFiles(root);
   const variants = compressedFiles(files);
+  glbSidecars(root, files, variants);
   const upstream = `http://127.0.0.1:${minicoPort}`;
   let completing = false;
 
@@ -142,12 +204,14 @@ export function startLocalGameServer({ dist = 'dist', port = 4173, minicoPort = 
       if (encoding === null) return fail(406, 'No acceptable representation.', vary);
       const compressed = options?.get(encoding);
       const body = compressed ?? file;
-      return new Response(request.method === 'HEAD' ? null : body, { headers: { ...headers, ...vary, 'Content-Type': MIME[extname(filePath)] || file.type || 'application/octet-stream', 'Content-Length': String(compressed?.length ?? file.size), ...(compressed ? { 'Content-Encoding': encoding } : {}) } });
+      return new Response(request.method === 'HEAD' ? null : body, { headers: { ...headers, ...vary, 'Content-Type': MIME[extname(filePath)] || file.type || 'application/octet-stream', 'Content-Length': String(compressed?.length ?? compressed?.size ?? file.size), ...(compressed ? { 'Content-Encoding': encoding, ...(extname(filePath) === '.glb' ? { 'X-File-Size': String(file.size) } : {}) } : {}) } });
     },
   });
 }
 
-if (import.meta.main) {
+if (import.meta.main && process.argv[2] === '--precompress-glb') {
+  console.log(JSON.stringify(prepareGlbSidecars(process.env.DIST_DIR || 'dist')));
+} else if (import.meta.main) {
   const port = Number(process.env.PORT || 4173);
   const minicoPort = Number(process.env.MINICO_PORT || 8080);
   const server = startLocalGameServer({ dist: process.env.DIST_DIR || 'dist', port, minicoPort });

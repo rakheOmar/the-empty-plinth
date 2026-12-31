@@ -4,10 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { request } from 'node:http';
 import { gunzipSync, brotliDecompressSync } from 'node:zlib';
-import { startLocalGameServer } from './serve.mjs';
+import { startLocalGameServer, prepareGlbSidecars } from './serve.mjs';
 
 let root, upstream, server, calls, held, release;
 let healthCode = 200;
+const glb = Buffer.from('GLB structure fixture '.repeat(300));
 const script = 'export const clue = "record";\n'.repeat(300);
 const raw = (path, encoding, method = 'GET') => new Promise((resolve, reject) => {
   const req = request(new URL(path, server.url), { method, headers: encoding === undefined ? {} : { 'Accept-Encoding': encoding } }, res => {
@@ -26,6 +27,8 @@ beforeAll(() => {
   writeFileSync(join(root, 'assets', 'index-test.js'), script);
   writeFileSync(join(root, 'audio', 'test.mp3'), Buffer.from([1,2]));
   writeFileSync(join(root, 'cast', 'test.glb'), Buffer.from([3,4]));
+  writeFileSync(join(root, 'cast', 'large.glb'), glb);
+  prepareGlbSidecars(root);
   writeFileSync(join(root, 'secret.txt'), 'not a built asset');
   writeFileSync(join(root, 'assets', 'engine.wasm'), Buffer.from([0,97,115,109]));
   calls = [];
@@ -93,6 +96,30 @@ describe('loopback production game server', () => {
     expect(audio.headers['content-encoding']).toBeUndefined();
     expect([...audio.body]).toEqual([1,2]);
     expect((await raw('/minico/health', 'gzip, br')).headers['content-encoding']).toBeUndefined();
+  });
+  test('serves verified GLB sidecars only through original paths, preserving original size and identity fallback', async () => {
+    const compressed = await raw('/cast/large.glb', 'br');
+    expect(compressed.status).toBe(200);
+    expect(compressed.headers['content-type']).toBe('model/gltf-binary');
+    expect(compressed.headers['content-encoding']).toBe('br');
+    expect(Number(compressed.headers['content-length'])).toBe(compressed.body.length);
+    expect(compressed.headers['x-file-size']).toBe(String(glb.length));
+    expect(brotliDecompressSync(compressed.body)).toEqual(glb);
+    const head = await raw('/cast/large.glb', 'br', 'HEAD');
+    expect(head.headers['content-length']).toBe(compressed.headers['content-length']);
+    expect(head.headers['x-file-size']).toBe(String(glb.length));
+    const identity = await raw('/cast/large.glb', 'gzip');
+    expect(identity.headers['content-encoding']).toBeUndefined();
+    expect(identity.body).toEqual(glb);
+    expect((await req('/.glb-brotli/manifest.json')).status).toBe(404);
+    const modified = Buffer.from('different GLB content '.repeat(300));
+    writeFileSync(join(root, 'cast', 'large.glb'), modified);
+    const rebuilt = startLocalGameServer({dist:root,port:0,minicoPort:upstream.port});
+    try {
+      const stale = await fetch(new URL('/cast/large.glb',rebuilt.url),{headers:{'Accept-Encoding':'br'}});
+      expect(stale.headers.get('content-encoding')).toBeNull();
+      expect(Buffer.from(await stale.arrayBuffer())).toEqual(modified);
+    } finally { rebuilt.stop(true); writeFileSync(join(root,'cast','large.glb'),glb); }
   });
   test('preserves live health status and validates completion payloads', async () => {
     expect(await (await req('/minico/health')).json()).toEqual({status:'ok'});

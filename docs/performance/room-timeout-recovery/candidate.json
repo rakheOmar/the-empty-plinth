@@ -1,0 +1,196 @@
+{
+  "arm": "candidate",
+  "status": "passed",
+  "rooms": [
+    {
+      "id": "91.27",
+      "url": "http://127.0.0.1:5847/assets/desk-mobile.glb",
+      "start": 16252,
+      "bytes": 1287132,
+      "decoded": 1290132,
+      "end": 36390,
+      "failed": "net::ERR_ABORTED",
+      "canceled": true
+    },
+    {
+      "id": "91.29",
+      "url": "http://127.0.0.1:5847/assets/desk-mobile.glb",
+      "start": 43336,
+      "bytes": 3966976,
+      "decoded": 3966976,
+      "end": 45673,
+      "finishedBytes": 3967228
+    }
+  ],
+  "glbs": [
+    {
+      "id": "91.27",
+      "url": "http://127.0.0.1:5847/assets/desk-mobile.glb",
+      "start": 16252,
+      "bytes": 1287132,
+      "decoded": 1290132,
+      "end": 36390,
+      "failed": "net::ERR_ABORTED",
+      "canceled": true
+    },
+    {
+      "id": "91.29",
+      "url": "http://127.0.0.1:5847/assets/desk-mobile.glb",
+      "start": 43336,
+      "bytes": 3966976,
+      "decoded": 3966976,
+      "end": 45673,
+      "finishedBytes": 3967228
+    },
+    {
+      "id": "91.44",
+      "url": "http://127.0.0.1:5847/cast/witness-arthur-mobile.glb",
+      "start": 46559,
+      "bytes": 2193356,
+      "decoded": 2193356,
+      "end": 47275,
+      "finishedBytes": 2193618
+    },
+    {
+      "id": "91.54",
+      "url": "http://127.0.0.1:5847/cast/arthur-mug-anchor.glb",
+      "start": 47824,
+      "bytes": 30104,
+      "decoded": 30104,
+      "end": 47881,
+      "finishedBytes": 30360
+    }
+  ],
+  "external": [
+    "blob:http://127.0.0.1:5847/88a5007b-5dbb-41f9-b6aa-d500d3c1ca17",
+    "blob:http://127.0.0.1:5847/b013ea80-4a1b-452c-a4a3-6fac8659df8f",
+    "blob:http://127.0.0.1:5847/b2e23dc3-9b49-4be9-9ffe-64dcb4ff7276",
+    "blob:http://127.0.0.1:5847/ece85421-6014-4f52-b0f8-34f8a1d47e8b",
+    "blob:http://127.0.0.1:5847/b5b6e75f-71c3-47a5-a7bd-482168776185",
+    "blob:http://127.0.0.1:5847/90dfc5ec-92fe-40ec-95f8-4ea228d75922",
+    "blob:http://127.0.0.1:5847/e6a57d16-4d37-4701-9c54-435ce2c3c490",
+    "blob:http://127.0.0.1:5847/f1c552bd-48d5-452e-a310-f1be32457b16",
+    "blob:http://127.0.0.1:5847/979a06bd-c135-4aa2-a413-71953d9fcce8",
+    "blob:http://127.0.0.1:5847/d25a06e7-1b11-4ca6-8f10-71592ed4b3ea",
+    "blob:http://127.0.0.1:5847/de09e15e-34f9-4d5a-984f-aa7ee061cb27",
+    "blob:http://127.0.0.1:5847/05606b83-8792-47e4-9ef9-56509e01f9b5",
+    "blob:http://127.0.0.1:5847/c8e451a0-d2a0-4e61-a8e6-05650271e35b",
+    "blob:http://127.0.0.1:5847/3f331a5d-ecb7-4372-8fbc-24c25bdcf0c5",
+    "blob:http://127.0.0.1:5847/c4c5c479-1c5f-4ca8-89eb-9343b2713d91",
+    "blob:http://127.0.0.1:5847/ee96b64d-3923-4e5d-b870-cf49f3c1840c",
+    "blob:http://127.0.0.1:5847/7caf2aa5-f93b-442f-9281-5f15ccf73c17",
+    "blob:http://127.0.0.1:5847/a050d89f-752e-4390-b2df-0847a6ba1d0c",
+    "blob:http://127.0.0.1:5847/ef30827d-ffd9-41a1-9f44-ffb29406444d",
+    "blob:http://127.0.0.1:5847/f0dcb520-ecf1-4337-a772-07ae039c5cea",
+    "blob:http://127.0.0.1:5847/fc6a08de-0603-413b-91ba-03cf56892552",
+    "blob:http://127.0.0.1:5847/4b74bdc4-651b-4fe7-929f-505a8793f196"
+  ],
+  "errors": [],
+  "console": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Desk renderer fallback: Error: Room loading timed out\n    at http://127.0.0.1:5847/assets/stage-CowfKhS7.js:4370:117964"
+  ],
+  "events": [
+    {
+      "label": "first room request",
+      "ms": 16264,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "label": "fallback visible",
+      "ms": 36844,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 1287132,
+          "end": 36390,
+          "failed": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "label": "five seconds after fallback",
+      "ms": 42528,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 1287132,
+          "end": 36390,
+          "failed": "net::ERR_ABORTED"
+        }
+      ]
+    },
+    {
+      "label": "retry clicked",
+      "ms": 43397,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 1287132,
+          "end": 36390,
+          "failed": "net::ERR_ABORTED"
+        },
+        {
+          "id": "91.29",
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "label": "retry after 1.2s still slow",
+      "ms": 44610,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 1287132,
+          "end": 36390,
+          "failed": "net::ERR_ABORTED"
+        },
+        {
+          "id": "91.29",
+          "bytes": 50344
+        }
+      ]
+    },
+    {
+      "label": "network restored",
+      "ms": 44696,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 1287132,
+          "end": 36390,
+          "failed": "net::ERR_ABORTED"
+        },
+        {
+          "id": "91.29",
+          "bytes": 75844
+        }
+      ]
+    },
+    {
+      "label": "live draws returned",
+      "ms": 49707,
+      "rooms": [
+        {
+          "id": "91.27",
+          "bytes": 1287132,
+          "end": 36390,
+          "failed": "net::ERR_ABORTED"
+        },
+        {
+          "id": "91.29",
+          "bytes": 3966976,
+          "end": 45673
+        }
+      ]
+    }
+  ],
+  "draws": 168
+}

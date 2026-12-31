@@ -8,7 +8,7 @@ From the project root, install the pinned local Minico runtime and model using [
 
 ```bash
 bun install --frozen-lockfile
-bun run build
+bun run build:local
 TOOLCHAIN_ROOT="$(cd .. && pwd)/toolchain" bash tools/deploy/run-local.sh
 ```
 
@@ -16,7 +16,7 @@ Open `http://127.0.0.1:4173`. The launcher starts the existing local server with
 
 ## Static delivery
 
-Built text, JavaScript, CSS, JSON, SVG and WASM can be served as precomputed Brotli or gzip variants when the browser accepts them. Identity fallback and HEAD preserve original MIME and representation length. Only eligible files within bounded startup budget are compressed; audio, fonts, WebP, GLB and Minico API responses are unchanged. Restart after rebuilding dist. See [actual throttled browser comparison](../../docs/performance/local-production-compression/README.md).
+Built text, JavaScript, CSS, JSON, SVG and WASM can be served as precomputed Brotli or gzip variants when the browser accepts them. Identity fallback and HEAD preserve original MIME and representation length. Only eligible text files within bounded startup budget are compressed. The optional `build:local` step generates Brotli4 GLB sidecars on disk outside public routes. The server validates original and encoded hashes before enabling each sidecar; missing or stale variants fall back to identity. Three FileLoader receives the original decoded size in `X-File-Size`. Audio, fonts, WebP and Minico API responses are unchanged; ordinary `bun run build` still works without GLB sidecars. See [actual GLB A/B](../../docs/performance/glb-transfer/README.md). Restart after rebuilding dist. See [actual throttled browser comparison](../../docs/performance/local-production-compression/README.md).
 
 ## What this local server restricts
 

@@ -1,0 +1,11 @@
+import { startLocalGameServer as baseline } from './baseline.mjs';
+import { startLocalGameServer as candidate } from './candidate.mjs';
+const dist = process.argv[2];
+const upstream = Bun.serve({hostname:'127.0.0.1',port:5836,fetch:() => Response.json({status:'offline'},{status:503})});
+const start = performance.now();
+const a = baseline({dist,port:5837,minicoPort:upstream.port});
+const middle = performance.now();
+const b = candidate({dist,port:5838,minicoPort:upstream.port});
+console.log(JSON.stringify({baselineStartupMs:middle-start,candidateStartupMs:performance.now()-middle}));
+await new Promise(resolve=>{process.once('SIGTERM',resolve);process.once('SIGINT',resolve)});
+a.stop(true);b.stop(true);upstream.stop(true);
