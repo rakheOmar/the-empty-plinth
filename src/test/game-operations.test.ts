@@ -87,6 +87,36 @@ describe('operation admission and completion', () => {
     expect(h.engine.search).toHaveBeenCalledTimes(1);
   });
 
+  it.each(['response', 'cancel', 'failure'])('preserves unsaved investigator sketch edits during an interview (%s)', async outcome => {
+    const h = harness();
+    const q = deferred();
+    h.interview.mockReturnValueOnce(q.promise);
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    const before = h.state().notebook;
+    h.dispatch({ type: 'NAVIGATE', route: 'board' });
+    h.dispatch({ type: 'SET_BOARD_VIEW', view: 'sketch' });
+    h.dispatch({ type: 'SET_DRAFT_SLOT', slot: '1842-arthur', value: 'desk' });
+    expect(h.state().notebook).toBe(before);
+    expect(h.interview.mock.calls[0][1]).toEqual(ask);
+    expect(await h.operations.execute({ kind: 'search', leadId: 'security' })).toBe(false);
+    expect(await h.operations.execute({ kind: 'save-sketch' })).toBe(false);
+    expect(h.engine.search).not.toHaveBeenCalled();
+    expect(h.engine.saveSketch).not.toHaveBeenCalled();
+    if (outcome === 'cancel') {
+      expect(h.operations.cancelInterview(h.state().activeOperationId!)).toBe(true);
+      q.resolve();
+    } else if (outcome === 'failure') q.reject(new Error('offline'));
+    else q.resolve();
+    await run;
+    expect(h.state().asyncStatus).toBe('idle');
+    expect(h.state().draftBoard).toEqual({ '1842-arthur': 'desk' });
+    expect(h.state().notebook?.investigatorSketch).toEqual(before?.investigatorSketch);
+    expect(await h.operations.execute({ kind: 'save-sketch' })).toBe(true);
+    expect(h.engine.saveSketch).toHaveBeenCalledTimes(1);
+    expect(h.engine.saveSketch).toHaveBeenCalledWith(expect.objectContaining({ placements: expect.objectContaining({ '1842-arthur': 'desk' }) }));
+  });
+
   it('preserves newer draft edits and clears only an unchanged submitted question', async () => {
     const h = harness();
     h.dispatch({ type: 'SET_QUESTION', question: ask.question });

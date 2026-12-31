@@ -402,6 +402,7 @@ export default function App() {
               onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
               onOpenLeads={() => navigate('leads', true)}
               busy={busy}
+              canEditSketchWhileInterviewing={!closed && state.asyncStatus === 'interviewing' && state.lastInterview?.status === 'running' && !state.notebookRefreshRequired}
               onChangeSlot={(slot: SlotId, value: string) =>
                 dispatchCue({ type: 'SET_DRAFT_SLOT', slot, value })
               }

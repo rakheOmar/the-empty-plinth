@@ -14,6 +14,10 @@ TOOLCHAIN_ROOT="$(cd .. && pwd)/toolchain" bash tools/deploy/run-local.sh
 
 Open `http://127.0.0.1:4173`. The launcher starts the existing local server with the same four-thread, one-slot settings and waits for an actual healthy response. Ctrl+C terminates only the launcher-owned processes. If you already started your own local Minico server (including Windows), use `bun tools/deploy/serve.mjs` instead. `PORT` and `MINICO_PORT` may select different local ports. `DIST_DIR` must contain a valid built production app.
 
+## Static delivery
+
+Built text, JavaScript, CSS, JSON, SVG and WASM can be served as precomputed Brotli or gzip variants when the browser accepts them. Identity fallback and HEAD preserve original MIME and representation length. Only eligible files within bounded startup budget are compressed; audio, fonts, WebP, GLB and Minico API responses are unchanged. Restart after rebuilding dist. See [actual throttled browser comparison](../../docs/performance/local-production-compression/README.md).
+
 ## What this local server restricts
 
 - Binds `127.0.0.1` only and validates loopback Host/same-origin browser requests. Serves only approved built artifact roots and index, not repository sources, Git history, model weights or an arbitrary file path. Built entry validation rejects an accidental source checkout. MIME is explicit for WASM, GLB, MP3, fonts and image/script assets.

@@ -38,6 +38,29 @@ describe('investigation affordances', () => {
     expect(partial).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
   });
 
+  it('allows local sketch edits while an interview is pending but keeps engine actions disabled', () => {
+    const disabled = (html: string, label: string) => {
+      const tag = (html.match(/<button[^>]*>/g) ?? []).find(tag => tag.includes('aria-label="' + label + '"'));
+      expect(tag).toBeDefined();
+      return tag!.includes('disabled=""');
+    };
+    const pending = { busy: true, canEditSketchWhileInterviewing: true, draftBoard: { '1844-operator': 'another person' } } as const;
+    const edit = renderBoard(pending);
+    expect(disabled(edit, '18:42 arthur')).toBe(false);
+    expect(disabled(renderBoard({ ...pending, canEditSketchWhileInterviewing: false }), '18:42 arthur')).toBe(true);
+    expect(edit).toContain('Witness answering; edit sketch, save after reply.');
+    expect(edit).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
+    expect(edit).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Ask Arthur<\/button>/s);
+    const notebook = sampleNotebook();
+    notebook.board = { '1844-operator': 'Arthur' };
+    notebook.cards.push({ id: 'alley', title: 'Exterior footage', text: 'Outside', facts: [] }, { id: 'panel', title: 'Panel footage', text: 'Cuff', facts: [] });
+    const account = renderBoard({ ...pending, notebook, pinned: ['alley', 'panel'] });
+    expect(disabled(account, 'Detach Exterior footage')).toBe(true);
+    expect(disabled(account, 'Detach Panel footage')).toBe(true);
+    expect(account).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Confront Arthur<\/button>/s);
+    expect(account).not.toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Investigator sketch<\/button>/s);
+  });
+
   it('never treats saved investigator sketches as a witness account, even after filing', () => {
     const notebook = sampleNotebook();
     notebook.investigatorSketch = { '1844-arthur': 'desk' };

@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "checks": [
+    "Actual pending interview permits local sketch cell only",
+    "Save sketch remains disabled while pending",
+    "No accepted journal action while response pending",
+    "Draft changed during real pending model request",
+    "One real model answer committed; sketch still unsaved",
+    "Save sketch now enabled",
+    "Explicit Save records exactly one separate investigator sketch",
+    "Cancellation leaves exact saved journal unchanged and unsaved new sketch edit intact",
+    "No external requests or page exceptions"
+  ],
+  "savedJournal": [
+    {
+      "op": "commit",
+      "mode": "ask",
+      "id": "arthur",
+      "stance": "press",
+      "cards": [],
+      "slot": "",
+      "question": "Where were you during your evening shift, and did you see anyone arrive?",
+      "choice": "hold-line",
+      "placements": {},
+      "answer": ""
+    },
+    {
+      "op": "sketch",
+      "cards": [],
+      "placements": {
+        "1842-arthur": "desk",
+        "1842-carton": "unknown",
+        "1842-operator": "unknown",
+        "1844-arthur": "unknown",
+        "1844-carton": "unknown",
+        "1844-operator": "unknown",
+        "1846-arthur": "unknown",
+        "1846-carton": "unknown",
+        "1846-operator": "unknown"
+      }
+    }
+  ],
+  "actualCompletions": [
+    {
+      "status": 200,
+      "answer": "{\n  \"option\": \"hold-line\",\n  \"placements\": {},\n  \"answer\": \"I was at the desk from 18:00 to 20:00.\"\n}",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 322,
+        "prompt_ms": 8970.839,
+        "prompt_per_token_ms": 27.859748447204968,
+        "prompt_per_second": 35.89407858060991,
+        "predicted_n": 40,
+        "predicted_ms": 8628.728,
+        "predicted_per_token_ms": 221.2494358974359,
+        "predicted_per_second": 4.519785535017444
+      }
+    }
+  ],
+  "requestCount": 2,
+  "pageErrors": [],
+  "requestFailures": [
+    {
+      "path": "/minico/completion",
+      "reason": "net::ERR_ABORTED"
+    }
+  ]
+}

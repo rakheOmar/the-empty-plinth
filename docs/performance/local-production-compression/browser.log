@@ -1,0 +1,6 @@
+{"arm":"A","i":0,"ok":true,"readyMs":10494.479422,"evidenceMs":11619.627246,"initialWire":1582490,"assetBodies":1300200}
+{"arm":"B","i":1,"ok":true,"readyMs":6689.051948,"evidenceMs":8094.628240000002,"initialWire":639538,"assetBodies":357000}
+{"arm":"B","i":2,"ok":true,"readyMs":5294.163804,"evidenceMs":6622.1617799999985,"initialWire":639538,"assetBodies":357000}
+{"arm":"A","i":3,"ok":true,"readyMs":10878.513336999997,"evidenceMs":12688.823831000002,"initialWire":1582490,"assetBodies":1300200}
+{"arm":"A","i":4,"ok":true,"readyMs":10731.145338000002,"evidenceMs":12212.619674000001,"initialWire":1582490,"assetBodies":1300200}
+{"arm":"B","i":5,"ok":true,"readyMs":5694.529476000011,"evidenceMs":7214.731247000003,"initialWire":639538,"assetBodies":357000}

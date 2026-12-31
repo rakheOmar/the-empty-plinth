@@ -1,10 +1,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
 
 const MAX_BODY = 128 * 1024;
 const MAX_PROMPT = 32 * 1024;
 const ALLOWED = new Set(['prompt', 'json_schema', 'stop', 'n_predict', 'temperature', 'cache_prompt', 'seed', 'top_p', 'min_p', 'repeat_penalty', 'presence_penalty', 'frequency_penalty']);
 const encoder = new TextEncoder();
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.wasm', '.json', '.svg', '.md']);
+const COMPRESSION_MAX = 2 * 1024 * 1024;
+const COMPRESSION_BUDGET = 8 * 1024 * 1024;
 const STATIC_ROOTS = new Set(['assets', 'cast', 'fallback', 'audio']);
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.json': 'application/json', '.svg': 'image/svg+xml', '.md': 'text/plain; charset=utf-8' };
 const headers = { 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
@@ -33,6 +37,42 @@ function staticFiles(root) {
   return files;
 }
 
+function compressedFiles(files) {
+  const variants = new Map();
+  let remaining = COMPRESSION_BUDGET;
+  for (const path of new Set(files.values())) {
+    if (!COMPRESSIBLE.has(extname(path))) continue;
+    const file = Bun.file(path);
+    if (file.size < 1024 || file.size > COMPRESSION_MAX || file.size > remaining) continue;
+    remaining -= file.size;
+    const body = readFileSync(path);
+    const gzip = gzipSync(body, { level: 6 });
+    const br = brotliCompressSync(body, { params: { [constants.BROTLI_PARAM_QUALITY]: 4 } });
+    const encodings = new Map();
+    if (br.length < body.length) encodings.set('br', br);
+    if (gzip.length < body.length) encodings.set('gzip', gzip);
+    if (encodings.size) variants.set(path, encodings);
+  }
+  return variants;
+}
+
+function negotiateEncoding(header, variants) {
+  if (!header?.trim()) return 'identity';
+  const quality = new Map();
+  for (const item of header.split(',')) {
+    const [coding, ...params] = item.trim().toLowerCase().split(';');
+    if (!coding) continue;
+    const q = params.length === 0 ? 1 : params.length === 1 && /^\s*q\s*=\s*(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)\s*$/.test(params[0]) ? Number(params[0].split('=')[1]) : 0;
+    quality.set(coding.trim(), Math.max(quality.get(coding.trim()) ?? 0, q));
+  }
+  const choices = [...(variants?.keys() ?? [])].map(coding => [coding, quality.get(coding) ?? quality.get('*') ?? 0]);
+  const identity = quality.get('identity') ?? (quality.get('*') === 0 ? 0 : undefined);
+  if (identity !== undefined) choices.push(['identity', identity]);
+  choices.sort((a, b) => b[1] - a[1]);
+  if (choices[0]?.[1] > 0) return choices[0][0];
+  return identity === 0 ? null : 'identity';
+}
+
 function allowedCompletion(value) {
   if (!object(value) || Object.keys(value).some(key => !ALLOWED.has(key))) return false;
   if (typeof value.prompt !== 'string' || !value.prompt.trim() || encoder.encode(value.prompt).length > MAX_PROMPT || !object(value.json_schema)) return false;
@@ -48,6 +88,7 @@ function allowedCompletion(value) {
 export function startLocalGameServer({ dist = 'dist', port = 4173, minicoPort = 8080, healthTimeout = 2800, completionTimeout = 58000 } = {}) {
   if (!integer(port, 0, 65535) || !integer(minicoPort, 1, 65535)) throw Error('Invalid port.');
   const files = staticFiles(resolve(dist));
+  const variants = compressedFiles(files);
   const upstream = `http://127.0.0.1:${minicoPort}`;
   let completing = false;
 
@@ -95,7 +136,13 @@ export function startLocalGameServer({ dist = 'dist', port = 4173, minicoPort = 
       const filePath = files.get(route);
       if (!filePath) return fail(404, 'Not found.');
       const file = Bun.file(filePath);
-      return new Response(request.method === 'HEAD' ? null : file, { headers: { ...headers, 'Content-Type': MIME[extname(filePath)] || file.type || 'application/octet-stream', 'Content-Length': String(file.size) } });
+      const options = variants.get(filePath);
+      const encoding = negotiateEncoding(request.headers.get('Accept-Encoding'), options);
+      const vary = { Vary: 'Accept-Encoding' };
+      if (encoding === null) return fail(406, 'No acceptable representation.', vary);
+      const compressed = options?.get(encoding);
+      const body = compressed ?? file;
+      return new Response(request.method === 'HEAD' ? null : body, { headers: { ...headers, ...vary, 'Content-Type': MIME[extname(filePath)] || file.type || 'application/octet-stream', 'Content-Length': String(compressed?.length ?? file.size), ...(compressed ? { 'Content-Encoding': encoding } : {}) } });
     },
   });
 }

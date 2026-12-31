@@ -2,10 +2,19 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { request } from 'node:http';
+import { gunzipSync, brotliDecompressSync } from 'node:zlib';
 import { startLocalGameServer } from './serve.mjs';
 
 let root, upstream, server, calls, held, release;
 let healthCode = 200;
+const script = 'export const clue = "record";\n'.repeat(300);
+const raw = (path, encoding, method = 'GET') => new Promise((resolve, reject) => {
+  const req = request(new URL(path, server.url), { method, headers: encoding === undefined ? {} : { 'Accept-Encoding': encoding } }, res => {
+    const chunks = []; res.on('data', chunk => chunks.push(chunk)); res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
+  });
+  req.on('error', reject); req.end();
+});
 const body = { prompt: 'test', json_schema: { type: 'object' }, stop: ['<|im_end|>'], n_predict: 160, temperature: 0.55, cache_prompt: true, top_p: 0.9, min_p: 0.05, repeat_penalty: 1.08, presence_penalty: 0.1, frequency_penalty: 0.05 };
 const req = (path, init) => fetch(new URL(path, server.url), init);
 const ask = (value = body) => req('/minico/completion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
@@ -14,7 +23,7 @@ beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'plinth-local-proxy-'));
   mkdirSync(join(root, 'assets')); mkdirSync(join(root, 'audio')); mkdirSync(join(root, 'cast'));
   writeFileSync(join(root, 'index.html'), '<p>game</p><script type="module" src="/assets/index-test.js"></script>');
-  writeFileSync(join(root, 'assets', 'index-test.js'), '');
+  writeFileSync(join(root, 'assets', 'index-test.js'), script);
   writeFileSync(join(root, 'audio', 'test.mp3'), Buffer.from([1,2]));
   writeFileSync(join(root, 'cast', 'test.glb'), Buffer.from([3,4]));
   writeFileSync(join(root, 'secret.txt'), 'not a built asset');
@@ -55,6 +64,35 @@ describe('loopback production game server', () => {
     expect((await req('/tools/minico')).status).toBe(404);
     expect((await req('/minico/slots')).status).toBe(404);
     expect((await req('/', { method:'POST'})).status).toBe(405);
+  });
+  test('negotiates precompressed static representations without changing decoded bytes', async () => {
+    const path = '/assets/index-test.js';
+    const identity = await raw(path, undefined);
+    expect(identity.body.toString()).toBe(script);
+    expect(identity.headers['content-encoding']).toBeUndefined();
+    expect(identity.headers.vary).toBe('Accept-Encoding');
+    for (const encoding of ['br', 'gzip']) {
+      const response = await raw(path, encoding);
+      expect(response.status).toBe(200);
+      expect(response.headers['content-encoding']).toBe(encoding);
+      expect(response.headers['content-type']).toBe(identity.headers['content-type']);
+      expect(Number(response.headers['content-length'])).toBe(response.body.length);
+      expect(response.body.length).toBeLessThan(identity.body.length);
+      expect((encoding === 'br' ? brotliDecompressSync : gunzipSync)(response.body).toString()).toBe(script);
+      const head = await raw(path, encoding, 'HEAD');
+      expect(head.headers['content-encoding']).toBe(encoding);
+      expect(head.headers['content-length']).toBe(response.headers['content-length']);
+      expect(head.body.length).toBe(0);
+    }
+    for (const [accept, selected] of [['gzip, BR', 'br'], ['br;q=0, gzip;q=0.5', 'gzip'], ['gzip;q=1, br;q=0.1', 'gzip'], ['gzip;q=0.2, identity;q=0.8', undefined], ['xgzip', undefined], ['gzip;q=0, *;q=0.8', 'br'], ['*;q=0, gzip;q=1', 'gzip'], ['br;q=invalid', undefined]]) {
+      expect((await raw(path, accept)).headers['content-encoding']).toBe(selected);
+    }
+    expect((await raw(path, '*;q=0')).status).toBe(406);
+    expect((await raw(path, 'identity;q=0')).status).toBe(406);
+    const audio = await raw('/audio/test.mp3', 'gzip, br');
+    expect(audio.headers['content-encoding']).toBeUndefined();
+    expect([...audio.body]).toEqual([1,2]);
+    expect((await raw('/minico/health', 'gzip, br')).headers['content-encoding']).toBeUndefined();
   });
   test('preserves live health status and validates completion payloads', async () => {
     expect(await (await req('/minico/health')).json()).toEqual({status:'ok'});

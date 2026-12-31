@@ -85,6 +85,7 @@ export interface BoardViewProps {
   onTogglePin: (cardId: string) => void;
   onOpenLeads: () => void;
   busy: boolean;
+  canEditSketchWhileInterviewing?: boolean;
   onChangeSlot: (slot: SlotId, value: string) => void;
   onChangeConfrontSlot: (slot: SlotId) => void;
   onConfront: () => void;
@@ -104,6 +105,7 @@ export function BoardView({
   onTogglePin,
   onOpenLeads,
   busy,
+  canEditSketchWhileInterviewing = false,
   onChangeSlot,
   onChangeConfrontSlot,
   onConfront,
@@ -111,6 +113,7 @@ export function BoardView({
   onSubmitBoard,
   onRequestRewind,
 }: BoardViewProps) {
+  const sketchControlsBusy = busy && !(canEditSketchWhileInterviewing && !closed);
   const board = notebook?.board ?? {};
   const opts = notebook?.slotOptions;
   const savedSketch = notebook?.investigatorSketch ?? {};
@@ -176,8 +179,8 @@ export function BoardView({
       <section className="reconstruction-sheet" data-locked={locked || undefined} aria-label="Timeline reconstruction">
         {hasAccount && (!closed || hasSavedSketch) && (
           <div className="investigation-actions" role="group" aria-label="Board source">
-            <Button type="button" size="sm" variant={locked ? 'default' : 'secondary'} aria-pressed={locked} disabled={busy} onClick={() => onBoardViewChange?.('account')}>Arthur’s account</Button>
-            <Button type="button" size="sm" variant={locked ? 'secondary' : 'default'} aria-pressed={!locked} disabled={busy} onClick={() => onBoardViewChange?.('sketch')}>Investigator sketch</Button>
+            <Button type="button" size="sm" variant={locked ? 'default' : 'secondary'} aria-pressed={locked} disabled={sketchControlsBusy} onClick={() => onBoardViewChange?.('account')}>Arthur’s account</Button>
+            <Button type="button" size="sm" variant={locked ? 'secondary' : 'default'} aria-pressed={!locked} disabled={sketchControlsBusy} onClick={() => onBoardViewChange?.('sketch')}>Investigator sketch</Button>
           </div>
         )}
         <div className="reconstruction-sheet-heading">
@@ -258,7 +261,7 @@ export function BoardView({
                         <Select
                           value={val}
                           onValueChange={(next) => onChangeSlot(key, next)}
-                          disabled={busy || !notebook}
+                          disabled={sketchControlsBusy || !notebook}
                         >
                           <SelectTrigger
                             size="sm"
@@ -368,7 +371,7 @@ export function BoardView({
             </p>
             <div className="investigation-actions">
               {hasAccount ? (
-                <Button type="button" variant="secondary" disabled={busy} onClick={() => onBoardViewChange?.('account')}>Review Arthur’s account</Button>
+                <Button type="button" variant="secondary" disabled={sketchControlsBusy} onClick={() => onBoardViewChange?.('account')}>Review Arthur’s account</Button>
               ) : (
                 <Button type="button" variant={filledCount === 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={() => { onBoardViewChange?.('account'); onAskArthurReconstruct(); }}>
                   <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Ask Arthur
@@ -380,7 +383,7 @@ export function BoardView({
             </div>
           </>
         )}
-        {busy && <p className="reconstruction-busy" role="status">Updating case record…</p>}
+        {busy && <p className="reconstruction-busy" role="status">{canEditSketchWhileInterviewing && !closed ? 'Witness answering; edit sketch, save after reply.' : 'Updating case record…'}</p>}
       </div>}
     </div>
   );

@@ -1,0 +1,11 @@
+# Actual edit-during-live-interview and native cancellation
+
+Exact runtime `dc512b1`, production build, real 390×844 Chromium/mobile through the new bounded local production Bun proxy and actual pinned Minico M2.1 CPU server. This is not a held mock model transport. The player asked a real Arthur question, navigated to Board while Minico was still answering, and selected a local unsaved investigator hypothesis. Save and other engine operations remained unavailable. No accepted journal action existed before the answer arrived.
+
+Nine actual browser checks passed. The prior unsaved `1842-arthur=desk` draft survived the first real HTTP200 reply (native 17.600s, 322 prompt and 40 predicted tokens; no speed comparison). Actual choice `hold-line` correctly records the authored canonical statement in Blood. Only the explicit post-response Save wrote a distinct `sketch` command. The actual accepted journal contains exactly those two commands: one `commit` and one `sketch`, not a witness reconstruction.
+
+A separate second actual Minico request started. During its pending phase the player set an additional local `1844-arthur=alley` hypothesis and clicked Cancel. Chromium reported `/minico/completion net::ERR_ABORTED`; real native llama-server log shows `stop: cancel task, id_task = 42`. No second completed model response or additional journal command was recorded. The unsaved local edit survived cancellation and the previously saved two-command journal was exactly unchanged. This demonstrates one actual native cancellation, not a universal cancellation-latency claim. Both owned loopback server processes stopped; no external requests or page exceptions.
+
+Only the local unsaved investigator sketch controls and view switching are available during a live answer. Search, save, challenge, rewind and other engine operations remain atomic and blocked. The draft never becomes evidence or a witness placement merely by editing.
+
+Scoped implementation and operation/SSR regressions passed 49 tests+TypeScript. Raw actual screenshots, full native response, browser state and server traces are archived; the included harness needs the verified local model/toolchain and current build. No public URL or deployment.

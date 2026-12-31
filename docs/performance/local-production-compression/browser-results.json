@@ -1,0 +1,668 @@
+[
+  {
+    "arm": "A",
+    "i": 0,
+    "errors": [],
+    "readyMs": 10494.479422,
+    "initial": [
+      {
+        "url": "http://127.0.0.1:5817/?render=static",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Document",
+        "wire": 660
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/index-j4a_9l18.css",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Stylesheet",
+        "wire": 235260
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/index-D41xNdpC.js",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Script",
+        "wire": 735681
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 61867
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 49247
+      },
+      {
+        "url": "http://127.0.0.1:5817/fallback/establishing.webp",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 169196
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/icon.svg",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 789
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/engine-cQvF486H.wasm",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Fetch",
+        "wire": 329790
+      }
+    ],
+    "resource": [
+      {
+        "name": "http://127.0.0.1:5817/assets/index-D41xNdpC.js",
+        "encoded": 735497,
+        "decoded": 735497,
+        "transfer": 735797
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/index-j4a_9l18.css",
+        "encoded": 235083,
+        "decoded": 235083,
+        "transfer": 235383
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "encoded": 49084,
+        "decoded": 49084,
+        "transfer": 49384
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "encoded": 61704,
+        "decoded": 61704,
+        "transfer": 62004
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/engine-cQvF486H.wasm",
+        "encoded": 329620,
+        "decoded": 329620,
+        "transfer": 329920
+      },
+      {
+        "name": "http://127.0.0.1:5817/fallback/establishing.webp",
+        "encoded": 169032,
+        "decoded": 169032,
+        "transfer": 169332
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/icon.svg",
+        "encoded": 625,
+        "decoded": 625,
+        "transfer": 925
+      }
+    ],
+    "evidenceMs": 11619.627246,
+    "overflow": false,
+    "ok": true
+  },
+  {
+    "arm": "B",
+    "i": 1,
+    "errors": [],
+    "readyMs": 6689.051948,
+    "initial": [
+      {
+        "url": "http://127.0.0.1:5818/?render=static",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Document",
+        "wire": 683
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/index-j4a_9l18.css",
+        "status": 200,
+        "encoding": "br",
+        "type": "Stylesheet",
+        "wire": 43923
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/index-D41xNdpC.js",
+        "status": 200,
+        "encoding": "br",
+        "type": "Script",
+        "wire": 220306
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 49270
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 61890
+      },
+      {
+        "url": "http://127.0.0.1:5818/fallback/establishing.webp",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 169219
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/icon.svg",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 812
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/engine-cQvF486H.wasm",
+        "status": 200,
+        "encoding": "br",
+        "type": "Fetch",
+        "wire": 93435
+      }
+    ],
+    "resource": [
+      {
+        "name": "http://127.0.0.1:5818/assets/index-D41xNdpC.js",
+        "encoded": 220077,
+        "decoded": 735497,
+        "transfer": 220377
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/index-j4a_9l18.css",
+        "encoded": 43702,
+        "decoded": 235083,
+        "transfer": 44002
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "encoded": 49084,
+        "decoded": 49084,
+        "transfer": 49384
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "encoded": 61704,
+        "decoded": 61704,
+        "transfer": 62004
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/engine-cQvF486H.wasm",
+        "encoded": 93221,
+        "decoded": 329620,
+        "transfer": 93521
+      },
+      {
+        "name": "http://127.0.0.1:5818/fallback/establishing.webp",
+        "encoded": 169032,
+        "decoded": 169032,
+        "transfer": 169332
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/icon.svg",
+        "encoded": 625,
+        "decoded": 625,
+        "transfer": 925
+      }
+    ],
+    "evidenceMs": 8094.628240000002,
+    "overflow": false,
+    "ok": true
+  },
+  {
+    "arm": "B",
+    "i": 2,
+    "errors": [],
+    "readyMs": 5294.163804,
+    "initial": [
+      {
+        "url": "http://127.0.0.1:5818/?render=static",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Document",
+        "wire": 683
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/index-j4a_9l18.css",
+        "status": 200,
+        "encoding": "br",
+        "type": "Stylesheet",
+        "wire": 43923
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/index-D41xNdpC.js",
+        "status": 200,
+        "encoding": "br",
+        "type": "Script",
+        "wire": 220306
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 49270
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 61890
+      },
+      {
+        "url": "http://127.0.0.1:5818/fallback/establishing.webp",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 169219
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/engine-cQvF486H.wasm",
+        "status": 200,
+        "encoding": "br",
+        "type": "Fetch",
+        "wire": 93435
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/icon.svg",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 812
+      }
+    ],
+    "resource": [
+      {
+        "name": "http://127.0.0.1:5818/assets/index-D41xNdpC.js",
+        "encoded": 220077,
+        "decoded": 735497,
+        "transfer": 220377
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/index-j4a_9l18.css",
+        "encoded": 43702,
+        "decoded": 235083,
+        "transfer": 44002
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "encoded": 49084,
+        "decoded": 49084,
+        "transfer": 49384
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "encoded": 61704,
+        "decoded": 61704,
+        "transfer": 62004
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/engine-cQvF486H.wasm",
+        "encoded": 93221,
+        "decoded": 329620,
+        "transfer": 93521
+      },
+      {
+        "name": "http://127.0.0.1:5818/fallback/establishing.webp",
+        "encoded": 169032,
+        "decoded": 169032,
+        "transfer": 169332
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/icon.svg",
+        "encoded": 625,
+        "decoded": 625,
+        "transfer": 925
+      }
+    ],
+    "evidenceMs": 6622.1617799999985,
+    "overflow": false,
+    "ok": true
+  },
+  {
+    "arm": "A",
+    "i": 3,
+    "errors": [],
+    "readyMs": 10878.513336999997,
+    "initial": [
+      {
+        "url": "http://127.0.0.1:5817/?render=static",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Document",
+        "wire": 660
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/index-j4a_9l18.css",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Stylesheet",
+        "wire": 235260
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/index-D41xNdpC.js",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Script",
+        "wire": 735681
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 49247
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/engine-cQvF486H.wasm",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Fetch",
+        "wire": 329790
+      },
+      {
+        "url": "http://127.0.0.1:5817/fallback/establishing.webp",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 169196
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/icon.svg",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 789
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 61867
+      }
+    ],
+    "resource": [
+      {
+        "name": "http://127.0.0.1:5817/assets/index-D41xNdpC.js",
+        "encoded": 735497,
+        "decoded": 735497,
+        "transfer": 735797
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/index-j4a_9l18.css",
+        "encoded": 235083,
+        "decoded": 235083,
+        "transfer": 235383
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "encoded": 49084,
+        "decoded": 49084,
+        "transfer": 49384
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "encoded": 61704,
+        "decoded": 61704,
+        "transfer": 62004
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/engine-cQvF486H.wasm",
+        "encoded": 329620,
+        "decoded": 329620,
+        "transfer": 329920
+      },
+      {
+        "name": "http://127.0.0.1:5817/fallback/establishing.webp",
+        "encoded": 169032,
+        "decoded": 169032,
+        "transfer": 169332
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/icon.svg",
+        "encoded": 625,
+        "decoded": 625,
+        "transfer": 925
+      }
+    ],
+    "evidenceMs": 12688.823831000002,
+    "overflow": false,
+    "ok": true
+  },
+  {
+    "arm": "A",
+    "i": 4,
+    "errors": [],
+    "readyMs": 10731.145338000002,
+    "initial": [
+      {
+        "url": "http://127.0.0.1:5817/?render=static",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Document",
+        "wire": 660
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/index-j4a_9l18.css",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Stylesheet",
+        "wire": 235260
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/index-D41xNdpC.js",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Script",
+        "wire": 735681
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 49247
+      },
+      {
+        "url": "http://127.0.0.1:5817/fallback/establishing.webp",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 169196
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/icon.svg",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 789
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 61867
+      },
+      {
+        "url": "http://127.0.0.1:5817/assets/engine-cQvF486H.wasm",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Fetch",
+        "wire": 329790
+      }
+    ],
+    "resource": [
+      {
+        "name": "http://127.0.0.1:5817/assets/index-D41xNdpC.js",
+        "encoded": 735497,
+        "decoded": 735497,
+        "transfer": 735797
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/index-j4a_9l18.css",
+        "encoded": 235083,
+        "decoded": 235083,
+        "transfer": 235383
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "encoded": 49084,
+        "decoded": 49084,
+        "transfer": 49384
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "encoded": 61704,
+        "decoded": 61704,
+        "transfer": 62004
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/engine-cQvF486H.wasm",
+        "encoded": 329620,
+        "decoded": 329620,
+        "transfer": 329920
+      },
+      {
+        "name": "http://127.0.0.1:5817/fallback/establishing.webp",
+        "encoded": 169032,
+        "decoded": 169032,
+        "transfer": 169332
+      },
+      {
+        "name": "http://127.0.0.1:5817/assets/icon.svg",
+        "encoded": 625,
+        "decoded": 625,
+        "transfer": 925
+      }
+    ],
+    "evidenceMs": 12212.619674000001,
+    "overflow": false,
+    "ok": true
+  },
+  {
+    "arm": "B",
+    "i": 5,
+    "errors": [],
+    "readyMs": 5694.529476000011,
+    "initial": [
+      {
+        "url": "http://127.0.0.1:5818/?render=static",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Document",
+        "wire": 683
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/index-j4a_9l18.css",
+        "status": 200,
+        "encoding": "br",
+        "type": "Stylesheet",
+        "wire": 43923
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/index-D41xNdpC.js",
+        "status": 200,
+        "encoding": "br",
+        "type": "Script",
+        "wire": 220306
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/engine-cQvF486H.wasm",
+        "status": 200,
+        "encoding": "br",
+        "type": "Fetch",
+        "wire": 93435
+      },
+      {
+        "url": "http://127.0.0.1:5818/fallback/establishing.webp",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 169219
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/icon.svg",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Image",
+        "wire": 812
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 49270
+      },
+      {
+        "url": "http://127.0.0.1:5818/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "status": 200,
+        "encoding": "identity",
+        "type": "Font",
+        "wire": 61890
+      }
+    ],
+    "resource": [
+      {
+        "name": "http://127.0.0.1:5818/assets/index-D41xNdpC.js",
+        "encoded": 220077,
+        "decoded": 735497,
+        "transfer": 220377
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/index-j4a_9l18.css",
+        "encoded": 43702,
+        "decoded": 235083,
+        "transfer": 44002
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/inter-latin-wght-normal-CYcOjjCb.woff2",
+        "encoded": 49084,
+        "decoded": 49084,
+        "transfer": 49384
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/newsreader-latin-wght-normal-CdQabY9l.woff2",
+        "encoded": 61704,
+        "decoded": 61704,
+        "transfer": 62004
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/engine-cQvF486H.wasm",
+        "encoded": 93221,
+        "decoded": 329620,
+        "transfer": 93521
+      },
+      {
+        "name": "http://127.0.0.1:5818/fallback/establishing.webp",
+        "encoded": 169032,
+        "decoded": 169032,
+        "transfer": 169332
+      },
+      {
+        "name": "http://127.0.0.1:5818/assets/icon.svg",
+        "encoded": 625,
+        "decoded": 625,
+        "transfer": 925
+      }
+    ],
+    "evidenceMs": 7214.731247000003,
+    "overflow": false,
+    "ok": true
+  }
+]
