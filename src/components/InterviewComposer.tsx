@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import type { InterviewMode, Notebook, SlotId, Stance, WitnessId } from '@/types/game';
 import { getCustodyReplyGuidance } from '@/lib/investigation-guidance';
 import { isShareableExhibit } from '@/lib/evidence-access';
-import { MAX_QUESTION_BYTES, questionByteLength, slotDescription, WITNESS_NAME } from '@/lib/constants';
+import { MAX_QUESTION_BYTES, questionByteLength, formatSlotLabel, WITNESS_NAME } from '@/lib/constants';
 import { ArrowUp, Plus, X } from '@/components/Icons';
 import { Check, Clock, Paperclip } from '@phosphor-icons/react';
 
@@ -51,8 +51,7 @@ const STANCE_LABELS: Record<Stance, string> = {
 function describeAction(mode: InterviewMode, slot: SlotId): string {
   if (mode === 'reply') return 'Put the custody draft to Sato';
   if (mode !== 'confront') return `${MODE_LABELS[mode]} with attached exhibits`;
-  const { time, subject } = slotDescription(slot);
-  return `Confront ${time.short} · ${subject.spoken}`;
+  return `Confront ${formatSlotLabel(slot, 'spoken')}`;
 }
 
 export function InterviewComposer({

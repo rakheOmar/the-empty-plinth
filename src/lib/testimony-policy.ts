@@ -29,6 +29,9 @@ const MODEL_META =
 
 const SHIFT_ACCOUNT_PATTERN =
   /\b(?:shifts?|duty|desk|stay(?:ed)?|leave|left|exit|sign(?:ed|ature)?|sheet|where were you|last (?:night|evening)|what happened|(?:18|19):[0-5]\d|20:00)\b/i;
+const DIRECT_LOCATION_QUESTION =
+  /\b(?:where did you go|where had you gone|when did you go|were you (?:outside|in the alley|away from (?:the|your) (?:front )?desk)|did you (?:step (?:outside|out)|go (?:outside|to the alley)))\b/i;
+const OFF_SHIFT_TIMEFRAME = /\b(?:this morning|today|right now|before (?:my|the) shift|after (?:my|the) shift|after work|not during (?:my|the) shift|not on duty)\b/i;
 const SHORT_FOLLOWUP =
   /^(?:why|how|what (?:happened next|do you mean)|tell me (?:more|again)|and (?:then|why)|could you (?:elaborate|say that again))[?!. ]*$/i;
 const EXIT_EVIDENCE_IDS = new Set(['door', 'alley', 'panel']);
@@ -38,6 +41,11 @@ const DIRECT_EXIT_ADMISSION =
   /(?:^|[.!?;]\s+|\bbut\s+|,\s+)\s*(?:yes[,.! ]+)?i (?:left (?:the|my) (?:front )?desk|did leave (?:the|my) (?:front )?desk|stepped (?:out\b|outside|away from (?:the|my) (?:front )?desk)|went (?:outside|out of the hall|to the alley)|(?:was|had been) (?:outside|in the alley|away from (?:the|my) (?:front )?desk)|(?:didn't|did not) stay at (?:the|my) (?:front )?desk|(?:wasn't|was not) at (?:the|my) (?:front )?desk|shouldn't have signed that i stayed at (?:the|my) (?:front )?desk)\b/i;
 const SHIFT_END =
   /\b(?:after (?:my|the) shift (?:ended|finished)|when (?:my|the) shift (?:ended|finished)|at the end of (?:my|the) shift|at (?:20:00|eight(?: o'clock)?|8(?: pm| p\.m\.)?))\b/i;
+const TIMED_DEPARTURE_PREFIX = /^(?:(?:at|around|about)\s+(?:exactly\s+)?)?(?:18|19):[0-5]\d(?::[0-5]\d)?$/i;
+const TIMED_DEPARTURE_SUFFIX = /^\s*(?:(?:briefly|for a moment)\s+)?(?:(?:at|around|about)\s+(?:exactly\s+)?)?(?:18|19):[0-5]\d(?::[0-5]\d)?\b/i;
+const TIMED_DEPARTURE_MODIFIER = /\b(?:(?:at|around|about)\s+(?:exactly\s+)?(?:18|19):[0-5]\d(?::[0-5]\d)?|during (?:my|the) shift|while (?:i was )?on duty)\b/i;
+const NEGATED_TIMEFRAME = /\b(?:not|never|rather than|instead of)\b/i;
+const CONDITIONAL_ANSWER = /^(?:if|unless|suppose|assuming|had i)\b/i;
 const BADGE_TOPIC_PATTERN = /\b(?:badge|door log|entries|entry|18:42|18:46)\b/i;
 const CARTON_TOPIC = /\b(?:cartons?|box|van|tailgate|tom|deliver(?:y|ed)|coat[- ]rack)\b/i;
 const SPECIFIC_ACCOUNT_TOPIC = /\b(?:badge|door (?:log|entries|records?)|duty sheet|shift sheet|shifts?|on duty|stay(?:ed)? at (?:the|your) desk|where were you|what time did you (?:leave|return)|18:42|18:46)\b/i;
@@ -74,8 +82,38 @@ function aboutShiftAccount(context: EngineInterviewContext, question: string): b
     (SHORT_FOLLOWUP.test(question) && SHIFT_ACCOUNT_PATTERN.test(previousQuestion));
 }
 
+function aboutFreshLocation(
+  context: EngineInterviewContext, question: string,
+  { withoutCarton = false }: { withoutCarton?: boolean } = {},
+): boolean {
+  const previousQuestion = context.recent_turns?.at(-1)?.question ??
+    context.recent_dialogue.at(-1)?.split('\nA: ')[0]?.replace(/^Q: /, '') ?? '';
+  const direct = (text: string) => DIRECT_LOCATION_QUESTION.test(text) && !OFF_SHIFT_TIMEFRAME.test(text) &&
+    (!withoutCarton || !CARTON_TOPIC.test(text));
+  return direct(question) || (SHORT_FOLLOWUP.test(question) && direct(previousQuestion));
+}
+
 function hasExitEvidence(context: EngineInterviewContext): boolean {
   return context.evidence.some(({ id }) => EXIT_EVIDENCE_IDS.has(id));
+}
+
+function validateFreshArthurLocation(context: EngineInterviewContext, question: string, answer: string): void {
+  if (hasExitEvidence(context)) return;
+  const locationQuestion = aboutFreshLocation(context, question);
+  const unsupported = answer.replaceAll('’', "'").split(/(?<=[.!?])\s+/).some(sentence => {
+    const departure = DIRECT_EXIT_ADMISSION.exec(sentence);
+    if (!departure || sentence.endsWith('?') || CONDITIONAL_ANSWER.test(sentence.trim())) return false;
+    const prefix = sentence.slice(0, departure.index).split(/[,;.!?]/).at(-1)?.trim() ?? '';
+    const suffix = sentence.slice(departure.index + departure[0].length);
+    if (TIMED_DEPARTURE_PREFIX.test(prefix) || TIMED_DEPARTURE_SUFFIX.test(suffix)) return true;
+    const modifier = suffix.split(/[,;.!?]/)[0];
+    if (!OFF_SHIFT_TIMEFRAME.test(modifier) && !SHIFT_END.test(modifier) && !NEGATED_TIMEFRAME.test(modifier) &&
+        TIMED_DEPARTURE_MODIFIER.test(modifier)) return true;
+    return locationQuestion && !SHIFT_END.test(sentence) && !OFF_SHIFT_TIMEFRAME.test(sentence);
+  });
+  if (unsupported) {
+    throw new MinicoError('model', 'The witness reply introduced a departure before any relevant exhibit was shown. Nothing was recorded; try again.');
+  }
 }
 
 function validateArthurOpenDialogue(context: EngineInterviewContext, question: string, answer: string): void {
@@ -155,9 +193,11 @@ export function witnessCommit(
   command: InterviewCommand,
   context: EngineInterviewContext,
   model: TestimonyModelResult,
+  { freshGeneration = false }: { freshGeneration?: boolean } = {},
 ): Record<string, unknown> {
   if (command.mode === 'ask' && command.id === 'arthur' &&
-    ((model.option === 'trace-carton' && anAccountWithoutCarton(command.question)) ||
+    ((model.option === 'trace-carton' && (anAccountWithoutCarton(command.question) ||
+      (freshGeneration && aboutFreshLocation(context, command.question, { withoutCarton: true })))) ||
       (model.option !== 'statement' && badgeDetailsOnly(command.question)))) {
     throw new MinicoError('model', 'The witness selected a tactic unrelated to the question. Nothing was recorded; try again.');
   }
@@ -209,6 +249,7 @@ export function witnessCommit(
 
   if (command.mode === 'ask' && command.id === 'arthur' && model.option === 'statement') {
     validateArthurOpenDialogue(context, command.question, safeAnswer);
+    if (freshGeneration) validateFreshArthurLocation(context, command.question, safeAnswer);
   }
 
   const filteredPlacements = Object.fromEntries(
@@ -298,7 +339,8 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
   const personaKey = selectPersona(context);
   const referralQuestion = spoken && personaKey === 'sato' && asksCustodyReferral(question);
   const substantiveAsk = !social && !explicitRepeat && (SUBSTANTIVE_ASK_PATTERN.test(question) || referralQuestion);
-  const accountQuestion = spoken && personaKey === 'arthur' && anAccountWithoutCarton(question);
+  const accountQuestion = spoken && personaKey === 'arthur' && (anAccountWithoutCarton(question) ||
+    aboutFreshLocation(context, question, { withoutCarton: true }));
   const statementOnly =
     spoken && (!substantiveAsk || (accountQuestion && badgeDetailsOnly(question))) && context.options.some(({ id }) => id === 'statement');
 
@@ -441,7 +483,7 @@ export function prepareTestimony(context: EngineInterviewContext): TestimonyRequ
     user = [
       (refined ? COMPACT_PERSONAS : CHARACTER_PERSONAS)[personaKey],
       `Tone: ${stanceHint}.`,
-      personaKey === 'arthur' && !social && aboutShiftAccount(context, question)
+      personaKey === 'arthur' && !social && (aboutShiftAccount(context, question) || aboutFreshLocation(context, question))
         ? hasExitEvidence(context)
           ? 'You signed the duty sheet stating that you stayed at the desk for 18:00–20:00. Do not deny having signed it; respond to shown evidence.'
           : 'You signed that you stayed at the desk for 18:00–20:00. Maintain that account before any exit evidence is shown. Do not deny signing, concede a departure, or identify another person.'

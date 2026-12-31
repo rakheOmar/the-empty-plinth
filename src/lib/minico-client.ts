@@ -51,7 +51,7 @@ export async function runInterviewTurn(
   const attempt = async (ctx: EngineInterviewContext): Promise<TestimonyModelResult> => {
     const result = await generateTestimony(ctx, { baseUrl, signal });
     throwIfCancelled(signal);
-    const commit = witnessCommit(command, ctx, result);
+    const commit = witnessCommit(command, ctx, result, { freshGeneration: true });
     const committed = engine.commit(commit);
     const stored = committed?.statements?.[command.id]?.at(-1);
     return { ...result, answer: stored?.answer ?? String(commit.answer ?? '') };

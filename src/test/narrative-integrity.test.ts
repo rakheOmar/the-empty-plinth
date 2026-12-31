@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { caseFile, createBloodEngine, type BloodEngine } from '@/lib/blood-engine';
 import { prepareTestimony, witnessCommit } from '@/lib/testimony-policy';
 import { runInterviewTurn } from '@/lib/minico-client';
+import { CASE_SAVE_KEY, type CaseStorage } from '@/lib/case-journal';
 import type { InterviewCommand } from '@/types/game';
 
 async function setup() {
@@ -73,6 +74,146 @@ describe('Arthur narrative integrity with actual Blood contexts', () => {
     for (const answer of ["I don't know exactly what you mean.", 'I never left the desk.', 'I left the desk at 20:00 when my shift ended.']) {
       expect(witnessCommit(follow, ctx, statement(answer)).answer).toBe(answer);
     }
+  });
+
+  it.each([
+    ['Were you outside?', 'I stepped outside at 18:44.'],
+    ['Where did you go?', 'I left the desk at 18:44.'],
+    ['What do you mean?', 'At 18:44, I was outside.'],
+    ['What happened next?', 'I went outside around 19:05.'],
+    ['Were you outside?', 'I stepped outside.'],
+    ['What do you mean?', 'I left the desk at 18:44, then stepped outside at 20:00.'],
+    ['What do you mean?', 'I stepped outside to check the alley at 18:44.'],
+    ['What do you mean?', 'I stepped outside during my shift.'],
+  ])('rejects a fresh unsupported timed departure on %s', async (question, answer) => {
+    const e = await setup();
+    const ask = cmd(question);
+    const prior = e.getState();
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ content: JSON.stringify(statement(answer)) })));
+    vi.stubGlobal('fetch', fetch);
+    await expect(runInterviewTurn(e, ask, 'http://127.0.0.1:8080')).rejects.toThrow(/departure before any relevant exhibit/i);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(e.getState()).toBe(prior);
+    expect(e.getState().statements?.arthur ?? []).toEqual([]);
+    expect(e.getState().tips ?? []).toEqual([]);
+    expect(e.getState().signed ?? []).toEqual([]);
+  });
+
+  it('prompts Arthur to keep his signed account on direct location questions, but not unrelated social questions', async () => {
+    const e = await setup();
+    for (const question of ['Were you outside?', 'Where did you go?', 'Did you step outside?', 'Were you in the alley?']) {
+      expect(prepareTestimony(context(e, cmd(question))).prompt).toContain('Maintain that account before any exit evidence');
+    }
+    expect(prepareTestimony(context(e, cmd('What are you doing?'))).prompt).not.toContain('Maintain that account');
+    expect(prepareTestimony(context(e, cmd('Is the weather nice outside?'))).prompt).not.toContain('Maintain that account');
+    e.commit(witnessCommit(cmd('Were you outside?'), context(e, cmd('Were you outside?')), statement('I never left the desk.')));
+    expect(prepareTestimony(context(e, cmd('Why?'))).prompt).toContain('Maintain that account before any exit evidence');
+  });
+
+  it.each([
+    'I left the desk at 20:00 when my shift ended.',
+    'I stepped outside this morning, not at 18:44.',
+    'I never left the desk at 18:44.',
+    "I wasn't outside at 18:44.",
+    'If I left the desk at 18:44, someone would have seen me.',
+    'I was outside at 18:44?',
+    'I left the desk at 20:00, not at 18:44.',
+    'I was outside after work.',
+    'I was outside this morning.',
+  ])('accepts a fresh legal or non-assertive location reply: %s', async (answer) => {
+    const e = await setup();
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ content: JSON.stringify(statement(answer)) })));
+    const result = await runInterviewTurn(e, cmd('Were you outside?'), 'http://127.0.0.1:8080');
+    expect(result.answer).toBe(answer);
+    expect(e.getState().statements?.arthur?.at(-1)?.answer).toBe(answer);
+    expect(e.getState().signed ?? []).toEqual([]);
+  });
+
+  it('accepts a fresh explicit timed departure when the door exhibit is shown', async () => {
+    const e = await setup();
+    e.search('security');
+    const ask = cmd('Were you outside?', ['door']);
+    expect(prepareTestimony(context(e, ask)).prompt).toContain('respond to shown evidence');
+    expect(prepareTestimony(context(e, ask)).prompt).not.toContain('Maintain that account before any exit evidence');
+    const answer = 'I stepped outside at 18:44.';
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ content: JSON.stringify(statement(answer)) })));
+    const result = await runInterviewTurn(e, ask, 'http://127.0.0.1:8080');
+    expect(result.answer).toBe(answer);
+    expect(e.getState().statements?.arthur?.at(-1)).toMatchObject({ answer, shown: ['door'] });
+    expect(e.getState().signed ?? []).not.toContain('arthur');
+  });
+
+  it.each(['Were you outside?', 'Did you step outside?', 'Were you in the alley?'])('does not offer or accept an unrelated carton tactic for %s', async (question) => {
+    const e = await setup();
+    e.search('security');
+    const ask = cmd(question, ['door']);
+    const ctx = context(e, ask);
+    expect(ctx.options.map(({ id }) => id)).toContain('trace-carton');
+    const before = e.getState();
+    const model = { option: 'trace-carton', placements: {}, answer: lineFor('trace-carton') };
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ content: JSON.stringify(model) })));
+    await expect(runInterviewTurn(e, ask, 'http://127.0.0.1:8080')).rejects.toThrow(/unavailable tactic/i);
+    expect(e.getState()).toBe(before);
+    expect(promptOptions(e, ask)).toEqual(['statement', 'hold-line']);
+    expect(() => witnessCommit(ask, ctx, model, { freshGeneration: true })).toThrow(/unrelated to the question/i);
+    const hold = { option: 'hold-line', placements: {}, answer: lineFor('hold-line') };
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ content: JSON.stringify(hold) })));
+    expect((await runInterviewTurn(e, ask, 'http://127.0.0.1:8080')).answer).toBe(lineFor('hold-line'));
+    expect(e.getState().tips ?? []).not.toContain('ask-tom');
+    expect(promptOptions(e, cmd('Where did you go with the carton?', ['door']))).toContain('trace-carton');
+    expect(promptOptions(e, cmd('What happened?', ['door']))).toContain('trace-carton');
+  });
+
+  it('keeps a historically accepted unrelated carton tactic and its journal intact on replay', async () => {
+    const bytes = readFileSync(new URL('../../engine/build/engine.wasm', import.meta.url));
+    const values = new Map<string, string>();
+    const storage: CaseStorage = {
+      getItem: key => values.get(key) ?? null,
+      setItem: (key, value) => { values.set(key, value); },
+      removeItem: key => { values.delete(key); },
+    };
+    const persistence = { storage, readLocation: () => null, onStatus: vi.fn() };
+    vi.stubGlobal('fetch', async () => new Response(bytes));
+    const e = await createBloodEngine({ persistence });
+    e.search('security');
+    const ask = cmd('Were you outside?', ['door']);
+    const model = { option: 'trace-carton', placements: {}, answer: lineFor('trace-carton') };
+    e.commit(witnessCommit(ask, context(e, ask), model));
+    const saved = values.get(CASE_SAVE_KEY)!;
+    const prior = e.getState();
+    expect(prior.tips).toContain('ask-tom');
+    expect(prior.statements?.arthur?.at(-1)?.answer).toBe(lineFor('trace-carton'));
+    const restored = await createBloodEngine({ persistence });
+    expect(restored.getResumeInfo().status.kind).toBe('saved');
+    expect(restored.getState()).toEqual(prior);
+    expect(values.get(CASE_SAVE_KEY)).toBe(saved);
+  });
+
+  it('replays a historically accepted direct-location statement without rewriting its saved journal or rules', async () => {
+    const bytes = readFileSync(new URL('../../engine/build/engine.wasm', import.meta.url));
+    const values = new Map<string, string>();
+    const storage: CaseStorage = {
+      getItem: key => values.get(key) ?? null,
+      setItem: (key, value) => { values.set(key, value); },
+      removeItem: key => { values.delete(key); },
+    };
+    const persistence = { storage, readLocation: () => null, onStatus: vi.fn() };
+    const fetch = vi.fn(async () => new Response(bytes));
+    vi.stubGlobal('fetch', fetch);
+    const e = await createBloodEngine({ persistence });
+    const ask = cmd('Were you outside?');
+    const answer = 'I stepped outside at 18:44.';
+    e.commit(witnessCommit(ask, context(e, ask), statement(answer)));
+    const saved = values.get(CASE_SAVE_KEY)!;
+    const prior = e.getState();
+    expect(JSON.parse(saved).payload.rules).toBe('sha256-4dc965c4ae9c07dc4c6503c0d3004013a0a411759b118a094da855c0cbbd4885');
+    expect(JSON.parse(saved).payload.commands).toHaveLength(1);
+    const restored = await createBloodEngine({ persistence });
+    expect(restored.getResumeInfo().status.kind).toBe('saved');
+    expect(restored.getState()).toEqual(prior);
+    expect(restored.getState().statements?.arthur?.[0].answer).toBe(answer);
+    expect(values.get(CASE_SAVE_KEY)).toBe(saved);
+    expect(fetch).toHaveBeenCalledTimes(2);
   });
 
   it('canonically records the authorized carton lead despite contradictory generated speech, with no false signed admission', async () => {

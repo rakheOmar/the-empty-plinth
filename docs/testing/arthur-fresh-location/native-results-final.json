@@ -1,0 +1,46 @@
+[
+  {
+    "shown": [
+      "door"
+    ],
+    "question": "Were you outside?",
+    "status": "committed",
+    "result": {
+      "option": "hold-line",
+      "placements": {},
+      "answer": "I stayed at the desk from six until eight. That's what I signed."
+    },
+    "accepted": {
+      "option": "hold-line",
+      "line": "I stayed at the desk from six until eight. That's what I signed.",
+      "board": {},
+      "shown": [
+        "door"
+      ],
+      "pass": 1,
+      "question": "Were you outside?",
+      "answer": "I stayed at the desk from six until eight. That's what I signed."
+    },
+    "durationMs": 10482.201178,
+    "captures": [
+      {
+        "http": 200,
+        "wallMs": 10469.035355,
+        "promptSha256": "6adf73995ba7d96940e7edfb906e0549d311908e83418f783abd4f97014f5e80",
+        "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"I was inside.\"}",
+        "stop_type": "eos",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 377,
+          "prompt_ms": 7735.313,
+          "prompt_per_token_ms": 20.518071618037137,
+          "prompt_per_second": 48.73752361410585,
+          "predicted_n": 22,
+          "predicted_ms": 2729.202,
+          "predicted_per_token_ms": 129.96200000000002,
+          "predicted_per_second": 7.694556870469828
+        }
+      }
+    ]
+  }
+]

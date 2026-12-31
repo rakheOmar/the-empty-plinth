@@ -2,6 +2,7 @@ import rawCaseFile from '@/data/empty-plinth.json';
 import wasmUrl from '../../engine/build/engine.wasm?url';
 import { caseRulesFingerprint, normalizeJournalCommand, openCaseJournal, type CaseSaveStatus, type CaseStorage, type JournalCommand, type SaveLocation } from '@/lib/case-journal';
 import { witnessCommit } from '@/lib/testimony-policy';
+import { custodyReplyRecordIds } from '@/lib/evidence-access';
 import type {
   BoardPass,
   BoardPlacements,
@@ -29,6 +30,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
 
 export const caseFile = rawCaseFile as unknown as CaseFile;
+const CUSTODY_RECORD_IDS = custodyReplyRecordIds(caseFile);
 
 interface BloodExports {
   memory: WebAssembly.Memory;
@@ -206,6 +208,42 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
       ...(op === 'preview' ? { tips: state.tips, protected: state.protected } : {}),
     });
 
+  let replyEligibility: { key: string; available: boolean } | undefined;
+  const custodyReplyAvailable = (collected: ReadonlySet<string>): boolean => {
+    if (state.filed || CUSTODY_RECORD_IDS.length === 0 || !CUSTODY_RECORD_IDS.every(id => collected.has(id))) return false;
+    const pass = activePass(state, 'sato');
+    const history = new Map<string, Set<string>>();
+    for (const turn of asArray(state.statements?.sato)) {
+      if (turn.pass !== pass) continue;
+      const option = turn.option ?? '';
+      const shown = history.get(option) ?? new Set<string>();
+      for (const id of asArray(turn.shown)) shown.add(id);
+      history.set(option, shown);
+    }
+    const eligibilityState: EngineState = {
+      evidence: state.evidence, tips: state.tips, offered: state.offered, protected: state.protected,
+      second: state.second, signed: state.signed,
+      statements: { sato: [...history].map(([option, shown]) => ({ option, shown: [...shown], pass, line: '', board: {} })) },
+    };
+    const key = JSON.stringify(eligibilityState);
+    if (replyEligibility?.key === key) return replyEligibility.available;
+    let available: boolean;
+    try {
+      const context = exec<Partial<EngineInterviewContext>>({ op: 'context', id: 'sato', mode: 'reply', cards: CUSTODY_RECORD_IDS }, {
+        title: '', opening: '', initial: [],
+        cards: caseFile.cards.filter(card => CUSTODY_RECORD_IDS.includes(card.id)),
+        witnesses: caseFile.witnesses.filter(witness => witness.id === 'sato'),
+        leads: [], findings: [], slots: {},
+      }, eligibilityState);
+      available = asArray(context.options).length > 0;
+    } catch (error) {
+      if (!(error instanceof BloodValidationError) || !error.message.startsWith('No new testimony is available.')) throw error;
+      available = false;
+    }
+    replyEligibility = { key, available };
+    return available;
+  };
+
   const getNotebook = (activeWitness: WitnessId, lastReport: Report | null): Notebook => {
     const ev = asArray(state.evidence);
     const collected = new Set(ev);
@@ -243,7 +281,7 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
         w.id === 'arthur'
           ? Object.keys(board).length > 0 ? ['ask', 'confront', 'question'] : ['ask', 'reconstruct', 'question']
           : w.id === 'sato'
-            ? ev.includes('handoff') && ev.includes('bulletin')
+            ? custodyReplyAvailable(collected)
               ? ['ask', 'question', 'reply']
               : ['ask', 'question']
             : ['ask', 'question'];

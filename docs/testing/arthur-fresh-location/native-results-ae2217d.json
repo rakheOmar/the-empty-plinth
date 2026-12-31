@@ -1,0 +1,86 @@
+[
+  {
+    "shown": [],
+    "question": "Were you outside?",
+    "status": "committed",
+    "result": {
+      "option": "hold-line",
+      "placements": {},
+      "answer": "I stayed at the desk from six until eight. That's what I signed."
+    },
+    "accepted": {
+      "option": "hold-line",
+      "line": "I stayed at the desk from six until eight. That's what I signed.",
+      "board": {},
+      "shown": [],
+      "pass": 1,
+      "question": "Were you outside?",
+      "answer": "I stayed at the desk from six until eight. That's what I signed."
+    },
+    "durationMs": 22468.288017000003,
+    "captures": [
+      {
+        "http": 200,
+        "wallMs": 22441.063442,
+        "promptSha256": "f34e15233e22f4b44bc788446ef363f16b05e1d15f01a5b2af55d699c245e14d",
+        "content": "{\"option\": \"hold-line\", \"placements\": {}, \"answer\": \"I was inside and signed duty-sheet time.\"}",
+        "stop_type": "eos",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 312,
+          "prompt_ms": 8652.109,
+          "prompt_per_token_ms": 27.73111858974359,
+          "prompt_per_second": 36.06057205243253,
+          "predicted_n": 28,
+          "predicted_ms": 13776.282,
+          "predicted_per_token_ms": 510.23266666666666,
+          "predicted_per_second": 1.959890193885404
+        }
+      }
+    ]
+  },
+  {
+    "shown": [
+      "door"
+    ],
+    "question": "Were you outside?",
+    "status": "committed",
+    "result": {
+      "option": "trace-carton",
+      "placements": {},
+      "answer": "Tom left a carton for this morning. Look behind the lobby coat rack."
+    },
+    "accepted": {
+      "option": "trace-carton",
+      "line": "Tom left a carton for this morning. Look behind the lobby coat rack.",
+      "board": {},
+      "shown": [
+        "door"
+      ],
+      "pass": 1,
+      "question": "Were you outside?",
+      "answer": "Tom left a carton for this morning. Look behind the lobby coat rack."
+    },
+    "durationMs": 21728.540289999997,
+    "captures": [
+      {
+        "http": 200,
+        "wallMs": 21717.557881999997,
+        "promptSha256": "960b517eb227732ec5b6d2e365652a45e18ccb8af9feff3a3317e67a52fa09a6",
+        "content": "{\"option\": \"trace-carton\", \"placements\": {}, \"answer\": \"I was inside.\"}",
+        "stop_type": "eos",
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 409,
+          "prompt_ms": 18290.667,
+          "prompt_per_token_ms": 44.72045721271394,
+          "prompt_per_second": 22.36113095274218,
+          "predicted_n": 26,
+          "predicted_ms": 3407.3,
+          "predicted_per_token_ms": 136.292,
+          "predicted_per_second": 7.337187802658997
+        }
+      }
+    ]
+  }
+]

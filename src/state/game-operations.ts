@@ -25,6 +25,12 @@ interface ActiveOperation {
   interviewState: EngineState | null;
 }
 
+function matchesAskDraft(state: GameMachineState, command: InterviewCommand): boolean {
+  return command.mode === 'ask' && state.mode === 'ask' && state.witness === command.id &&
+    state.stance === command.stance && state.question.trim() === command.question.trim() &&
+    state.pinned.length === command.show.length && state.pinned.every((id, index) => id === command.show[index]);
+}
+
 /** One admission and completion boundary for every operation that can change the notebook. */
 export function createGameOperations({ readState, dispatch, getEngine, interview, play }: Dependencies) {
   let sequence = 0;
@@ -90,10 +96,9 @@ export function createGameOperations({ readState, dispatch, getEngine, interview
         case 'interview':
         case 'retry': {
           const command = request.kind === 'interview' ? request.command : before.lastInterview!.command;
-          const submittedRevision = command.mode === 'ask' && before.witness === command.id &&
-            before.question.trim() === command.question.trim() ? before.questionRevision : undefined;
+          const submittedRevision = matchesAskDraft(before, command) ? before.questionRevision : undefined;
           complete = notebook => ({
-            clearQuestionRevision: readState().witness === command.id ? submittedRevision : undefined,
+            clearQuestionRevision: matchesAskDraft(readState(), command) ? submittedRevision : undefined,
             toast: notebook.offered && command.id === 'june'
               ? { type: 'ok', text: 'Confidentiality offer available.' }
               : null,

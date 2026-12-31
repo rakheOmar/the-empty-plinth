@@ -23,7 +23,7 @@ import {
   SLOT_COLS,
   SLOT_TIMES,
   SLOT_SUBJECTS,
-  slotDescription,
+  formatSlotLabel,
   SLOT_ROWS,
 } from '@/lib/constants';
 
@@ -31,11 +31,6 @@ import {
   challengeEvidence, draftBoardProblem, finishChallenge, nextSupportedChallenge, startChallenge,
   type ChallengeAttempt, type ChallengeOutcome,
 } from '@/lib/board-proof';
-
-function formatSlotLabel(slot: SlotId, precise = false): string {
-  const { time, subject } = slotDescription(slot);
-  return `${precise ? time.precise : time.short} · ${subject.label}`;
-}
 
 export function ChallengeResultNotice({
   outcome: result, nextChallenge, onSelectNext,
@@ -52,7 +47,7 @@ export function ChallengeResultNotice({
       </div>
       {result.kind === 'revised' || result.kind === 'withdrawn' ? (
         <p>
-          {formatSlotLabel(result.slot, true)}: <strong>{result.before}</strong>
+          {formatSlotLabel(result.slot)}: <strong>{result.before}</strong>
           <span aria-hidden="true"> → </span><span className="sr-only"> to </span>
           <strong>{result.after === 'unknown' ? 'Unknown' : result.after}</strong>
         </p>
@@ -61,10 +56,10 @@ export function ChallengeResultNotice({
           ? 'A response was recorded, but this position did not change.'
           : 'No new challenge response was recorded. Review the error and try again.'}</p>
       )}
-      {result.otherChanges.length > 0 && <p>Other recorded positions changed: {result.otherChanges.slice(0, 2).map(slot => formatSlotLabel(slot, true)).join(', ')}{result.otherChanges.length > 2 ? ' and ' + (result.otherChanges.length - 2) + ' more' : ''}.</p>}
+      {result.otherChanges.length > 0 && <p>Other recorded positions changed: {result.otherChanges.slice(0, 2).map(slot => formatSlotLabel(slot)).join(', ')}{result.otherChanges.length > 2 ? ' and ' + (result.otherChanges.length - 2) + ' more' : ''}.</p>}
       {nextChallenge && (
         <Button type="button" variant="ghost" className="reconstruction-next-challenge" onClick={() => onSelectNext(nextChallenge)}>
-          Next challenge: {formatSlotLabel(nextChallenge, true)} <CaretRight size={13} aria-hidden="true" />
+          Next challenge: {formatSlotLabel(nextChallenge)} <CaretRight size={13} aria-hidden="true" />
         </Button>
       )}
       {!nextChallenge && (result.kind === 'revised' || result.kind === 'withdrawn') && (
@@ -268,7 +263,7 @@ export function BoardView({
                             className="reconstruction-token"
                             data-subject={col}
                             data-unknown={val === 'unknown' || undefined}
-                            aria-label={`${SLOT_TIMES[row].short} ${col}`}
+                            aria-label={formatSlotLabel(key)}
                           >
                             <span className="reconstruction-piece" aria-hidden="true" />
                             <SelectValue>{valueLabel}</SelectValue>

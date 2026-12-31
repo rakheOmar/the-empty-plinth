@@ -13,6 +13,7 @@ export interface MatchedVerbalRecord {
   first: VerbalRecord;
   second: VerbalRecord;
   changed: boolean;
+  recordStatusChanged: boolean;
   exhibitsChanged: boolean;
 }
 
@@ -61,10 +62,13 @@ export function compareVerbalRecords(history: readonly Testimony[], witness: Wit
     const key = questionKey(entry.testimony);
     if (key === null || firstGroups.get(key)?.length !== 1 || secondGroups.get(key)?.length !== 1) continue;
     const other = secondGroups.get(key)![0];
+    const firstWording = [entry.speech, entry.recorded].filter(Boolean);
+    const secondWording = [other.speech, other.recorded].filter(Boolean);
     matched.push({
       first: entry,
       second: other,
-      changed: entry.speech !== other.speech || entry.recorded !== other.recorded,
+      changed: firstWording.length !== secondWording.length || firstWording.some((text, index) => text !== secondWording[index]),
+      recordStatusChanged: Boolean(entry.speech) !== Boolean(other.speech) || Boolean(entry.recorded) !== Boolean(other.recorded),
       exhibitsChanged: JSON.stringify([...new Set(entry.testimony.shown)].sort()) !== JSON.stringify([...new Set(other.testimony.shown)].sort()),
     });
     usedFirst.add(entry.position);

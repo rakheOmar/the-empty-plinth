@@ -55,6 +55,11 @@ function record(overrides: Partial<InterviewViewProps> = {}) {
 }
 
 describe('interview presentation states', () => {
+  it('identifies the selected confrontation by the exact timestamp', () => {
+    const html = composer({ mode: 'confront' });
+    expect(html).toContain('title="Confront 18:44:30 · panel operator"');
+    expect(html).toContain('>Confront 18:44:30 · panel operator<');
+  });
   it('gives an offline novice a documentary route without removing the interview controls', () => {
     const html = record({ modelHealth: 'offline', onOpenLeads: noop });
     expect(html).toContain('You can keep investigating through the documents.');
@@ -104,7 +109,7 @@ describe('interview presentation states', () => {
 
   it('does not apply the question byte budget to a non-ask action', () => {
     const html = composer({ mode: 'confront', question: 'a'.repeat(501), canSend: true });
-    expect(html).toContain('Confront 18:44 · panel operator');
+    expect(html).toContain('Confront 18:44:30 · panel operator');
     expect(html).toContain('aria-label="Send confront action"');
     expect(html).not.toContain('id="question-budget"');
     expect(html).not.toContain('id="question"');

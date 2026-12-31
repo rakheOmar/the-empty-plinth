@@ -1,0 +1,675 @@
+{
+  "mode": "Still",
+  "historicalReplay": "Genuine prior accepted record 5953460; current journal writer+Blood validation, no live model",
+  "checks": [
+    {
+      "name": "fresh-sketch-320",
+      "width": 320,
+      "height": 568,
+      "status": "passed",
+      "checks": [
+        {
+          "label": "Exact sketch combobox: Arthur",
+          "passed": true
+        },
+        {
+          "label": "Exact sketch combobox: Carton",
+          "passed": true
+        },
+        {
+          "label": "Exact sketch combobox: Operator",
+          "passed": true
+        },
+        {
+          "label": "Focused sketch target inside narrow page; >=44 CSS px each dimension",
+          "passed": true
+        },
+        {
+          "label": "Keyboard selects first actual option and focus stays on cell",
+          "passed": true
+        },
+        {
+          "label": "Sketch remains unsaved; zero accepted actions",
+          "passed": true
+        }
+      ],
+      "initial": {
+        "aria": "18:44:30 · Arthur",
+        "text": "Not set",
+        "rect": {
+          "left": 65.5,
+          "right": 136.828125,
+          "top": 446.046875,
+          "bottom": 490.046875,
+          "width": 71.328125,
+          "height": 44
+        },
+        "window": 320,
+        "doc": 320,
+        "body": 320,
+        "panel": {
+          "left": 12,
+          "right": 308,
+          "client": 294,
+          "scroll": 294
+        },
+        "value": {
+          "value": "Not set",
+          "box": {
+            "left": 68.5,
+            "right": 133.828125,
+            "top": 468.953125,
+            "bottom": 482.140625,
+            "width": 65.328125,
+            "height": 13.1875
+          },
+          "clientWidth": 65,
+          "scrollWidth": 65,
+          "clientHeight": 13,
+          "scrollHeight": 13,
+          "spans": [
+            {
+              "left": 82.15625,
+              "right": 120.15625,
+              "top": 467.953125,
+              "bottom": 481.953125,
+              "width": 38,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": true
+      },
+      "after": {
+        "aria": "18:44:30 · Arthur",
+        "text": "desk",
+        "rect": {
+          "left": 65.5,
+          "right": 136.828125,
+          "top": 446.046875,
+          "bottom": 490.046875,
+          "width": 71.328125,
+          "height": 44
+        },
+        "window": 320,
+        "doc": 320,
+        "body": 320,
+        "panel": {
+          "left": 12,
+          "right": 308,
+          "client": 294,
+          "scroll": 294
+        },
+        "value": {
+          "value": "desk",
+          "box": {
+            "left": 68.5,
+            "right": 133.828125,
+            "top": 468.953125,
+            "bottom": 482.140625,
+            "width": 65.328125,
+            "height": 13.1875
+          },
+          "clientWidth": 65,
+          "scrollWidth": 65,
+          "clientHeight": 13,
+          "scrollHeight": 13,
+          "spans": [
+            {
+              "left": 88.15625,
+              "right": 114.15625,
+              "top": 467.953125,
+              "bottom": 481.953125,
+              "width": 26,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": true
+      }
+    },
+    {
+      "name": "historical-locked-320",
+      "width": 320,
+      "height": 568,
+      "status": "passed",
+      "checks": [
+        {
+          "label": "Genuine historical replay retains unverified witness board and saved marker",
+          "passed": true
+        },
+        {
+          "label": "Focused locked cell inside narrow page; >=44 CSS px each dimension",
+          "passed": true
+        },
+        {
+          "label": "Selected exact challenge label visible without horizontal page overflow",
+          "passed": true
+        },
+        {
+          "label": "Complete selected label fits inside its value element",
+          "passed": true
+        },
+        {
+          "label": "All nine actual option labels include canonical seconds",
+          "passed": true
+        },
+        {
+          "label": "Keyboard chooses first exact challenge and retains control focus",
+          "passed": true
+        },
+        {
+          "label": "No new journal action after challenge selection in historic replay",
+          "passed": true
+        }
+      ],
+      "cell": {
+        "aria": "Challenge 18:44:30 · Operator: inactive",
+        "text": "inactive",
+        "rect": {
+          "left": 218.15625,
+          "right": 290,
+          "top": 483.984375,
+          "bottom": 527.984375,
+          "width": 71.84375,
+          "height": 44
+        },
+        "window": 320,
+        "doc": 320,
+        "body": 320,
+        "panel": {
+          "left": 12,
+          "right": 308,
+          "client": 294,
+          "scroll": 294
+        },
+        "value": null,
+        "focused": true
+      },
+      "selected": {
+        "aria": "Challenge slot",
+        "text": "18:44:30 · Operator",
+        "rect": {
+          "left": 115,
+          "right": 292,
+          "top": 405.8125,
+          "bottom": 449.8125,
+          "width": 177,
+          "height": 44
+        },
+        "window": 320,
+        "doc": 320,
+        "body": 320,
+        "panel": {
+          "left": 12,
+          "right": 308,
+          "client": 294,
+          "scroll": 294
+        },
+        "value": {
+          "value": "18:44:30 · Operator",
+          "box": {
+            "left": 127,
+            "right": 230,
+            "top": 419.6875,
+            "bottom": 435.9375,
+            "width": 103,
+            "height": 16.25
+          },
+          "clientWidth": 103,
+          "scrollWidth": 103,
+          "clientHeight": 16,
+          "scrollHeight": 16,
+          "spans": [
+            {
+              "left": 127,
+              "right": 230,
+              "top": 420.6875,
+              "bottom": 434.6875,
+              "width": 103,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": false
+      },
+      "selectedFullTextFits": true,
+      "options": [
+        "18:42:00 · Arthur",
+        "18:42:00 · Carton",
+        "18:42:00 · Operator",
+        "18:44:30 · Arthur",
+        "18:44:30 · Carton",
+        "18:44:30 · Operator",
+        "18:46:00 · Arthur",
+        "18:46:00 · Carton",
+        "18:46:00 · Operator"
+      ],
+      "option": {
+        "aria": null,
+        "text": "18:44:30 · Operator",
+        "rect": {
+          "left": 115,
+          "right": 292,
+          "top": 227.75,
+          "bottom": 271.75,
+          "width": 177,
+          "height": 44
+        },
+        "window": 320,
+        "doc": 320,
+        "body": 320,
+        "panel": {
+          "left": 12,
+          "right": 308,
+          "client": 294,
+          "scroll": 294
+        },
+        "value": null,
+        "focused": true
+      },
+      "after": {
+        "aria": "Challenge slot",
+        "text": "18:42:00 · Arthur",
+        "rect": {
+          "left": 115,
+          "right": 292,
+          "top": 405.8125,
+          "bottom": 449.8125,
+          "width": 177,
+          "height": 44
+        },
+        "window": 320,
+        "doc": 320,
+        "body": 320,
+        "panel": {
+          "left": 12,
+          "right": 308,
+          "client": 294,
+          "scroll": 294
+        },
+        "value": {
+          "value": "18:42:00 · Arthur",
+          "box": {
+            "left": 127,
+            "right": 216,
+            "top": 419.6875,
+            "bottom": 435.9375,
+            "width": 89,
+            "height": 16.25
+          },
+          "clientWidth": 89,
+          "scrollWidth": 89,
+          "clientHeight": 16,
+          "scrollHeight": 16,
+          "spans": [
+            {
+              "left": 127,
+              "right": 216,
+              "top": 420.6875,
+              "bottom": 434.6875,
+              "width": 89,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": true
+      }
+    },
+    {
+      "name": "fresh-sketch-390",
+      "width": 390,
+      "height": 844,
+      "status": "passed",
+      "checks": [
+        {
+          "label": "Exact sketch combobox: Arthur",
+          "passed": true
+        },
+        {
+          "label": "Exact sketch combobox: Carton",
+          "passed": true
+        },
+        {
+          "label": "Exact sketch combobox: Operator",
+          "passed": true
+        },
+        {
+          "label": "Focused sketch target inside narrow page; >=44 CSS px each dimension",
+          "passed": true
+        },
+        {
+          "label": "Keyboard selects first actual option and focus stays on cell",
+          "passed": true
+        },
+        {
+          "label": "Sketch remains unsaved; zero accepted actions",
+          "passed": true
+        }
+      ],
+      "initial": {
+        "aria": "18:44:30 · Arthur",
+        "text": "Not set",
+        "rect": {
+          "left": 73.5,
+          "right": 163.5,
+          "top": 686.453125,
+          "bottom": 746.453125,
+          "width": 90,
+          "height": 60
+        },
+        "window": 390,
+        "doc": 390,
+        "body": 390,
+        "panel": {
+          "left": 12,
+          "right": 378,
+          "client": 364,
+          "scroll": 364
+        },
+        "value": {
+          "value": "Not set",
+          "box": {
+            "left": 76.5,
+            "right": 160.5,
+            "top": 720.546875,
+            "bottom": 734.34375,
+            "width": 84,
+            "height": 13.796875
+          },
+          "clientWidth": 84,
+          "scrollWidth": 84,
+          "clientHeight": 14,
+          "scrollHeight": 14,
+          "spans": [
+            {
+              "left": 98.5,
+              "right": 138.5,
+              "top": 719.546875,
+              "bottom": 733.546875,
+              "width": 40,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": true
+      },
+      "after": {
+        "aria": "18:44:30 · Arthur",
+        "text": "desk",
+        "rect": {
+          "left": 73.5,
+          "right": 163.5,
+          "top": 686.453125,
+          "bottom": 746.453125,
+          "width": 90,
+          "height": 60
+        },
+        "window": 390,
+        "doc": 390,
+        "body": 390,
+        "panel": {
+          "left": 12,
+          "right": 378,
+          "client": 364,
+          "scroll": 364
+        },
+        "value": {
+          "value": "desk",
+          "box": {
+            "left": 76.5,
+            "right": 160.5,
+            "top": 720.546875,
+            "bottom": 734.34375,
+            "width": 84,
+            "height": 13.796875
+          },
+          "clientWidth": 84,
+          "scrollWidth": 84,
+          "clientHeight": 14,
+          "scrollHeight": 14,
+          "spans": [
+            {
+              "left": 105,
+              "right": 132,
+              "top": 719.546875,
+              "bottom": 733.546875,
+              "width": 27,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": true
+      }
+    },
+    {
+      "name": "historical-locked-390",
+      "width": 390,
+      "height": 844,
+      "status": "passed",
+      "checks": [
+        {
+          "label": "Genuine historical replay retains unverified witness board and saved marker",
+          "passed": true
+        },
+        {
+          "label": "Focused locked cell inside narrow page; >=44 CSS px each dimension",
+          "passed": true
+        },
+        {
+          "label": "Selected exact challenge label visible without horizontal page overflow",
+          "passed": true
+        },
+        {
+          "label": "Complete selected label fits inside its value element",
+          "passed": true
+        },
+        {
+          "label": "All nine actual option labels include canonical seconds",
+          "passed": true
+        },
+        {
+          "label": "Keyboard chooses first exact challenge and retains control focus",
+          "passed": true
+        },
+        {
+          "label": "No new journal action after challenge selection in historic replay",
+          "passed": true
+        }
+      ],
+      "cell": {
+        "aria": "Challenge 18:44:30 · Operator: inactive",
+        "text": "inactive",
+        "rect": {
+          "left": 267.5,
+          "right": 358,
+          "top": 745.28125,
+          "bottom": 805.28125,
+          "width": 90.5,
+          "height": 60
+        },
+        "window": 390,
+        "doc": 390,
+        "body": 390,
+        "panel": {
+          "left": 12,
+          "right": 378,
+          "client": 364,
+          "scroll": 364
+        },
+        "value": null,
+        "focused": true
+      },
+      "selected": {
+        "aria": "Challenge slot",
+        "text": "18:44:30 · Operator",
+        "rect": {
+          "left": 122,
+          "right": 358,
+          "top": 678.40625,
+          "bottom": 722.40625,
+          "width": 236,
+          "height": 44
+        },
+        "window": 390,
+        "doc": 390,
+        "body": 390,
+        "panel": {
+          "left": 12,
+          "right": 378,
+          "client": 364,
+          "scroll": 364
+        },
+        "value": {
+          "value": "18:44:30 · Operator",
+          "box": {
+            "left": 134,
+            "right": 237,
+            "top": 692.28125,
+            "bottom": 708.53125,
+            "width": 103,
+            "height": 16.25
+          },
+          "clientWidth": 103,
+          "scrollWidth": 103,
+          "clientHeight": 16,
+          "scrollHeight": 16,
+          "spans": [
+            {
+              "left": 134,
+              "right": 237,
+              "top": 693.28125,
+              "bottom": 707.28125,
+              "width": 103,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": false
+      },
+      "selectedFullTextFits": true,
+      "options": [
+        "18:42:00 · Arthur",
+        "18:42:00 · Carton",
+        "18:42:00 · Operator",
+        "18:44:30 · Arthur",
+        "18:44:30 · Carton",
+        "18:44:30 · Operator",
+        "18:46:00 · Arthur",
+        "18:46:00 · Carton",
+        "18:46:00 · Operator"
+      ],
+      "option": {
+        "aria": null,
+        "text": "18:44:30 · Operator",
+        "rect": {
+          "left": 122,
+          "right": 358,
+          "top": 497.75,
+          "bottom": 541.75,
+          "width": 236,
+          "height": 44
+        },
+        "window": 390,
+        "doc": 390,
+        "body": 390,
+        "panel": {
+          "left": 12,
+          "right": 378,
+          "client": 364,
+          "scroll": 364
+        },
+        "value": null,
+        "focused": true
+      },
+      "after": {
+        "aria": "Challenge slot",
+        "text": "18:42:00 · Arthur",
+        "rect": {
+          "left": 122,
+          "right": 358,
+          "top": 678.40625,
+          "bottom": 722.40625,
+          "width": 236,
+          "height": 44
+        },
+        "window": 390,
+        "doc": 390,
+        "body": 390,
+        "panel": {
+          "left": 12,
+          "right": 378,
+          "client": 364,
+          "scroll": 364
+        },
+        "value": {
+          "value": "18:42:00 · Arthur",
+          "box": {
+            "left": 134,
+            "right": 223,
+            "top": 692.28125,
+            "bottom": 708.53125,
+            "width": 89,
+            "height": 16.25
+          },
+          "clientWidth": 89,
+          "scrollWidth": 89,
+          "clientHeight": 16,
+          "scrollHeight": 16,
+          "spans": [
+            {
+              "left": 134,
+              "right": 223,
+              "top": 693.28125,
+              "bottom": 707.28125,
+              "width": 89,
+              "height": 14
+            }
+          ],
+          "fit": true
+        },
+        "focused": true
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "console": [
+    {
+      "name": "fresh-sketch-320",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "name": "fresh-sketch-320",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "name": "historical-locked-320",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "name": "fresh-sketch-390",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "name": "historical-locked-390",
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "healthRequests": 5,
+  "completionRequests": 0,
+  "status": "passed",
+  "origin": "http://127.0.0.1:33953"
+}

@@ -127,6 +127,11 @@ export function slotDescription(slot: SlotId) {
   return { time: SLOT_TIMES[row], subject: SLOT_SUBJECTS[col] };
 }
 
+export function formatSlotLabel(slot: SlotId, subjectStyle: 'label' | 'spoken' = 'label'): string {
+  const { time, subject } = slotDescription(slot);
+  return `${time.precise} · ${subject[subjectStyle]}`;
+}
+
 export const WITNESS_NAME = Object.fromEntries(
   CAST_ROSTER.filter((member) => member.group === 'Witness').map(({ id, name }) => [id, name]),
 ) as Record<WitnessId, string>;

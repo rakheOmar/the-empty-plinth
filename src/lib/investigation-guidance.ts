@@ -1,5 +1,5 @@
 import { STARTER_QUESTIONS } from '@/lib/constants';
-import { isShareableExhibit } from '@/lib/evidence-access';
+import { custodyReplyRecordIds, isShareableExhibit } from '@/lib/evidence-access';
 import rawCase from '@/data/empty-plinth.json';
 import type { Card, CaseFile, Notebook, WitnessId } from '@/types/game';
 
@@ -94,9 +94,7 @@ const CUSTODY_REFERRAL_QUESTION: InterviewSuggestion = {
   cards: ['program'],
 };
 
-const custodyAdmission = (rawCase as unknown as CaseFile).witnesses
-  .find(witness => witness.id === 'sato')?.responses.find(response => response.id === 'sign-custody');
-const CUSTODY_RECORD_IDS = [...new Set(custodyAdmission?.mustShow ?? [])];
+const CUSTODY_RECORD_IDS = custodyReplyRecordIds(rawCase as unknown as CaseFile);
 
 export interface CustodyReplyGuidance {
   proposition: string;

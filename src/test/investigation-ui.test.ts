@@ -24,6 +24,20 @@ function renderLeads(overrides: Partial<LeadsViewProps> = {}) {
 }
 
 describe('investigation affordances', () => {
+  it('identifies every half-minute board control by the exact timestamp', () => {
+    const sketch = renderBoard();
+    for (const subject of ['Arthur', 'Carton', 'Operator']) {
+      expect(sketch).toMatch(new RegExp(`<button[^>]*aria-label="18:44:30 · ${subject}"[^>]*>`));
+    }
+    const notebook = sampleNotebook();
+    notebook.board = { '1844-arthur': 'alley', '1844-carton': 'tailgate', '1844-operator': 'Arthur' };
+    const account = renderBoard({ notebook });
+    expect(account).toContain('aria-label="Challenge 18:44:30 · Arthur: alley"');
+    expect(account).toContain('aria-label="Challenge 18:44:30 · Carton: tailgate"');
+    expect(account).toContain('aria-label="Challenge 18:44:30 · Operator: Arthur"');
+    expect(account).toMatch(/<button[^>]*aria-label="Challenge slot"[^>]*>.*?18:44:30 · Operator.*?<\/button>/s);
+  });
+
   it('identifies the manual board as a sketch and disables empty/impossible submissions', () => {
     const blank = renderBoard();
     expect(blank).toContain('Investigator sketch');
@@ -46,8 +60,8 @@ describe('investigation affordances', () => {
     };
     const pending = { busy: true, canEditSketchWhileInterviewing: true, draftBoard: { '1844-operator': 'another person' } } as const;
     const edit = renderBoard(pending);
-    expect(disabled(edit, '18:42 arthur')).toBe(false);
-    expect(disabled(renderBoard({ ...pending, canEditSketchWhileInterviewing: false }), '18:42 arthur')).toBe(true);
+    expect(disabled(edit, '18:42:00 · Arthur')).toBe(false);
+    expect(disabled(renderBoard({ ...pending, canEditSketchWhileInterviewing: false }), '18:42:00 · Arthur')).toBe(true);
     expect(edit).toContain('Witness answering; edit sketch, save after reply.');
     expect(edit).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Save sketch<\/button>/s);
     expect(edit).toMatch(/<button[^>]+disabled=""[^>]*>(?:(?!<\/button>).)*Ask Arthur<\/button>/s);

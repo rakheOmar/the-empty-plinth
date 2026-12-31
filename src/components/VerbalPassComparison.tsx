@@ -11,14 +11,29 @@ function RecordedWording({ text, other }: { text: string; other?: string }) {
   return <>{before}{changed && <mark>{changed}</mark>}{after}</>;
 }
 
+const WORDING_FIELDS = ['speech', 'recorded'] as const;
+
+function unmatchedWording(record: VerbalRecord, other: VerbalRecord) {
+  return WORDING_FIELDS.filter(field => record[field] && record[field] !== other.speech && record[field] !== other.recorded);
+}
+
+function comparableWording(record: VerbalRecord, other: VerbalRecord | undefined, field: (typeof WORDING_FIELDS)[number]): string | undefined {
+  if (!other) return undefined;
+  const text = record[field];
+  if (text === other.speech || text === other.recorded) return text;
+  const unmatchedOther = unmatchedWording(other, record);
+  if (unmatchedOther.includes(field)) return other[field];
+  return unmatchedOther.length === 1 && unmatchedWording(record, other).length === 1 ? other[unmatchedOther[0]] : undefined;
+}
+
 function RecordSheet({ notebook, record, other, onPrepare, busy }: { notebook: Notebook; record: VerbalRecord; other?: VerbalRecord; onPrepare?: () => void; busy?: boolean }) {
   const { testimony, speech, recorded } = record;
   return (
     <article className="verbal-pass-entry" aria-label={`Pass ${testimony.pass} · record ${record.position + 1}`}>
       <h4>Pass {testimony.pass} <span>· Record {record.position + 1}</span></h4>
       {testimony.question && <div><p className="verbal-entry-label">Investigator’s question</p><p>{testimony.question}</p></div>}
-      {speech && <div><p className="verbal-entry-label">Spoken answer</p><p><RecordedWording text={speech} other={other?.speech} /></p></div>}
-      {recorded && <div><p className="verbal-entry-label">Recorded statement</p><p><RecordedWording text={recorded} other={other?.recorded} /></p></div>}
+      {speech && <div><p className="verbal-entry-label">Spoken answer</p><p><RecordedWording text={speech} other={comparableWording(record, other, 'speech')} /></p></div>}
+      {recorded && <div><p className="verbal-entry-label">Recorded statement</p><p><RecordedWording text={recorded} other={comparableWording(record, other, 'recorded')} /></p></div>}
       {!speech && !recorded && <p>No spoken or formal line was recorded.</p>}
       <div className="verbal-entry-exhibits">
         <p className="verbal-entry-label">Exhibits shown</p>
@@ -70,11 +85,11 @@ export function VerbalPassComparison({ notebook, witness, closed, busy, onPrepar
             <section className="verbal-pass-pair" key={pair.first.position} aria-label="Same question in both passes">
               <p className="verbal-pair-label">
                 Same question
-                <span data-different={pair.changed}>{pair.changed ? 'Different wording' : 'Same wording'}{pair.exhibitsChanged ? ' · Exhibits differ' : ''}</span>
+                <span data-different={pair.changed}>{pair.changed ? 'Different wording' : 'Same wording'}{pair.recordStatusChanged ? ' · Record type differs' : ''}{pair.exhibitsChanged ? ' · Exhibits differ' : ''}</span>
               </p>
               <div className="verbal-pass-grid">
-                <RecordSheet notebook={notebook} record={pair.first} other={pair.second} />
-                <RecordSheet notebook={notebook} record={pair.second} other={pair.first} />
+                <RecordSheet notebook={notebook} record={pair.first} other={pair.changed ? pair.second : undefined} />
+                <RecordSheet notebook={notebook} record={pair.second} other={pair.changed ? pair.first : undefined} />
               </div>
             </section>
           ))}

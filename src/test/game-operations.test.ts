@@ -143,6 +143,104 @@ describe('operation admission and completion', () => {
     expect(h.interview.mock.calls.at(-1)?.[1].id).toBe('arthur');
   });
 
+  it.each(['pending', 'retry'] as const)('preserves the newer same-question evidence and stance draft when an older %s settles', async scenario => {
+    const h = harness();
+    h.dispatch({ type: 'NAVIGATE', route: 'witness' });
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    let transport = deferred();
+    h.interview.mockReturnValueOnce(transport.promise);
+    let run = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    if (scenario === 'retry') {
+      transport.reject(new Error('Controlled transport failure'));
+      expect(await run).toBe(false);
+      expect(canRetryInterview(h.state())).toBe(true);
+    }
+
+    h.dispatch({ type: 'NAVIGATE', route: 'evidence' });
+    h.dispatch({ type: 'PIN_CARDS', cardIds: ['accession'] });
+    h.dispatch({ type: 'NAVIGATE', route: 'witness' });
+    h.dispatch({ type: 'SET_STANCE', stance: 'reassure' });
+    const revision = h.state().questionRevision;
+    expect(h.state()).toMatchObject({ question: ask.question, pinned: ['accession'], stance: 'reassure' });
+    if (scenario === 'retry') {
+      transport = deferred();
+      h.interview.mockReturnValueOnce(transport.promise);
+      run = h.operations.execute({ kind: 'retry' });
+      await Promise.resolve();
+    }
+    expect(h.interview.mock.calls.at(-1)?.[1]).toEqual(ask);
+    transport.resolve();
+    expect(await run).toBe(true);
+    expect(h.state()).toMatchObject({ question: ask.question, questionRevision: revision, pinned: ['accession'], stance: 'reassure', lastInterview: null });
+    expect(h.interview).toHaveBeenCalledTimes(scenario === 'retry' ? 2 : 1);
+    expect(h.engine.getNotebook).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    { type: 'PIN_CARDS', cardIds: ['accession'] },
+    { type: 'SET_STANCE', stance: 'reassure' },
+    { type: 'SET_MODE', mode: 'question' },
+    { type: 'SELECT_WITNESS', witnessId: 'sato' },
+  ] satisfies GameEvent[])('keeps the current draft when just $type changes during a pending request', async edit => {
+    const h = harness();
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    const transport = deferred();
+    h.interview.mockReturnValueOnce(transport.promise);
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    expect(h.dispatch(edit)).toBe(true);
+    const revision = h.state().questionRevision;
+    transport.resolve();
+    expect(await run).toBe(true);
+    expect(h.state().question).toBe(ask.question);
+    expect(h.state().questionRevision).toBe(revision);
+    expect(h.interview.mock.calls[0][1]).toEqual(ask);
+    expect(h.interview).toHaveBeenCalledTimes(1);
+  });
+
+  it('clears a fully matching ask when reversible context changes are undone before settlement', async () => {
+    const h = harness();
+    h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+    const transport = deferred();
+    h.interview.mockReturnValueOnce(transport.promise);
+    const run = h.operations.execute({ kind: 'interview', command: ask });
+    await Promise.resolve();
+    h.dispatch({ type: 'NAVIGATE', route: 'evidence' });
+    h.dispatch({ type: 'PIN_CARDS', cardIds: ['accession'] });
+    h.dispatch({ type: 'UNPIN', cardId: 'accession' });
+    h.dispatch({ type: 'SET_STANCE', stance: 'reassure' });
+    h.dispatch({ type: 'SET_STANCE', stance: 'press' });
+    h.dispatch({ type: 'SET_MODE', mode: 'question' });
+    h.dispatch({ type: 'SET_MODE', mode: 'ask' });
+    h.dispatch({ type: 'SELECT_WITNESS', witnessId: 'sato' });
+    h.dispatch({ type: 'SELECT_WITNESS', witnessId: 'arthur' });
+    transport.resolve();
+    expect(await run).toBe(true);
+    expect(h.state()).toMatchObject({ question: '', pinned: [], stance: 'press', mode: 'ask', witness: 'arthur', route: 'evidence' });
+    expect(h.interview).toHaveBeenCalledTimes(1);
+  });
+
+  it('clears an unchanged retry draft and never clears a draft that only becomes matching after retry admission', async () => {
+    for (const changedBeforeRetry of [false, true]) {
+      const h = harness();
+      h.dispatch({ type: 'SET_QUESTION', question: ask.question });
+      h.interview.mockRejectedValueOnce(new Error('Controlled transport failure'));
+      expect(await h.operations.execute({ kind: 'interview', command: ask })).toBe(false);
+      if (changedBeforeRetry) h.dispatch({ type: 'PIN_CARDS', cardIds: ['accession'] });
+      const transport = deferred();
+      h.interview.mockReturnValueOnce(transport.promise);
+      const run = h.operations.execute({ kind: 'retry' });
+      await Promise.resolve();
+      if (changedBeforeRetry) h.dispatch({ type: 'UNPIN', cardId: 'accession' });
+      transport.resolve();
+      expect(await run).toBe(true);
+      expect(h.state().question).toBe(changedBeforeRetry ? ask.question : '');
+      expect(h.interview.mock.calls.map(call => call[1])).toEqual([ask, ask]);
+      expect(h.engine.getNotebook).toHaveBeenCalledTimes(1);
+    }
+  });
+
   it('retries one failed interview despite navigation, never a successful command after unrelated failure', async () => {
     const h = harness();
     h.interview.mockRejectedValueOnce(new Error('timeout'));
