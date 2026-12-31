@@ -132,6 +132,10 @@ describe('actual WASM save and replay', () => {
     first.saveLocation({ ...location, route: 'report', witness: 'june', selectedCard: 'seal' });
     const stateBefore = structuredClone(first.getState());
     const notebookBefore = first.getNotebook('june', report);
+    expect(notebookBefore.cards.map(card => card.id)).toEqual(stateBefore.evidence);
+    expect(notebookBefore.cards.map(card => card.id)).toEqual([
+      'accession', 'program', 'shelf', 'overnight', 'door', 'duty', 'panel', 'alley', 'apprentice-key', 'correction', 'transfer', 'crates', 'seal',
+    ]);
     const saved = values.get(CASE_SAVE_KEY)!;
     expect(saved).not.toContain('private_note');
     expect(saved).not.toContain('June Bell\'s signed correction identifies');
@@ -146,8 +150,10 @@ describe('actual WASM save and replay', () => {
     expect(resume.filedReport).toEqual(report);
     expect(resume.location).toMatchObject({ route: 'report', witness: 'june', selectedCard: 'seal' });
     expect(second.getState()).toEqual(stateBefore);
-    expect(second.getNotebook('june', resume.filedReport)).toEqual(notebookBefore);
-    expect(second.getNotebook('june', resume.filedReport).protected).toBe(true);
+    const restoredNotebook = second.getNotebook('june', resume.filedReport);
+    expect(restoredNotebook).toEqual(notebookBefore);
+    expect(restoredNotebook.cards.map(card => card.id)).toEqual(stateBefore.evidence);
+    expect(restoredNotebook.protected).toBe(true);
     expect(fetch.mock.calls.filter((call) => call[1]?.method === 'POST')).toHaveLength(0);
     expect(values.get(CASE_SAVE_KEY)).toBe(saved);
 

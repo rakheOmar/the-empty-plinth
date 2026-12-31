@@ -11,11 +11,13 @@ import { createGameOperations } from '@/state/game-operations';
 import { selectActiveMood, selectSeatedWitness, type GameEvent, type GameMachineState } from '@/state/game-machine';
 import type { NavRoute, RenderMode } from '@/types/game';
 
-function presentationFor(state: GameMachineState): StagePresentation {
+export function presentationFor(state: GameMachineState): StagePresentation {
   const cast = state.route === 'cast';
-  const hidden = state.route === 'establishing' && state.introStep !== null && state.introStep < 2;
+  const introMotionPaused = state.route === 'establishing' && state.introStep !== null;
+  const hidden = introMotionPaused && state.introStep !== null && state.introStep < 2;
   return {
     route: state.route,
+    introMotionPaused,
     character: cast ? state.selectedCast : hidden ? null : selectSeatedWitness(state),
     mood: cast ? 'neutral' : selectActiveMood(state),
     board: state.notebook?.hasReconstruction && (state.boardView === 'account' || state.notebook.filed && !Object.keys(state.notebook.investigatorSketch ?? {}).length)

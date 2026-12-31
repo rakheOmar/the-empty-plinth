@@ -21,6 +21,8 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
+For a fresh Linux cloud machine, the [verified recovery bootstrap](tools/recovery/README.md) installs pinned local tools and optional model/browser/build without publishing or starting a server.
+
 Use Bun 1.5.0 (the checked-in text lockfile was migrated from the existing npm lock without changing dependencies). Open `http://127.0.0.1:5173`. Add `?render=static` to force the low-bandwidth archive stills.
 
 ## Play the investigation (no spoilers)

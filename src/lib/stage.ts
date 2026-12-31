@@ -68,6 +68,7 @@ export interface StagePresentation {
   character: CastId | null;
   mood: CharacterMood;
   board: BoardPlacements;
+  introMotionPaused?: boolean;
 }
 
 export interface StageController {
@@ -164,6 +165,7 @@ export function makeStage(
   const roomReady = () => phase === 'room-ready' || phase === 'ready';
   const isDisposed = () => phase === 'disposed';
   let panelCollapsed = false;
+  let introMotionPaused = false;
   let sheetOffsetPx = 0;
   let lastHoverId: AnchorId | null = null;
 
@@ -687,7 +689,19 @@ export function makeStage(
 
   const select = (id: string) => selectAnchor(id, true);
 
-  const updatePresentation = async ({ route, character, mood, board }: StagePresentation) => {
+  const updatePresentation = async ({ route, character, mood, board, introMotionPaused: pauseIntroMotion = false }: StagePresentation) => {
+    if (introMotionPaused !== pauseIntroMotion) {
+      introMotionPaused = pauseIntroMotion;
+      if (introMotionPaused) {
+        parallaxTarget.set(0, 0);
+        parallaxCurrent.set(0, 0);
+        if (roomReady() && camera && viewMode === 'desk') {
+          camera.position.copy(baseCamPos);
+          camera.quaternion.copy(baseCamQuat);
+          dirty = true;
+        }
+      }
+    }
     syncBoard(board);
     if (route !== 'cast') selectAnchor(route, false);
     await showCharacters(character ? [character] : [], route === 'cast' ? 'cast' : 'desk', mood);
@@ -714,7 +728,7 @@ export function makeStage(
   };
 
   const onWindowPointerMove = (e: PointerEvent) => {
-    if (REDUCED() || isMobileScreen() || staticMode || viewMode !== 'desk') return;
+    if (introMotionPaused || REDUCED() || isMobileScreen() || staticMode || viewMode !== 'desk') return;
     parallaxTarget.set(
       (e.clientX / window.innerWidth - 0.5) * 2,
       (e.clientY / window.innerHeight - 0.5) * 2,
@@ -811,7 +825,7 @@ export function makeStage(
       dirty = true;
     }
 
-    if (!reduced && !isMobileScreen() && viewMode === 'desk') {
+    if (!introMotionPaused && !reduced && !isMobileScreen() && viewMode === 'desk') {
       const prevX = parallaxCurrent.x;
       const prevY = parallaxCurrent.y;
       parallaxCurrent.lerp(parallaxTarget, 0.045);
@@ -850,7 +864,7 @@ export function makeStage(
         cullingValid = true;
       }
       if (canCull && !characterOnScreen) offscreenCharacter = activeCharacter;
-      if (!reduced && characterOnScreen) {
+      if (!introMotionPaused && !reduced && characterOnScreen) {
         for (const child of activeCharacter.children) {
           const animation = characterAnimations.get(child);
           if (animation?.animated) {

@@ -1,0 +1,18 @@
+{
+  "arm": "candidate",
+  "w": 390,
+  "h": 844,
+  "status": "passed",
+  "checks": [
+    "Report explains four core plus optional independently supported identification and partial filing",
+    "Fresh case has no eligible selection or accepted commands",
+    "Partial report still offers only actually earned recovery, one selected",
+    "No model/external/page errors or overflow"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "desk": "Core findings\n0 of 4\ncore findings\n verified",
+  "initial": "Findings for publication\n\nThe Desk tracks 4 core findings. One additional identification is optional, if independently supported. File only what you can prove.\n\nNo findings are ready to file.\n\nCollect supporting evidence to make findings available.\nUnavailable findings\n5\nLocate the capsule\nOpen\nSide-door incident\nOpen\nIdentify panel operator\nOpen\nCustody record\nOpen\nDelay motive\nOpen",
+  "scope": "The Desk tracks 4 core findings. One additional identification is optional, if independently supported. File only what you can prove."
+}

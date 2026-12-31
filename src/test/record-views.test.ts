@@ -128,6 +128,7 @@ describe('record notebook views', () => {
     expect(html).toContain('Physically verified');
     expect(html).toContain('1 of 1 selected');
     expect(html).toContain('Identify panel operator');
+    expect(html).toContain('The Desk tracks 2 core findings. One additional identification is optional, if independently supported. File only what you can prove.');
     expect(html).toContain('Protected');
     expect(html).not.toContain('Hidden protected identity');
     expect(html).not.toContain('Hidden motive detail');

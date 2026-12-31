@@ -1,0 +1,45 @@
+/workspace/scratch/26ebbbd6b481/toolchain/bun/node_modules/.bin/bun: OK
+bun install v1.5.0 (9749a871a)
+
+Checked 354 installs across 417 packages (no changes) [13.00ms]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+up to date in 2s
+/tmp/chromium: OK
+0e6f36d8107d553932ed56c4b5f8d045e5b0981dfc3f20b07569d136f04240db  Minico-M2.1-1.7B-Q4_K_M.gguf
+/workspace/scratch/26ebbbd6b481/toolchain/models/Minico-M2.1-1.7B-Q4_K_M.gguf: OK
+/workspace/scratch/26ebbbd6b481/toolchain/llama-cpp/llama-b13368-bin-ubuntu-x64.tar.gz: OK
+/workspace/scratch/26ebbbd6b481/toolchain/llama-cpp/b13368/llama-b13368/llama-server: OK
+version: 1.2.0-dev (build 13368, commit 7b923e60a)
+built with GNU 11.4.0 for Linux x86_64
+$ vite build && bun tools/deploy/serve.mjs --precompress-glb
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 4760 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.48 kB │ gzip:   0.30 kB
+dist/assets/newsreader-extra-wght-normal-UxcxArHv.woff2         5.73 kB
+dist/assets/inter-vietnamese-wght-normal-BnELliOh.woff2         9.44 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2         10.53 kB
+dist/assets/newsreader-vietnamese-wght-normal-Cens6pJH.woff2   11.38 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2          18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2             18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2      25.00 kB
+dist/assets/newsreader-latin-ext-wght-normal-D_zciI3b.woff2    35.33 kB
+dist/assets/inter-latin-wght-normal-CYcOjjCb.woff2             49.08 kB
+dist/assets/newsreader-latin-wght-normal-CdQabY9l.woff2        61.70 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2         81.76 kB
+dist/assets/inter-extra-wght-normal-DV7v7bcN.woff2            105.64 kB
+dist/assets/engine-cQvF486H.wasm                              329.62 kB │ gzip: 100.93 kB
+dist/assets/index-DRaF_4p1.css                                238.45 kB │ gzip:  43.66 kB
+dist/assets/stage-C77QpXwu.js                                 662.09 kB │ gzip: 167.63 kB
+dist/assets/index-DG96KFAA.js                                 741.85 kB │ gzip: 225.11 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 8.26s
+{"files":16,"originalBytes":42882820,"compressedBytes":25163805}

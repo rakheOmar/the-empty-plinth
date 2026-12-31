@@ -16,6 +16,7 @@ const state = vi.hoisted(() => ({
   dispose: vi.fn(),
   frameResize: null as (() => void) | null,
   canvasEvents: new Map<string, (event: any) => void>(),
+  windowEvents: new Map<string, (event: any) => void>(),
   timeouts: new Map<number, () => void>(),
   timeoutSeq: 0,
 }));
@@ -91,7 +92,7 @@ function setup(mobile = true, reduced = true) {
   vi.stubGlobal('navigator', { deviceMemory: 8 });
   vi.stubGlobal('devicePixelRatio', 1);
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('max-width') ? viewport.width <= 767 : viewport.reduced }));
-  vi.stubGlobal('window', { get innerWidth(){return viewport.width}, get innerHeight(){return viewport.height}, addEventListener() {}, removeEventListener() {}, setTimeout(cb: () => void) {const id=++state.timeoutSeq;state.timeouts.set(id,cb);return id}, clearTimeout(id:number) {state.timeouts.delete(id)} });
+  vi.stubGlobal('window', { get innerWidth(){return viewport.width}, get innerHeight(){return viewport.height}, addEventListener(name:string,handler:(event:any)=>void) {state.windowEvents.set(name,handler)}, removeEventListener(name:string) {state.windowEvents.delete(name)}, setTimeout(cb: () => void) {const id=++state.timeoutSeq;state.timeouts.set(id,cb);return id}, clearTimeout(id:number) {state.timeouts.delete(id)} });
   vi.stubGlobal('document', { createElement: () => ({ width: 0, height: 0, getContext: () => null }) });
   vi.stubGlobal('ResizeObserver', class { constructor(cb:()=>void) { state.frameResize=cb } observe() {} disconnect() {} });
   vi.stubGlobal('fetch', vi.fn(async (path: string, init: RequestInit) => path.includes('/assets/desk-') ? state.roomFetch(path,init) : path.startsWith('/cast/') ? state.actorFetch(path,init) : { ok: false }));
@@ -133,6 +134,7 @@ beforeEach(() => {
   state.dispose.mockClear();
   state.timeouts.clear();
   state.canvasEvents.clear();
+  state.windowEvents.clear();
   state.load.mockReset();
   state.load.mockImplementation(async (path: string) => model(path));
   state.actorFetch.mockReset();
@@ -325,6 +327,55 @@ describe('stage identity reuse', () => {
 });
 
 describe('stage presentation and lifecycle', () => {
+  it('pauses only decorative intro motion while preserving loaded actor, explicit redraws and finite cameras', async () => {
+    const { stage, viewport, modes } = await boot(false, false);
+    const intro = { route: 'establishing', character: null, mood: 'neutral', board: {}, introMotionPaused: true } as const;
+    await stage.updatePresentation(intro);
+    let t=performance.now()+16;
+    state.tick?.(t);
+    state.render.mockClear();
+    const before = state.camera!.position.clone();
+    state.windowEvents.get('pointermove')?.({clientX: 20, clientY: 300});
+    state.tick?.(t+=16);
+    state.tick?.(t+=16);
+    expect(state.render).not.toHaveBeenCalled();
+    expect(state.camera!.position).toEqual(before);
+    await stage.updatePresentation({...intro,character:'arthur'});
+    const mixer = vi.spyOn(THREE.AnimationMixer.prototype, 'update');
+    state.render.mockClear();
+    state.tick?.(t+=16);
+    const actor = active('arthur');
+    expect(actor).toBeTruthy();
+    expect(state.render).toHaveBeenCalledTimes(1);
+    state.tick?.(t+=16);
+    state.tick?.(t+=16);
+    expect(state.render).toHaveBeenCalledTimes(1);
+    expect(mixer).not.toHaveBeenCalled();
+    viewport.width=1024;
+    state.frameResize?.();
+    state.tick?.(t+=16);
+    expect(state.render).toHaveBeenCalledTimes(2);
+    expect(active('arthur')).toBe(actor);
+    stage.select('evidence');
+    t=Math.max(t+500,performance.now()+500);
+    state.tick?.(t);
+    expect(state.render).toHaveBeenCalledTimes(3);
+    state.tick?.(t+=16);
+    expect(state.render).toHaveBeenCalledTimes(3);
+    expect(mixer).not.toHaveBeenCalled();
+    await stage.updatePresentation({...intro, route:'evidence', character:'arthur', introMotionPaused:false});
+    state.windowEvents.get('pointermove')?.({clientX:20,clientY:300});
+    state.tick?.(t+=16);
+    state.tick?.(t+=16);
+    expect(state.render).toHaveBeenCalledTimes(5);
+    expect(mixer).toHaveBeenCalledTimes(2);
+    expect(active('arthur')).toBe(actor);
+    expect(requests('/cast/arthur-desktop.glb')).toBe(1);
+    expect(requests('/cast/mug.glb')).toBe(1);
+    expect(modes.at(-1)).toBe('3d');
+    stage.dispose();
+  });
+
   it('renders constant cast pose on change, not on every idle tick', async () => {
     const { stage, viewport } = await boot(false, false);
     state.load.mockImplementation(async path => model(path, false));

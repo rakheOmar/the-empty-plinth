@@ -1,0 +1,5 @@
+PASS Crate first observed Exhibit 05 after actual three searches
+PASS Same title remains stable Exhibit 05, old register is an unchanged prefix
+PASS Comparison captions agree with single record and register
+PASS Reload preserves register order, ordinal and exact accepted journal; UI location revision may change
+PASS No external, model, page errors or overflow

@@ -1,0 +1,17 @@
+{
+  "arm": "baseline",
+  "w": 980,
+  "h": 600,
+  "status": "passed",
+  "checks": [
+    "Baseline: Desk four core, Report five unavailable; no explicit relationship",
+    "Fresh case has no eligible selection or accepted commands",
+    "Partial report still offers only actually earned recovery, one selected",
+    "No model/external/page errors or overflow"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "desk": "Core findings\n0 of 4\ncore findings\n verified",
+  "initial": "Findings for publication\n\nNo findings are ready to file.\n\nCollect supporting evidence to make findings available.\nUnavailable findings\n5\nLocate the capsule\nOpen\nSide-door incident\nOpen\nIdentify panel operator\nOpen\nCustody record\nOpen\nDelay motive\nOpen"
+}

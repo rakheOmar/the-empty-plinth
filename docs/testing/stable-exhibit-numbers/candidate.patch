@@ -1,0 +1,127 @@
+diff --git a/src/lib/blood-engine.ts b/src/lib/blood-engine.ts
+index 69ad5bb..defe979 100644
+--- a/src/lib/blood-engine.ts
++++ b/src/lib/blood-engine.ts
+@@ -213,7 +213,10 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
+       title: item.label,
+     }));
+ 
+-    const cards = asArray(notebookQuery<EngineListItem[]>('cards')).map((item) => {
++    const acquisitionOrder = new Map(ev.map((id, index) => [id, index]));
++    const acquiredCards = asArray(notebookQuery<EngineListItem[]>('cards'));
++    acquiredCards.sort((a, b) => (acquisitionOrder.get(a.id) ?? ev.length) - (acquisitionOrder.get(b.id) ?? ev.length));
++    const cards = acquiredCards.map((item) => {
+       const card = caseFile.cards.find((c) => c.id === item.id);
+       return {
+         id: item.id,
+diff --git a/src/test/blood-notebook.test.ts b/src/test/blood-notebook.test.ts
+index 0684909..88529a0 100644
+--- a/src/test/blood-notebook.test.ts
++++ b/src/test/blood-notebook.test.ts
+@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import { BloodValidationError, caseFile, createBloodEngine, openBloodWasm } from '@/lib/blood-engine';
+ import type { BloodEngine } from '@/lib/blood-engine';
++import { isShareableExhibit } from '@/lib/evidence-access';
+ import type { BoardPlacements, EngineListItem, Report, WitnessId } from '@/types/game';
+ 
+ const wasmBuffer = () => {
+@@ -45,6 +46,34 @@ describe('Blood notebook read projection', () => {
+     const after = engine.getNotebook('arthur', null).cards.find(card => card.id === 'alley');
+     expect(after?.facts).toContain('1844-operator: another person');
+   });
++  it('assigns exhibit numbers by acquisition, not authored card order, so unrelated searches cannot renumber them', async () => {
++    const { engine } = await setup();
++    const known = () => {
++      const before = structuredClone(engine.getState());
++      const ids = engine.getNotebook('arthur', null).cards.map(card => card.id);
++      expect(engine.getState()).toEqual(before);
++      expect(ids).toEqual(before.evidence);
++      return ids;
++    };
++    expect(known()).toEqual(['accession', 'program', 'shelf']);
++    for (const lead of ['maintenance', 'annex', 'crate-11']) engine.search(lead);
++    const first = known();
++    expect(first).toEqual(['accession', 'program', 'shelf', 'transfer', 'crates', 'seal']);
++    for (const lead of ['security', 'panel', 'alley']) {
++      const previous = known();
++      engine.search(lead);
++      expect(known().slice(0, previous.length)).toEqual(previous);
++    }
++    expect(known()).toEqual([...first, 'overnight', 'door', 'duty', 'panel', 'alley']);
++    expect(known().indexOf('crates') + 1).toBe(5);
++    expect(known()).not.toContain('urn');
++    const other = await setup();
++    for (const lead of ['security', 'panel', 'alley', 'maintenance', 'annex', 'crate-11']) other.engine.search(lead);
++    const reordered = other.engine.getNotebook('arthur', null).cards.map(card => card.id);
++    expect(reordered).toEqual(['accession', 'program', 'shelf', 'overnight', 'door', 'duty', 'panel', 'alley', 'transfer', 'crates', 'seal']);
++    expect(reordered.indexOf('crates') + 1).toBe(10);
++    expect(new Set(reordered)).toEqual(new Set(known()));
++  });
+   for (const protect of [true, false]) {
+     it(`matches the full Blood queries throughout a ${protect ? 'protected' : 'public'} case`, async () => {
+       const { engine, full } = await setup();
+@@ -54,7 +83,9 @@ describe('Blood notebook read projection', () => {
+         const query = <T>(op: string): T => full<T>({ case_file: caseFile, state, command: { op } }, 'investigation\n');
+         const notebook = engine.getNotebook(witness, null);
+         expect(notebook.leads).toEqual((query<EngineListItem[]>('leads') ?? []).map(({ id, label }) => ({ id, title: label })));
+-        expect(notebook.cards).toEqual((query<EngineListItem[]>('cards') ?? []).map(({ id, label }) => {
++        const entitled = new Map((query<EngineListItem[]>('cards') ?? []).map(item => [item.id, item]));
++        expect(notebook.cards.map(card => card.id)).toEqual(state.evidence);
++        expect(notebook.cards).toEqual((state.evidence ?? []).map(id => entitled.get(id)!).map(({ id, label }) => {
+           const card = caseFile.cards.find((item) => item.id === id);
+           return { id, title: label, text: card?.text ?? '', facts: Object.entries(card?.facts ?? {})
+             .filter(([key]) => (card?.factNeeds?.[key] ?? []).every(required => (state.evidence ?? []).includes(required)))
+@@ -102,7 +133,9 @@ describe('Blood notebook read projection', () => {
+         answer: 'It was on the tailgate.', placements: { '1844-carton': 'tailgate' },
+       });
+       check();
++      const firstPassIds = check().cards.map(card => card.id);
+       engine.rewind('arthur');
++      expect(check().cards.map(card => card.id)).toEqual(firstPassIds);
+       engine.commit({ op: 'commit', mode: 'reconstruct', choice: 'statement',
+         id: 'arthur', placements: { ...firstBoard, '1844-arthur': 'alley', '1844-operator': 'another person', '1844-carton': 'tailgate' },
+         cards: ['alley'], stance: 'press',
+@@ -112,8 +145,13 @@ describe('Blood notebook read projection', () => {
+       engine.commit({ op: 'commit', mode: 'question', id: 'june', choice: 'request-privacy', cards: ['panel', 'alley'] });
+       expect(check('june').offered).toBe(true);
+       if (protect) {
++        const priorIds = check('june').cards.map(card => card.id);
++        expect(priorIds).not.toContain('correction');
+         engine.accept();
+-        expect(check('june').report?.private_note).toMatch(/private shift record/);
++        const protectedNotebook = check('june');
++        expect(protectedNotebook.cards.map(card => card.id)).toEqual([...priorIds, 'correction']);
++        expect(isShareableExhibit(protectedNotebook, 'correction')).toBe(false);
++        expect(protectedNotebook.report?.private_note).toMatch(/private shift record/);
+         const state = engine.getState();
+         expect(() => engine.file(['public-june'])).toThrow(/promise/);
+         expect(() => engine.rewind('june')).toThrow(/prevents another pass/);
+diff --git a/src/test/case-resume.test.ts b/src/test/case-resume.test.ts
+index c213d8c..90548f8 100644
+--- a/src/test/case-resume.test.ts
++++ b/src/test/case-resume.test.ts
+@@ -132,6 +132,10 @@ describe('actual WASM save and replay', () => {
+     first.saveLocation({ ...location, route: 'report', witness: 'june', selectedCard: 'seal' });
+     const stateBefore = structuredClone(first.getState());
+     const notebookBefore = first.getNotebook('june', report);
++    expect(notebookBefore.cards.map(card => card.id)).toEqual(stateBefore.evidence);
++    expect(notebookBefore.cards.map(card => card.id)).toEqual([
++      'accession', 'program', 'shelf', 'overnight', 'door', 'duty', 'panel', 'alley', 'apprentice-key', 'correction', 'transfer', 'crates', 'seal',
++    ]);
+     const saved = values.get(CASE_SAVE_KEY)!;
+     expect(saved).not.toContain('private_note');
+     expect(saved).not.toContain('June Bell\'s signed correction identifies');
+@@ -146,8 +150,10 @@ describe('actual WASM save and replay', () => {
+     expect(resume.filedReport).toEqual(report);
+     expect(resume.location).toMatchObject({ route: 'report', witness: 'june', selectedCard: 'seal' });
+     expect(second.getState()).toEqual(stateBefore);
+-    expect(second.getNotebook('june', resume.filedReport)).toEqual(notebookBefore);
+-    expect(second.getNotebook('june', resume.filedReport).protected).toBe(true);
++    const restoredNotebook = second.getNotebook('june', resume.filedReport);
++    expect(restoredNotebook).toEqual(notebookBefore);
++    expect(restoredNotebook.cards.map(card => card.id)).toEqual(stateBefore.evidence);
++    expect(restoredNotebook.protected).toBe(true);
+     expect(fetch.mock.calls.filter((call) => call[1]?.method === 'POST')).toHaveLength(0);
+     expect(values.get(CASE_SAVE_KEY)).toBe(saved);
+ 

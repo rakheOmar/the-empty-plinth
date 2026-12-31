@@ -174,6 +174,7 @@ export function ReportView({
   const available = findings.filter((finding) => finding.available && !finding.blocked);
   const unavailable = findings.filter((finding) => !finding.available || finding.blocked);
   const selectedCount = available.filter((finding) => selectedFindings.includes(finding.id)).length;
+  const hasOptionalIdentification = findings.some(finding => finding.id === 'public-june');
   // A validated filed snapshot is the final document, never a regenerated draft.
   const report = archivedReport?.filed ? archivedReport : notebook?.report;
   const closed = Boolean(report?.filed || notebook?.filed);
@@ -216,6 +217,7 @@ export function ReportView({
           <h2 id="case-findings-heading">Findings for publication</h2>
           {available.length > 0 && <span className="case-record-count" role="status">{`${selectedCount} of ${available.length} selected`}</span>}
         </header>
+        {hasOptionalIdentification && <p className="case-record-empty-copy case-report-scope-note">The Desk tracks {findings.length - 1} core findings. One additional identification is optional, if independently supported. File only what you can prove.</p>}
         {available.length > 0 && !hasReportBody && <p className="case-record-empty-copy">Select findings, then choose Preview to review the draft before filing.</p>}
         {!notebook ? (
           <p className="case-record-empty-copy" role="status">Opening notebook…</p>

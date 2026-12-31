@@ -213,7 +213,10 @@ export async function createBloodEngine(options: BloodEngineOptions = {}): Promi
       title: item.label,
     }));
 
-    const cards = asArray(notebookQuery<EngineListItem[]>('cards')).map((item) => {
+    const acquisitionOrder = new Map(ev.map((id, index) => [id, index]));
+    const acquiredCards = asArray(notebookQuery<EngineListItem[]>('cards'));
+    acquiredCards.sort((a, b) => (acquisitionOrder.get(a.id) ?? ev.length) - (acquisitionOrder.get(b.id) ?? ev.length));
+    const cards = acquiredCards.map((item) => {
       const card = caseFile.cards.find((c) => c.id === item.id);
       return {
         id: item.id,

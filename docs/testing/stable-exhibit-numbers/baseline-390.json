@@ -1,0 +1,210 @@
+{
+  "arm": "baseline",
+  "width": 390,
+  "height": 844,
+  "status": "passed",
+  "checks": [
+    "Crate first observed Exhibit 05 after actual three searches",
+    "Actual baseline renumbered same unchanged exhibit after other discoveries",
+    "Comparison captions agree with single record and register",
+    "Reload preserves register order, ordinal and exact accepted journal; UI location revision may change",
+    "No external, model, page errors or overflow"
+  ],
+  "observed": [
+    {
+      "stage": "before",
+      "num": "05",
+      "caption": "Exhibit 05",
+      "pager": "Exhibit 5 of 6",
+      "entries": [
+        {
+          "number": "01",
+          "title": "Accession card"
+        },
+        {
+          "number": "02",
+          "title": "Clerk's running order"
+        },
+        {
+          "number": "03",
+          "title": "Shelf B-2"
+        },
+        {
+          "number": "04",
+          "title": "Maintenance carbon #47"
+        },
+        {
+          "number": "05",
+          "title": "Crate comparison"
+        },
+        {
+          "number": "06",
+          "title": "Crate #11 inspection"
+        }
+      ]
+    },
+    {
+      "stage": "security",
+      "num": "08",
+      "caption": "Exhibit 08",
+      "pager": "Exhibit 8 of 9",
+      "entries": [
+        {
+          "number": "01",
+          "title": "Accession card"
+        },
+        {
+          "number": "02",
+          "title": "Clerk's running order"
+        },
+        {
+          "number": "03",
+          "title": "Shelf B-2"
+        },
+        {
+          "number": "04",
+          "title": "Alarm and morning roster"
+        },
+        {
+          "number": "05",
+          "title": "West door and annunciator log"
+        },
+        {
+          "number": "06",
+          "title": "Signed duty sheet"
+        },
+        {
+          "number": "07",
+          "title": "Maintenance carbon #47"
+        },
+        {
+          "number": "08",
+          "title": "Crate comparison"
+        },
+        {
+          "number": "09",
+          "title": "Crate #11 inspection"
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "num": "10",
+      "caption": "Exhibit 10",
+      "pager": "Exhibit 10 of 11",
+      "entries": [
+        {
+          "number": "01",
+          "title": "Accession card"
+        },
+        {
+          "number": "02",
+          "title": "Clerk's running order"
+        },
+        {
+          "number": "03",
+          "title": "Shelf B-2"
+        },
+        {
+          "number": "04",
+          "title": "Alarm and morning roster"
+        },
+        {
+          "number": "05",
+          "title": "West door and annunciator log"
+        },
+        {
+          "number": "06",
+          "title": "Signed duty sheet"
+        },
+        {
+          "number": "07",
+          "title": "Annunciator inspection"
+        },
+        {
+          "number": "08",
+          "title": "Synchronized exterior footage"
+        },
+        {
+          "number": "09",
+          "title": "Maintenance carbon #47"
+        },
+        {
+          "number": "10",
+          "title": "Crate comparison"
+        },
+        {
+          "number": "11",
+          "title": "Crate #11 inspection"
+        }
+      ]
+    },
+    {
+      "stage": "reload",
+      "num": "10",
+      "caption": "Exhibit 10",
+      "pager": "Exhibit 10 of 11",
+      "entries": [
+        {
+          "number": "01",
+          "title": "Accession card"
+        },
+        {
+          "number": "02",
+          "title": "Clerk's running order"
+        },
+        {
+          "number": "03",
+          "title": "Shelf B-2"
+        },
+        {
+          "number": "04",
+          "title": "Alarm and morning roster"
+        },
+        {
+          "number": "05",
+          "title": "West door and annunciator log"
+        },
+        {
+          "number": "06",
+          "title": "Signed duty sheet"
+        },
+        {
+          "number": "07",
+          "title": "Annunciator inspection"
+        },
+        {
+          "number": "08",
+          "title": "Synchronized exterior footage"
+        },
+        {
+          "number": "09",
+          "title": "Maintenance carbon #47"
+        },
+        {
+          "number": "10",
+          "title": "Crate comparison"
+        },
+        {
+          "number": "11",
+          "title": "Crate #11 inspection"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "pair": [
+    [
+      "Crate comparison",
+      "Exhibit 10"
+    ],
+    [
+      "Maintenance carbon #47",
+      "Exhibit 09"
+    ]
+  ],
+  "rawSaveBefore": "{\"payload\":{\"version\":1,\"caseId\":\"the-empty-plinth\",\"rules\":\"sha256-4dc965c4ae9c07dc4c6503c0d3004013a0a411759b118a094da855c0cbbd4885\",\"revision\":17,\"commands\":[{\"op\":\"search\",\"id\":\"maintenance\"},{\"op\":\"search\",\"id\":\"annex\"},{\"op\":\"search\",\"id\":\"crate-11\"},{\"op\":\"search\",\"id\":\"security\"},{\"op\":\"search\",\"id\":\"panel\"},{\"op\":\"search\",\"id\":\"alley\"}],\"location\":{\"route\":\"evidence\",\"witness\":\"arthur\",\"selectedCard\":\"crates\",\"selectedCast\":\"arthur\",\"introStep\":null}},\"checksum\":\"bc1c7d8a\"}",
+  "rawSaveAfter": "{\"payload\":{\"version\":1,\"caseId\":\"the-empty-plinth\",\"rules\":\"sha256-4dc965c4ae9c07dc4c6503c0d3004013a0a411759b118a094da855c0cbbd4885\",\"revision\":17,\"commands\":[{\"op\":\"search\",\"id\":\"maintenance\"},{\"op\":\"search\",\"id\":\"annex\"},{\"op\":\"search\",\"id\":\"crate-11\"},{\"op\":\"search\",\"id\":\"security\"},{\"op\":\"search\",\"id\":\"panel\"},{\"op\":\"search\",\"id\":\"alley\"}],\"location\":{\"route\":\"evidence\",\"witness\":\"arthur\",\"selectedCard\":\"crates\",\"selectedCast\":\"arthur\",\"introStep\":null}},\"checksum\":\"bc1c7d8a\"}"
+}

@@ -1,0 +1,167 @@
+{
+  "scope": "observational actual native logs independent blind playtests 2\u20137, different requests/VM load; not matched benchmark",
+  "count": 17,
+  "turns": [
+    {
+      "playtest": 2,
+      "task": 0,
+      "prefillMs": 6829.52,
+      "prefillTokens": 454,
+      "decodeMs": 3855.38,
+      "decodeTokens": 41,
+      "nativeTotalMs": 10684.9
+    },
+    {
+      "playtest": 2,
+      "task": 43,
+      "prefillMs": 9457.79,
+      "prefillTokens": 446,
+      "decodeMs": 8988.59,
+      "decodeTokens": 30,
+      "nativeTotalMs": 18446.38
+    },
+    {
+      "playtest": 2,
+      "task": 75,
+      "prefillMs": 15080.53,
+      "prefillTokens": 677,
+      "decodeMs": 7676.06,
+      "decodeTokens": 32,
+      "nativeTotalMs": 22756.59
+    },
+    {
+      "playtest": 2,
+      "task": 110,
+      "prefillMs": 12698.61,
+      "prefillTokens": 611,
+      "decodeMs": 4816.53,
+      "decodeTokens": 38,
+      "nativeTotalMs": 17515.14
+    },
+    {
+      "playtest": 2,
+      "task": 151,
+      "prefillMs": 10928.44,
+      "prefillTokens": 411,
+      "decodeMs": 19437.89,
+      "decodeTokens": 114,
+      "nativeTotalMs": 30366.33
+    },
+    {
+      "playtest": 3,
+      "task": 0,
+      "prefillMs": 7311.84,
+      "prefillTokens": 325,
+      "decodeMs": 6020.21,
+      "decodeTokens": 39,
+      "nativeTotalMs": 13332.05
+    },
+    {
+      "playtest": 3,
+      "task": 41,
+      "prefillMs": 8778.17,
+      "prefillTokens": 263,
+      "decodeMs": 8161.43,
+      "decodeTokens": 35,
+      "nativeTotalMs": 16939.6
+    },
+    {
+      "playtest": 3,
+      "task": 78,
+      "prefillMs": 7343.15,
+      "prefillTokens": 398,
+      "decodeMs": 6042.62,
+      "decodeTokens": 32,
+      "nativeTotalMs": 13385.77
+    },
+    {
+      "playtest": 3,
+      "task": 112,
+      "prefillMs": 8369.15,
+      "prefillTokens": 477,
+      "decodeMs": 4247.96,
+      "decodeTokens": 35,
+      "nativeTotalMs": 12617.11
+    },
+    {
+      "playtest": 4,
+      "task": 0,
+      "prefillMs": 7990.04,
+      "prefillTokens": 364,
+      "decodeMs": 10230.4,
+      "decodeTokens": 36,
+      "nativeTotalMs": 18220.44
+    },
+    {
+      "playtest": 4,
+      "task": 38,
+      "prefillMs": 15520.14,
+      "prefillTokens": 625,
+      "decodeMs": 3416.03,
+      "decodeTokens": 32,
+      "nativeTotalMs": 18936.16
+    },
+    {
+      "playtest": 5,
+      "task": 0,
+      "prefillMs": 21573.46,
+      "prefillTokens": 460,
+      "decodeMs": 3844.31,
+      "decodeTokens": 31,
+      "nativeTotalMs": 25417.77
+    },
+    {
+      "playtest": 5,
+      "task": 33,
+      "prefillMs": 16002.26,
+      "prefillTokens": 553,
+      "decodeMs": 11590.11,
+      "decodeTokens": 99,
+      "nativeTotalMs": 27592.37
+    },
+    {
+      "playtest": 6,
+      "task": 0,
+      "prefillMs": 13626.93,
+      "prefillTokens": 458,
+      "decodeMs": 8223.02,
+      "decodeTokens": 27,
+      "nativeTotalMs": 21849.96
+    },
+    {
+      "playtest": 6,
+      "task": 29,
+      "prefillMs": 12029.85,
+      "prefillTokens": 437,
+      "decodeMs": 6822.86,
+      "decodeTokens": 34,
+      "nativeTotalMs": 18852.71
+    },
+    {
+      "playtest": 7,
+      "task": 0,
+      "prefillMs": 13981.61,
+      "prefillTokens": 511,
+      "decodeMs": 6058.04,
+      "decodeTokens": 26,
+      "nativeTotalMs": 20039.65
+    },
+    {
+      "playtest": 7,
+      "task": 28,
+      "prefillMs": 10423.27,
+      "prefillTokens": 442,
+      "decodeMs": 9406.02,
+      "decodeTokens": 51,
+      "nativeTotalMs": 19829.29
+    }
+  ],
+  "medianNativeSec": 18.85271,
+  "minNativeSec": 10.684899999999999,
+  "maxNativeSec": 30.36633,
+  "medianPrefillSec": 10.92844,
+  "medianDecodeSec": 6.8228599999999995,
+  "prefillShare": 0.6057390760121527,
+  "medianPrefillTokens": 454,
+  "medianDecodeTokens": 35
+}
