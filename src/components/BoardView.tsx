@@ -43,7 +43,7 @@ export function ChallengeResultNotice({
   return (
     <div className="reconstruction-result" data-outcome={result.kind} role="status" aria-live="polite">
       <div className="reconstruction-result-line">
-        {(result.kind === 'revised' || result.kind === 'withdrawn') && <Check size={16} weight="bold" aria-hidden="true" />}
+        {(result.kind === 'revised' || result.kind === 'withdrawn') && <Check size={16} weight="fill" aria-hidden="true" />}
         <strong>{result.kind === 'revised' ? 'Placement revised' : result.kind === 'withdrawn' ? 'Placement withdrawn' : result.kind === 'unchanged' ? 'Placement unchanged' : 'No revision recorded'}</strong>
       </div>
       {result.kind === 'revised' || result.kind === 'withdrawn' ? (
@@ -64,7 +64,7 @@ export function ChallengeResultNotice({
         </Button>
       )}
       {!nextChallenge && (result.kind === 'revised' || result.kind === 'withdrawn') && (
-        <p>Review the other positions or follow your remaining leads.</p>
+        <p>Check the other slots or chase any open leads.</p>
       )}
     </div>
   );
@@ -208,14 +208,18 @@ export function BoardView({
           <TableHeader>
             <TableRow>
               <TableHead scope="col" className="reconstruction-time">Time</TableHead>
-              {SLOT_COLS.map((col) => (
-                <TableHead key={col} scope="col">
-                  <span className="reconstruction-column">
-                    <i className={`col-dot ${col}`} aria-hidden="true" />
-                    {SLOT_SUBJECTS[col].label}
-                  </span>
-                </TableHead>
-              ))}
+              {SLOT_COLS.map((col) => {
+                const colChoices = [...new Set(SLOT_ROWS.flatMap(row => opts?.[`${row}-${col}` as SlotId] ?? []))].filter(v => v !== 'unknown');
+                const colHint = colChoices.length > 0 ? `Options: ${colChoices.map(v => formatSlotValue(v)).join(', ')}` : undefined;
+                return (
+                  <TableHead key={col} scope="col" title={colHint}>
+                    <span className="reconstruction-column">
+                      <i className={`col-dot ${col}`} aria-hidden="true" />
+                      {SLOT_SUBJECTS[col].label}
+                    </span>
+                  </TableHead>
+                );
+              })}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -230,6 +234,7 @@ export function BoardView({
                   const val = locked ? (board[key] ?? 'unknown') : (sketch[key] ?? 'unknown');
                   const choices = opts?.[key] ?? ['unknown'];
                   const valueLabel = formatSlotValue(val, locked || closed ? 'Unknown' : 'Not set');
+                  const cellReady = !closed && locked && notebook ? challengeEvidence(notebook, key, pinned).ready : false;
                   return (
                     <TableCell key={key} className="reconstruction-cell">
                       {closed ? (
@@ -244,17 +249,19 @@ export function BoardView({
                           className="reconstruction-token"
                           data-subject={col}
                           data-unknown={val === 'unknown' || undefined}
-                          aria-label={`Challenge ${formatSlotLabel(key)}: ${valueLabel}`}
+                          data-conflict={cellReady || undefined}
+                          aria-label={`Challenge ${formatSlotLabel(key)}: ${valueLabel}${cellReady ? ' (contradicted by attached exhibits)' : ''}`}
                           aria-pressed={confrontSlot === key}
                           disabled={busy}
                           onClick={() => selectChallenge(key)}
                         >
                           <span className="reconstruction-piece" aria-hidden="true" />
                           <span>{valueLabel}</span>
-                          {confrontSlot === key && <Check size={12} weight="bold" aria-hidden="true" className="reconstruction-selected-mark" />}
+                          {confrontSlot === key && <Check size={12} weight="fill" aria-hidden="true" className="reconstruction-selected-mark" />}
                         </Button>
                       ) : (
                         <Select
+                          modal={false}
                           value={val}
                           onValueChange={(next) => { if (next !== null) onChangeSlot(key, next); }}
                           disabled={sketchControlsBusy || !notebook}
@@ -286,8 +293,8 @@ export function BoardView({
           </TableBody>
         </Table>
         <p className="reconstruction-origin-note">{locked
-          ? 'A recorded witness account, not a verified fact.'
-          : closed ? 'An investigator hypothesis, not witness testimony or evidence.' : 'Operator = whoever held the interior override. Save your theory separately from Arthur’s account.'}</p>
+          ? 'Arthur’s version of events, not confirmed fact.'
+          : closed ? 'Your own working theory, not testimony.' : 'Operator = whoever held the interior override. Save your theory separately from Arthur’s account.'}</p>
       </section>
 
       {!closed && locked && (
@@ -300,7 +307,7 @@ export function BoardView({
                   <li key={card.id}>
                     <Button type="button" variant="ghost" className="reconstruction-proof-choice" aria-pressed={pinned.includes(card.id)} aria-label={`${pinned.includes(card.id) ? 'Detach' : 'Attach'} ${card.title}`} disabled={busy} onClick={() => onTogglePin(card.id)}>
                       <span>{card.title}</span>
-                      {pinned.includes(card.id) ? <Check size={15} weight="bold" aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
+                      {pinned.includes(card.id) ? <Check size={15} weight="fill" aria-hidden="true" /> : <Plus size={15} aria-hidden="true" />}
                     </Button>
                   </li>
                 ))}
@@ -319,6 +326,7 @@ export function BoardView({
             <div className="reconstruction-challenge">
               <label htmlFor="confront-slot">Challenge slot</label>
               <Select
+                modal={false}
                 value={confrontSlot}
                 onValueChange={(next) => { if (next) selectChallenge(next); }}
                 disabled={busy}
@@ -337,16 +345,16 @@ export function BoardView({
               <ChallengeResultNotice outcome={result} nextChallenge={nextChallenge} onSelectNext={selectChallenge} />
             ) : (
               <p className="reconstruction-guidance" aria-live="polite">
-                {!proof?.knownPosition ? 'This slot has no definite placement yet. Choose a recorded position.'
+                {!proof?.knownPosition ? 'Nothing firm recorded for this slot yet. Pick one that has a value.'
                   : proof.ready ? 'The attached records support a challenge.'
-                  : proof.cards.some(card => !pinned.includes(card.id)) ? 'Compare this position with the related records. Attach the evidence you want to use.'
-                  : proof.hasProof ? 'Your attached records do not establish a contradiction here.'
-                  : 'You need direct evidence for this position. Check the open leads.'}
+                  : proof.cards.some(card => !pinned.includes(card.id)) ? 'Attach the records that back up your challenge.'
+                  : proof.hasProof ? 'These attached records match or don’t contradict this slot. Pick another slot or attach different exhibits.'
+                  : 'No evidence for this slot yet. Search open leads first.'}
               </p>
             )}
             <div className="investigation-actions">
               <Button type="button" disabled={busy || !proof?.ready} onClick={confront}>
-                <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Confront Arthur
+                <ChatCircleText size={16} weight="fill" aria-hidden="true" /> Confront Arthur
               </Button>
               <Button
                 type="button"
@@ -354,7 +362,7 @@ export function BoardView({
                 disabled={busy || !arthur?.canRewind}
                 onClick={() => onRequestRewind('arthur')}
               >
-                <ArrowCounterClockwise size={16} weight="regular" aria-hidden="true" /> Second pass
+                <ArrowCounterClockwise size={16} weight="fill" aria-hidden="true" /> Second pass
               </Button>
             </div>
           </>
@@ -370,11 +378,11 @@ export function BoardView({
                 <Button type="button" variant="secondary" disabled={sketchControlsBusy} onClick={() => onBoardViewChange?.('account')}>Review Arthur’s account</Button>
               ) : (
                 <Button type="button" variant={filledCount === 0 ? 'default' : 'secondary'} disabled={busy || !notebook} onClick={() => { onBoardViewChange?.('account'); onAskArthurReconstruct(); }}>
-                  <ChatCircleText size={16} weight="regular" aria-hidden="true" /> Ask Arthur
+                  <ChatCircleText size={16} weight="fill" aria-hidden="true" /> Ask Arthur
                 </Button>
               )}
               <Button type="button" variant={filledCount > 0 ? 'default' : 'secondary'} disabled={busy || !notebook || filledCount === 0 || savedMatching || Boolean(draftProblem)} onClick={onSubmitBoard}>
-                <FileText size={16} weight="regular" aria-hidden="true" /> Save sketch
+                <FileText size={16} weight="fill" aria-hidden="true" /> Save sketch
               </Button>
             </div>
           </>

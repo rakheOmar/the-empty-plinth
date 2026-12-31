@@ -1,8 +1,0 @@
-/workspace/scratch/26ebbbd6b481/toolchain/bun/node_modules/.bin/bun: OK
-bun install v1.5.0 (9749a871a)
-
-Checked 354 installs across 417 packages (no changes) [60.00ms]
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-
-up to date in 2s
-sha256sum: 'standard input': no properly formatted checksum lines found

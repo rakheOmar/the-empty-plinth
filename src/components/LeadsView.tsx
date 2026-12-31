@@ -110,7 +110,7 @@ export function LeadsView({
       <div className="investigation-view lead-register">
         <div className="investigation-empty leads-empty">
           <Lock size={22} aria-hidden="true" />
-          <div><h2>Case closed</h2><p>Collected exhibits remain in Evidence. Leads cannot be pursued after filing.</p></div>
+          <div><h2>Case closed</h2><p>Collected exhibits are still in Evidence. Open leads lock once you file.</p></div>
         </div>
         {rows.length > 0 && (
           <div className="lead-groups" aria-label="Unpursued leads at filing">
@@ -146,7 +146,7 @@ export function LeadsView({
               aria-label="Dismiss found exhibit"
               onClick={onDismissDiscovery}
             >
-              <X size={15} weight="regular" aria-hidden="true" />
+              <X size={15} weight="fill" aria-hidden="true" />
             </Button>
           </div>
           {lastDiscovery.leadId === FIRST_LEAD_ID && lastDiscovery.cards.length > 1 && (
@@ -198,7 +198,7 @@ export function LeadsView({
           <p className="discovery-attachment-note">Adds these exhibits to your existing attachments. Your question is kept; nothing is sent yet.</p>
           {passCue && cueName && (
             <div className="discovery-pass-cue">
-              <p>{cueName}’s earlier answer pointed you here. You can revisit that question with the new exhibit{lastDiscovery.cards.length === 1 ? '' : 's'} in a second pass.</p>
+              <p>{cueName}’s earlier answer pointed you here. Revisit that question with what you found in a second pass.</p>
               <Button type="button" variant="ghost" disabled={busy} onClick={() => onReviewReferralPass?.(lastDiscovery, passCue)}>
                 Review {cueName}’s first pass <CaretRight size={14} aria-hidden="true" />
               </Button>
@@ -209,10 +209,10 @@ export function LeadsView({
 
       {rows.length === 0 ? (
         <div className="investigation-empty leads-empty" role="status">
-          <FolderOpen size={22} weight="light" aria-hidden="true" />
+          <FolderOpen size={22} weight="fill" aria-hidden="true" />
           <div>
             <h2>{notebook ? 'No open leads' : 'Preparing search records'}</h2>
-            <p>{notebook ? 'Review your interviews or report findings.' : 'The case records are being prepared.'}</p>
+            <p>{notebook ? 'Check your interviews or draft the report.' : 'Loading case records…'}</p>
           </div>
         </div>
       ) : (
@@ -228,7 +228,7 @@ export function LeadsView({
           {grouped.map((group) => (
             <section key={group.key} className="lead-register-group" aria-label={group.label}>
               <div className="ledger-heading lead-folder-heading">
-                <h2><FolderSimple size={16} weight="regular" aria-hidden="true" /><span>{group.label}</span></h2>
+                <h2><FolderSimple size={16} weight="fill" aria-hidden="true" /><span>{group.label}</span></h2>
                 {group.items.length > 1 && <span>{group.items.length} open</span>}
               </div>
               <ul className="lead-register-list">
@@ -315,7 +315,7 @@ export function LeadsView({
                                 </article>
                               ))}
                               {collectedGateSources(status.gate, notebook).length === 0 && (
-                                <p className="lead-source-missing">No supporting record in the notebook. Check the available leads first.</p>
+                                <p className="lead-source-missing">Nothing in your notebook backs this up yet. Search open leads first.</p>
                               )}
                             </div>
                           </div>
@@ -345,7 +345,7 @@ export function LeadsView({
                             ))}
                           </div>
                           {tentativeOption !== null && <div className="lead-tentative-choice">
-                            <p>Tentative choice — not checked. {busy ? 'Verify and search once the reply arrives.' : 'Review your choice, then verify and search.'}</p>
+                            <p>Saved for now (not checked). {busy ? 'Check it once the reply comes back.' : 'Double-check it, then run the search.'}</p>
                             <Button type="button" disabled={busy} onClick={() => submitGate(lead.id, tentativeOption, status.gate!)}>Verify and search</Button>
                           </div>}
                           {err && <p className="lead-verification-error" id={gateId + '-error'} role="alert">{status.gate.reviewHint}</p>}

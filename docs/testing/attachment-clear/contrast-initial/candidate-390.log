@@ -1,7 +1,0 @@
-PASS Discovery explicitly says additive and no send
-PASS Discovery adds new pins and preserves typed question by intent
-PASS Witness switching keeps all pins and question; explicit journal untouched
-PASS One atomic clear preserves question and journal, focuses Attach
-PASS Clear guarded during actual held transport
-PASS Cancel restores clear available with pins intact, zero accepted interview
-PASS No external or page exceptions

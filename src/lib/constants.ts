@@ -96,14 +96,14 @@ function chronology(day: 0 | 1, hour: number, minute: number, second = 0): numbe
 
 export const TIMELINE_HINTS: Record<string, { time: string; chronology: number; caveat: string }> = {
   transfer: { time: '17:40', chronology: chronology(0, 17, 40), caveat: 'Omits the destination crate ID.' },
-  door: { time: '18:42–18:46', chronology: chronology(0, 18, 42), caveat: 'Badge #04 alone does not identify its bearer.' },
-  'apprentice-key': { time: '18:34–19:01', chronology: chronology(0, 18, 34), caveat: 'Locker key record does not prove presence at the panel.' },
+  door: { time: '18:42–18:46', chronology: chronology(0, 18, 42), caveat: 'Log records Badge #04, not who carried it.' },
+  'apprentice-key': { time: '18:34–19:01', chronology: chronology(0, 18, 34), caveat: 'Shows who checked out the locker key, not who worked the panel.' },
   alley: { time: '18:42–18:46', chronology: chronology(0, 18, 42), caveat: 'Exterior feed only; interior panel needs synced footage.' },
   panel: { time: '18:44:02–18:45:01', chronology: chronology(0, 18, 44, 2), caveat: 'Shows an apprentice cuff, not a face.' },
-  runner: { time: '18:44', chronology: chronology(0, 18, 44), caveat: 'Independent account; did not witness Arthur outside.' },
+  runner: { time: '18:44', chronology: chronology(0, 18, 44), caveat: 'Independent account, though the runner didn’t see Arthur outside.' },
   overnight: { time: '20:00–07:30', chronology: chronology(0, 20, 0), caveat: 'Morning roster tracks arrivals, not interior transfers.' },
-  handoff: { time: '07:42', chronology: chronology(1, 7, 42), caveat: 'Single-item custody acknowledgment retained by the clerk.' },
-  'reyes-draft': { time: '07:48', chronology: chronology(1, 7, 48), caveat: 'Objection alone does not prove a funding threat.' },
+  handoff: { time: '07:42', chronology: chronology(1, 7, 42), caveat: 'Clerk’s copy covering this one item.' },
+  'reyes-draft': { time: '07:48', chronology: chronology(1, 7, 48), caveat: 'An objection on its own doesn’t prove a funding threat.' },
   bulletin: { time: '07:55 → 08:16', chronology: chronology(1, 7, 55), caveat: 'Drafted at 07:55, sent to press at 08:16.' },
 };
 

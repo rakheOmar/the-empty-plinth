@@ -7,8 +7,8 @@ import { NAV_ITEMS } from '@/lib/constants';
 
 const noop = () => {};
 
-describe('notebook view rail', () => {
-  it('keeps each route accessible with compact navigation and an all-views disclosure', () => {
+describe('notebook view grid', () => {
+  it('renders all nine views permanently in the grid with shortcuts and no layout toggle', () => {
     const html = renderToStaticMarkup(createElement(TooltipProvider, null, createElement(Workbench, {
       route: 'witness', layout: 'open', meta: '', toast: null,
       panelRef: { current: null }, workbenchRef: { current: null },
@@ -17,16 +17,14 @@ describe('notebook view rail', () => {
     })));
     for (const item of NAV_ITEMS) {
       expect(html).toContain(`data-nav="${item.id}"`);
-      expect(html).toContain(`aria-label="${item.label}"`);
+      expect(html).toContain(`>${item.label}</span>`);
+      expect(html).toContain(`<kbd aria-hidden="true">${item.key}</kbd>`);
     }
     expect(html).toMatch(/data-nav="witness"[^>]*aria-current="page"/);
-    expect(html).toContain('aria-label="Show all views"');
     expect(html).toContain('id="notebook-views"');
-    for (const direction of ['left', 'right']) {
-      expect(html).toContain(`aria-label="Scroll views ${direction}" aria-controls="notebook-views"`);
-    }
-    expect(html).toContain('id="views-overflow-hint"');
-    expect(html).not.toContain('data-more-before');
-    expect(html).not.toContain('data-more-after');
+    expect(html).not.toContain('Show all views');
+    expect(html).not.toContain('Scroll views left');
+    expect(html).not.toContain('Scroll views right');
+    expect(html).not.toContain('views-overflow-hint');
   });
 });

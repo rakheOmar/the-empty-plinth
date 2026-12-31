@@ -1,11 +1,11 @@
 .confirm-dialog-content[data-slot="dialog-content"] {
-  max-width: min(calc(100vw - 28px), 390px);
-  max-height: calc(100dvh - 32px);
+  max-width: min(calc(100vw - 24px), 340px);
+  max-height: calc(100dvh - 24px);
   overflow-y: auto;
   gap: 0;
   border: 1px solid transparent;
-  border-radius: 13px;
-  padding: 22px;
+  border-radius: 0px;
+  padding: 16px;
   background: var(--foil-edge);
   box-shadow: 0 2px 5px rgb(26 23 17 / 0.09), 0 18px 46px rgb(26 23 17 / 0.19);
 }
@@ -14,7 +14,7 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border-radius: 8px;
+  border-radius: 0px;
   background: var(--muted);
   color: var(--ink);
   margin-bottom: 13px;
@@ -24,15 +24,15 @@
   color: var(--ink);
 }
 .confirm-dialog-content .confirm-dialog-desc {
-  font-size: 14px;
+  font-size: var(--text-base);
   color: var(--ink-secondary);
 }
 .confirm-dialog-content .confirm-dialog-actions {
-  margin-top: 20px;
-  gap: 8px;
+  margin-top: 14px;
+  gap: 6px;
 }
 .confirm-dialog-content .confirm-dialog-actions button {
-  min-height: 44px;
+  min-height: 32px;
   white-space: normal;
 }
 [data-slot="dialog-overlay"] {
@@ -48,11 +48,11 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 10px;
   border-color: var(--border);
-  font-size: 14px;
+  font-size: var(--text-base);
 }
-.wb-body .archival-alert { margin-bottom: 14px; }
+.wb-body .archival-alert { margin-bottom: var(--space-3); }
 .archival-alert > svg { grid-row: 1; }
-.archival-alert .toast-banner-text { font-size: 13px; }
+.archival-alert .toast-banner-text { font-size: var(--text-sm); }
 .archival-alert .toast-banner-action {
   position: static;
 }
@@ -82,8 +82,9 @@
   }
 }
 
-.model-details { margin-top: 16px; display: grid; gap: 10px; }
-.model-details progress { width: 100%; accent-color: var(--gold); }
+.model-details { margin-top: 12px; display: grid; gap: 8px; }
+.model-progress-track { width: 100%; height: 5px; background: var(--hairline); overflow: hidden; }
+.model-progress-fill { height: 100%; background: var(--foil); transition: width 180ms var(--ease-smooth-out); }
 .model-details [role="alert"] { color: var(--destructive); }
-.model-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+.model-links { display: flex; flex-wrap: wrap; gap: var(--space-3); font-size: var(--text-sm); }
 .model-links a { text-decoration: underline; text-underline-offset: 3px; }

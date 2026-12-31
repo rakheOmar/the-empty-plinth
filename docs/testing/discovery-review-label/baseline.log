@@ -1,4 +1,0 @@
-PASS Fresh discovery has three actual collected direct links
-PASS After visiting each actual record, summary remains a review action without new journal
-PASS Expanded action shows all three records, no journal mutation
-PASS No model/external/page errors or width overflow

@@ -203,12 +203,25 @@ export function makeStage(
   let characterRequestId = 0;
   let transition: {
     start: number;
+    duration: number;
+    arcHeight: number;
     pos: THREE.Vector3;
     quat: THREE.Quaternion;
     fov: number;
     dest: CameraPose;
   } | null = null;
   let dirty = true;
+  let viewOffsetCurrentX = 0;
+  let viewOffsetCurrentY = 0;
+  let viewOffsetTargetX = 0;
+  let viewOffsetTargetY = 0;
+  let viewOffsetReady = false;
+  let viewOffsetTransition: {
+    start: number;
+    duration: number;
+    fromX: number;
+    fromY: number;
+  } | null = null;
   let boardState: BoardPlacements = {};
   let boardMeta: BoardMeta = {};
   let castYaw = 0.25;
@@ -280,7 +293,14 @@ export function makeStage(
     startAnimationLoop();
   };
 
-  const applyResponsiveProjection = (baseFov: number) => {
+  const applyViewOffset = (w: number, h: number, ox: number, oy: number) => {
+    if (!camera) return;
+    if (Math.abs(ox) < 0.25 && Math.abs(oy) < 0.25) camera.clearViewOffset();
+    else camera.setViewOffset(w, h, ox, oy, w, h);
+    camera.updateProjectionMatrix();
+  };
+
+  const applyResponsiveProjection = (baseFov: number, instantOffset = false) => {
     if (!camera) return;
     const w = stageEl.clientWidth || window.innerWidth;
     const h = stageEl.clientHeight || window.innerHeight;
@@ -294,20 +314,37 @@ export function makeStage(
     camera.fov = fov;
     camera.aspect = aspect;
 
+    let nextX = 0;
+    let nextY = 0;
     if (isMobileScreen() && !panelCollapsed && sheetOffsetPx > 60 && viewMode === 'desk') {
-      const shiftY = Math.min(h * 0.22, sheetOffsetPx * 0.48);
-      camera.setViewOffset(w, h, 0, shiftY, w, h);
+      nextY = Math.min(h * 0.22, sheetOffsetPx * 0.48);
     } else if (
       !isMobileScreen() &&
       !panelCollapsed &&
       viewMode === 'desk' &&
       (activeAnchor === 'establishing' || activeAnchor === 'witness')
     ) {
-      camera.setViewOffset(w, h, -Math.round(w * 0.12), 0, w, h);
-    } else {
-      camera.clearViewOffset();
+      nextX = -Math.round(w * 0.12);
     }
-    camera.updateProjectionMatrix();
+
+    const targetChanged = nextX !== viewOffsetTargetX || nextY !== viewOffsetTargetY;
+    viewOffsetTargetX = nextX;
+    viewOffsetTargetY = nextY;
+
+    if (instantOffset || !viewOffsetReady || REDUCED()) {
+      viewOffsetCurrentX = viewOffsetTargetX;
+      viewOffsetCurrentY = viewOffsetTargetY;
+      viewOffsetTransition = null;
+      viewOffsetReady = true;
+    } else if (targetChanged) {
+      viewOffsetTransition = {
+        start: performance.now(),
+        duration: 420,
+        fromX: viewOffsetCurrentX,
+        fromY: viewOffsetCurrentY,
+      };
+    }
+    applyViewOffset(w, h, viewOffsetCurrentX, viewOffsetCurrentY);
   };
 
   const frameCast = () => {
@@ -329,7 +366,7 @@ export function makeStage(
       camera.lookAt(focus.x, focus.y + height * 0.04, focus.z);
       baseCamQuat.copy(camera.quaternion);
       baseCameraFov = aspect < 0.9 ? 34 : 29;
-      applyResponsiveProjection(baseCameraFov);
+      applyResponsiveProjection(baseCameraFov, true);
       transition = null;
       dirty = true;
     }
@@ -350,7 +387,7 @@ export function makeStage(
     if (viewMode === 'cast') {
       frameCast();
     } else {
-      applyResponsiveProjection(baseCameraFov);
+      applyResponsiveProjection(baseCameraFov, sizeChanged);
     }
     dirty = true;
   };
@@ -371,16 +408,20 @@ export function makeStage(
       camera.position.copy(baseCamPos);
       camera.quaternion.copy(baseCamQuat);
       baseCameraFov = dest.fov;
-      applyResponsiveProjection(baseCameraFov);
+      applyResponsiveProjection(baseCameraFov, true);
       transition = null;
     } else {
+      const dist = baseCamPos.distanceTo(dest.position);
       transition = {
         start: performance.now(),
+        duration: THREE.MathUtils.clamp(680 + dist * 220, 680, 1050),
+        arcHeight: Math.min(0.075, dist * 0.055),
         pos: baseCamPos.clone(),
         quat: baseCamQuat.clone(),
         fov: baseCameraFov,
         dest,
       };
+      applyResponsiveProjection(baseCameraFov, false);
     }
   };
 
@@ -670,7 +711,10 @@ export function makeStage(
     if (panelCollapsed === collapsed && sheetOffsetPx === sheetHeight) return;
     panelCollapsed = collapsed;
     sheetOffsetPx = sheetHeight;
-    if (roomReady()) resize(true);
+    if (roomReady()) {
+      applyResponsiveProjection(baseCameraFov, false);
+      dirty = true;
+    }
   };
 
   const selectAnchor = (id: string, refresh: boolean) => {
@@ -815,13 +859,30 @@ export function makeStage(
     const reduced = REDUCED();
     const wasTransitioning = transition !== null;
     if (transition) {
-      const t = reduced ? 1 : Math.min(1, (time - transition.start) / 480);
-      const s = t * t * (3 - 2 * t);
+      const t = reduced ? 1 : Math.min(1, (time - transition.start) / transition.duration);
+      const s = t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
       baseCamPos.lerpVectors(transition.pos, transition.dest.position, s);
+      baseCamPos.y += Math.sin(Math.PI * s) * transition.arcHeight;
       baseCamQuat.slerpQuaternions(transition.quat, transition.dest.quaternion, s);
       baseCameraFov = THREE.MathUtils.lerp(transition.fov, transition.dest.fov, s);
-      applyResponsiveProjection(baseCameraFov);
+      applyResponsiveProjection(baseCameraFov, reduced);
       if (t >= 1) transition = null;
+      dirty = true;
+    }
+
+    if (viewOffsetTransition) {
+      const vt = reduced ? 1 : Math.min(1, (time - viewOffsetTransition.start) / viewOffsetTransition.duration);
+      const vs = 1 - Math.pow(1 - vt, 3);
+      viewOffsetCurrentX = THREE.MathUtils.lerp(viewOffsetTransition.fromX, viewOffsetTargetX, vs);
+      viewOffsetCurrentY = THREE.MathUtils.lerp(viewOffsetTransition.fromY, viewOffsetTargetY, vs);
+      if (vt >= 1) {
+        viewOffsetCurrentX = viewOffsetTargetX;
+        viewOffsetCurrentY = viewOffsetTargetY;
+        viewOffsetTransition = null;
+      }
+      const w = stageEl.clientWidth || window.innerWidth;
+      const h = stageEl.clientHeight || window.innerHeight;
+      applyViewOffset(w, h, viewOffsetCurrentX, viewOffsetCurrentY);
       dirty = true;
     }
 

@@ -357,7 +357,7 @@ describe('stage presentation and lifecycle', () => {
     expect(state.render).toHaveBeenCalledTimes(2);
     expect(active('arthur')).toBe(actor);
     stage.select('evidence');
-    t=Math.max(t+500,performance.now()+500);
+    t=Math.max(t+1100,performance.now()+1100);
     state.tick?.(t);
     expect(state.render).toHaveBeenCalledTimes(3);
     state.tick?.(t+=16);
@@ -406,7 +406,7 @@ describe('stage presentation and lifecycle', () => {
   it('pauses only the offscreen low-power witness and resumes when the camera reveals it', async () => {
     const { stage, viewport } = await boot(true, false);
     await stage.updatePresentation({route:'evidence',character:'arthur',mood:'neutral',board:{}});
-    let t=performance.now()+500;
+    let t=performance.now()+1100;
     state.tick?.(t);
     state.render.mockClear();
     state.tick?.(t+=16);
@@ -445,7 +445,7 @@ describe('stage presentation and lifecycle', () => {
     const { stage } = await boot(true, reduced);
     const presentation = { route: 'evidence', character: 'arthur', mood: 'neutral', board: {} } as const;
     await stage.updatePresentation(presentation);
-    let t = performance.now() + 500;
+    let t = performance.now() + 1100;
     state.tick?.(t);
     state.tick?.(t += 16);
     const character = active('arthur')!;
@@ -515,7 +515,7 @@ describe('stage presentation and lifecycle', () => {
     state.tick?.(t + 250);
     expect(camera.quaternion.angleTo(first)).toBeGreaterThan(0.001);
     expect(camera.quaternion.angleTo(target)).toBeGreaterThan(0.001);
-    state.tick?.(t + 500);
+    state.tick?.(t + 1100);
     expect(camera.quaternion.angleTo(target)).toBeLessThan(1e-6);
     stage.dispose();
   });

@@ -189,7 +189,7 @@ export function InterviewView({
                       </span>
                       {!w.available ? (
                         <span className="lock-ic" aria-hidden="true">
-                          <Lock size={12} weight="regular" aria-hidden="true" />
+                          <Lock size={12} weight="fill" aria-hidden="true" />
                         </span>
                       ) : isSelected ? (
                         <span className="seated-dot" aria-hidden="true" />
@@ -203,9 +203,9 @@ export function InterviewView({
                         <span className="witness-pill-wrap" tabIndex={0} role="group" aria-label={w.title + ' (locked)'}>{item}</span>
                       </TooltipTrigger>
                       <TooltipContent side="bottom" sideOffset={6}>
-                        {closed ? 'This witness was not unlocked before the case closed' : w.id === 'june'
-                          ? 'Follow a lead that connects this witness to the investigation, or ask Arthur first'
-                          : 'Collect the records needed to unlock this witness'}
+                        {closed ? 'Locked when the case closed.' : w.id === 'june'
+                          ? 'Find a lead linking this witness to the case, or ask Arthur first.'
+                          : 'Find the records that bring this witness in.'}
                       </TooltipContent>
                     </Tooltip>
                   );
@@ -216,7 +216,7 @@ export function InterviewView({
             {unreadResponse && (
               <div className="new-response-notice" role="status">
                 <Button ref={responseViewRef} type="button" variant="secondary" size="sm" onClick={viewResponse}>
-                  New response · View <CaretRight size={14} weight="regular" aria-hidden="true" />
+                  New response · View <CaretRight size={14} weight="fill" aria-hidden="true" />
                 </Button>
               </div>
             )}
@@ -224,7 +224,7 @@ export function InterviewView({
             {offerVisible && (
               <section className="interview-offer" data-arriving={arrivingOffer || undefined} aria-label="Confidentiality offer">
                 <header className="interview-offer-heading">
-                  <Lock size={15} weight="regular" aria-hidden="true" />
+                  <Lock size={15} weight="fill" aria-hidden="true" />
                   <h2>Confidentiality offer</h2>
                 </header>
                 <p>
@@ -248,7 +248,7 @@ export function InterviewView({
               </span>
             </div>
             <p className="interview-record-disclaimer">
-              {closed ? 'Case closed. Testimony is available for review only.' : 'Testimony is not verified evidence.'}
+              {closed ? 'Case closed. Testimony is available for review only.' : 'What witnesses say isn’t proof on its own.'}
             </p>
             {!closed && modelHealth === 'offline' && !interviewBusy && (
               <div className="interview-unavailable-note" role="note">
@@ -296,7 +296,7 @@ export function InterviewView({
                                 <span className="interview-speaker">Record note</span>
                                 <p className="turn-a-note">
                                   {turn.question
-                                    ? 'No usable spoken answer was recorded.'
+                                    ? 'No spoken answer on record.'
                                     : (() => {
                                         const entries = Object.values(turn.board ?? {});
                                         const placed = entries.filter((v) => v !== 'unknown').length;
@@ -311,7 +311,7 @@ export function InterviewView({
                         </Message>
                         {turn.shown.length > 0 && (
                           <div className="interview-exhibit-line">
-                            <Paperclip size={12} weight="regular" aria-hidden="true" />
+                            <Paperclip size={12} weight="fill" aria-hidden="true" />
                             <span>Exhibits shown: {turn.shown.map((id) => cardTitles.get(id) ?? id).join(' · ')}</span>
                           </div>
                         )}
@@ -322,7 +322,7 @@ export function InterviewView({
                               <span className="interview-referral-label">Follow referral</span>
                               <span>{referral.title}</span>
                             </span>
-                            <CaretRight size={15} weight="regular" aria-hidden="true" />
+                            <CaretRight size={15} weight="fill" aria-hidden="true" />
                           </Button>
                         ))}
                       </div>
@@ -333,21 +333,21 @@ export function InterviewView({
                   <MessageScrollerItem messageId={`${witness}-${turns.length}`} scrollAnchor={Boolean(pendingQuestion)}>
                     {pendingQuestion && <InvestigatorMessage question={pendingQuestion} />}
                     <div ref={pendingRef} className="interview-pending" role="status">
-                      <span>Interview action in progress…</span>
+                      <span>Waiting for answer…</span>
                     </div>
                   </MessageScrollerItem>
                 )}
               </div>
             ) : !notebook ? (
               <div className="interview-empty-record">
-                <div className="interview-empty-line">Preparing the case notebook…</div>
+                <div className="interview-empty-line">Opening notebook…</div>
               </div>
             ) : null}
 
             {starters.length > 0 && !interviewBusy && (
               <section className="interview-empty-record" aria-label={turns.length > 0 ? 'Questions from collected records' : 'Suggested questions'}>
                 <h3 className="interview-starter-title">{signedSato ? 'Separate motive questions' : turns.length > 0 ? 'Follow up on the record' : 'Suggested questions'}</h3>
-                {signedSato && <p className="interview-signed-scope">Custody is signed. These collected records concern the separate question of motive.</p>}
+                {signedSato && <p className="interview-signed-scope">Custody is signed off. These records only bear on motive.</p>}
                 <p className="interview-draft-instruction">Choose a draft to replace your current question and attachments. Review or edit it, then Send.</p>
                 <div className="starter-list">
                   {starters.map(({ question, cards }) => {
@@ -368,7 +368,7 @@ export function InterviewView({
                             {attachments}
                           </span>
                         </span>
-                        <span className="starter-draft-cta" aria-hidden="true"><CaretRight size={14} weight="regular" /></span>
+                        <span className="starter-draft-cta" aria-hidden="true"><CaretRight size={14} weight="fill" /></span>
                       </Button>
                     );
                   })}
@@ -378,16 +378,16 @@ export function InterviewView({
 
             {!closed && !offerVisible && !interviewBusy && modelHealth !== 'offline' && turns.length > 0 && starters.length === 0 && referrals.length === 0 && Boolean(notebook?.leads.length) && onOpenLeads && (
               <section className="interview-unavailable-note" aria-label="Next investigative step">
-                <p>Check the witness’s account against the records. Follow an open lead to collect more evidence.</p>
+                <p>Test this account against the records. Open leads will turn up more.</p>
                 <Button type="button" size="sm" variant="secondary" disabled={busy} onClick={onOpenLeads}>Check open leads <CaretRight size={13} aria-hidden="true" /></Button>
               </section>
             )}
 
             {!closed && canRetry && (
               <div className="interview-retry">
-                <p>Retry the previous interview action once.</p>
+                <p>Last question didn’t go through. Try once more.</p>
                 <Button type="button" variant="secondary" size="sm" disabled={interviewBusy} onClick={onRetry}>
-                  <ArrowClockwise size={14} weight="regular" aria-hidden="true" />
+                  <ArrowClockwise size={14} weight="fill" aria-hidden="true" />
                   <span>Retry once</span>
                 </Button>
               </div>

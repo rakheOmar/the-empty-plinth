@@ -1,4 +1,0 @@
-PASS Discovery adds new pins and preserves typed question by intent
-PASS Witness switching keeps all pins and question; explicit journal untouched
-PASS Baseline required independent removal of every attachment
-PASS No external or page exceptions

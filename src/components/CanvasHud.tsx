@@ -37,9 +37,9 @@ export function CanvasHud({
   const hasProgress = progressMessage.length > 0;
   const recoveryNote = !isStill || hasProgress || !renderReason || renderReason === 'Still view'
     ? null
-    : renderReason === 'Static view' ? 'Switched to still for smoother rendering'
-    : renderReason === 'WebGL context lost' ? '3D interrupted, waiting to restore'
-    : '3D unavailable · choose 3D to retry';
+    : renderReason === 'Static view' ? 'Switched to Still to keep things smooth'
+    : renderReason === 'WebGL context lost' ? '3D paused, restoring…'
+    : '3D unavailable · click 3D to retry';
   const showStillNote = isStill && route === 'witness';
   const contextVisible = showStillNote || hasProgress || Boolean(recoveryNote);
 
@@ -79,7 +79,7 @@ export function CanvasHud({
               aria-pressed={muted}
               onClick={onToggleMute}
             >
-              {muted ? <SpeakerSlash size={17} weight="regular" aria-hidden="true" /> : <SpeakerHigh size={17} weight="regular" aria-hidden="true" />}
+              {muted ? <SpeakerSlash size={17} weight="fill" aria-hidden="true" /> : <SpeakerHigh size={17} weight="fill" aria-hidden="true" />}
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom" sideOffset={6}>{muteLabel}</TooltipContent>
@@ -93,11 +93,11 @@ export function CanvasHud({
           aria-label="Render mode"
         >
           <ToggleGroupItem value="3d" id="mode-3d" className="hud-seg-item" title="Live 3D scene" onClick={() => onSetRenderMode('3d')}>3D</ToggleGroupItem>
-          <ToggleGroupItem value="static" id="mode-static" className="hud-seg-item" title="Fixed-camera still; cancel pending 3D" onClick={() => onSetRenderMode('static')}>Still</ToggleGroupItem>
+          <ToggleGroupItem value="static" id="mode-static" className="hud-seg-item" title="Fixed still image (stops 3D loading)" onClick={() => onSetRenderMode('static')}>Still</ToggleGroupItem>
         </ToggleGroup>
       </div>
       <div className="hud-context" data-visible={contextVisible}>
-        {showStillNote && <span className="hud-scene-note">Archive still, not a live witness</span>}
+        {showStillNote && <span className="hud-scene-note">Still image (switch to 3D for live view)</span>}
         {recoveryNote && <span className="hud-recovery-note" title={renderReason}>{recoveryNote}</span>}
         <div className="stage-progress" id="render-progress" role="status" aria-live="polite" aria-atomic="true">
           {progressMessage}

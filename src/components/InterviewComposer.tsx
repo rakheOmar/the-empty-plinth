@@ -138,7 +138,7 @@ export function InterviewComposer({
                   }}
                 >
                   <span>{chip.title}</span>
-                  <X size={11} weight="bold" aria-hidden="true" />
+                  <X size={11} weight="fill" aria-hidden="true" />
                 </button>
               </Badge>
             ))}
@@ -202,7 +202,7 @@ export function InterviewComposer({
               aria-label={`Attach exhibits (${pinChips.length} attached)`}
               aria-expanded={pinOpen}
             >
-              <Plus size={15} weight="regular" aria-hidden="true" />
+              <Plus size={15} weight="fill" aria-hidden="true" />
               <span className="interview-attach-label" aria-hidden="true">
                 <span>Exhibits</span>
                 {pinChips.length > 0 && <span className="interview-attach-count">{pinChips.length}</span>}
@@ -267,7 +267,7 @@ export function InterviewComposer({
                     disabled={interviewBusy}
                     onClick={() => onTogglePin(card.id)}
                   >
-                    {reply.attached.includes(card.id) ? <Check size={15} weight="bold" aria-hidden="true" /> : <Paperclip size={15} aria-hidden="true" />}
+                    {reply.attached.includes(card.id) ? <Check size={15} weight="fill" aria-hidden="true" /> : <Paperclip size={15} aria-hidden="true" />}
                     <span>{card.title}</span>
                   </Button>
                 ))}
@@ -284,7 +284,7 @@ export function InterviewComposer({
               )}
             </>
           ) : (
-            <p className="reply-scope">This reply is not available. Choose Ask or Question.</p>
+            <p className="reply-scope">Reply isn’t available yet. Switch to Ask or Question.</p>
           )}
         </section>
       )}
@@ -330,10 +330,10 @@ export function InterviewComposer({
           onClick={() => { if (sendReady) onSend(); }}
         >
           <span className="composer-send-label" aria-hidden="true">
-            Send <ArrowUp size={14} weight="bold" />
+            Send <ArrowUp size={14} weight="fill" />
           </span>
           <span className="composer-send-label composer-working-label" aria-hidden="true">
-            Working <Clock size={14} weight="regular" />
+            Working <Clock size={14} weight="fill" />
           </span>
         </InputGroupButton>
       </InputGroup>

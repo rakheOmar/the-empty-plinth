@@ -53,7 +53,7 @@ export function CastView({
             <span>Figure {String(selectedIndex).padStart(2, '0')} / {CAST_ROSTER.length}</span>
             <span className="cast-profile-status" data-available={Boolean(witness?.available)}>
               {selected.group === 'Witness' && notebook && !witness?.available && (
-                <Lock weight="regular" size={13} aria-hidden="true" />
+                <Lock weight="fill" size={13} aria-hidden="true" />
               )}
               {witnessStatus}
             </span>
@@ -112,7 +112,7 @@ export function CastView({
         ) : (
           <p className="cast-profile-no-records">
             <Files size={16} aria-hidden="true" />
-            {notebook ? 'No collected exhibits linked to this figure.' : 'Opening case records…'}
+            {notebook ? 'No exhibits linked to them yet.' : 'Opening case records…'}
           </p>
         )}
       </article>

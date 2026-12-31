@@ -42,11 +42,19 @@ export async function loadAsset(
         reader = response.body.getReader();
         if (response.status === 200) offset = 0; // Host ignored Range.
       }
+      let lastEmit = 0;
+      let lastBytes = offset;
       while (offset < end && reader) {
         const { done, value } = await reader.read();
         if (done || offset + value.length > size) throw Error('Incomplete model file. Retry the download.');
         data.set(value, offset);
         offset += value.length;
+        const now = Date.now();
+        if (offset === end || now - lastEmit >= 200 || offset - lastBytes >= 512 * 1024) {
+          progress(offset);
+          lastEmit = now;
+          lastBytes = offset;
+        }
       }
       const block = data.subarray(start, end);
       hash.update(block);
@@ -70,10 +78,17 @@ export async function loadModel(progress: (percent: number) => void) {
   const cache = await caches.open(modelCache);
   const total = Object.values(files).reduce((sum, [, size]) => sum + size, 0);
   let loaded = 0;
+  let peakPercent = 0;
   let saved = true;
   async function read([name, size, digest]: typeof files[keyof typeof files]) {
     const asset = await loadAsset(cache, base + name, size, digest,
-      bytes => progress(Math.floor((loaded + bytes) * 100 / total)));
+      bytes => {
+        const next = Math.min(100, Math.floor((loaded + bytes) * 100 / total));
+        if (next > peakPercent) {
+          peakPercent = next;
+          progress(peakPercent);
+        }
+      });
     loaded += size;
     saved &&= asset.saved;
     return asset.data;

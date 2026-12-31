@@ -21,7 +21,7 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
       aria-live={isError ? 'assertive' : 'polite'}
       className={`archival-alert archival-alert-${toast.type}`}
     >
-      <Icon className="toast-banner-icon" size={18} weight="regular" aria-hidden="true" />
+      <Icon className="toast-banner-icon" size={18} weight="fill" aria-hidden="true" />
       <AlertDescription className="toast-banner-text text-inherit">
         {toast.text}
       </AlertDescription>
@@ -34,7 +34,7 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
           aria-label="Dismiss message"
           onClick={onDismiss}
         >
-          <X size={13} weight="regular" aria-hidden="true" />
+          <X size={13} weight="fill" aria-hidden="true" />
         </Button>
       </AlertAction>
     </Alert>

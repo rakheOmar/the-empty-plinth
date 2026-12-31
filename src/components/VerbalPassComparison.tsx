@@ -34,7 +34,7 @@ function RecordSheet({ notebook, record, other, onPrepare, busy }: { notebook: N
       {testimony.question && <div><p className="verbal-entry-label">Investigator’s question</p><p>{testimony.question}</p></div>}
       {speech && <div><p className="verbal-entry-label">Spoken answer</p><p><RecordedWording text={speech} other={comparableWording(record, other, 'speech')} /></p></div>}
       {recorded && <div><p className="verbal-entry-label">Recorded statement</p><p><RecordedWording text={recorded} other={comparableWording(record, other, 'recorded')} /></p></div>}
-      {!speech && !recorded && <p>No spoken or formal line was recorded.</p>}
+      {!speech && !recorded && <p>Nothing recorded for this turn.</p>}
       <div className="verbal-entry-exhibits">
         <p className="verbal-entry-label">Exhibits shown</p>
         {testimony.shown.length ? <ul>
@@ -74,7 +74,7 @@ export function VerbalPassComparison({ notebook, witness, closed, busy, onPrepar
       </header>
       {total > 0 && (
         <div className="verbal-pass-guidance">
-          <p>Compare actual responses from this witness. Highlighted wording differs between comparable records; it is not proof of a contradiction.</p>
+          <p>Compare what this witness actually said. Highlighted words changed between passes, though a wording shift alone isn’t a contradiction.</p>
           <div className="case-pass-register verbal-pass-register" aria-label="Verbal record counts">
             <div><strong>Pass 1</strong><span>{firstCount ? `${firstCount} record${firstCount === 1 ? '' : 's'}` : 'No verbal records'}</span></div>
             <div><strong>Pass 2</strong><span>{secondCount ? `${secondCount} record${secondCount === 1 ? '' : 's'}` : current?.pass === 2 ? 'No verbal records' : 'Not started'}</span></div>
@@ -102,7 +102,7 @@ export function VerbalPassComparison({ notebook, witness, closed, busy, onPrepar
         <details className="verbal-pass-unmatched" open={matched.length === 0}>
           <summary>Other recorded responses ({onlyFirst.length + onlySecond.length})</summary>
           <div className="verbal-unmatched-body">
-            <p>These responses have no unambiguous match in the other pass. Read each on its own.</p>
+            <p>No clear match for these in the other pass. Take each one on its own.</p>
             <div className="verbal-pass-grid">
               <div>
                 <h3>Pass 1</h3>
@@ -122,7 +122,7 @@ export function VerbalPassComparison({ notebook, witness, closed, busy, onPrepar
       ) : matched.length === 0 && (
         <div className="case-record-empty">
           <h3>No verbal responses recorded</h3>
-          <p>{closed ? 'This witness had no spoken or formal statements recorded before filing.' : 'Ask the selected witness in Interview. Only real recorded responses appear here.'}</p>
+          <p>{closed ? 'Nothing was recorded from this witness before filing.' : 'Question this witness in Interview to record their answers here.'}</p>
         </div>
       )}
     </section>

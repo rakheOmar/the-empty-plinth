@@ -20,7 +20,7 @@ export function ClaimTest({ pair }: { pair: ClaimTestPair }) {
     <details className="claim-test-slip" aria-label="Optional claim check">
       <summary><span>Test a claim</span><span className="claim-test-kicker">Investigator’s scratchpad</span><CaretRight size={16} aria-hidden="true" /></summary>
       <div className="claim-test-body">
-        <p>How does <strong>{pair.comparison.title}</strong> relate to the assertion in <strong>{pair.source.title}</strong>?</p>
+        <p>How does <strong>{pair.comparison.title}</strong> square with <strong>{pair.source.title}</strong>?</p>
         <div className="claim-test-choices" role="group" aria-label="My reading of the two records">
           {(Object.keys(RELATION_LABELS) as ClaimRelation[]).map(value => (
             <Button key={value} type="button" variant="outline" aria-pressed={relation === value} onClick={() => choose(value)}>
@@ -33,10 +33,10 @@ export function ClaimTest({ pair }: { pair: ClaimTestPair }) {
           <section className="claim-test-reading" aria-label="Documentary reading" aria-live="polite">
             <h3>{RELATION_LABELS[reading.relation]}</h3>
             <p>{reading.text}</p>
-            <p>Only a reading of these two exhibits. This is not a filed finding or witness admission.</p>
+            <p>Just a quick check between these two exhibits. Nothing gets filed or sent.</p>
           </section>
         )}
-        {!reading && <p className="claim-test-note">This is a temporary reading. Nothing is filed or sent.</p>}
+        {!reading && <p className="claim-test-note">Scratchpad only. Nothing is filed or sent.</p>}
       </div>
     </details>
   );

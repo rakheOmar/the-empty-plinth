@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/newsreader";
+@import "@fontsource/openmono/latin-400.css";
+@import "@fontsource/openmono/latin-500.css";
+@import "@fontsource/openmono/latin-600.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -9,6 +12,7 @@
 @theme inline {
   --font-heading: var(--reading-font);
   --font-sans: var(--ui-font);
+  --font-mono: var(--mono-font);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -40,6 +44,22 @@
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ui-font: "Inter Variable", system-ui, -apple-system, sans-serif;
   --reading-font: "Newsreader Variable", Georgia, serif;
+  --mono-font: "OpenMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 10.5px;
+  --text-sm: 11.5px;
+  --text-base: 12.5px;
+  --text-prose: 14.5px;
+  --text-h2: 18px;
+  --text-h1: 22px;
+  --text-display: 25px;
+
+  --space-1: 3px;
+  --space-2: 6px;
+  --space-3: 9px;
+  --space-4: 12px;
+  --space-5: 14px;
+  --space-6: 16px;
 
   --ink: #202020;
   --ink-secondary: #424242;
@@ -67,11 +87,11 @@
   --border: #dedede;
   --input: #909090;
   --ring: #252525;
-  --r-ctl: 8px;
-  --radius: 0.625rem;
+  --r-ctl: 0px;
+  --radius: 0px;
   font-family: var(--ui-font);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: var(--text-base);
+  line-height: 1.5;
   color: var(--ink);
   background: #222220;
   font-synthesis: none;
@@ -194,11 +214,11 @@
   z-index: 18;
   pointer-events: none;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: 0px;
   background: var(--foil-edge);
   border: 1px solid transparent;
   color: var(--ink);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.01em;
   backdrop-filter: blur(10px);

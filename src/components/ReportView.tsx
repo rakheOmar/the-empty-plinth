@@ -46,19 +46,19 @@ function CaseCloseout({ report, notebook, onStartNewCase, newCaseDisabled }: { r
   const optionalUnfiled = !privateRecord && !published.has('public-june') && (report.available ?? []).includes('public-june');
   const consequences = [
     recovered ? 'The clerk can bring the sealed capsule to the ceremony under the approved running order.' : '',
-    published.has('door') ? 'The side-door discrepancy stands in the record separately from the capsule loss.' : '',
+    published.has('door') ? 'The side-door discrepancy goes on record separate from the missing capsule.' : '',
     published.has('custody') && !chronology ? 'The signed acknowledgment and later bulletin are now part of the official record.' : '',
     published.has('motive') ? 'The evidence supports a possible financial motive, not a proved funding ultimatum.' : '',
     published.has('public-june') ? 'The corroborated panel identification is part of the filed record.' : '',
   ].filter(Boolean);
   return (
     <section className="case-closeout" aria-label="Filed case outcome">
-      <div className="case-closeout-mark" aria-hidden="true"><Check size={19} weight="regular" /></div>
+      <div className="case-closeout-mark" aria-hidden="true"><Check size={19} weight="fill" /></div>
       <span className="case-closeout-label">Filed · Case closed</span>
       <h2>{recovered ? 'Capsule recovery on record' : 'Your findings are on record'}</h2>
       <p>{recovered
         ? 'Mara has filed the verified recovery of TC-1976. Its custody tie was intact.'
-        : 'Mara has filed what the evidence supports. The rest is not part of this public record.'}</p>
+        : 'Mara filed what holds up on paper. Everything else stays out of the public record.'}</p>
       {chronology && <section className="case-closeout-reveal" aria-label="Custody chronology">
         <h3>The signature came first.</h3>
         <ol>
@@ -75,7 +75,7 @@ function CaseCloseout({ report, notebook, onStartNewCase, newCaseDisabled }: { r
         {optionalUnfiled && <> · <strong>1</strong> optional finding not filed</>}
       </p>}
       {privateRecord && <p className="case-closeout-private"><Lock size={15} aria-hidden="true" /> The confidentiality promise remains in force. The signed correction stays in the private personnel record.</p>}
-      <p>The case is closed. You can review its exhibits and recorded testimony, but cannot change its findings.</p>
+      <p>Case closed. Exhibits and testimony stay readable, but filed findings are final.</p>
       {onStartNewCase && <Button type="button" variant="secondary" disabled={newCaseDisabled} onClick={onStartNewCase}>Start new investigation <CaretRight size={15} aria-hidden="true" /></Button>}
     </section>
   );
@@ -156,7 +156,8 @@ export function focusFreshReportPreview(previous: ReportDraft | null, draft: Rep
   if (!draft || draft.report.filed || draft === previous || !heading || heading.closest('[inert]')) return;
   const panel = heading.closest<HTMLElement>('#panel');
   if (!panel || panel.clientHeight === 0) return;
-  panel.scrollTop = 0;
+  if (typeof heading.scrollIntoView === 'function') heading.scrollIntoView({ block: 'start' });
+  else panel.scrollTop = 0;
   heading.focus({ preventScroll: true });
 }
 
@@ -203,13 +204,12 @@ export function ReportView({
         {report?.filed ? <>
           <CaseCloseout report={report} notebook={notebook} onStartNewCase={onStartNewCase} newCaseDisabled={newCaseDisabled} />
           <ReportDocument report={report} notebook={notebook} onOpenEvidence={onOpenEvidence} />
-        </> : <div className="case-report-no-findings" role="status">Case closed. The filed document is not yet available to display.</div>}
+        </> : <div className="case-report-no-findings" role="status">Case closed, but the filed report isn’t ready to view yet.</div>}
       </section>
     );
   }
   return (
     <section className="narrative-view narrative-report case-report" aria-label="Public report findings and document">
-      {hasReportBody && preview && <ReportDocument report={preview} notebook={notebook} onOpenEvidence={onOpenEvidence} previewHeadingRef={previewHeadingRef} />}
       {!hasReportBody && notebook?.report?.private_note && (
         <section className="case-private-addendum" aria-label="Private addendum">
           <header><Lock size={16} aria-hidden="true" /><h3>Private addendum (not public)</h3></header>
@@ -223,7 +223,7 @@ export function ReportView({
           {available.length > 0 && <span className="case-record-count" role="status">{`${selectedCount} of ${available.length} selected`}</span>}
         </header>
         {hasOptionalIdentification && <p className="case-record-empty-copy case-report-scope-note">The Desk tracks {findings.length - 1} core findings. One additional identification is optional, if independently supported. File only what you can prove.</p>}
-        {available.length > 0 && !hasReportBody && <p className="case-record-empty-copy">Select findings, then choose Preview to review the draft before filing.</p>}
+        {available.length > 0 && !hasReportBody && <p className="case-record-empty-copy">Pick the findings you want to include, then hit Preview before filing.</p>}
         {!notebook ? (
           <p className="case-record-empty-copy" role="status">Opening notebook…</p>
         ) : available.length > 0 ? (
@@ -251,8 +251,8 @@ export function ReportView({
           </fieldset>
         ) : (
           <div className="case-report-no-findings">
-            <p>No findings are ready to file.</p>
-            <span>Collect supporting evidence to make findings available.</span>
+            <p>Nothing ready to file yet.</p>
+            <span>Search open leads to build proof for a finding.</span>
           </div>
         )}
         {unavailable.length > 0 && (
@@ -280,6 +280,7 @@ export function ReportView({
         )}
       </section>
 
+      {hasReportBody && preview && <ReportDocument report={preview} notebook={notebook} onOpenEvidence={onOpenEvidence} previewHeadingRef={previewHeadingRef} />}
     </section>
   );
 }

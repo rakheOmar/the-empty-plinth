@@ -24,7 +24,7 @@ const INTRO_BEATS = [
     id: 'scene' as const,
     heading: 'The missing time capsule',
     role: 'Alderbrook Civic Hall, 08:15',
-    body: 'A cold pipe drips onto Shelf B-2 inside Alderbrook Civic Hall. The 1976 time capsule, TC-1976, should be sitting there for this morning’s ceremony. Instead, only a rectangle in the dust remains.',
+    body: 'A cold pipe drips onto Shelf B-2 inside Alderbrook Civic Hall. The 1976 time capsule, TC-1976, should be sitting there for this morning’s ceremony. Instead, there’s only a clean rectangle in the dust.',
     nextLabel: 'Next',
   },
   {
@@ -99,7 +99,7 @@ export function DeskView({
   const cardsCount = notebook ? notebook.cards.length : '—';
   const leadsCount = notebook ? notebook.leads.length : '—';
   const firstSearch = !closed && shouldGuideFirstSearch(notebook);
-  const nextStep = closed ? 'The investigation has been filed and closed. The case file remains available to review.' : getDeskGuidance(notebook);
+  const nextStep = closed ? 'Case filed and closed. You can still look through the records.' : getDeskGuidance(notebook);
 
   return (
     <section className="narrative-view narrative-desk">
@@ -162,7 +162,7 @@ export function DeskView({
               return (
                 <li key={finding.id} className={done ? 'check-item done' : 'check-item'}>
                   <span className="check-ring" aria-hidden="true">
-                    {done && <Check size={10} weight="bold" aria-hidden="true" />}
+                    {done && <Check size={10} weight="fill" aria-hidden="true" />}
                   </span>
                   <span>{label}</span>
                   <span className="check-status">{done ? 'Verified' : closed ? 'Unresolved' : 'Open'}</span>

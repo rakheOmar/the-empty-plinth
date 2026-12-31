@@ -1,5 +1,6 @@
 import { BrowserModelDialog } from '@/components/BrowserModelDialog';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { StartupOverlay } from '@/components/StartupOverlay';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Button } from '@/components/ui/button';
 import type { CastId, InterviewCommand, SlotId, WitnessId } from '@/types/game';
@@ -7,12 +8,15 @@ import type { SoundEngine, SoundName } from '@/lib/sound';
 import { cueForAcceptedEvent, playCueSafely } from '@/lib/game-audio-feedback';
 import { restoreFocusAfterRemoval } from '@/lib/control-focus';
 import { isShareableExhibit } from '@/lib/evidence-access';
+import { challengeEvidence } from '@/lib/board-proof';
 import { getWitnessReferrals } from '@/lib/witness-referrals';
 import { CAST_ROSTER, FIRST_LEAD_SEARCH_ID, MAX_QUESTION_BYTES, questionByteLength } from '@/lib/constants';
 import { canFileReport, canRetryInterview, canSendInterview, canStartAsync, canStartNewCase, canReloadSavedCase, canRetryCaseSave, SAVE_RETRY_FAILED_MESSAGE, isCaseClosed, isCurrentWitnessInterviewing, selectModelDisplay, selectSeatedWitness, type GameEvent } from '@/state/game-machine';
 import { useGameState } from '@/state/use-game-state';
 import { useGameRuntime } from '@/hooks/use-game-runtime';
+import { useStartupPreload } from '@/hooks/use-startup-preload';
 import { useNotebookNavigation } from '@/hooks/use-notebook-navigation';
+import { computeProgressSnapshot, createTracker, type TrackingConsent } from '@/lib/tracker';
 import { CanvasHud } from '@/components/CanvasHud';
 import { DeskTooltip } from '@/components/DeskTooltip';
 import { Workbench } from '@/components/Workbench';
@@ -57,6 +61,40 @@ export default function App() {
   const { operations, setRenderMode, clearSavedCase, retrySave, local, modelStatus } = useGameRuntime({
     state, stateRef, dispatch, stageElRef, workbenchRef, navigate, soundRef,
   });
+  const startup = useStartupPreload({
+    engineLifecycle: state.engineLifecycle,
+    local,
+    modelStatus,
+  });
+  const tracker = useMemo(() => createTracker(), []);
+  const [trackingConsent, setTrackingConsent] = useState<TrackingConsent>(() => tracker.getConsent());
+  const overlayOpen = !startup.dismissed;
+  const handleTrackingConsent = useCallback((consent: 'granted' | 'denied') => {
+    tracker.setConsent(consent);
+    setTrackingConsent(consent);
+  }, [tracker]);
+  const handleEnterGame = useCallback(() => {
+    tracker.trackStartupReady({
+      renderMode: stateRef.current.renderMode,
+      minicoPhase: local ? modelStatus.phase : 'server',
+      elapsedMs: startup.getElapsedMs(),
+    });
+    startup.dismiss();
+    requestAnimationFrame(() => {
+      if (stateRef.current.panelLayout === 'collapsed') document.getElementById('reopen-panel')?.focus({ preventScroll: true });
+      else panelRef.current?.focus({ preventScroll: true });
+    });
+  }, [tracker, stateRef, local, modelStatus.phase, startup]);
+
+  useEffect(() => {
+    if (overlayOpen) return;
+    tracker.trackRoute(state.route);
+  }, [overlayOpen, tracker, state.route]);
+
+  useEffect(() => {
+    if (state.engineLifecycle !== 'ready') return;
+    tracker.trackProgress(computeProgressSnapshot(stateRef.current));
+  }, [tracker, state.engineLifecycle, state.route, state.notebook, stateRef]);
 
   const focusPreparedDraft = () => {
     const prepared = stateRef.current;
@@ -223,11 +261,11 @@ export default function App() {
 
   return (
     <TooltipProvider delayDuration={250}>
-      <a className="skip" href={state.panelLayout === 'collapsed' ? '#reopen-panel' : '#panel'}>
+      <a className="skip" hidden={overlayOpen || undefined} href={state.panelLayout === 'collapsed' ? '#reopen-panel' : '#panel'}>
         Skip to notebook
       </a>
 
-      <div className={viewportClass} id="viewport" data-route={state.route}>
+      <div className={viewportClass} id="viewport" data-route={state.route} inert={overlayOpen || undefined}>
         <section
           ref={stageElRef}
           className="stage static-active"
@@ -438,22 +476,27 @@ export default function App() {
               onChangeConfrontSlot={(slot: SlotId) =>
                 dispatchCue({ type: 'SET_CONFRONT_SLOT', slot })
               }
-              onConfront={() =>
+              onConfront={() => {
+                const relevant = state.notebook
+                  ? challengeEvidence(state.notebook, state.confrontSlot, state.pinned).cards
+                      .map((card) => card.id)
+                      .filter((id) => state.pinned.includes(id))
+                  : [];
                 void executeInterview({
                   mode: 'confront',
                   id: 'arthur',
                   stance: state.stance,
-                  show: state.pinned,
+                  show: relevant.length > 0 ? relevant : state.pinned,
                   slot: state.confrontSlot,
                   question: '',
-                })
-              }
+                });
+              }}
               onAskArthurReconstruct={() =>
                 void executeInterview({
                   mode: 'reconstruct',
                   id: 'arthur',
                   stance: state.stance,
-                  show: state.pinned,
+                  show: [],
                   slot: '',
                   question: '',
                 })
@@ -530,6 +573,7 @@ export default function App() {
               witness={state.witness}
               busy={busy}
               onRequestRewind={requestRewind}
+              onSelectWitness={(id: WitnessId) => dispatchCue({ type: 'SELECT_WITNESS', witnessId: id })}
               onPrepareSameQuestion={canStartAsync(state) ? (expected) => {
                 if (dispatchCue({ type: 'PREPARE_PASS_QUESTION', witnessId: state.witness, expected })) focusPreparedDraft();
               } : undefined}
@@ -597,6 +641,21 @@ export default function App() {
           onConfirm={handleConfirm}
         />
       </div>
+
+      <StartupOverlay
+        open={overlayOpen}
+        engineLifecycle={startup.engineLifecycle}
+        stagePrefetch={startup.stagePrefetch}
+        minicoStatus={startup.minicoStatus}
+        hasLocalMinico={startup.hasLocalMinico}
+        overallPercent={startup.overallPercent}
+        currentActivity={startup.currentActivity}
+        allReady={startup.allReady}
+        canEnter={startup.canEnter}
+        trackingConsent={trackingConsent}
+        onSetTrackingConsent={handleTrackingConsent}
+        onEnter={handleEnterGame}
+      />
 
     </TooltipProvider>
   );

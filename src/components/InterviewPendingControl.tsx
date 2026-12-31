@@ -7,7 +7,7 @@ import { Clock, X } from '@phosphor-icons/react';
 export function InterviewPendingControl({ witness, onCancel, cancelRef }: { witness: WitnessId; onCancel?: () => void; cancelRef?: Ref<HTMLButtonElement> }) {
   return (
     <section className="interview-pending-control" aria-label="Current interview">
-      <Clock size={17} weight="regular" aria-hidden="true" />
+      <Clock size={17} weight="fill" aria-hidden="true" />
       <span className="interview-pending-copy">
         <strong>{WITNESS_NAME[witness]}</strong>
         <span>{onCancel ? 'Waiting for testimony' : 'Finishing interview…'}</span>

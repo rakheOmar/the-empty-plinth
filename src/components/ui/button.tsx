@@ -4,7 +4,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-[7px] border border-transparent text-[12.5px] font-medium whitespace-nowrap transition-[color,background-color,box-shadow,transform] duration-150 outline-none select-none focus-visible:outline-2 focus-visible:outline-[#2b2b2b] focus-visible:outline-offset-2 active:not-aria-[haspopup]:translate-y-[0.5px] disabled:pointer-events-none disabled:opacity-48 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-none border border-transparent text-[13px] font-medium whitespace-nowrap transition-[color,background-color,box-shadow,transform] duration-150 outline-none select-none focus-visible:outline-2 focus-visible:outline-[#2b2b2b] focus-visible:outline-offset-2 active:not-aria-[haspopup]:translate-y-[0.5px] disabled:pointer-events-none disabled:opacity-48 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -22,7 +22,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-[34px] gap-1.5 px-[13px]",
-        xs: "h-6 gap-1 rounded-[6px] px-2 text-[11.5px]",
+        xs: "h-6 gap-1 rounded-none px-2 text-[11px]",
         sm: "h-7 gap-1.5 px-2.5 text-[12px]",
         lg: "h-9 gap-2 px-4 text-[13px]",
         icon: "size-8 p-0",

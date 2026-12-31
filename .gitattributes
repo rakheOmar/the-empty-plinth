@@ -1,0 +1,54 @@
+# Default: normalize text files to LF across Windows, Linux, and Cloudflare builds
+* text=auto eol=lf
+
+# Source & config
+*.ts      text eol=lf
+*.tsx     text eol=lf
+*.js      text eol=lf
+*.mjs     text eol=lf
+*.cjs     text eol=lf
+*.json    text eol=lf
+*.jsonc   text eol=lf
+*.css     text eol=lf
+*.html    text eol=lf
+*.md      text eol=lf
+*.svg     text eol=lf
+*.blood   text eol=lf
+*.toml    text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.txt     text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+
+# Platform scripts
+*.sh      text eol=lf
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+
+# Lockfiles
+bun.lock           text eol=lf linguist-generated=true
+
+# Binary assets (never normalize line endings or diff as text)
+*.glb      binary
+*.wasm     binary
+*.exe      binary
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.webp     binary
+*.gif      binary
+*.ico      binary
+*.woff     binary
+*.woff2    binary
+*.ttf      binary
+*.wav      binary
+*.ogg      binary
+*.mp3      binary
+*.flac     binary
+*.zip      binary
+*.br       binary
+*.gz       binary
+*.pdf      binary
+engine/build/engine  binary

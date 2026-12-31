@@ -34,7 +34,7 @@ export function TimelineView({ notebook, closed = Boolean(notebook?.filed), onOp
           </header>
           <div className="case-record-empty">
             <h3>{notebook ? 'No timestamped records yet' : 'Opening notebook…'}</h3>
-            <p>{closed ? 'No timestamped records were collected before filing.' : notebook ? 'Search leads for records you can place in chronological order.' : 'Collected records will appear here.'}</p>
+            <p>{closed ? 'No timestamped records were collected before filing.' : notebook ? 'Search open leads to add dated records here.' : 'Loading records…'}</p>
             {notebook && !closed && <Button type="button" variant="secondary" className="case-empty-action" onClick={onOpenLeads}>Check leads</Button>}
           </div>
         </div>

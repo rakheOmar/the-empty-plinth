@@ -39,7 +39,7 @@ interface ReceiptSpec {
 const RECEIPT_SPECS: Record<string, ReceiptSpec> = {
   urn: {
     title: 'Receipt M-418',
-    subtitle: 'Alderbrook Hall — Lobby coat rack',
+    subtitle: 'Alderbrook Hall · Lobby coat rack',
     meta: [
       { label: 'Carrier', value: 'Tom (delivery)' },
       { label: 'Seal', value: 'Factory intact' },
@@ -56,14 +56,14 @@ const RECEIPT_SPECS: Record<string, ReceiptSpec> = {
     title: 'Custody slip',
     subtitle: 'Single-item transfer acknowledgment',
     meta: [
-      { label: 'Transferred', value: '17:40 — Kowalski' },
-      { label: 'Acknowledged', value: '07:42 — M. Sato' },
+      { label: 'Transferred', value: '17:40 · Kowalski' },
+      { label: 'Acknowledged', value: '07:42 · M. Sato' },
     ],
     lines: [
       { label: 'Destination crate', value: 'Annex #11' },
       { label: 'Security tie', value: 'S-441' },
     ],
-    footer: 'Retained copy on file with Hall Clerk.',
+    footer: 'Clerk’s copy on file.',
     barcode: 'S-441-11',
     stamp: { label: 'Signed', sub: '07:42', ink: 'ink' },
   },
@@ -78,21 +78,21 @@ const RECEIPT_SPECS: Record<string, ReceiptSpec> = {
       { label: 'Door propped', value: '18:44:00–18:45:01' },
       { label: 'Override held', value: '18:44:02–18:45:01' },
     ],
-    footer: 'Badge alone does not identify its bearer.',
+    footer: 'A badge scan doesn’t name who used it.',
     barcode: 'DOOR-04-W',
   },
   transfer: {
     title: 'Work order #47',
-    subtitle: 'Facilities leak protocol carbon',
+    subtitle: 'Facilities leak carbon',
     meta: [
-      { label: 'Cleared', value: '17:40 — Shelf B-2' },
+      { label: 'Cleared', value: '17:40 · Shelf B-2' },
       { label: 'Lead', value: 'D. Kowalski' },
     ],
     lines: [
       { label: 'Destination', value: 'Red-tagged Annex crate' },
       { label: 'Crate ID', value: 'Omitted on carbon' },
     ],
-    footer: 'Precedes Arthur Bell’s 18:00 shift.',
+    footer: 'Before Arthur Bell’s 18:00 shift.',
     barcode: 'WO-0047',
   },
   'apprentice-key': {
@@ -276,9 +276,9 @@ export function EvidenceView({
               aria-controls="exhibit-register-list"
               onClick={() => setBrowsing(open => !open)}
             >
-              <ListBullets size={18} weight="regular" aria-hidden="true" />
-              <span>Register</span>
-              <CaretDown size={14} weight="regular" aria-hidden="true" className="exhibit-register-caret" />
+              <ListBullets size={18} weight="fill" aria-hidden="true" />
+              <span>Register ({rows.length})</span>
+              <CaretDown size={14} weight="fill" aria-hidden="true" className="exhibit-register-caret" />
             </Button>
             <div className="exhibit-pager" aria-label="Exhibit pagination">
               <Button
@@ -290,7 +290,7 @@ export function EvidenceView({
                 aria-label="Previous exhibit"
                 onClick={() => selectCard(rows[ordinal - 2].id)}
               >
-                <CaretLeft size={18} weight="regular" aria-hidden="true" />
+                <CaretLeft size={18} weight="fill" aria-hidden="true" />
               </Button>
               <span className="exhibit-page-number" aria-label={'Exhibit ' + ordinal + ' of ' + rows.length} aria-live="polite">
                 <strong>{ordinal}</strong><span aria-hidden="true"> / {rows.length}</span>
@@ -304,7 +304,7 @@ export function EvidenceView({
                 aria-label="Next exhibit"
                 onClick={() => selectCard(rows[ordinal].id)}
               >
-                <CaretRight size={18} weight="regular" aria-hidden="true" />
+                <CaretRight size={18} weight="fill" aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -324,7 +324,7 @@ export function EvidenceView({
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span className="exhibit-index-title">{card.title}</span>
-                    <CaretRight size={14} weight="regular" aria-hidden="true" />
+                    <CaretRight size={14} weight="fill" aria-hidden="true" />
                   </Button>
                 </li>
               ))}
@@ -333,10 +333,10 @@ export function EvidenceView({
         </section>
       ) : (
         <div className="investigation-empty evidence-empty" role="status">
-          <FileText size={22} weight="light" aria-hidden="true" />
+          <FileText size={22} weight="fill" aria-hidden="true" />
           <div>
             <h2>{notebook ? 'No exhibits yet' : 'Preparing the register'}</h2>
-            <p>{closed ? 'No exhibits were collected before filing.' : notebook ? 'Search open leads to collect your first exhibit.' : 'The case records are being prepared.'}</p>
+            <p>{closed ? 'No exhibits were collected before filing.' : notebook ? 'Search open leads to collect your first exhibit.' : 'Loading case records…'}</p>
           </div>
         </div>
       )}
@@ -366,7 +366,7 @@ export function EvidenceView({
                 ))}
               </SelectContent>
             </Select>
-            <p>Read the times, details and limits together.</p>
+            <p>Check times and gaps side by side.</p>
           </div>
         </section>
       )}
@@ -386,7 +386,7 @@ export function EvidenceView({
             )}
           </div>
 
-          {privateRecord && !closed && <p className="exhibit-private-action-note">Private personnel record. Retain it in the addendum rather than sharing it in an interview.</p>}
+          {privateRecord && !closed && <p className="exhibit-private-action-note">Private personnel record. Keep it in the addendum; don’t bring it into interviews.</p>}
 
           {receipt && (
             <Receipt
@@ -415,7 +415,7 @@ export function EvidenceView({
                 disabled={busy}
                 onClick={() => onTogglePin(chosen.id)}
               >
-                {attached ? <Check size={15} weight="bold" aria-hidden="true" /> : <Paperclip size={16} aria-hidden="true" />}
+                {attached ? <Check size={15} weight="fill" aria-hidden="true" /> : <Paperclip size={16} aria-hidden="true" />}
                 <span>{attached ? 'Remove attached' : 'Attach exhibit'}</span>
               </Button>
               <Button

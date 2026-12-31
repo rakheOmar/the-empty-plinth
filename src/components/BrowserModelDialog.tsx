@@ -23,15 +23,24 @@ export function BrowserModelDialog({ open, onOpenChange, status, load, stop, bus
           {loading ? (
             <>
               <p role="status">{status.percent < 100 ? `Loading model · ${status.percent}%` : 'Preparing the GPU…'}</p>
-              <progress max={100} value={status.percent} aria-label="Loading Minico" />
+              <div
+                className="model-progress-track"
+                role="progressbar"
+                aria-label="Loading Minico"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.max(0, Math.min(100, Math.round(status.percent)))}
+              >
+                <div className="model-progress-fill" style={{ width: `${Math.max(0, Math.min(100, status.percent))}%` }} />
+              </div>
               <p>Keep this tab open. You can search leads while Minico loads.</p>
             </>
           ) : ready ? (
-            <p role="status">Ready to interview. {status.saved ? 'Model files saved in this browser.' : 'Not enough storage to save the model for next time.'}</p>
+            <p role="status">Ready. {status.saved ? 'Saved in this browser for next time.' : 'This session only (not enough storage to save).'}</p>
           ) : (
             <>
-              <p>First load downloads about 1.4 GB from Hugging Face. This browser will reuse saved files when available. Requires WebGPU.</p>
-              <p>You can solve the case using documents alone.</p>
+              <p>First load pulls about 1.4 GB from Hugging Face and caches it if there’s room. Requires WebGPU.</p>
+              <p>You can still solve the case from the records alone.</p>
               {status.phase === 'error' && <p role="alert">{status.message}</p>}
             </>
           )}

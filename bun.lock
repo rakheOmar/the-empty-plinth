@@ -8,6 +8,7 @@
         "@base-ui/react": "1.10.0",
         "@fontsource-variable/inter": "^6.0.1",
         "@fontsource-variable/newsreader": "^6.0.2",
+        "@fontsource/openmono": "^6.0.2",
         "@huggingface/tokenizers": "0.3.0",
         "@noble/hashes": "2.5.1",
         "@phosphor-icons/react": "^2.1.10",
@@ -116,6 +117,8 @@
     "@fontsource-variable/inter": ["@fontsource-variable/inter@6.0.1", "", {}, "sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw=="],
 
     "@fontsource-variable/newsreader": ["@fontsource-variable/newsreader@6.0.2", "", {}, "sha512-J/tEijqr59CT1pYd9BJm9T4//7VwRXf9xJWiJGX+6UNB4NFwPFhygn+LNa39tUslAWvBQKbL4AELk/3fY1NL5w=="],
+
+    "@fontsource/openmono": ["@fontsource/openmono@6.0.2", "", {}, "sha512-mNCUfRR7rv52S9DkwhqGLDP81N0dGAd5L8GlMUV83ezVvKxBftFtdmJnYLaIJGLIa6Skybgi64R1ulHxeUMSLA=="],
 
     "@huggingface/tokenizers": ["@huggingface/tokenizers@0.3.0", "", {}, "sha512-QcDF5ptcpX7hy2UBY2cMfNXnixwlvnIfEb8KQQU+UrrpPJZ9DCCuD5aBYfhrAQB0Q/IL7R3aOOXKoCWEUUJkUA=="],
 

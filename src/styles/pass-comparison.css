@@ -10,12 +10,12 @@
 .verbal-pair-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem; font-size: 13px; margin: 0 0 .4rem; color: var(--record-secondary); }
 .verbal-pair-label [data-different=true] { color: var(--record-ink); font-weight: 600; }
 .verbal-pass-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .7rem; align-items: start; }
-.verbal-pass-entry { min-width: 0; border: 1px solid var(--record-rule); border-radius: .35rem; padding: .75rem; display: grid; gap: .65rem; background: var(--record-soft); overflow-wrap: anywhere; }
+.verbal-pass-entry { min-width: 0; border: 1px solid var(--record-rule); border-radius: 0px; padding: var(--space-3); display: grid; gap: var(--space-2); background: var(--record-soft); overflow-wrap: anywhere; }
 .verbal-pass-entry h4 { margin: 0; font-size: 13px; color: var(--record-ink); }
 .verbal-pass-entry h4 span { font-size: 13px; color: var(--record-secondary); }
 .verbal-pass-entry p { margin: 0; font-size: 13px; line-height: 1.5; }
-.verbal-pass-entry .verbal-entry-label { font-size: 13px; font-weight: 600; color: var(--record-secondary); margin: 0 0 .22rem; }
-.verbal-pass-entry mark { color: var(--record-ink); background: color-mix(in srgb, #d6a744 28%, transparent); box-decoration-break: clone; border-radius: 2px; }
+.verbal-pass-entry .verbal-entry-label { font: 500 var(--text-xs)/1.3 var(--mono-font); letter-spacing: 0.03em; text-transform: uppercase; color: var(--record-secondary); margin: 0 0 4px; }
+.verbal-pass-entry mark { color: var(--record-ink); background: color-mix(in srgb, #d6a744 28%, transparent); box-decoration-break: clone; border-radius: 0px; }
 .verbal-entry-exhibits { border-top: 1px solid var(--record-rule); padding-top: .5rem; }
 .verbal-entry-exhibits ul { margin: 0; padding-left: 1rem; font-size: 13px; line-height: 1.45; }
 .verbal-entry-exhibits li span { color: var(--record-secondary); }

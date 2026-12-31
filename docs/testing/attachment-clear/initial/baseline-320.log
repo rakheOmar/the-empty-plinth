@@ -1,6 +1,0 @@
-PASS Discovery adds new pins and preserves typed question by intent
-locator.tap: Timeout 15000ms exceeded.
-Call log:
-[2m  - waiting for getByRole('button', { name: 'Mina Sato', exact: true })[22m
-
-    at /workspace/scratch/26ebbbd6b481/attachment-clear-qa/browser.cjs:24:62
