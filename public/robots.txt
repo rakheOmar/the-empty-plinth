@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /track
+Disallow: /stats
+
+Sitemap: https://plinth.rakheomar.cv/sitemap.xml

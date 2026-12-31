@@ -1,0 +1,16 @@
+{
+  "name": "The Empty Plinth",
+  "short_name": "Empty Plinth",
+  "description": "Check the hall’s records against what people say, and file only what holds up.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
