@@ -1,0 +1,147 @@
+{
+  "status": "passed",
+  "tag": "desktop",
+  "dim": [
+    980,
+    600
+  ],
+  "target": [
+    404,
+    418
+  ],
+  "checks": [
+    "Actual WebGL draws, full desk view, notebook collapsed",
+    "Genuine raycast tooltip and pointer cursor at actual viewport point",
+    "Trusted canvas click/tap routed to Board, opened notebook and focused panel without journal mutation",
+    "Actual WebGL draw after route change; no model/external/page errors"
+  ],
+  "probes": [
+    {
+      "x": 404,
+      "y": 418,
+      "element": "CANVAS",
+      "cursor": "pointer",
+      "tooltip": "Reconstruction board",
+      "visible": true,
+      "left": "404px",
+      "top": "clamp(20px, 418px, 100dvh - 20px)"
+    }
+  ],
+  "events": [
+    {
+      "type": "pointerdown",
+      "x": 404,
+      "y": 418,
+      "trusted": true,
+      "pointerType": "mouse",
+      "target": "CANVAS"
+    },
+    {
+      "type": "pointerup",
+      "x": 404,
+      "y": 418,
+      "trusted": true,
+      "pointerType": "mouse",
+      "target": "CANVAS"
+    },
+    {
+      "type": "click",
+      "x": 404,
+      "y": 418,
+      "trusted": true,
+      "pointerType": "mouse",
+      "target": "CANVAS"
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "responses": [
+    {
+      "path": "/cast/manifest.json",
+      "status": 200
+    },
+    {
+      "path": "/assets/desk-desktop.glb",
+      "status": 200
+    },
+    {
+      "path": "/cast/witness-arthur.glb",
+      "status": 200
+    },
+    {
+      "path": "/cast/arthur-mug-anchor.glb",
+      "status": 200
+    }
+  ],
+  "model": 0,
+  "console": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "before": {
+    "route": "establishing",
+    "stage": "stage webgl-active",
+    "opacity": "1",
+    "canvasSize": [
+      980,
+      600
+    ],
+    "draws": 236,
+    "collapsed": true,
+    "ariaHidden": "true",
+    "focus": "mode-3d",
+    "activeNav": "establishing",
+    "journal": []
+  },
+  "after": {
+    "route": "board",
+    "stage": "stage webgl-active",
+    "opacity": "1",
+    "canvasSize": [
+      980,
+      600
+    ],
+    "draws": 309,
+    "collapsed": false,
+    "ariaHidden": null,
+    "focus": "panel",
+    "activeNav": "board",
+    "journal": []
+  },
+  "afterDraw": {
+    "route": "board",
+    "stage": "stage webgl-active",
+    "opacity": "1",
+    "canvasSize": [
+      980,
+      600
+    ],
+    "draws": 309,
+    "collapsed": false,
+    "ariaHidden": null,
+    "focus": "panel",
+    "activeNav": "board",
+    "journal": []
+  },
+  "still": {
+    "route": "board",
+    "stage": "stage static-active",
+    "opacity": "0",
+    "canvasSize": [
+      980,
+      600
+    ],
+    "draws": 309,
+    "collapsed": false,
+    "ariaHidden": null,
+    "focus": "mode-static",
+    "activeNav": "board",
+    "journal": []
+  },
+  "screenshotError": "TimeoutError: page.screenshot: Timeout 12000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+}

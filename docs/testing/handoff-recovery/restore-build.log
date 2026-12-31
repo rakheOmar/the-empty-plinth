@@ -1,0 +1,240 @@
+Cloning into '/workspace/scratch/26ebbbd6b481/handoff-recovery-qa/recovered'...
+Updating files:  89% (1630/1828)Updating files:  90% (1646/1828)Updating files:  91% (1664/1828)Updating files:  92% (1682/1828)Updating files:  93% (1701/1828)Updating files:  94% (1719/1828)Updating files:  95% (1737/1828)Updating files:  96% (1755/1828)Updating files:  97% (1774/1828)Updating files:  98% (1792/1828)Updating files:  99% (1810/1828)Updating files: 100% (1828/1828)Updating files: 100% (1828/1828), done.
+/workspace/scratch/26ebbbd6b481/Empty-Plinth-Incremental-1f08d77-c5511b6.bundle is okay
+The bundle contains this ref:
+c5511b6ba6638962e7670759f9fd0829f60336f2 refs/heads/local-improvements
+The bundle requires this ref:
+1f08d77f29454d3247b6c12822cc30fde76127c3 
+The bundle uses this hash algorithm: sha1
+From /workspace/scratch/26ebbbd6b481/Empty-Plinth-Incremental-1f08d77-c5511b6.bundle
+ * [new branch]      local-improvements -> recovered
+Updating 1f08d77..c5511b6
+Fast-forward
+ docs/OVERNIGHT-CHANGELOG.md                        |  12 ++
+ docs/PERFORMANCE-SCORECARD.md                      |   3 +-
+ .../performance/local-concurrent-startup/README.md |  15 ++
+ .../local-concurrent-startup/baseline1-console.log |   1 +
+ .../local-concurrent-startup/baseline1-native.log  |  13 ++
+ .../local-concurrent-startup/baseline1.json        |  22 +++
+ .../local-concurrent-startup/baseline2-build.log   |  31 ++++
+ .../local-concurrent-startup/baseline2-console.log |   1 +
+ .../local-concurrent-startup/baseline2-native.log  |  13 ++
+ .../local-concurrent-startup/baseline2.json        |  22 +++
+ .../candidate-post-ready-failure-console.log       |   1 +
+ ...andidate-post-ready-failure-initial-console.log |   1 +
+ ...candidate-post-ready-failure-initial-native.log |  13 ++
+ .../candidate-post-ready-failure-initial.json      |  35 ++++
+ .../candidate-post-ready-failure-native.log        |  13 ++
+ .../candidate-post-ready-failure.json              |  49 ++++++
+ .../candidate1-console.log                         |   1 +
+ .../local-concurrent-startup/candidate1-native.log |  13 ++
+ .../local-concurrent-startup/candidate1.json       |  38 +++++
+ .../candidate2-console.log                         |   1 +
+ .../local-concurrent-startup/candidate2-native.log |  13 ++
+ .../local-concurrent-startup/candidate2.json       |  34 ++++
+ .../failure-smoke-initial.cjs                      |   3 +
+ .../local-concurrent-startup/failure-smoke.cjs     |   3 +
+ .../fault-missing-model.log                        |   1 +
+ .../fault-occupied-native.log                      |   1 +
+ .../fault-occupied-proxy.log                       |  24 +++
+ .../local-concurrent-startup/faults-console.log    |  26 +++
+ .../faults-initial-console.log                     |  16 ++
+ .../local-concurrent-startup/faults.json           |  26 +++
+ .../local-concurrent-startup/faults.mjs            |   9 +
+ .../local-concurrent-startup/integrated.log        |  28 +++
+ .../local-concurrent-startup/measure.cjs           |   3 +
+ .../local-concurrent-startup/owned-launcher.sh     |  38 +++++
+ docs/testing/archive-cross-record/README.md        |   7 +
+ .../archive-cross-record/baseline-console.log      |  23 +++
+ .../archive-cross-record/baseline-server.log       |   1 +
+ docs/testing/archive-cross-record/baseline.json    |  23 +++
+ docs/testing/archive-cross-record/browser.cjs      |   3 +
+ .../archive-cross-record/candidate-console.log     |  27 +++
+ .../archive-cross-record/candidate-server.log      |   1 +
+ docs/testing/archive-cross-record/candidate.json   |  27 +++
+ docs/testing/archive-cross-record/integrated.log   |  28 +++
+ docs/testing/archive-cross-record/server.mjs       |   2 +
+ docs/testing/ending-chronology/README.md           |   5 +
+ docs/testing/ending-chronology/browser.cjs         |   4 +
+ docs/testing/ending-chronology/browser.log         |  57 +++++++
+ docs/testing/ending-chronology/integrated.log      |  28 +++
+ docs/testing/ending-chronology/results.json        |  57 +++++++
+ docs/testing/ending-chronology/server.log          |   1 +
+ docs/testing/ending-chronology/server.mjs          |   2 +
+ docs/testing/manifest-retry/README.md              |   3 +
+ docs/testing/manifest-retry/baseline-console.log   |  40 +++++
+ docs/testing/manifest-retry/baseline-server.log    |   1 +
+ docs/testing/manifest-retry/baseline.json          |  40 +++++
+ docs/testing/manifest-retry/browser.cjs            |   3 +
+ docs/testing/manifest-retry/candidate-console.log  |  56 ++++++
+ docs/testing/manifest-retry/candidate-server.log   |   1 +
+ docs/testing/manifest-retry/candidate.json         |  56 ++++++
+ docs/testing/manifest-retry/integrated.log         |  28 +++
+ docs/testing/manifest-retry/server.mjs             |   2 +
+ docs/testing/new-exhibit-navigation/README.md      |   5 +
+ .../new-exhibit-navigation/baseline-console.log    |  31 ++++
+ .../new-exhibit-navigation/baseline-server.log     |   1 +
+ docs/testing/new-exhibit-navigation/baseline.json  |  31 ++++
+ .../new-exhibit-navigation/browser-initial.cjs     |   4 +
+ docs/testing/new-exhibit-navigation/browser.cjs    |   4 +
+ .../new-exhibit-navigation/candidate-console.log   |  41 +++++
+ .../new-exhibit-navigation/candidate-server.log    |   1 +
+ docs/testing/new-exhibit-navigation/candidate.json |  41 +++++
+ .../new-exhibit-navigation/final-console.log       |  45 +++++
+ .../new-exhibit-navigation/final-server.log        |   1 +
+ docs/testing/new-exhibit-navigation/final.json     |  45 +++++
+ docs/testing/new-exhibit-navigation/integrated.log |  28 +++
+ docs/testing/new-exhibit-navigation/server.mjs     |   2 +
+ docs/testing/pending-lead-preparation/README.md    |   9 +
+ .../pending-lead-preparation/baseline-console.log  |  68 ++++++++
+ .../pending-lead-preparation/baseline-server.log   |   1 +
+ .../testing/pending-lead-preparation/baseline.json |  68 ++++++++
+ .../pending-lead-preparation/browser-native.cjs    |   5 +
+ docs/testing/pending-lead-preparation/browser.cjs  |   5 +
+ .../pending-lead-preparation/cancel-console.log    |  81 +++++++++
+ .../pending-lead-preparation/cancel-server.log     |   1 +
+ docs/testing/pending-lead-preparation/cancel.json  |  81 +++++++++
+ .../pending-lead-preparation/candidate-console.log | 187 +++++++++++++++++++++
+ .../pending-lead-preparation/candidate-server.log  |  22 +++
+ .../pending-lead-preparation/candidate.json        | 187 +++++++++++++++++++++
+ .../pending-lead-preparation/integrated.log        |  28 +++
+ .../pending-lead-preparation/stub-server.mjs       |   2 +
+ src/App.tsx                                        |   5 +-
+ src/components/LeadsView.tsx                       |  75 +++++++--
+ src/components/ReportView.tsx                      |  33 +++-
+ src/lib/lead-gates.ts                              |  18 +-
+ src/lib/model-health-monitor.ts                    |  25 +++
+ src/lib/stage-host.ts                              |  20 ++-
+ src/styles/polish-investigation.css                |  14 ++
+ src/styles/polish-records.css                      |  13 ++
+ src/test/investigation-ui.test.ts                  |  29 +++-
+ src/test/lead-gates.test.ts                        |  29 ++++
+ src/test/model-health-monitor.test.ts              |  45 ++++-
+ src/test/record-views.test.ts                      |  28 +++
+ src/test/stage-host.test.ts                        |  20 ++-
+ tools/deploy/README.md                             |   2 +-
+ tools/deploy/run-local.sh                          |   5 +-
+ 104 files changed, 2388 insertions(+), 47 deletions(-)
+ create mode 100644 docs/performance/local-concurrent-startup/README.md
+ create mode 100644 docs/performance/local-concurrent-startup/baseline1-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/baseline1-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/baseline1.json
+ create mode 100644 docs/performance/local-concurrent-startup/baseline2-build.log
+ create mode 100644 docs/performance/local-concurrent-startup/baseline2-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/baseline2-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/baseline2.json
+ create mode 100644 docs/performance/local-concurrent-startup/candidate-post-ready-failure-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate-post-ready-failure-initial-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate-post-ready-failure-initial-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate-post-ready-failure-initial.json
+ create mode 100644 docs/performance/local-concurrent-startup/candidate-post-ready-failure-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate-post-ready-failure.json
+ create mode 100644 docs/performance/local-concurrent-startup/candidate1-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate1-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate1.json
+ create mode 100644 docs/performance/local-concurrent-startup/candidate2-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate2-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/candidate2.json
+ create mode 100644 docs/performance/local-concurrent-startup/failure-smoke-initial.cjs
+ create mode 100644 docs/performance/local-concurrent-startup/failure-smoke.cjs
+ create mode 100644 docs/performance/local-concurrent-startup/fault-missing-model.log
+ create mode 100644 docs/performance/local-concurrent-startup/fault-occupied-native.log
+ create mode 100644 docs/performance/local-concurrent-startup/fault-occupied-proxy.log
+ create mode 100644 docs/performance/local-concurrent-startup/faults-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/faults-initial-console.log
+ create mode 100644 docs/performance/local-concurrent-startup/faults.json
+ create mode 100644 docs/performance/local-concurrent-startup/faults.mjs
+ create mode 100644 docs/performance/local-concurrent-startup/integrated.log
+ create mode 100644 docs/performance/local-concurrent-startup/measure.cjs
+ create mode 100644 docs/performance/local-concurrent-startup/owned-launcher.sh
+ create mode 100644 docs/testing/archive-cross-record/README.md
+ create mode 100644 docs/testing/archive-cross-record/baseline-console.log
+ create mode 100644 docs/testing/archive-cross-record/baseline-server.log
+ create mode 100644 docs/testing/archive-cross-record/baseline.json
+ create mode 100644 docs/testing/archive-cross-record/browser.cjs
+ create mode 100644 docs/testing/archive-cross-record/candidate-console.log
+ create mode 100644 docs/testing/archive-cross-record/candidate-server.log
+ create mode 100644 docs/testing/archive-cross-record/candidate.json
+ create mode 100644 docs/testing/archive-cross-record/integrated.log
+ create mode 100644 docs/testing/archive-cross-record/server.mjs
+ create mode 100644 docs/testing/ending-chronology/README.md
+ create mode 100644 docs/testing/ending-chronology/browser.cjs
+ create mode 100644 docs/testing/ending-chronology/browser.log
+ create mode 100644 docs/testing/ending-chronology/integrated.log
+ create mode 100644 docs/testing/ending-chronology/results.json
+ create mode 100644 docs/testing/ending-chronology/server.log
+ create mode 100644 docs/testing/ending-chronology/server.mjs
+ create mode 100644 docs/testing/manifest-retry/README.md
+ create mode 100644 docs/testing/manifest-retry/baseline-console.log
+ create mode 100644 docs/testing/manifest-retry/baseline-server.log
+ create mode 100644 docs/testing/manifest-retry/baseline.json
+ create mode 100644 docs/testing/manifest-retry/browser.cjs
+ create mode 100644 docs/testing/manifest-retry/candidate-console.log
+ create mode 100644 docs/testing/manifest-retry/candidate-server.log
+ create mode 100644 docs/testing/manifest-retry/candidate.json
+ create mode 100644 docs/testing/manifest-retry/integrated.log
+ create mode 100644 docs/testing/manifest-retry/server.mjs
+ create mode 100644 docs/testing/new-exhibit-navigation/README.md
+ create mode 100644 docs/testing/new-exhibit-navigation/baseline-console.log
+ create mode 100644 docs/testing/new-exhibit-navigation/baseline-server.log
+ create mode 100644 docs/testing/new-exhibit-navigation/baseline.json
+ create mode 100644 docs/testing/new-exhibit-navigation/browser-initial.cjs
+ create mode 100644 docs/testing/new-exhibit-navigation/browser.cjs
+ create mode 100644 docs/testing/new-exhibit-navigation/candidate-console.log
+ create mode 100644 docs/testing/new-exhibit-navigation/candidate-server.log
+ create mode 100644 docs/testing/new-exhibit-navigation/candidate.json
+ create mode 100644 docs/testing/new-exhibit-navigation/final-console.log
+ create mode 100644 docs/testing/new-exhibit-navigation/final-server.log
+ create mode 100644 docs/testing/new-exhibit-navigation/final.json
+ create mode 100644 docs/testing/new-exhibit-navigation/integrated.log
+ create mode 100644 docs/testing/new-exhibit-navigation/server.mjs
+ create mode 100644 docs/testing/pending-lead-preparation/README.md
+ create mode 100644 docs/testing/pending-lead-preparation/baseline-console.log
+ create mode 100644 docs/testing/pending-lead-preparation/baseline-server.log
+ create mode 100644 docs/testing/pending-lead-preparation/baseline.json
+ create mode 100644 docs/testing/pending-lead-preparation/browser-native.cjs
+ create mode 100644 docs/testing/pending-lead-preparation/browser.cjs
+ create mode 100644 docs/testing/pending-lead-preparation/cancel-console.log
+ create mode 100644 docs/testing/pending-lead-preparation/cancel-server.log
+ create mode 100644 docs/testing/pending-lead-preparation/cancel.json
+ create mode 100644 docs/testing/pending-lead-preparation/candidate-console.log
+ create mode 100644 docs/testing/pending-lead-preparation/candidate-server.log
+ create mode 100644 docs/testing/pending-lead-preparation/candidate.json
+ create mode 100644 docs/testing/pending-lead-preparation/integrated.log
+ create mode 100644 docs/testing/pending-lead-preparation/stub-server.mjs
+c5511b6ba6638962e7670759f9fd0829f60336f2
+2f251e61d6f56127f9c618e430e76d0a0cc7f025633523a07de87c67766ac99d  bun.lock
+bfc13074048d68d4ef61463b92e6b5fcaa67924a50f0683094ae718ced8357a9  engine/build/engine.wasm
+1.5.0
+$ tsc -p tsconfig.app.json --noEmit
+$ vite build && bun tools/deploy/serve.mjs --precompress-glb
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 4760 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 0.48 kB │ gzip:   0.30 kB
+dist/assets/newsreader-extra-wght-normal-UxcxArHv.woff2         5.73 kB
+dist/assets/inter-vietnamese-wght-normal-BnELliOh.woff2         9.44 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2         10.53 kB
+dist/assets/newsreader-vietnamese-wght-normal-Cens6pJH.woff2   11.38 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2          18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2             18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2      25.00 kB
+dist/assets/newsreader-latin-ext-wght-normal-D_zciI3b.woff2    35.33 kB
+dist/assets/inter-latin-wght-normal-CYcOjjCb.woff2             49.08 kB
+dist/assets/newsreader-latin-wght-normal-CdQabY9l.woff2        61.70 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2         81.76 kB
+dist/assets/inter-extra-wght-normal-DV7v7bcN.woff2            105.64 kB
+dist/assets/engine-cQvF486H.wasm                              329.62 kB │ gzip: 100.93 kB
+dist/assets/index-DoPRjB2T.css                                237.89 kB │ gzip:  43.58 kB
+dist/assets/stage-BAO322ht.js                                 662.09 kB │ gzip: 167.63 kB
+dist/assets/index-DWNh3O00.js                                 740.12 kB │ gzip: 224.62 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 6.60s
+{"files":16,"originalBytes":42882820,"compressedBytes":25163805}

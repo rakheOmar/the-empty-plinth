@@ -1,0 +1,13 @@
+# Seventh independent blind simulated player, current 44e6228 production
+
+Fresh 390×844 mobile Chromium Still, actual game UI only; no code/case file/answer key/previous report, no preloaded save, two genuine native Minico requests. Approximately five minutes. Both owned servers/browser stopped; no console errors/warnings reported. Native total20.040s and19.829s (actual server log). No new inference output scripted or injected.
+
+Observed route: intro → leads/security → all three displayed exhibits, natural Arthur badge-lending question. Arthur repeated his original desk claim rather than addressing badge lending directly. During wait, Search disabled as designed; player reviewed a new record and later saved partial 4/9 investigator sketch. Read additional footage, cuff, receipt, maintenance and bulletin. Switched to Mina, manually detached previous Arthur-context items and attached carbon, bulletin and running order. Actual question around why she blamed Arthur and delayed the reel. Genuine response gave clerk referral; existing Verify became Search with Tip from Sato, search provided new custody exhibit, which offered first-pass review. Player inspected genuine prior Q/exhibit set in Passes, did not start or send second pass. Evidence compare worked in vertical stack and offered both-record draft. Collected 16 exhibits, filed four core findings (did not resolve optional runner identity), actual saved ending showed 07:42→07:55→08:16 chronology. Did not test 3D.
+
+Specific new friction:
+- Attach & ask accumulates existing pins; witness switching preserves prior Arthur-context items. Player manually removed three before Mina. A visible attachment review/quick clear action could reduce errors without silently discarding intentional carryover or accepted history. Screens 07,11,12.
+- “Read 3 new records” remained after all three were opened. Ambiguous whether discovery action or unread count; not a hard failure. Screen 06.
+- Previously known: default mobile sheet is cramped with fixed composer/footer; Expand was visible, labeled and made Board immediately usable. Screens 13,14. Not a newly observed functional blocker; explicit preference already persisted.
+- Larger ongoing design critique: only supported findings shown in report, so valid partial filing still feels checklist-like; board and second pass are optional. Preserve deliberate partial report and avoid unsupported accusation or arbitrary grading. Mina's referral felt authentically useful and unlocked new route. Screens 17–19,22–25.
+
+No new code changes in this playtest. Player observations are simulated first-time agent QA, not a human study or proof of universal engagement.

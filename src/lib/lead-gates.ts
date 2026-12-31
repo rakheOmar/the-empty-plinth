@@ -135,15 +135,15 @@ const LEAD_PRESENTATION: Record<string, LeadPresentation> = {
   archive: {
     group: 'custody',
     gate: defineGate({
-      prompt: 'Which reel on the running order follows the donor tribute?',
-      sourceIds: ['program'],
-      reviewHint: 'Check the approved sequence and the archive reel reference, not the delivery receipt or custody tie.',
+      prompt: 'What should you check in the archive after comparing the approved running order with the bulletin?',
+      sourceIds: ['program', 'bulletin'],
+      reviewHint: 'One record tells you what was approved and who can change it; the other reports what allegedly happened to the capsule. Does either establish that the recording should be removed?',
       options: [
-        { id: 'reyes', label: 'R-1976-04' },
-        { id: 'receipt', label: 'M-418' },
-        { id: 'tie', label: 'S-441' },
+        { id: 'reyes', label: 'Check R-1976-04. The bulletin reports a loss but records no authorized change to the program.' },
+        { id: 'receipt', label: 'Skip R-1976-04. Treat the bulletin as authorization to remove the recording from the program.' },
+        { id: 'tie', label: 'Skip R-1976-04. Treat the reported loss as proof the recording cannot be recovered.' },
       ],
-      answers: { 'reyes': ['program'] },
+      answers: { 'reyes': ['program', 'bulletin'] },
     }),
   },
 };

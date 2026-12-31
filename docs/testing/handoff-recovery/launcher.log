@@ -1,0 +1,22 @@
+0.00.136.741 I srv  llama_server: initializing ...
+0.00.136.818 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.138.034 I srv  init_listene: The UI is disabled
+0.00.138.051 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.138.798 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.144.822 I srv    load_model: loading model '/workspace/scratch/26ebbbd6b481/toolchain/models/Minico-M2.1-1.7B-Q4_K_M.gguf'
+The Empty Plinth local production server: http://127.0.0.1:4178/
+0.09.930.165 I cmn          init: llama threadpool init, n_threads = 4
+0.10.579.968 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.10.586.927 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.10.587.053 I srv  server_run_i: model loaded
+0.10.587.447 I srv  server_on_li: listening on http://127.0.0.1:8088
+1.16.409.813 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.16.414.061 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.24.531.291 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    311, progress = 0.99, t =   8.12 s / 38.32 tokens per second
+1.30.819.197 I slot print_timing: id  0 | task 0 | prompt eval time =    8558.26 ms /   315 tokens (   27.17 ms per token,    36.81 tokens per second)
+1.30.819.213 I slot print_timing: id  0 | task 0 |        eval time =    5846.15 ms /    35 tokens (  171.95 ms per token,     5.82 tokens per second)
+1.30.819.214 I slot print_timing: id  0 | task 0 |       total time =   14404.41 ms /   350 tokens
+1.30.819.225 I slot print_timing: id  0 | task 0 |    graphs reused =         34
+1.30.819.225 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.30.819.348 I slot      release: id  0 | task 0 | stop processing: n_tokens = 349, truncated = 0
+1.31.353.318 I srv    operator(): operator(): cleaning up before exit...

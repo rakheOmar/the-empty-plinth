@@ -1,0 +1,4 @@
+PASS Actual WebGL draws, full desk view, notebook collapsed
+PASS Genuine raycast tooltip and pointer cursor at actual viewport point
+PASS Trusted canvas click/tap routed to Board, opened notebook and focused panel without journal mutation
+PASS Actual WebGL draw after route change; no model/external/page errors

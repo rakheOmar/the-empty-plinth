@@ -1,0 +1,57 @@
+# The Empty Plinth: engineering and demo handoff
+
+Status at verified runtime commit `c5511b6`, 30 December 2026 IST. This is a private working project, not a publicly deployed or submitted entry.
+
+## What works
+
+- A complete independently playable documentary mystery, five supported finding paths, plus optional genuine Minico interviews, referrals, an explicit second pass, recorded testimony comparison, sketches and report preview/filing. Blood fixes the evidence/proof semantics; generated dialogue is validated before committing.
+- The ten-character runtime cast, 3D room/props and lightweight archive stills remain available. Mobile notebook layout, expandable reading, focus, motion preferences, sound activation/muting, loading cancellation, retry and record navigation have actual browser evidence. The runtime cast has not been replaced by a new speculative art pipeline.
+- Exact accepted-action local autosave, reload, closed-report navigation and protected private addendum; unsupported clues/identities are not silently promoted into public fact.
+- Seven independent simulated first-time players actually interacted with a production browser and genuine native model, not canned answers. The sixth collected all 18 records, sent two actual generations and filed all five findings. Their criticisms drove specific fixes (see [changelog](OVERNIGHT-CHANGELOG.md)): multi-record access, waiting-time preparation without committing, exact proof citations, final chronology and cross-record archive inference.
+
+## Run it locally (Linux x86_64)
+
+Install Bun **1.5.0**. From the extracted/checked-out project root:
+
+```bash
+TOOLCHAIN_ROOT="$(cd .. && pwd)/toolchain"
+bash tools/minico/setup-minico.sh "$TOOLCHAIN_ROOT"
+bun install --frozen-lockfile
+bun run build:local
+TOOLCHAIN_ROOT="$TOOLCHAIN_ROOT" bash tools/deploy/run-local.sh
+```
+
+Open `http://127.0.0.1:4173`; append `?render=static` for the lightweight mode. The documentary game can open while the authentic model warms. Wait for actual **Minico ready** before sending an interview question. Ctrl+C stops both owned servers. Do not also start another model on the same port. The model is separately downloaded and verified (1,099,628,736 B, pinned SHA-256), not bundled. The compiled WASM is included; no Blood compiler needed to play. See [model setup](../tools/minico/README.md), [production runner](../tools/deploy/README.md), and [optional Windows GPU setup](../tools/minico/WINDOWS.md).
+
+For documentary-only local work, `bun install --frozen-lockfile && bun run dev`, then open `http://127.0.0.1:5173`. For Windows use the pinned native model guide and `bun tools/deploy/serve.mjs` after building, not the Linux shell launcher.
+
+## Measured improvements (not multiplied together)
+
+| Workload | Before → after |
+| --- | --- |
+| Four actual local launches: initial HTTP | 12.199 → 0.550 s (22.17×) |
+| Same launch experiment: playable intro | 12.918 → 1.303 s (9.91×) |
+| Actual throttled cold first cue | 10.05× faster; ambience 14.58× |
+| Long legal synthetic Blood notebook work | 55.05× at 400 turns; 5.74× at 10 turns |
+| Actual 511-record synthetic history browser layout | 2,410 → 427 ms (5.64×) |
+| Throttled cold JS/CSS/WASM production transfer | 1,300,200 → 357,000 B (−72.54%) |
+| Slow mobile actor change | 20.368 → 10.267 s (1.98×); abandoned bytes 936,514 → 0 |
+| Initial 3D model wire bytes, same decoded SHA | 6,190,436 → 3,276,956 B (−47.06%) |
+
+See the [performance scorecard](PERFORMANCE-SCORECARD.md) for raw experiment links and scope. No whole-app multiplier, no established Minico inference speed gain. Actual shared-VM native turns vary and can take tens of seconds. Rejected benchmarks and prompt experiments are retained rather than merged for the sake of a number.
+
+## Verification and important remaining issues
+
+355 Vitest tests passed (one opt-in stress case skipped in ordinary suite, previously passed separately), TypeScript and local production build passed; seven separate Bun HTTP tests, 83 assertions. Actual player, compressed network, fresh retry, dropped connection, offline filing and restore tests are linked in the [changelog](OVERNIGHT-CHANGELOG.md). Tests are not proof of every device or visual condition.
+
+The single-player mystery does not have a server account/database workload. CPU inference can be slow and replies can remain evasive; no unmeasured claim that the mystery no longer feels guided. Physical Windows GPU execution and full physical-device visual acceptance remain unverified. Actual native WebGL draws, asset identity and direct desktop mouse/mobile touch raycast through the authored reconstruction board were verified; after the raycast, software compositor screenshots timed out ([direct 3D QA](testing/direct-3d-pointer/README.md)). Runtime GLBs/audio masters and installed design skills are included. Editable Blender authoring scenes/factory are not present in this source snapshot; retain any original separate art archive.
+
+## Submission
+
+The [official rules](https://hackathon.mincoffical.codes/rules) and [entry form](https://hackathon.mincoffical.codes/enter) were checked 30 December: deadline 1 January 2027, 10:29 AM IST. A judge-accessible working URL with genuine Minico remains the major release gap. Current launch is loopback only by design. Static-only hosting is insufficient for live inference; public TLS, access/rate/capacity controls and a tested externally reachable model-backed turn remain required. No deployment, account creation, billing, public push or submission has been performed.
+
+Use the [four-minute spoiler-light walkthrough](HACKATHON-DEMO.md), not a scripted model reply. A referral is optional; neutral/identical answers are valid. Show actual collected evidence, actual live response, compare the same question with additional evidence, preview a supported conclusion and its inline citation. No need to reveal the full answer.
+
+A separate clean checkout recovered from the full 1f08d77 and incremental c5511b6 Git bundles was actually rebuilt with the identical locked dependencies, then played from fresh browsers: all five documentary findings filed/reloaded correctly and a genuine separate Minico question accepted in 14.645 seconds. See [recovery QA](testing/handoff-recovery/README.md). The dependency directory was copied from the already installed verified original, not a fresh network install.
+
+Seventh blind mobile player filed four supported findings with two genuine model turns and a real Mina referral; new issue was accidentally carrying prior witness attachments, not a new notebook navigation blocker. [Playtest 07](design-research/playtests/live-novice-07.md).

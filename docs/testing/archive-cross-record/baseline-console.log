@@ -1,0 +1,23 @@
+{
+  "arm": "baseline",
+  "status": "passed",
+  "checks": [
+    "Baseline literal reel recall asks only running order",
+    "Archive accepted exactly original search action",
+    "Actual original archive evidence earned only after deduction",
+    "No model, errors, external or overflow"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "prompt": "Which reel on the running order follows the donor tribute?",
+  "sources": [
+    "Clerk's running order\n\nFounding donor tribute, then unsealing of TC-1976 and playback of Edna Reyes's reel R-1976-04. Only the clerk can authorize a change."
+  ],
+  "options": [
+    "R-1976-04",
+    "M-418",
+    "S-441"
+  ],
+  "discovery": "1 new exhibit\nFOUND\nDonor objection and archive transcript\n\n07:48. Donor's office objects to the unedited R-1976-04 reel in the signed running order. Reyes describes unpaid night cleaners and a grievance absent from the official minutes.\n\nLimit of proof\nObjection alone does not prove a funding threat.\n\nOpen in Evidence\nAttach & ask"
+}

@@ -34,6 +34,19 @@ function notebookWith(overrides: Partial<Notebook> = {}): Notebook {
 }
 
 describe('lead-gates', () => {
+  it('requires comparing the approved program and disputed bulletin rather than recalling a reel ID', () => {
+    const card=(id:string)=>({id,title:id,text:'Collected record',facts:[]});
+    const gate=LEAD_GATES.archive;
+    expect(gate.sourceIds).toEqual(['program','bulletin']);
+    expect(gate.options.every(option=>option.label.includes('R-1976-04'))).toBe(true);
+    expect(gate.validate('reyes',notebookWith({cards:[card('program')]}))).toBe(false);
+    expect(gate.validate('reyes',notebookWith({cards:[card('bulletin')]}))).toBe(false);
+    const both=notebookWith({cards:[card('program'),card('bulletin')]});
+    expect(gate.validate('reyes',both)).toBe(true);
+    expect(gate.validate('receipt',both)).toBe(false);
+    expect(gate.validate('tie',both)).toBe(false);
+  });
+
   it('clarifies the custody-copy request without changing either documentary path', () => {
     const card=(id:string)=>({id,title:id,text:'Collected record',facts:[]});
     const gate=LEAD_GATES.clerk;
