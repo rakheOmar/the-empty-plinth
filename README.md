@@ -34,7 +34,7 @@ On mobile, swipe the notebook tab rail or use Expand for more reading space. Sti
 
 ## Live witness AI (Minico)
 
-Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline. For reproducible Linux local installation (pinned GGUF and llama.cpp checksums), see [verified Minico setup](tools/minico/README.md). For production reverse-proxy setup, environment variables, and error handling, see [Minico deployment](docs/refactor/services.md).
+Serve the [Minico M2.1 Q4_K_M GGUF](https://huggingface.co/Mincofficial/Minico-M2.1-1.7B-GGUF) with `llama-server` on `http://127.0.0.1:8080` (proxied at `/minico` by Vite). The documentary investigation remains fully playable when Minico is offline. For reproducible Linux local installation (pinned GGUF and llama.cpp checksums), see [verified Minico setup](tools/minico/README.md). If you choose to play locally on a Windows NVIDIA laptop, see the [optional pinned Windows setup](tools/minico/WINDOWS.md) (upstream artifact hashes verified; physical Windows runtime untested). For production reverse-proxy setup, environment variables, and error handling, see [Minico deployment](docs/refactor/services.md).
 
 ## Tests & build
 
@@ -55,4 +55,4 @@ blood build second_statement --emit cdylib --target wasm32 -o build/engine.wasm
 
 For an optional native CLI, run `blood build second_statement.main -o build/engine` on Linux, or use `build/engine.exe` on Windows. The native executable is not required by the web app, but the native parity tests require a current executable for your OS. Rebuild it from current source rather than relying on the legacy Windows binary.
 
-Start with the [overnight change summary](docs/OVERNIGHT-CHANGELOG.md), [refactor decisions](docs/refactor/DECISIONS.md) and [verified backup recovery](docs/recovery/LOCAL-HISTORY.md). Raw performance and rejected experiment artifacts under `docs/` are evidence for reproduction, not runtime modules; read their README summaries first unless investigating the exact measurement.
+Start with the [overnight change summary](docs/OVERNIGHT-CHANGELOG.md), [measured performance scorecard](docs/PERFORMANCE-SCORECARD.md), [refactor decisions](docs/refactor/DECISIONS.md) and [verified backup recovery](docs/recovery/LOCAL-HISTORY.md). Raw performance and rejected experiment artifacts under `docs/` are evidence for reproduction, not runtime modules; read their README summaries first unless investigating the exact measurement.
