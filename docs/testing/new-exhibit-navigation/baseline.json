@@ -1,0 +1,31 @@
+{
+  "arm": "baseline",
+  "status": "passed",
+  "checks": [
+    "Exactly one visible search accepted",
+    "Three record links hidden by default and generic first opens only first",
+    "Generic opens first observed record",
+    "No unexpected errors or external/model requests"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0,
+  "initial": {
+    "open": false,
+    "visible": [
+      {
+        "title": "Alarm and morning roster",
+        "visible": false
+      },
+      {
+        "title": "West door and annunciator log",
+        "visible": false
+      },
+      {
+        "title": "Signed duty sheet",
+        "visible": false
+      }
+    ],
+    "generic": true
+  }
+}

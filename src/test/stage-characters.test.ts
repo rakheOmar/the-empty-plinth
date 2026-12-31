@@ -554,6 +554,53 @@ describe('stage presentation and lifecycle', () => {
     stage.dispose();
   });
 
+  it('explicit Still cancels pending room transfer, clears progress and permits a fresh 3D choice', async () => {
+    const warning=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    state.roomFetch.mockImplementationOnce((_path:string,init:RequestInit)=>new Promise((_resolve,reject)=>init.signal!.addEventListener('abort',()=>reject(new Error('aborted')))));
+    const {stage,modes,progress,live}=setup();
+    const signal=state.roomFetch.mock.calls[0][1].signal;
+    stage.setRenderMode('static');
+    expect(signal.aborted).toBe(true);
+    expect(progress.at(-1)).toBe('');
+    expect(modes.at(-1)).toBe('static');
+    expect(state.roomParse).not.toHaveBeenCalled();
+    stage.setRenderMode('3d');
+    await live.promise;
+    expect(requests('/assets/desk-mobile.glb')).toBe(2);
+    expect(state.roomFetch.mock.calls[1][1].signal).not.toBe(signal);
+    expect(modes.at(-1)).toBe('3d');
+    expect(warning).not.toHaveBeenCalled();
+    stage.dispose();
+  });
+
+  it('explicit Still cancels pending initial actor; new selection remains offline until fresh 3D', async () => {
+    const warning=vi.spyOn(console,'warn').mockImplementation(()=>{});
+    const june=deferred<ReturnType<typeof model>>();
+    state.load.mockImplementation(path=>path.includes('june-')?june.promise:Promise.resolve(model(path)));
+    const {stage,modes,progress,live}=setup();
+    await stage.updatePresentation({route:'cast',character:'june',mood:'neutral',board:{}});
+    await vi.waitFor(()=>expect(parsed('/cast/june-mobile.glb')).toBe(1));
+    const signal=state.actorFetch.mock.calls.find(([path])=>path==='/cast/june-mobile.glb')![1].signal;
+    stage.setRenderMode('static');
+    expect(signal.aborted).toBe(true);
+    expect(progress.at(-1)).toBe('');
+    expect(modes.at(-1)).toBe('static');
+    await stage.updatePresentation({route:'cast',character:'sato',mood:'neutral',board:{}});
+    expect(requests('/cast/sato-mobile.glb')).toBe(0);
+    stage.setRenderMode('3d');
+    await live.promise;
+    expect(requests('/assets/desk-mobile.glb')).toBe(2);
+    expect(requests('/cast/sato-mobile.glb')).toBe(1);
+    expect(active('sato')).toBeDefined();
+    const stale=model('june'), cleaned=vi.spyOn(stale.mesh.geometry,'dispose');
+    june.resolve(stale);
+    await vi.waitFor(()=>expect(cleaned).toHaveBeenCalledTimes(1));
+    expect(active('june')).toBeUndefined();
+    expect(active('sato')).toBeDefined();
+    expect(warning).not.toHaveBeenCalled();
+    stage.dispose();
+  });
+
   it('aborts a pending room download on disposal without publishing fallback', async () => {
     const warning=vi.spyOn(console,'warn').mockImplementation(()=>{});
     const stopped=deferred<void>();

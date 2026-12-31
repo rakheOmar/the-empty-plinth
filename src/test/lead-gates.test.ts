@@ -34,6 +34,22 @@ function notebookWith(overrides: Partial<Notebook> = {}): Notebook {
 }
 
 describe('lead-gates', () => {
+  it('clarifies the custody-copy request without changing either documentary path', () => {
+    const card=(id:string)=>({id,title:id,text:'Collected record',facts:[]});
+    const gate=LEAD_GATES.clerk;
+    expect(gate.prompt).toContain('reason to check who had custody');
+    expect(gate.sourceIds).toEqual(['transfer','bulletin']);
+    expect(gate.validate('transfer',notebookWith({cards:[card('transfer')]}))).toBe(true);
+    expect(gate.validate('bulletin',notebookWith({cards:[card('bulletin')]}))).toBe(true);
+    const both=notebookWith({cards:[card('transfer'),card('bulletin'),card('accession')]});
+    expect(gate.validate('transfer',both)).toBe(true);
+    expect(gate.validate('bulletin',both)).toBe(true);
+    expect(gate.validate('accession',both)).toBe(false);
+    const neither=notebookWith({cards:[card('accession')]});
+    expect(gate.validate('transfer',neither)).toBe(false);
+    expect(gate.validate('bulletin',neither)).toBe(false);
+  });
+
   it('hides spoiler labels on key leads', () => {
     expect(getLeadDisplayTitle({ id: 'crate-11', title: 'Inspect tie S-441' })).not.toMatch(/S-441|11/);
     expect(getLeadDisplayTitle({ id: 'security', title: 'Check door records' })).toBe(

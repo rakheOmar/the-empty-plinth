@@ -7,6 +7,7 @@ import { CompareView } from '@/components/CompareView';
 import { focusFreshReportPreview, ReportActions, ReportView } from '@/components/ReportView';
 import { TimelineView } from '@/components/TimelineView';
 import { ALL_SLOT_IDS } from '@/lib/constants';
+import { reportProofExhibits } from '@/lib/report-proof';
 import { caseFile, openBloodWasm } from '@/lib/blood-engine';
 import type { EngineState, Notebook, Report, TimelineItem } from '@/types/game';
 
@@ -29,6 +30,50 @@ const compare = (notebook: Notebook | null, witness: 'arthur' | 'june' = 'arthur
 }));
 
 describe('record notebook views', () => {
+  it('derives complete citing chains only from authored finding prerequisites and current public exhibits', () => {
+    const cards=caseFile.cards.map(card=>({id:card.id,title:card.title,text:card.text,facts:[]}));
+    const findings=caseFile.findings.map(f=>({id:f.id,title:f.text,available:true,blocked:false,status:f.proof,proof:f.proof}));
+    const report: Report={headline:caseFile.findings.map(f=>`${f.id} [${f.proof}] — ${f.text}`)};
+    const notebook=fixture({cards:cards.filter(c=>c.id!=='correction'),findings});
+    const ids=(id:string,n=notebook,r=report)=>reportProofExhibits(n,r,id).map(c=>c.id);
+    expect(ids('recovery')).toEqual(['transfer','seal']);
+    expect(ids('door')).toEqual(['duty','door','panel','alley','urn']);
+    expect(ids('public-june')).toEqual(['apprentice-key','panel','alley','runner']);
+    expect(ids('custody')).toEqual(['handoff','bulletin']);
+    expect(ids('motive')).toEqual(['handoff','bulletin','reyes-draft','donor-letter']);
+    expect(ids('door',fixture({...notebook,cards:notebook.cards.filter(c=>c.id!=='panel')}))).toEqual([]);
+    expect(ids('public-june',fixture({...notebook,cards:notebook.cards.filter(c=>c.id!=='runner')}))).toEqual([]);
+    expect(ids('public-june',fixture({...notebook,cards,protected:true}))).toEqual([]);
+    expect(ids('public-june',fixture({...notebook,cards}),{...report,private_note:'Private record'})).toEqual([]);
+    expect(ids('motive',notebook,{headline:[report.headline![0]]})).toEqual([]);
+    expect(reportProofExhibits(null,report,'recovery')).toEqual([]);
+    expect(ids('unknown')).toEqual([]);
+  });
+
+  it('shows selected preview and filed citations, expands longer chains, and never cites private material', () => {
+    const cards=caseFile.cards.map(card=>({id:card.id,title:card.title,text:card.text,facts:[]}));
+    const findings=caseFile.findings.map(f=>({id:f.id,title:f.text,available:true,blocked:false,status:f.proof,proof:f.proof}));
+    const notebook=fixture({cards,findings});
+    const recovery=caseFile.findings.find(f=>f.id==='recovery')!, door=caseFile.findings.find(f=>f.id==='door')!;
+    const report:Report={filed:false,headline:[`${recovery.id} [${recovery.proof}] — ${recovery.text}`,`${door.id} [${door.proof}] — ${door.text}`,'Signed admission: an existing admission.'],private_note:'Confidential record.'};
+    const props={notebook,selectedFindings:['recovery','door'],archivedReport:null,onToggleFinding:vi.fn(),onOpenEvidence:vi.fn()};
+    const preview=renderToStaticMarkup(createElement(ReportView,{...props,draftReport:{findings:['recovery','door'],report}}));
+    expect(preview).toContain('Open supporting exhibit: Maintenance carbon #47');
+    expect(preview).toContain('Open supporting exhibit: Crate #11 inspection');
+    expect(preview).toContain('3 more supporting exhibits');
+    expect(preview).toContain('Open supporting exhibit: Coat-rack carton and receipt');
+    expect(preview).not.toContain('Open supporting exhibit: June');
+    expect(preview).not.toContain('Open supporting exhibit: Conditional sponsorship letter');
+    expect(preview.match(/Open supporting exhibit:/g)).toHaveLength(7);
+    const filed=renderToStaticMarkup(createElement(ReportView,{...props,archivedReport:{...report,filed:true}}));
+    expect(filed.match(/Open supporting exhibit:/g)).toHaveLength(7);
+    const stale=renderToStaticMarkup(createElement(ReportView,{...props,selectedFindings:['recovery'],draftReport:{findings:['recovery','door'],report}}));
+    expect(stale).not.toContain('Open supporting exhibit:');
+    const failedProjection=renderToStaticMarkup(createElement(ReportView,{...props,notebook:null,archivedReport:{...report,filed:true}}));
+    expect(failedProjection).not.toContain('Open supporting exhibit:');
+    expect(failedProjection).toContain('Confidential record.');
+  });
+
   it('gives partial closure without implying unfiled findings or revealing a protected identity', () => {
     const report = { filed: true, headline: ['door [Corroborated] — The shift sheet was inaccurate.'], open: ['recovery', 'custody', 'motive'], private_note: 'Confidential record.' };
     const html = renderToStaticMarkup(createElement(ReportView, {

@@ -1878,6 +1878,13 @@
 .reconstruction-proof-choice svg { display: block !important; flex-shrink: 0; }
 .reconstruction-open-leads { min-height: 44px; justify-content: flex-start; padding-inline: 4px; }
 
+.discovery-quick-links { display: grid; gap: 1px; border-block: 1px solid var(--record-rule, #d6c9ae); }
+.lead-register .discovery-quick-links .discovery-record-link {
+  min-height: 44px;
+  padding: 5px 8px;
+  font: 600 13px/1.3 var(--record-small, var(--reading-font));
+}
+.discovery-quick-links .discovery-record-link + .discovery-record-link { border-top: 1px solid var(--record-rule, #d6c9ae); }
 .discovery-details > summary {
   display: flex;
   align-items: center;

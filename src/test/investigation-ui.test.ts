@@ -146,9 +146,17 @@ describe('investigation affordances', () => {
     expect(html).toContain('<details class="discovery-details" open="">');
     expect(html).toContain('Collected record');
     expect(html).toContain('Completed searches are filed in Evidence.');
-    const multi = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card, { ...card, id: 'duty', title: 'Duty sheet' }] } });
+    const multi = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card, { ...card, id: 'duty', title: 'Duty sheet' }, { ...card, id: 'overnight', title: 'Alarm and morning roster' }] } });
     expect(multi).toContain('<details class="discovery-details">');
-    expect(multi).toContain('Read 2 new records');
+    expect(multi).toContain('Read 3 new records');
+    const links=multi.split('<details class="discovery-details">')[0];
+    for (const title of [card.title,'Duty sheet','Alarm and morning roster']) {
+      expect(links).toContain(`aria-label="Open exhibit: ${title}"`);
+      expect(multi.split(`aria-label="Open exhibit: ${title}"`)).toHaveLength(2);
+    }
+    expect(multi).not.toContain('Open in Evidence');
+    expect(multi).toContain('Attach &amp; ask');
+    expect(multi).toContain('Collected record');
   });
 });
 

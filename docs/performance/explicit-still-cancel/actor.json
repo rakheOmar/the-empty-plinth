@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "requests": [
+    {
+      "id": "67.24",
+      "path": "/assets/desk-mobile.glb",
+      "start": 12671,
+      "bytes": 1896586,
+      "end": 13620
+    },
+    {
+      "id": "67.39",
+      "path": "/cast/witness-june-mobile.glb",
+      "start": 14342,
+      "bytes": 153748,
+      "end": 17125,
+      "failed": "net::ERR_ABORTED",
+      "canceled": true
+    },
+    {
+      "id": "67.40",
+      "path": "/assets/desk-mobile.glb",
+      "start": 19689,
+      "bytes": 1896586,
+      "end": 21090
+    },
+    {
+      "id": "67.55",
+      "path": "/cast/witness-sato-mobile.glb",
+      "start": 22066,
+      "bytes": 808206,
+      "end": 22659
+    }
+  ],
+  "events": [
+    {
+      "label": "June partial while 3D starting",
+      "ms": 16741,
+      "live": false,
+      "draws": 68,
+      "progress": "Loading model…",
+      "heading": "June Bell",
+      "stillSelected": "true",
+      "requests": [
+        {
+          "id": "67.24",
+          "path": "/assets/desk-mobile.glb",
+          "start": 12671,
+          "bytes": 1896586,
+          "end": 13620
+        },
+        {
+          "id": "67.39",
+          "path": "/cast/witness-june-mobile.glb",
+          "start": 14342,
+          "bytes": 138748
+        }
+      ]
+    },
+    {
+      "label": "Still explicitly activated by keyboard",
+      "ms": 17308,
+      "live": false,
+      "draws": 68,
+      "progress": "",
+      "heading": "June Bell",
+      "stillSelected": "true",
+      "requests": [
+        {
+          "id": "67.24",
+          "path": "/assets/desk-mobile.glb",
+          "start": 12671,
+          "bytes": 1896586,
+          "end": 13620
+        },
+        {
+          "id": "67.39",
+          "path": "/cast/witness-june-mobile.glb",
+          "start": 14342,
+          "bytes": 153748,
+          "end": 17125,
+          "failed": "net::ERR_ABORTED",
+          "canceled": true
+        }
+      ]
+    },
+    {
+      "label": "selected Sato in Still",
+      "ms": 18722,
+      "live": false,
+      "draws": 68,
+      "progress": "",
+      "heading": "Mina Sato",
+      "stillSelected": "true",
+      "requests": [
+        {
+          "id": "67.24",
+          "path": "/assets/desk-mobile.glb",
+          "start": 12671,
+          "bytes": 1896586,
+          "end": 13620
+        },
+        {
+          "id": "67.39",
+          "path": "/cast/witness-june-mobile.glb",
+          "start": 14342,
+          "bytes": 153748,
+          "end": 17125,
+          "failed": "net::ERR_ABORTED",
+          "canceled": true
+        }
+      ]
+    },
+    {
+      "label": "fresh live Sato",
+      "ms": 26563,
+      "live": true,
+      "draws": 150,
+      "progress": "",
+      "heading": "Mina Sato",
+      "stillSelected": "false",
+      "requests": [
+        {
+          "id": "67.24",
+          "path": "/assets/desk-mobile.glb",
+          "start": 12671,
+          "bytes": 1896586,
+          "end": 13620
+        },
+        {
+          "id": "67.39",
+          "path": "/cast/witness-june-mobile.glb",
+          "start": 14342,
+          "bytes": 153748,
+          "end": 17125,
+          "failed": "net::ERR_ABORTED",
+          "canceled": true
+        },
+        {
+          "id": "67.40",
+          "path": "/assets/desk-mobile.glb",
+          "start": 19689,
+          "bytes": 1896586,
+          "end": 21090
+        },
+        {
+          "id": "67.55",
+          "path": "/cast/witness-sato-mobile.glb",
+          "start": 22066,
+          "bytes": 808206,
+          "end": 22659
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": []
+}

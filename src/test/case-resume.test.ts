@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { caseFile, createBloodEngine } from '@/lib/blood-engine';
 import { CASE_SAVE_KEY, caseRulesFingerprint, openCaseJournal, type CaseStorage, type SaveLocation } from '@/lib/case-journal';
+import { reportProofExhibits } from '@/lib/report-proof';
 import { runInterviewTurn } from '@/lib/minico-client';
 import { canStartAsync, canStartNewCase, createInitialState, gameReducer, isCaseClosed, type GameEvent } from '@/state/game-machine';
 import { createGameOperations } from '@/state/game-operations';
@@ -173,13 +174,18 @@ describe('actual WASM save and replay', () => {
     source.decline();
     for (const lead of ['runner', 'maintenance', 'annex', 'crate-11', 'press', 'clerk', 'archive', 'donor']) source.search(lead);
     const findings = caseFile.findings.map(finding => finding.id);
+    const draft=source.preview(findings);
+    const priorCitations=findings.map(id=>reportProofExhibits(source.getNotebook('arthur',null),draft,id).map(c=>c.id));
+    expect(priorCitations).toEqual([['transfer','seal'],['duty','door','panel','alley','urn'],['apprentice-key','panel','alley','runner'],['handoff','bulletin'],['handoff','bulletin','reyes-draft','donor-letter']]);
     const { report } = source.file(findings);
+    expect(findings.map(id=>reportProofExhibits(source.getNotebook('arthur',report),report,id).map(c=>c.id))).toEqual(priorCitations);
     expect(report.headline).toHaveLength(findings.length);
     expect(report.private_note ?? '').toBe('');
     const resumed = await engine(storage);
     expect(resumed.getResumeInfo().filedReport).toEqual(report);
     expect(resumed.getState()).toEqual(source.getState());
     expect(resumed.getState().protected).not.toBe(true);
+    expect(findings.map(id=>reportProofExhibits(resumed.getNotebook('arthur',report),report,id).map(c=>c.id))).toEqual(priorCitations);
 
     const saved = values.get(CASE_SAVE_KEY)!;
     const trailing = rewriteChecksum(saved, payload => payload.commands.push({ op: 'search', id: 'security' }));

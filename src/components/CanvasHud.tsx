@@ -79,14 +79,11 @@ export function CanvasHud({
           type="single"
           spacing={1}
           value={renderMode}
-          onValueChange={(next) => {
-            if (next === '3d' || next === 'static') onSetRenderMode(next);
-          }}
           className="hud-seg"
           aria-label="Render mode"
         >
-          <ToggleGroupItem value="3d" id="mode-3d" className="hud-seg-item" title="Live 3D scene">3D</ToggleGroupItem>
-          <ToggleGroupItem value="static" id="mode-static" className="hud-seg-item" title="Fixed-camera still">Still</ToggleGroupItem>
+          <ToggleGroupItem value="3d" id="mode-3d" className="hud-seg-item" title="Live 3D scene" onClick={() => onSetRenderMode('3d')}>3D</ToggleGroupItem>
+          <ToggleGroupItem value="static" id="mode-static" className="hud-seg-item" title="Fixed-camera still; cancel pending 3D" onClick={() => onSetRenderMode('static')}>Still</ToggleGroupItem>
         </ToggleGroup>
       </div>
       <div className="hud-context" data-visible={contextVisible}>

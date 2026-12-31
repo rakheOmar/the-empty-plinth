@@ -3,7 +3,8 @@ import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CaretRight, Check, Lock } from '@/components/Icons';
 import { FINDING_LABELS } from '@/lib/constants';
-import type { Notebook, Report } from '@/types/game';
+import { reportProofExhibits } from '@/lib/report-proof';
+import type { Card, Notebook, Report } from '@/types/game';
 import type { ReportDraft } from '@/state/game-machine';
 import '@/styles/polish-records.css';
 
@@ -13,6 +14,7 @@ export interface ReportViewProps {
   archivedReport: Report | null;
   draftReport?: ReportDraft | null;
   onToggleFinding: (findingId: string) => void;
+  onOpenEvidence?: (cardId: string) => void;
   onStartNewCase?: () => void;
   newCaseDisabled?: boolean;
 }
@@ -54,7 +56,27 @@ function CaseCloseout({ report, onStartNewCase, newCaseDisabled }: { report: Rep
   );
 }
 
-function ReportEntry({ line }: { line: string }) {
+function SupportingExhibits({ cards, onOpenEvidence }: { cards: Card[]; onOpenEvidence?: (id: string) => void }) {
+  if (!cards.length) return null;
+  const exhibit = (card: Card) => onOpenEvidence ? (
+    <button key={card.id} type="button" className="case-proof-link" onClick={() => onOpenEvidence(card.id)} aria-label={`Open supporting exhibit: ${card.title}`}>
+      <span>{card.title}</span><CaretRight size={12} aria-hidden="true" />
+    </button>
+  ) : <span key={card.id} className="case-proof-title">{card.title}</span>;
+  const primary = cards.slice(0, 2), extra = cards.slice(2);
+  return (
+    <div className="case-proof-citations">
+      <span className="case-proof-label">Supporting exhibits · {cards.length}</span>
+      <div className="case-proof-links">{primary.map(exhibit)}</div>
+      {extra.length > 0 && <details className="case-proof-more">
+        <summary><CaretRight size={12} aria-hidden="true" /> {extra.length} more supporting {extra.length === 1 ? 'exhibit' : 'exhibits'}</summary>
+        <div className="case-proof-links">{extra.map(exhibit)}</div>
+      </details>}
+    </div>
+  );
+}
+
+function ReportEntry({ line, report, notebook, onOpenEvidence }: { line: string; report: Report; notebook: Notebook | null; onOpenEvidence?: (id: string) => void }) {
   const finding = /^([^ ]+) \[([^\]]+)\] — (.+)$/s.exec(line);
   if (finding) {
     const [, id, proof, text] = finding;
@@ -65,6 +87,7 @@ function ReportEntry({ line }: { line: string }) {
           <span>{proof}</span>
         </div>
         <p>{text}</p>
+        <SupportingExhibits cards={reportProofExhibits(notebook, report, id)} onOpenEvidence={onOpenEvidence} />
       </li>
     );
   }
@@ -77,7 +100,7 @@ function ReportEntry({ line }: { line: string }) {
   );
 }
 
-function ReportDocument({ report, previewHeadingRef }: { report: Report; previewHeadingRef?: Ref<HTMLHeadingElement> }) {
+function ReportDocument({ report, notebook, onOpenEvidence, previewHeadingRef }: { report: Report; notebook: Notebook | null; onOpenEvidence?: (id: string) => void; previewHeadingRef?: Ref<HTMLHeadingElement> }) {
   const heading = report.filed ? 'Official record' : 'Last draft preview';
   return (
     <article className="narrative-paper case-report-document" aria-label={heading}>
@@ -91,7 +114,7 @@ function ReportDocument({ report, previewHeadingRef }: { report: Report; preview
       </header>
       <ol className="case-report-entries">
         {(report.headline ?? []).map((line, index) => (
-          <ReportEntry key={`${index}-${line}`} line={line} />
+          <ReportEntry key={`${index}-${line}`} line={line} report={report} notebook={notebook} onOpenEvidence={onOpenEvidence} />
         ))}
       </ol>
       {report.private_note && (
@@ -118,6 +141,7 @@ export function ReportView({
   archivedReport,
   draftReport = null,
   onToggleFinding,
+  onOpenEvidence,
   onStartNewCase,
   newCaseDisabled,
 }: ReportViewProps) {
@@ -147,14 +171,14 @@ export function ReportView({
       <section className="narrative-view narrative-report case-report" aria-label="Filed public report">
         {report?.filed ? <>
           <CaseCloseout report={report} onStartNewCase={onStartNewCase} newCaseDisabled={newCaseDisabled} />
-          <ReportDocument report={report} />
+          <ReportDocument report={report} notebook={notebook} onOpenEvidence={onOpenEvidence} />
         </> : <div className="case-report-no-findings" role="status">Case closed. The filed document is not yet available to display.</div>}
       </section>
     );
   }
   return (
     <section className="narrative-view narrative-report case-report" aria-label="Public report findings and document">
-      {hasReportBody && preview && <ReportDocument report={preview} previewHeadingRef={previewHeadingRef} />}
+      {hasReportBody && preview && <ReportDocument report={preview} notebook={notebook} onOpenEvidence={onOpenEvidence} previewHeadingRef={previewHeadingRef} />}
       {!hasReportBody && notebook?.report?.private_note && (
         <section className="case-private-addendum" aria-label="Private addendum">
           <header><Lock size={16} aria-hidden="true" /><h3>Private addendum (not public)</h3></header>

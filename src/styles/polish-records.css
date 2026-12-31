@@ -323,6 +323,34 @@
   color: var(--record-ink);
   overflow-wrap: anywhere;
 }
+.case-proof-citations { display: grid; gap: 4px; min-width: 0; }
+.case-proof-label { font: 650 10px/1.4 var(--record-small); letter-spacing: .04em; color: var(--record-secondary); }
+.case-proof-links { display: flex; flex-wrap: wrap; gap: 4px 7px; min-width: 0; }
+.case-proof-link, .case-proof-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--record-rule);
+  border-radius: 3px;
+  background: transparent;
+  font: 550 12px/1.3 var(--record-small);
+  color: var(--record-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.case-proof-link { cursor: pointer; min-height: 36px; }
+.case-proof-link > svg { flex: 0 0 auto; }
+.case-proof-link:focus-visible, .case-proof-more > summary:focus-visible { outline: 2px solid var(--record-cover); outline-offset: 2px; }
+.case-proof-link:hover { background: var(--record-rule); }
+.case-proof-more > summary { display: flex; align-items: center; gap: 4px; min-height: 32px; font: 550 12px/1.3 var(--record-small); color: var(--record-ink); cursor: pointer; list-style: none; }
+.case-proof-more[open] > summary > svg { transform: rotate(90deg); }
+.case-proof-more > summary::-webkit-details-marker { display: none; }
+@media (max-width: 767px) {
+  .case-proof-link, .case-proof-more > summary { min-height: 44px; }
+}
 .case-private-addendum {
   border-top: 3px double var(--record-crease);
   padding-top: 13px;

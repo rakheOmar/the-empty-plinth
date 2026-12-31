@@ -515,6 +515,11 @@ export default function App() {
               archivedReport={state.archivedReport}
               draftReport={state.draftReport}
               onToggleFinding={(findingId) => dispatchCue({ type: 'TOGGLE_FINDING', findingId })}
+              onOpenEvidence={(cardId) => {
+                if (stateRef.current.notebookRefreshRequired || !isShareableExhibit(stateRef.current.notebook, cardId)) return;
+                dispatchCue({ type: 'SELECT_CARD', cardId });
+                navigate('evidence', true);
+              }}
               onStartNewCase={requestNewCase}
               newCaseDisabled={!canStartNewCase(state)}
             />

@@ -1,0 +1,2 @@
+import {startLocalGameServer} from '../the-empty-plinth/tools/deploy/serve.mjs';
+const upstream=Bun.serve({hostname:'127.0.0.1',port:5856,fetch:()=>Response.json({status:'offline'},{status:503})});const t=performance.now();const s=startLocalGameServer({dist:process.argv[2],port:5857,minicoPort:upstream.port});console.log(JSON.stringify({startupMs:performance.now()-t}));await new Promise(resolve=>{process.once('SIGTERM',resolve);process.once('SIGINT',resolve)});s.stop(true);upstream.stop(true);

@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "scope": "actual previously accepted genuine June protected journal fixture replay; no new inference; actual preview and file UI",
+  "checks": [
+    "Protected actual prior journal replayed without mutation",
+    "Public identity finding blocked",
+    "Draft has exact five public door citations, no protected identity/correction, private addendum separate",
+    "Filed citations identical and explicitly selected door only",
+    "Reload retains exact public citations and private addendum with same journal",
+    "Filed public citation opens exact exhibit without changing journal",
+    "No model requests, page errors or external HTTP"
+  ],
+  "errors": [],
+  "external": [],
+  "completion": 0
+}

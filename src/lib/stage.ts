@@ -1191,6 +1191,10 @@ export function makeStage(
     if (isDisposed()) return;
     preferredMode = target;
     if (target === 'static') {
+      if (phase === 'loading' || phase === 'room-ready') {
+        releaseGraphics();
+        onProgress('');
+      }
       enterStatic('Still view');
       return;
     }

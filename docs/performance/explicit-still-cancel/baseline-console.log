@@ -1,0 +1,99 @@
+{
+  "arm": "baseline",
+  "status": "passed",
+  "rooms": [
+    {
+      "id": "81.27",
+      "start": 12964,
+      "bytes": 1896586,
+      "end": 25359,
+      "wire": 1896934
+    }
+  ],
+  "events": [
+    {
+      "label": "partial room before explicit Still",
+      "ms": 15507,
+      "live": false,
+      "draws": 68,
+      "progress": "Loading room · 20%",
+      "stillSelected": "true",
+      "threeSelected": "false",
+      "rooms": [
+        {
+          "id": "81.27",
+          "start": 12964,
+          "bytes": 147748
+        }
+      ]
+    },
+    {
+      "label": "Still tapped",
+      "ms": 16221,
+      "live": false,
+      "draws": 68,
+      "progress": "Loading room · 24%",
+      "stillSelected": "true",
+      "threeSelected": "false",
+      "rooms": [
+        {
+          "id": "81.27",
+          "start": 12964,
+          "bytes": 197248
+        }
+      ]
+    },
+    {
+      "label": "5s after Still tapped",
+      "ms": 21348,
+      "live": false,
+      "draws": 68,
+      "progress": "Loading room · 58%",
+      "stillSelected": "true",
+      "threeSelected": "false",
+      "rooms": [
+        {
+          "id": "81.27",
+          "start": 12964,
+          "bytes": 536560
+        }
+      ]
+    },
+    {
+      "label": "3D retry with old request still slow",
+      "ms": 24442,
+      "live": false,
+      "draws": 68,
+      "progress": "Loading room · 71%",
+      "stillSelected": "true",
+      "threeSelected": "false",
+      "rooms": [
+        {
+          "id": "81.27",
+          "start": 12964,
+          "bytes": 731560
+        }
+      ]
+    },
+    {
+      "label": "live 3D after retry",
+      "ms": 32033,
+      "live": true,
+      "draws": 100,
+      "progress": "",
+      "stillSelected": "false",
+      "threeSelected": "true",
+      "rooms": [
+        {
+          "id": "81.27",
+          "start": 12964,
+          "bytes": 1896586,
+          "end": 25359,
+          "wire": 1896934
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "external": []
+}

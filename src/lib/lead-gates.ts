@@ -120,9 +120,9 @@ const LEAD_PRESENTATION: Record<string, LeadPresentation> = {
     group: 'custody',
     title: 'Request the clerk’s single-item custody copy.',
     gate: defineGate({
-      prompt: 'Which record in your notebook entitles you to the custody copy?',
+      prompt: 'Which record you’ve collected gives you a reason to check who had custody of the capsule?',
       sourceIds: ['transfer', 'bulletin'],
-      reviewHint: 'The clerk needs a documented transfer or disputed custody claim, not just an inventory entry. You must have the exhibit.',
+      reviewHint: 'Look for a record of the capsule’s movement or a disputed account of when it disappeared. An inventory entry tells you what it is, not who had it.',
       options: [
         { id: 'accession', label: 'Accession card' },
         { id: 'bulletin', label: 'Reporter’s bulletin copy' },

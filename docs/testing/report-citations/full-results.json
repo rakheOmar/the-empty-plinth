@@ -1,0 +1,1023 @@
+{
+  "width": 390,
+  "height": 844,
+  "status": "passed",
+  "checks": [
+    "Fresh case has no supported findings or premature dependent leads",
+    "Direct Annex inspection plus three-record crate verification proves recovery only",
+    "Exterior carton trace closes the side-door discrepancy, not operator identification",
+    "Independent runner is required before public June finding; all four source records reviewed",
+    "Custody copy and press bulletin establish separate public custody finding",
+    "All five public findings available after 13 searches, all six remaining Verify gates exercised, no private branch",
+    "All five exact public proof chains, expandable extras, citation navigates to correct evidence and draft retained without journal mutation",
+    "Read-only selected five-finding preview is onscreen and focused, journal unchanged",
+    "Intentional confirmation files all five exactly once; closeout preserves scope of motive and no mutable report actions remain",
+    "Reload reproduces identical filed document and closeout; read-only navigation causes no extra engine commands",
+    "No model completion, external request or JS page error; all milestones fit 390px viewport"
+  ],
+  "screenshots": [
+    "00-opening.png",
+    "01-fresh-leads.png",
+    "report-initial.png",
+    "gate-crate-11.png",
+    "report-recovery.png",
+    "gate-coat-rack.png",
+    "report-door.png",
+    "gate-roster.png",
+    "report-before-runner.png",
+    "gate-runner.png",
+    "report-runner.png",
+    "gate-clerk.png",
+    "report-custody.png",
+    "gate-archive.png",
+    "02-all-five-findings.png",
+    "03-five-selected.png",
+    "04a-inline-proof.png",
+    "04b-expanded-chain.png",
+    "04c-evidence-from-citation.png",
+    "04-five-finding-draft.png",
+    "05-file-confirmation.png",
+    "06-case-closed.png",
+    "07-official-record.png",
+    "08-reloaded-official-record.png",
+    "09-closed-evidence-review.png"
+  ],
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "location": {
+        "url": "http://127.0.0.1:5857/minico/health",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "location": {
+        "url": "http://127.0.0.1:5857/minico/health",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "location": {
+        "url": "http://127.0.0.1:5857/minico/health",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED",
+      "location": {
+        "url": "http://127.0.0.1:5857/minico/health",
+        "line": 0,
+        "column": 0,
+        "lineNumber": 0,
+        "columnNumber": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "healthRequests": 4,
+  "completionRequests": 0,
+  "externalAttempts": [],
+  "measurements": [
+    {
+      "label": "00-opening",
+      "route": "establishing",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "Skip to notebookTestimonyChecking Minico3DStillArchive stillCase fileAlderbrook Civic HallThe Empty "
+    },
+    {
+      "label": "01-fresh-leads",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 01Saved locallyOpen leads3 open leads. Completed searches are filed in Evidence.Side "
+    },
+    {
+      "label": "report-initial",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publicationNo findings are ready to file.Col"
+    },
+    {
+      "label": "search-maintenance",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 17
+      },
+      "active": "1 new exhibitFoundMaintenance carbon #47Daria Kowalski cleared shelf B-2 under leak protocol at 17:4"
+    },
+    {
+      "label": "search-annex",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundCrate comparisonAnnex A-1 #11, red tag, net 8.4 kg, old Lighting Brackets stencil."
+    },
+    {
+      "label": "gate-crate-11",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 1019
+      },
+      "active": "Review collected records"
+    },
+    {
+      "label": "search-crate-11",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundCrate #11 inspectionThe investigator observed brass accession TC-1976 through the "
+    },
+    {
+      "label": "report-recovery",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publication0 of 1 selectedSelect findings, t"
+    },
+    {
+      "label": "search-security",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "3 new exhibitsFoundRead 3 new recordsAlarm and morning rosterAlarm armed 20:00–07:30. No triggering "
+    },
+    {
+      "label": "search-panel",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundAnnunciator inspectionThe override is a spring-return button eleven metres down th"
+    },
+    {
+      "label": "search-alley",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundSynchronized exterior footageArthur outside at 18:42:00. Arthur and Tom beside the"
+    },
+    {
+      "label": "gate-coat-rack",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 831
+      },
+      "active": "Review collected records"
+    },
+    {
+      "label": "search-coat-rack",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundCoat-rack carton and receiptMatching double yellow tape and FRAGILE-TOP sticker. F"
+    },
+    {
+      "label": "report-door",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publication0 of 2 selectedSelect findings, t"
+    },
+    {
+      "label": "gate-roster",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 741
+      },
+      "active": "Review collected records"
+    },
+    {
+      "label": "search-roster",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundLocker key registerJune signed out a locker key at 18:34 to finish aprons and retu"
+    },
+    {
+      "label": "report-before-runner",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publication0 of 2 selectedSelect findings, t"
+    },
+    {
+      "label": "gate-runner",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 1225
+      },
+      "active": "Review collected records"
+    },
+    {
+      "label": "search-runner",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundSetup runner's accountAt the synchronized override timestamp, the runner saw June "
+    },
+    {
+      "label": "report-runner",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publication0 of 3 selectedSelect findings, t"
+    },
+    {
+      "label": "search-press",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundReporter's bulletin copySato drafted the claim that TC-1976 vanished on Arthur's s"
+    },
+    {
+      "label": "gate-clerk",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 760
+      },
+      "active": "Review collected records"
+    },
+    {
+      "label": "search-clerk",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundSingle-item custody acknowledgmentKowalski's 17:40 transfer of TC-1976 to Crate #1"
+    },
+    {
+      "label": "report-custody",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publication0 of 4 selectedSelect findings, t"
+    },
+    {
+      "label": "gate-archive",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 505
+      },
+      "active": "Review collected records"
+    },
+    {
+      "label": "search-archive",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 81
+      },
+      "active": "1 new exhibitFoundDonor objection and archive transcript07:48. Donor's office objects to the unedite"
+    },
+    {
+      "label": "search-donor",
+      "route": "leads",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 42
+      },
+      "active": "1 new exhibitFoundConditional sponsorship letterThe donor's office ties sponsorship to presenting th"
+    },
+    {
+      "label": "02-all-five-findings",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportFindings for publication0 of 5 selectedSelect findings, t"
+    },
+    {
+      "label": "03-five-selected",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 463
+      },
+      "active": ""
+    },
+    {
+      "label": "04a-inline-proof",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "Last draft preview"
+    },
+    {
+      "label": "04b-expanded-chain",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 529
+      },
+      "active": "3 more supporting exhibits"
+    },
+    {
+      "label": "04c-evidence-from-citation",
+      "route": "evidence",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 0218 items · SavedEvidenceRegister9 / 1801Accession card02Clerk's running order03Shel"
+    },
+    {
+      "label": "04-five-finding-draft",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Saved locallyPublic reportAlderbrook Civic HallLast draft previewDraft — not filedL"
+    },
+    {
+      "label": "05-file-confirmation",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "Cancel"
+    },
+    {
+      "label": "06-case-closed",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 07Case closed · SavedPublic reportReport filed. Case closed.Filed · Case closedCapsul"
+    },
+    {
+      "label": "07-official-record",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 548
+      },
+      "active": "Report7"
+    },
+    {
+      "label": "08-reloaded-official-record",
+      "route": "report",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 482
+      },
+      "active": "TC-1976 / FILE 07Case closed · SavedPublic reportFiled · Case closedCapsule recovery on recordMara h"
+    },
+    {
+      "label": "09-closed-evidence-review",
+      "route": "evidence",
+      "viewport": [
+        390,
+        844
+      ],
+      "doc": 390,
+      "body": 390,
+      "panel": {
+        "width": 364,
+        "scrollWidth": 364,
+        "scrollTop": 0
+      },
+      "active": "TC-1976 / FILE 02Case closed · SavedEvidenceRegister12 / 1801Accession card02Clerk's running order03"
+    }
+  ],
+  "gates": {
+    "crate-11": {
+      "title": "Inspect the matching Annex crate.\nCheck the record\nVerify",
+      "prompt": "Which crate meets both the accession card and the maintenance carbon?",
+      "sources": [
+        "Accession card\n\nTC-1976. Brass and oak, 8.4 kg. Assigned to shelf B-2.",
+        "Maintenance carbon #47\n\nDaria Kowalski cleared shelf B-2 under leak protocol at 17:40, before Arthur's shift. The capsule went to a dry, red-tagged Annex crate. This copy omits the crate ID.",
+        "Crate comparison\n\nAnnex A-1 #11, red tag, net 8.4 kg, old Lighting Brackets stencil. Annex #14, red tag, net 4.1 kg. Basement #19, no red tag, net 8.4 kg."
+      ],
+      "options": [
+        "Annex #14 (red tag, 4.1 kg)",
+        "Basement #19 (no red tag, 8.4 kg)",
+        "Annex A-1 #11 (red tag, 8.4 kg)"
+      ],
+      "chosen": "Annex A-1 #11 (red tag, 8.4 kg)"
+    },
+    "coat-rack": {
+      "title": "Trace the marked carton seen outside.\nCheck the record\nVerify",
+      "prompt": "Which marking lets you match the carton from the exterior footage?",
+      "sources": [
+        "Synchronized exterior footage\n\nArthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00."
+      ],
+      "options": [
+        "Red Annex tag",
+        "Double yellow tape",
+        "Brass stencil TC-1976"
+      ],
+      "chosen": "Double yellow tape"
+    },
+    "roster": {
+      "title": "Check setup access against the apprentice cuff or Arthur's tip.\nCheck the record\nVerify",
+      "prompt": "What can you establish from the panel footage without guessing who it is?",
+      "sources": [
+        "Annunciator inspection\n\nThe override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face."
+      ],
+      "options": [
+        "The owner of Badge #04",
+        "A coffee urn receipt",
+        "An apprentice cuff, no face"
+      ],
+      "chosen": "An apprentice cuff, no face"
+    },
+    "runner": {
+      "title": "Locate the runner on the setup roster and check the time against both feeds.\nCheck the record\nVerify",
+      "prompt": "What do both camera feeds, the door log and the key register establish together, before checking with the setup runner?",
+      "sources": [
+        "Locker key register\n\nJune signed out a locker key at 18:34 to finish aprons and returned it at 19:01. She had no evening desk assignment. The cuff is standard apprentice trim.",
+        "West door and annunciator log\n\nBadge #04 out 18:42:00, in 18:46:00. Door propped 18:44:00–18:45:01. Override held 18:44:02–18:45:01. The badge alone does not identify its bearer.",
+        "Annunciator inspection\n\nThe override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face.",
+        "Synchronized exterior footage\n\nArthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00."
+      ],
+      "options": [
+        "Both men were outside during the override. June’s key window covers the override and the cuff fits apprentice trim, but the operator is not yet identified.",
+        "Arthur could have held the interior button: the badge log does not identify who was outside.",
+        "June’s key window covers the override and the cuff is apprentice trim, so together those records identify her at the panel."
+      ],
+      "chosen": "Both men were outside during the override. June’s key window covers the override and the cuff fits apprentice trim, but the operator is not yet identified."
+    },
+    "clerk": {
+      "title": "Request the clerk’s single-item custody copy.\nCheck the record\nVerify",
+      "prompt": "Which record in your notebook entitles you to the custody copy?",
+      "sources": [
+        "Maintenance carbon #47\n\nDaria Kowalski cleared shelf B-2 under leak protocol at 17:40, before Arthur's shift. The capsule went to a dry, red-tagged Annex crate. This copy omits the crate ID.",
+        "Reporter's bulletin copy\n\nSato drafted the claim that TC-1976 vanished on Arthur's shift at 07:55 and sent it at 08:16."
+      ],
+      "options": [
+        "Accession card",
+        "Reporter’s bulletin copy",
+        "Maintenance carbon #47"
+      ],
+      "chosen": "Reporter’s bulletin copy"
+    },
+    "archive": {
+      "title": "Check the approved program against Reyes's indexed transcript.\nCheck the record\nVerify",
+      "prompt": "Which reel on the running order follows the donor tribute?",
+      "sources": [
+        "Clerk's running order\n\nFounding donor tribute, then unsealing of TC-1976 and playback of Edna Reyes's reel R-1976-04. Only the clerk can authorize a change."
+      ],
+      "options": [
+        "R-1976-04",
+        "M-418",
+        "S-441"
+      ],
+      "chosen": "R-1976-04"
+    }
+  },
+  "discoveries": {
+    "maintenance": {
+      "title": "1 new exhibit",
+      "records": [
+        "Daria Kowalski cleared shelf B-2 under leak protocol at 17:40, before Arthur's shift. The capsule went to a dry, red-tagged Annex crate. This copy omits the crate ID.\n\nLimit of proof\nOmits the destination crate ID."
+      ]
+    },
+    "annex": {
+      "title": "1 new exhibit",
+      "records": [
+        "Annex A-1 #11, red tag, net 8.4 kg, old Lighting Brackets stencil. Annex #14, red tag, net 4.1 kg. Basement #19, no red tag, net 8.4 kg."
+      ]
+    },
+    "crate-11": {
+      "title": "1 new exhibit",
+      "records": [
+        "The investigator observed brass accession TC-1976 through the inspection window. Security tie S-441 is intact. The investigator did not open the crate."
+      ]
+    },
+    "security": {
+      "title": "3 new exhibits",
+      "records": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "panel": {
+      "title": "1 new exhibit",
+      "records": [
+        "The override is a spring-return button eleven metres down the interior corridor. Synchronized footage shows one hand depressing and releasing it, with an apprentice cuff but no face.\n\nLimit of proof\nShows an apprentice cuff, not a face."
+      ]
+    },
+    "alley": {
+      "title": "1 new exhibit",
+      "records": [
+        "Arthur outside at 18:42:00. Arthur and Tom beside the van at 18:44:30; the double-yellow-taped carton with a black FRAGILE-TOP sticker sits on the tailgate. Both men stay outside for the override. Arthur clears the prop at 18:45:01, then badges in with the carton at 18:46:00.\n\nLimit of proof\nExterior feed only; interior panel needs synced footage."
+      ]
+    },
+    "coat-rack": {
+      "title": "1 new exhibit",
+      "records": [
+        "Matching double yellow tape and FRAGILE-TOP sticker. Factory seal intact before inspection. Receipt M-418 and Tom's copy identify the 4.1 kg carton as a coffee urn. The opened carton contains the urn."
+      ]
+    },
+    "roster": {
+      "title": "1 new exhibit",
+      "records": [
+        "June signed out a locker key at 18:34 to finish aprons and returned it at 19:01. She had no evening desk assignment. The cuff is standard apprentice trim.\n\nLimit of proof\nLocker key record does not prove presence at the panel."
+      ]
+    },
+    "runner": {
+      "title": "1 new exhibit",
+      "records": [
+        "At the synchronized override timestamp, the runner saw June at the panel while delivering aprons. They did not see Arthur's delivery. Their setup record places them there at 18:44.\n\nLimit of proof\nIndependent account; did not witness Arthur outside."
+      ]
+    },
+    "press": {
+      "title": "1 new exhibit",
+      "records": [
+        "Sato drafted the claim that TC-1976 vanished on Arthur's shift at 07:55 and sent it at 08:16.\n\nLimit of proof\nDrafted at 07:55, sent to press at 08:16."
+      ]
+    },
+    "clerk": {
+      "title": "1 new exhibit",
+      "records": [
+        "Kowalski's 17:40 transfer of TC-1976 to Crate #11 under tie S-441. Sato signed acknowledgment at 07:42. Clerk retains this copy.\n\nLimit of proof\nSingle-item custody acknowledgment retained by the clerk."
+      ]
+    },
+    "archive": {
+      "title": "1 new exhibit",
+      "records": [
+        "07:48. Donor's office objects to the unedited R-1976-04 reel in the signed running order. Reyes describes unpaid night cleaners and a grievance absent from the official minutes.\n\nLimit of proof\nObjection alone does not prove a funding threat."
+      ]
+    },
+    "donor": {
+      "title": "1 new exhibit",
+      "records": [
+        "The donor's office ties sponsorship to presenting the approved founding tribute. This does not change the physical custody evidence."
+      ]
+    }
+  },
+  "findings": {
+    "initial": [],
+    "recovery": [
+      "recovery"
+    ],
+    "door": [
+      "recovery",
+      "door"
+    ],
+    "before-runner": [
+      "recovery",
+      "door"
+    ],
+    "runner": [
+      "recovery",
+      "door",
+      "public-june"
+    ],
+    "custody": [
+      "recovery",
+      "door",
+      "public-june",
+      "custody"
+    ],
+    "final": [
+      "recovery",
+      "door",
+      "public-june",
+      "custody",
+      "motive"
+    ]
+  },
+  "preview": {
+    "top": 548.359375,
+    "bottom": 577.46875,
+    "panelTop": 426.734375,
+    "panelBottom": 770,
+    "focused": true,
+    "visible": true
+  },
+  "draftEntries": [
+    "Locate the capsule\nphysically verified\n\nTC-1976 recovered with its custody tie intact. The 17:40 leak transfer preceded Arthur's shift.\n\nSupporting exhibits · 2\nMaintenance carbon #47\nCrate #11 inspection",
+    "Side-door incident\ndocumented\n\nArthur left his desk and took in a coffee urn. Another person held the override. The desk sheet was inaccurate.\n\nSupporting exhibits · 5\nSigned duty sheet\nWest door and annunciator log\n3 more supporting exhibits",
+    "Identify panel operator\ncorroborated\n\nJune Bell operated the panel while Arthur was outside.\n\nSupporting exhibits · 4\nLocker key register\nAnnunciator inspection\n2 more supporting exhibits",
+    "Custody record\ndocumented\n\nSato acknowledged custody at 07:42, then sent a bulletin blaming Arthur's shift.\n\nSupporting exhibits · 2\nSingle-item custody acknowledgment\nReporter's bulletin copy",
+    "Delay motive\ncorroborated\n\nThe donor objected to the unedited reel, and the sponsorship terms support a financial motive for delaying it.\n\nSupporting exhibits · 4\nSingle-item custody acknowledgment\nReporter's bulletin copy\n2 more supporting exhibits"
+  ],
+  "previewCitations": [
+    [
+      "Maintenance carbon #47",
+      "Crate #11 inspection"
+    ],
+    [
+      "Signed duty sheet",
+      "West door and annunciator log",
+      "Annunciator inspection",
+      "Synchronized exterior footage",
+      "Coat-rack carton and receipt"
+    ],
+    [
+      "Locker key register",
+      "Annunciator inspection",
+      "Synchronized exterior footage",
+      "Setup runner's account"
+    ],
+    [
+      "Single-item custody acknowledgment",
+      "Reporter's bulletin copy"
+    ],
+    [
+      "Single-item custody acknowledgment",
+      "Reporter's bulletin copy",
+      "Donor objection and archive transcript",
+      "Conditional sponsorship letter"
+    ]
+  ],
+  "confirmation": "File report and close case?\n\nOnly the selected verified findings will go on the public record. Filing ends this investigation permanently; you may still review the case file.\n\nCancel\nFile and close",
+  "filedEntries": [
+    "Locate the capsule\nphysically verified\n\nTC-1976 recovered with its custody tie intact. The 17:40 leak transfer preceded Arthur's shift.\n\nSupporting exhibits · 2\nMaintenance carbon #47\nCrate #11 inspection",
+    "Side-door incident\ndocumented\n\nArthur left his desk and took in a coffee urn. Another person held the override. The desk sheet was inaccurate.\n\nSupporting exhibits · 5\nSigned duty sheet\nWest door and annunciator log\n3 more supporting exhibits",
+    "Identify panel operator\ncorroborated\n\nJune Bell operated the panel while Arthur was outside.\n\nSupporting exhibits · 4\nLocker key register\nAnnunciator inspection\n2 more supporting exhibits",
+    "Custody record\ndocumented\n\nSato acknowledged custody at 07:42, then sent a bulletin blaming Arthur's shift.\n\nSupporting exhibits · 2\nSingle-item custody acknowledgment\nReporter's bulletin copy",
+    "Delay motive\ncorroborated\n\nThe donor objected to the unedited reel, and the sponsorship terms support a financial motive for delaying it.\n\nSupporting exhibits · 4\nSingle-item custody acknowledgment\nReporter's bulletin copy\n2 more supporting exhibits"
+  ],
+  "officialText": "ALDERBROOK CIVIC HALL\n\nOfficial record\nFiled public report\nLocate the capsule\nphysically verified\n\nTC-1976 recovered with its custody tie intact. The 17:40 leak transfer preceded Arthur's shift.\n\nSupporting exhibits · 2\nMaintenance carbon #47\nCrate #11 inspection\nSide-door incident\ndocumented\n\nArthur left his desk and took in a coffee urn. Another person held the override. The desk sheet was inaccurate.\n\nSupporting exhibits · 5\nSigned duty sheet\nWest door and annunciator log\n3 more supporting exhibits\nIdentify panel operator\ncorroborated\n\nJune Bell operated the panel while Arthur was outside.\n\nSupporting exhibits · 4\nLocker key register\nAnnunciator inspection\n2 more supporting exhibits\nCustody record\ndocumented\n\nSato acknowledged custody at 07:42, then sent a bulletin blaming Arthur's shift.\n\nSupporting exhibits · 2\nSingle-item custody acknowledgment\nReporter's bulletin copy\nDelay motive\ncorroborated\n\nThe donor objected to the unedited reel, and the sponsorship terms support a financial motive for delaying it.\n\nSupporting exhibits · 4\nSingle-item custody acknowledgment\nReporter's bulletin copy\n2 more supporting exhibits",
+  "closeout": "Filed · Case closed\nCapsule recovery on record\n\nMara has filed the verified recovery of TC-1976. Its custody tie was intact.\n\nThe clerk can bring the sealed capsule to the ceremony under the approved running order. The side-door discrepancy stands in the record separately from the capsule loss. The signed acknowledgment and later bulletin are now part of the official record. The evidence supports a possible financial motive, not a proved funding ultimatum. The corroborated panel identification is part of the filed record.\n\n5 findings filed\n\nThe case is closed. You can review its exhibits and recorded testimony, but cannot change its findings.\n\nStart new investigation",
+  "journal": [
+    {
+      "op": "search",
+      "id": "maintenance"
+    },
+    {
+      "op": "search",
+      "id": "annex"
+    },
+    {
+      "op": "search",
+      "id": "crate-11"
+    },
+    {
+      "op": "search",
+      "id": "security"
+    },
+    {
+      "op": "search",
+      "id": "panel"
+    },
+    {
+      "op": "search",
+      "id": "alley"
+    },
+    {
+      "op": "search",
+      "id": "coat-rack"
+    },
+    {
+      "op": "search",
+      "id": "roster"
+    },
+    {
+      "op": "search",
+      "id": "runner"
+    },
+    {
+      "op": "search",
+      "id": "press"
+    },
+    {
+      "op": "search",
+      "id": "clerk"
+    },
+    {
+      "op": "search",
+      "id": "archive"
+    },
+    {
+      "op": "search",
+      "id": "donor"
+    },
+    {
+      "op": "file",
+      "findings": [
+        "recovery",
+        "door",
+        "public-june",
+        "custody",
+        "motive"
+      ]
+    }
+  ]
+}
