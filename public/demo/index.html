@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>The Empty Plinth — Demo</title>
+  <meta name="description" content="Watch a full walkthrough of The Empty Plinth running live on-device Minico M2.1 witness interviews in the browser.">
+  <link rel="canonical" href="https://plinth.rakheomar.cv/demo">
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+
+  <meta property="og:site_name" content="The Empty Plinth">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="The Empty Plinth — Demo">
+  <meta property="og:description" content="Watch a walkthrough of The Empty Plinth running live on-device Minico M2.1 witness interviews in the browser.">
+  <meta property="og:url" content="https://plinth.rakheomar.cv/demo">
+  <meta property="og:image" content="https://plinth.rakheomar.cv/og.png">
+  <meta property="og:video" content="https://plinth.rakheomar.cv/demo.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Empty Plinth — Demo">
+  <meta name="twitter:description" content="Walkthrough of The Empty Plinth with live on-device Minico M2.1 witness interviews.">
+  <meta name="twitter:image" content="https://plinth.rakheomar.cv/og.png">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --foil: linear-gradient(117deg, #9d752e, #efd798 16%, #b58b40 32%, #f6e9bd 50%, #ac8234 72%, #ead08c 91%, #96702e);
+      --ink: #202020;
+      --ink-muted: #555555;
+      --hairline: #e6e6e6;
+    }
+    html, body {
+      min-height: 100%;
+      background: #ffffff;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page {
+      min-height: 100dvh;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 20px;
+      align-content: start;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid transparent;
+      border-image: var(--foil) 1;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .brand img { width: 32px; height: 32px; display: block; }
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: #262626;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid #262626;
+      transition: opacity 150ms ease;
+    }
+    .play-btn:hover { opacity: 0.88; }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+    .meta p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 68ch;
+    }
+    .download-link {
+      font-size: 13px;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+    .player-frame {
+      padding: 1px;
+      background: var(--foil);
+      box-shadow: 0 8px 32px rgb(24 20 14 / 0.08);
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #141414;
+      outline: none;
+    }
+    @media (max-width: 600px) {
+      header { flex-wrap: wrap; }
+      .page { padding: 18px 14px 32px; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <a class="brand" href="/">
+        <img src="/assets/icon.svg" alt="">
+        <h1>The Empty Plinth</h1>
+      </a>
+      <a class="play-btn" href="/">Play the game</a>
+    </header>
+
+    <div class="meta">
+      <p>Walkthrough with audio showing evidence collection, the reconstruction board, live on-device Minico M2.1 witness interviews, and side-by-side pass comparison.</p>
+      <a class="download-link" href="/demo.mp4" download="the-empty-plinth-demo.mp4">Download MP4</a>
+    </div>
+
+    <div class="player-frame">
+      <video controls playsinline preload="metadata" poster="/og.png">
+        <source src="/demo.mp4" type="video/mp4">
+        Your browser cannot play inline MP4 video. <a href="/demo.mp4">Download the demo video.</a>
+      </video>
+    </div>
+  </main>
+</body>
+</html>

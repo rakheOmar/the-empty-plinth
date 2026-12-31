@@ -184,6 +184,122 @@ async function handleStats(request: Request, env: Env): Promise<Response> {
   });
 }
 
+const DEMO_MEDIA_PREFIX = '/demo-media/';
+
+interface DemoMediaManifest {
+  total: number;
+  chunkSize: number;
+  parts: Array<{ name: string; start: number; size: number }>;
+}
+
+async function handleDemoVideo(request: Request, env: Env, origin: string): Promise<Response> {
+  const manifestRes = await env.ASSETS.fetch(new Request(`${origin}${DEMO_MEDIA_PREFIX}manifest.json`));
+  if (!manifestRes.ok) {
+    return new Response('Demo video unavailable', { status: 404 });
+  }
+  const manifest = (await manifestRes.json()) as DemoMediaManifest;
+  const total = manifest.total;
+  const rangeHeader = request.headers.get('range');
+
+  let start = 0;
+  let end = total - 1;
+  let partial = false;
+
+  if (rangeHeader) {
+    const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+    if (!match || (match[1] === '' && match[2] === '')) {
+      return new Response('Range Not Satisfiable', {
+        status: 416,
+        headers: { 'Content-Range': `bytes */${total}` },
+      });
+    }
+    if (match[1] === '') {
+      const suffix = Number(match[2]);
+      if (!Number.isFinite(suffix) || suffix <= 0) {
+        return new Response('Range Not Satisfiable', {
+          status: 416,
+          headers: { 'Content-Range': `bytes */${total}` },
+        });
+      }
+      start = Math.max(0, total - suffix);
+      end = total - 1;
+    } else {
+      start = Number(match[1]);
+      end = match[2] === '' ? total - 1 : Math.min(total - 1, Number(match[2]));
+    }
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start > end || start >= total) {
+      return new Response('Range Not Satisfiable', {
+        status: 416,
+        headers: { 'Content-Range': `bytes */${total}` },
+      });
+    }
+    partial = true;
+  }
+
+  const contentLength = end - start + 1;
+  const headers = new Headers({
+    'Content-Type': 'video/mp4',
+    'Accept-Ranges': 'bytes',
+    'Content-Length': String(contentLength),
+    'Cache-Control': 'public, max-age=86400',
+  });
+  if (partial) {
+    headers.set('Content-Range', `bytes ${start}-${end}/${total}`);
+  }
+
+  if (request.method === 'HEAD') {
+    return new Response(null, { status: partial ? 206 : 200, headers });
+  }
+
+  const selected = manifest.parts.filter((part) => {
+    const partEnd = part.start + part.size - 1;
+    return partEnd >= start && part.start <= end;
+  });
+
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      try {
+        for (const part of selected) {
+          const partStart = Math.max(0, start - part.start);
+          const partEnd = Math.min(part.size - 1, end - part.start);
+          const partRes = await env.ASSETS.fetch(new Request(`${origin}${DEMO_MEDIA_PREFIX}${part.name}`));
+          if (!partRes.ok || !partRes.body) {
+            controller.error(new Error(`Missing demo chunk ${part.name}`));
+            return;
+          }
+
+          const reader = partRes.body.getReader();
+          let cursor = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            const chunkStart = cursor;
+            const chunkEnd = cursor + value.byteLength - 1;
+            cursor += value.byteLength;
+            if (chunkEnd < partStart) continue;
+            if (chunkStart > partEnd) {
+              await reader.cancel();
+              break;
+            }
+            const sliceFrom = Math.max(0, partStart - chunkStart);
+            const sliceTo = Math.min(value.byteLength, partEnd - chunkStart + 1);
+            controller.enqueue(value.subarray(sliceFrom, sliceTo));
+            if (chunkEnd >= partEnd) {
+              await reader.cancel();
+              break;
+            }
+          }
+        }
+        controller.close();
+      } catch (err) {
+        controller.error(err);
+      }
+    },
+  });
+
+  return new Response(stream, { status: partial ? 206 : 200, headers });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -192,6 +308,12 @@ export default {
     }
     if (url.pathname === '/stats' && request.method === 'GET') {
       return handleStats(request, env);
+    }
+    if (url.pathname === '/demo.mp4' && (request.method === 'GET' || request.method === 'HEAD')) {
+      return handleDemoVideo(request, env, url.origin);
+    }
+    if ((url.pathname === '/demo' || url.pathname === '/demo/') && (request.method === 'GET' || request.method === 'HEAD')) {
+      return env.ASSETS.fetch(new Request(`${url.origin}/demo/index.html`, { method: request.method }));
     }
     return env.ASSETS.fetch(request);
   },

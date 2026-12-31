@@ -43,3 +43,6 @@ Desktop.ini
 
 # Local agent skills / design reference kits (not part of the app or build)
 /.agents/
+
+# Chunked demo video deployed via Cloudflare static assets (rebuilt locally from Downloads/demo.mp4)
+/public/demo-media/
