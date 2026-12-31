@@ -1,0 +1,13 @@
+0.00.025.124 I srv  llama_server: initializing ...
+0.00.025.163 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.025.397 I srv  init_listene: The UI is disabled
+0.00.025.411 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.025.551 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.027.402 I srv    load_model: loading model '/workspace/scratch/26ebbbd6b481/toolchain/models/Minico-M2.1-1.7B-Q4_K_M.gguf'
+0.07.143.775 I cmn          init: llama threadpool init, n_threads = 4
+0.08.055.948 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.08.062.969 I srv          init: chat template supports preserving reasoning, consider enabling it via --reasoning-preserve
+0.08.063.050 I srv  server_run_i: model loaded
+0.08.065.217 I srv  server_on_li: listening on http://127.0.0.1:5891
+The Empty Plinth local production server: http://127.0.0.1:5890/
+0.10.706.396 I srv    operator(): operator(): cleaning up before exit...

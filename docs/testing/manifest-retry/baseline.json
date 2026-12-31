@@ -1,0 +1,40 @@
+{
+  "arm": "baseline",
+  "status": "passed",
+  "manifest": [
+    {
+      "index": 1
+    }
+  ],
+  "stageChunks": [
+    "/assets/stage-CvPtkGiL.js"
+  ],
+  "events": [
+    {
+      "label": "manifest request",
+      "id": "101.24"
+    }
+  ],
+  "checks": [
+    "First actual manifest request held",
+    "Retry does not start fresh manifest while old one held",
+    "Actual live draws; no external/page errors"
+  ],
+  "errors": [],
+  "external": [],
+  "afterStill": {
+    "live": false,
+    "progress": "",
+    "draws": 0
+  },
+  "afterRetry": {
+    "live": false,
+    "progress": "",
+    "draws": 0
+  },
+  "final": {
+    "live": true,
+    "progress": "",
+    "draws": 100
+  }
+}

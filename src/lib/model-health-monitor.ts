@@ -1,6 +1,7 @@
 import type { GameMachineState } from '@/state/game-machine';
 
 type HealthSnapshot = Pick<GameMachineState, 'asyncStatus' | 'modelHealthRevision'>;
+const STARTUP_RETRY_DELAYS = [1000, 2000, 4000, 4000, 4000] as const;
 
 export function startModelHealthMonitor(
   read: () => HealthSnapshot,
@@ -9,6 +10,9 @@ export function startModelHealthMonitor(
 ): () => void {
   let stopped = false;
   let timer: number | undefined;
+  let startupTimer: number | undefined;
+  let startupRetry = 0;
+  let observedReady = false;
   let active: AbortController | null = null;
   let reconnect = navigator.onLine === false;
   const visible = () => document.visibilityState === 'visible';
@@ -19,8 +23,23 @@ export function startModelHealthMonitor(
     pending?.abort();
   }
 
+  function cancelStartupRetry() {
+    if (startupTimer !== undefined) window.clearTimeout(startupTimer);
+    startupTimer = undefined;
+  }
+
+  function scheduleStartupRetry() {
+    if (observedReady || startupRetry >= STARTUP_RETRY_DELAYS.length || stopped || !visible()) return;
+    cancelStartupRetry();
+    startupTimer = window.setTimeout(() => {
+      startupTimer = undefined;
+      void poll();
+    }, STARTUP_RETRY_DELAYS[startupRetry++]);
+  }
+
   async function poll() {
     if (stopped || !visible() || active || read().asyncStatus === 'interviewing') return;
+    cancelStartupRetry();
     const request = new AbortController();
     active = request;
     const revision = read().modelHealthRevision;
@@ -32,6 +51,10 @@ export function startModelHealthMonitor(
     active = null;
     if (stopped || !visible() || request.signal.aborted || read().modelHealthRevision !== revision || read().asyncStatus === 'interviewing') return;
     publish(ok);
+    if (ok) {
+      observedReady = true;
+      cancelStartupRetry();
+    } else scheduleStartupRetry();
   }
 
   function startForeground() {
@@ -44,6 +67,7 @@ export function startModelHealthMonitor(
     if (!visible()) {
       if (timer !== undefined) window.clearInterval(timer);
       timer = undefined;
+      cancelStartupRetry();
       cancelProbe();
     } else if (!stopped && timer === undefined) {
       startForeground();
@@ -72,6 +96,7 @@ export function startModelHealthMonitor(
     window.removeEventListener('offline', noteOffline);
     window.removeEventListener('online', noteOnline);
     if (timer !== undefined) window.clearInterval(timer);
+    cancelStartupRetry();
     cancelProbe();
   };
 }

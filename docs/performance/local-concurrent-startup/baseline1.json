@@ -1,0 +1,22 @@
+{
+  "name": "baseline1",
+  "status": "passed",
+  "errors": [],
+  "external": [],
+  "health": [
+    {
+      "time": 15916.048151,
+      "status": 200
+    }
+  ],
+  "nativeReadyMs": 14390.811113,
+  "httpReadyMs": 15569.715095000001,
+  "introReadyMs": 16050.189968,
+  "documentaryReadyMs": 16350.958676,
+  "browserMinicoReadyMs": 16453.592036000002,
+  "exit": {
+    "code": 143,
+    "signal": null
+  },
+  "cleanup": true
+}

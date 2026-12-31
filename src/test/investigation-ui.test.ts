@@ -135,6 +135,23 @@ describe('investigation affordances', () => {
     expect(busy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Inspect the matching Annex crate\.")(?=[^>]*disabled="")[^>]*>/);
   });
 
+  it('allows only local lead preparation during a live interview and blocks discovery attachments while busy', () => {
+    const notebook=sampleNotebook();
+    notebook.leads.push({id:'clerk',title:'Clerk record'},{id:'maintenance',title:'Check maintenance records'});
+    notebook.cards.push({id:'transfer',title:'Maintenance carbon #47',text:'Transfer',facts:[]});
+    const discovery={leadId:'maintenance',cards:[notebook.cards.at(-1)!]};
+    const ready=renderLeads({notebook,busy:true,canPrepareWhileInterviewing:true,lastDiscovery:discovery});
+    expect(ready).toContain('Witness answering. Review collected records now');
+    const verify=ready.match(/<button(?=[^>]*data-action="verify")(?=[^>]*aria-label="Verify: Request the clerk’s single-item custody copy\.")[^>]*>/)?.[0];
+    expect(verify).toBeDefined();
+    expect(verify).not.toContain('disabled=""');
+    expect(ready).toMatch(/<button(?=[^>]*data-action="search")(?=[^>]*disabled="")[^>]*>/);
+    expect(ready).toMatch(/<button[^>]+disabled=""[^>]*>Attach &amp; ask<\/button>/);
+    const regularBusy=renderLeads({notebook,busy:true,lastDiscovery:discovery});
+    expect(regularBusy).not.toContain('Witness answering. Review collected records now');
+    expect(regularBusy).toMatch(/<button(?=[^>]*data-action="verify")(?=[^>]*disabled="")[^>]*>/);
+  });
+
   it('opens a single found record immediately but collapses multi-record discoveries', () => {
     const card = { id: 'door', title: 'West door and annunciator log', text: 'Collected record', facts: [] };
     const html = renderLeads({ lastDiscovery: { leadId: 'security', cards: [card] } });

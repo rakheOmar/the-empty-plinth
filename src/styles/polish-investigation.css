@@ -2186,3 +2186,10 @@
   font-weight: 650;
 }
 .discovery-pass-cue > button svg { flex-shrink: 0; }
+
+.lead-preparation-note { margin: 0 0 8px; font: 500 12px/1.45 var(--reading-font); color: var(--inv-ink); }
+.lead-register .lead-verification-option[aria-pressed="true"] { border-color: #8b744d; background: #eee6d3; }
+.lead-register .lead-verification-option[aria-pressed="true"]::before { background: #725a35; border-color: #725a35; }
+.lead-tentative-choice { display: grid; gap: 7px; margin-top: 9px; }
+.lead-tentative-choice > p { margin: 0; font: 500 12px/1.4 var(--reading-font); color: var(--inv-ink); }
+.lead-tentative-choice > button { min-height: 44px; }

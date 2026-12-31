@@ -1,0 +1,1 @@
+An existing Minico server is running on port 5891; run bun tools/deploy/serve.mjs instead.

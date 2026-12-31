@@ -1,0 +1,35 @@
+{
+  "name": "candidate-post-ready-failure",
+  "status": "failed",
+  "errors": [],
+  "external": [],
+  "health": [
+    {
+      "time": 2320.351283,
+      "status": 503
+    },
+    {
+      "time": 3339.6984970000003,
+      "status": 503
+    },
+    {
+      "time": 5358.30191,
+      "status": 503
+    },
+    {
+      "time": 9376.374997,
+      "status": 503
+    },
+    {
+      "time": 13373.552336,
+      "status": 200
+    }
+  ],
+  "httpReadyMs": 865.8061260000002,
+  "introReadyMs": 2528.970408,
+  "documentaryReadyMs": 2919.0239730000003,
+  "earlyLabel": "TESTIMONY\nMinico offline",
+  "nativeReadyMs": 11555.884951,
+  "browserMinicoReadyMs": 13392.953621,
+  "error": "Error: ENOENT: no such file or directory, open '/proc/87/task/87/children'\n    at Object.readFileSync (node:fs:487:20)\n    at /workspace/scratch/26ebbbd6b481/local-startup-qa/failure-smoke.cjs:2:2492"
+}

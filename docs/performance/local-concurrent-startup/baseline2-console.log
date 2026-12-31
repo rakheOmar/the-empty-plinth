@@ -1,0 +1,1 @@
+{"name":"baseline2","status":"passed","errors":[],"external":[],"health":[{"time":9531.506522,"status":200}],"nativeReadyMs":8209.781557999999,"httpReadyMs":8828.286928,"introReadyMs":9785.566284999999,"documentaryReadyMs":10371.398889999999,"browserMinicoReadyMs":10588.435115,"exit":{"code":143,"signal":null},"cleanup":true}

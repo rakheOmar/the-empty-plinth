@@ -640,6 +640,19 @@
   margin: 6px 0 8px;
 }
 .case-closeout p { font-size: 13px; line-height: 1.5; margin: 0 0 8px; }
+.case-closeout-reveal {
+  margin: 12px 0;
+  padding: 11px 12px;
+  border: 1px solid #83744e;
+  background: #1b231d;
+  color: var(--case-paper, #f1ead8);
+}
+.case-closeout-reveal h3 { margin: 0 0 9px; font: 550 19px/1.15 var(--reading-font, Georgia, serif); color: var(--case-brass-light, #d4bd86); }
+.case-closeout-reveal ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+.case-closeout-reveal li { display: grid; grid-template-columns: 47px minmax(0, 1fr); gap: 9px; align-items: baseline; font-size: 13px; line-height: 1.35; }
+.case-closeout-reveal time { color: var(--case-brass-light, #d4bd86); font-variant-numeric: tabular-nums; font-weight: 650; }
+.case-closeout-reveal li span { overflow-wrap: anywhere; }
+.case-closeout-reveal p { margin: 9px 0 0; padding-top: 7px; border-top: 1px solid #554b36; font-weight: 650; color: var(--case-brass-light, #d4bd86); }
 .case-closeout-count {
   padding-top: 8px;
   border-top: 1px solid #83744e;

@@ -74,6 +74,34 @@ describe('record notebook views', () => {
     expect(failedProjection).toContain('Confidential record.');
   });
 
+  it('reveals custody chronology only for an actually filed and publicly supported custody finding', () => {
+    const cards=caseFile.cards.map(card=>({id:card.id,title:card.title,text:card.text,facts:[]}));
+    const findings=caseFile.findings.map(f=>({id:f.id,title:f.text,available:true,blocked:false,status:f.proof,proof:f.proof}));
+    const notebook=fixture({cards,findings});
+    const custody=caseFile.findings.find(f=>f.id==='custody')!;
+    const door=caseFile.findings.find(f=>f.id==='door')!;
+    const report:Report={filed:true,headline:[`${custody.id} [${custody.proof}] — ${custody.text}`]};
+    const props={notebook,selectedFindings:[],archivedReport:report,onToggleFinding:vi.fn()};
+    const html=renderToStaticMarkup(createElement(ReportView,props));
+    const reveal=html.match(/<section class="case-closeout-reveal".*?<\/section>/s)?.[0] ?? '';
+    expect(reveal).toContain('The signature came first.');
+    for(const time of ['07:42','07:55','08:16'])expect(reveal).toContain(`<time dateTime="${time}">${time}</time>`);
+    expect(reveal).toContain('34 minutes from signature to public claim.');
+    expect(reveal).not.toMatch(/June Bell|financial motive|Crate #11|tie S-441/);
+    expect(html).toContain('Your findings are on record');
+    expect(html).not.toContain('Capsule recovery on record');
+    const other=renderToStaticMarkup(createElement(ReportView,{...props,archivedReport:{filed:true,headline:[`${door.id} [${door.proof}] — ${door.text}`]}}));
+    expect(other).not.toContain('Custody chronology');
+    const missing=renderToStaticMarkup(createElement(ReportView,{...props,notebook:fixture({...notebook,cards:cards.filter(card=>card.id!=='handoff')})}));
+    expect(missing).not.toContain('Custody chronology');
+    expect(missing).toContain('The signed acknowledgment and later bulletin are now part of the official record.');
+    const draft=renderToStaticMarkup(createElement(ReportView,{...props,archivedReport:null,selectedFindings:['custody'],draftReport:{findings:['custody'],report:{...report,filed:false}}}));
+    expect(draft).not.toContain('Custody chronology');
+    const protectedReport=renderToStaticMarkup(createElement(ReportView,{...props,notebook:fixture({...notebook,protected:true}),archivedReport:{...report,private_note:'Confidential record'}}));
+    expect(protectedReport).toContain('Custody chronology');
+    expect(protectedReport.match(/<section class="case-closeout-reveal".*?<\/section>/s)?.[0]).not.toContain('Confidential record');
+  });
+
   it('gives partial closure without implying unfiled findings or revealing a protected identity', () => {
     const report = { filed: true, headline: ['door [Corroborated] — The shift sheet was inaccurate.'], open: ['recovery', 'custody', 'motive'], private_note: 'Confidential record.' };
     const html = renderToStaticMarkup(createElement(ReportView, {

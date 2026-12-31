@@ -37,6 +37,7 @@ export function createStageHost(element: HTMLElement, callbacks: StageCallbacks,
   let layout: Layout = {};
   let stage: StageController | null = null;
   let pending: AbortController | null = null;
+  let moduleLoad: Promise<StageModule> | null = null;
   let disposed = false;
 
   function showStill(instant = false) {
@@ -54,6 +55,15 @@ export function createStageHost(element: HTMLElement, callbacks: StageCallbacks,
     showStill(true);
   }
 
+  function getStageModule() {
+    if (!moduleLoad) {
+      const loading = loadStage();
+      moduleLoad = loading;
+      void loading.catch(() => { if (moduleLoad === loading) moduleLoad = null; });
+    }
+    return moduleLoad;
+  }
+
   function beginGraphics() {
     if (disposed || stage || pending || preferred !== '3d') return;
     const attempt = new AbortController();
@@ -62,8 +72,8 @@ export function createStageHost(element: HTMLElement, callbacks: StageCallbacks,
 
     void (async () => {
       try {
-        const [module, manifest] = await Promise.all([loadStage(), loadManifest(attempt.signal)]);
-        if (disposed || attempt.signal.aborted || preferred !== '3d') return;
+        const [module, manifest] = await Promise.all([getStageModule(), loadManifest(attempt.signal)]);
+        if (disposed || pending !== attempt || attempt.signal.aborted || preferred !== '3d') return;
 
         // One owner at a time for the shared fallback images; makeStage retains all GPU decisions.
         still.cancel();
@@ -73,7 +83,7 @@ export function createStageHost(element: HTMLElement, callbacks: StageCallbacks,
         stage.setLayout(layout);
         stage.setRenderMode('3d');
       } catch (error) {
-        if (disposed || attempt.signal.aborted || preferred !== '3d') return;
+        if (disposed || pending !== attempt || attempt.signal.aborted || preferred !== '3d') return;
         attempt.abort();
         stage?.dispose();
         stage = null;
@@ -92,7 +102,9 @@ export function createStageHost(element: HTMLElement, callbacks: StageCallbacks,
     if (stage) {
       stage.setRenderMode(mode);
     } else if (mode === 'static') {
-      // Dynamic imports already started cannot be cancelled, but no renderer or GLB is created.
+      const abandoned = pending;
+      pending = null;
+      abandoned?.abort();
       callbacks.onProgress?.('');
       enterStill('Still view');
     } else {

@@ -10,6 +10,7 @@ import {
   LEAD_GROUP_ORDER,
   getLeadDisplayTitle,
   resolveLeadStatus,
+  type LeadGate,
 } from '@/lib/lead-gates';
 import { Lock, X } from '@/components/Icons';
 import { MagnifyingGlass, CaretRight, FolderOpen, FolderSimple, FileText } from '@phosphor-icons/react';
@@ -20,6 +21,7 @@ export interface LeadsViewProps {
   closed?: boolean;
   lastDiscovery: LeadDiscovery | null;
   busy: boolean;
+  canPrepareWhileInterviewing?: boolean;
   onSearch: (leadId: string) => void;
   onGateMistake: () => void;
   onDismissDiscovery: () => void;
@@ -33,6 +35,7 @@ export function LeadsView({
   closed = Boolean(notebook?.filed),
   lastDiscovery,
   busy,
+  canPrepareWhileInterviewing = false,
   onSearch,
   onGateMistake,
   onDismissDiscovery,
@@ -41,6 +44,7 @@ export function LeadsView({
   onReviewReferralPass,
 }: LeadsViewProps) {
   const [openGateId, setOpenGateId] = useState<string | null>(null);
+  const [tentativeOption, setTentativeOption] = useState<string | null>(null);
   const [wrongOption, setWrongOption] = useState<string | null>(null);
   const [reviewSources, setReviewSources] = useState(false);
   const [searchingLead, setSearchingLead] = useState<string | null>(null);
@@ -48,6 +52,7 @@ export function LeadsView({
   const previousDiscovery = useRef(lastDiscovery);
 
   const rows = notebook?.leads ?? [];
+  const preparing = busy && canPrepareWhileInterviewing && !closed;
   const passCue = closed || !onReviewReferralPass ? null : getReferralPassCue(notebook, lastDiscovery);
   const cueName = passCue ? WITNESS_NAME[passCue.witnessId].split(' ')[0] : null;
   const grouped = LEAD_GROUP_ORDER.map((group) => ({
@@ -72,6 +77,30 @@ export function LeadsView({
     if (busy || closed) return;
     setSearchingLead(leadId);
     onSearch(leadId);
+  }
+
+  useEffect(() => {
+    if (!openGateId || !notebook) return;
+    if (closed || !notebook.leads.some(lead => lead.id === openGateId) || !resolveLeadStatus(openGateId, notebook).gate) {
+      setOpenGateId(null);
+      setTentativeOption(null);
+      setWrongOption(null);
+      setReviewSources(false);
+    }
+  }, [openGateId, notebook, closed]);
+
+  function submitGate(leadId: string, optionId: string, gate: LeadGate) {
+    if (busy || closed || !notebook) return;
+    setTentativeOption(null);
+    if (gate.validate(optionId, notebook)) {
+      setOpenGateId(null);
+      setWrongOption(null);
+      searchLead(leadId);
+    } else {
+      setWrongOption(optionId);
+      setReviewSources(true);
+      onGateMistake();
+    }
   }
 
   if (closed) {
@@ -153,6 +182,7 @@ export function LeadsView({
             <Button
               type="button"
               variant="secondary"
+              disabled={busy}
               onClick={() => onAttachAndInterview(lastDiscovery.cards.map((card) => card.id))}
             >
               Attach &amp; ask
@@ -180,6 +210,7 @@ export function LeadsView({
       ) : (
         <div className="lead-groups" aria-label="Open leads">
           <p className="lead-progress-explainer">{rows.length} open {rows.length === 1 ? 'lead' : 'leads'}. Completed searches are filed in Evidence.</p>
+          {preparing && <p className="lead-preparation-note" role="status">Witness answering. Review collected records now; searches resume after the reply.</p>}
           {grouped.map((group) => (
             <section key={group.key} className="lead-register-group" aria-label={group.label}>
               <div className="ledger-heading lead-folder-heading">
@@ -213,11 +244,12 @@ export function LeadsView({
                             className="lead-register-action"
                             data-action="verify"
                             aria-label={`${isOpen ? 'Close' : 'Verify'}: ${displayTitle}`}
-                            disabled={busy}
+                            disabled={busy && !preparing}
                             aria-expanded={isOpen}
                             aria-controls={isOpen ? gateId : undefined}
                             onClick={() => {
                               setOpenGateId(isOpen ? null : lead.id);
+                              setTentativeOption(null);
                               setWrongOption(null);
                               setReviewSources(false);
                             }}
@@ -279,23 +311,25 @@ export function LeadsView({
                                 className="lead-verification-option"
                                 data-incorrect={wrongOption === opt.id || undefined}
                                 aria-describedby={wrongOption === opt.id ? gateId + '-error' : undefined}
-                                disabled={busy}
+                                disabled={busy && !preparing}
+                                aria-pressed={preparing || tentativeOption !== null ? tentativeOption === opt.id : undefined}
                                 onClick={() => {
-                                  if (status.gate!.validate(opt.id, notebook)) {
-                                    setOpenGateId(null);
+                                  if (preparing || tentativeOption !== null) {
+                                    setTentativeOption(opt.id);
                                     setWrongOption(null);
-                                    searchLead(lead.id);
-                                  } else {
-                                    setWrongOption(opt.id);
-                                    setReviewSources(true);
-                                    onGateMistake();
+                                    return;
                                   }
+                                  submitGate(lead.id, opt.id, status.gate!);
                                 }}
                               >
                                 {opt.label}
                               </Button>
                             ))}
                           </div>
+                          {tentativeOption !== null && <div className="lead-tentative-choice">
+                            <p>Tentative choice — not checked. {busy ? 'Verify and search once the reply arrives.' : 'Review your choice, then verify and search.'}</p>
+                            <Button type="button" disabled={busy} onClick={() => submitGate(lead.id, tentativeOption, status.gate!)}>Verify and search</Button>
+                          </div>}
                           {err && <p className="lead-verification-error" id={gateId + '-error'} role="alert">{status.gate.reviewHint}</p>}
                         </div>
                       )}

@@ -70,6 +70,8 @@ function setup(mode: RenderMode) {
   return {
     host, stage, makeStage, loadStage, loadManifest, onMode, onProgress, first, second, classes,
     finish() { requestedModule.resolve({ makeStage }); requestedManifest.resolve(manifest); },
+    finishModule() { requestedModule.resolve({ makeStage }); },
+    detachManifest() { const old=requestedManifest; requestedManifest=deferred(); return old; },
     failModule() { requestedModule.reject(new Error('chunk request dropped')); },
     failManifest() { requestedManifest.reject(new Error('manifest request dropped')); },
     resetLoad() { requestedModule = deferred(); requestedManifest = deferred(); },
@@ -137,6 +139,7 @@ describe('deferred stage host', () => {
     expect(s.loadStage).toHaveBeenCalledTimes(1);
     expect(s.loadManifest).toHaveBeenCalledTimes(1);
     s.host.setRenderMode('static');
+    expect(s.loadManifest.mock.calls[0][0].aborted).toBe(true);
     await s.host.updatePresentation(hearing);
     s.finish();
     await settle();
@@ -151,15 +154,22 @@ describe('deferred stage host', () => {
     s.host.dispose();
   });
 
-  it('rapidly toggling to Still then back before pending completion does not duplicate loads', async () => {
+  it('cancels old manifest and starts fresh on explicit retry without duplicating the renderer import', async () => {
     const s = setup('3d');
+    const first=s.loadManifest.mock.calls[0][0];
+    const old=s.detachManifest();
     s.host.setRenderMode('static');
+    expect(first.aborted).toBe(true);
     s.host.setRenderMode('3d');
     s.host.setRenderMode('3d');
+    expect(s.loadStage).toHaveBeenCalledTimes(1);
+    expect(s.loadManifest).toHaveBeenCalledTimes(2);
+    expect(s.loadManifest.mock.calls[1][0].aborted).toBe(false);
     s.finish();
     await settle();
-    expect(s.loadStage).toHaveBeenCalledTimes(1);
-    expect(s.loadManifest).toHaveBeenCalledTimes(1);
+    expect(s.makeStage).toHaveBeenCalledTimes(1);
+    old.resolve(manifest);
+    await settle();
     expect(s.makeStage).toHaveBeenCalledTimes(1);
     s.host.dispose();
   });
@@ -171,7 +181,7 @@ describe('deferred stage host', () => {
       try {
         await s.host.updatePresentation(hearing);
         if (failure === 'module') s.failModule();
-        else s.failManifest();
+        else { s.finishModule(); s.failManifest(); }
         await settle();
         expect(s.makeStage).not.toHaveBeenCalled();
         expect(s.onMode).toHaveBeenLastCalledWith('static', '3D room unavailable');
@@ -182,7 +192,7 @@ describe('deferred stage host', () => {
         s.host.setRenderMode('3d');
         s.finish();
         await settle();
-        expect(s.loadStage).toHaveBeenCalledTimes(2);
+        expect(s.loadStage).toHaveBeenCalledTimes(failure === 'module' ? 2 : 1);
         expect(s.loadManifest).toHaveBeenCalledTimes(2);
         expect(s.makeStage).toHaveBeenCalledTimes(1);
         expect(s.stage.updatePresentation).toHaveBeenCalledWith(hearing);

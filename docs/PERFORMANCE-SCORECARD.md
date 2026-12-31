@@ -1,9 +1,10 @@
-# Performance evidence at the 346-test checkpoint
+# Performance evidence at the 354-test checkpoint
 
 Measurements are separate controlled experiments, not a combined game-wide speed multiplier. Use their linked raw reports for exact source, environment and limitations. The game is local single-player, so account/database scaling is not an applicable benchmark. The oversized history fixture is deliberately synthetic legal gameplay, not a normal player's dialogue length or a Minico benchmark.
 
 | Improvement | Measured before → after | Scope / limitation |
 | --- | --- | --- |
+| [Concurrent local launcher](performance/local-concurrent-startup/README.md) | game HTTP **12.199→0.550s (22.17×)**, intro **12.918→1.303s (9.91×)**, leads **13.361→1.557s (8.58×)** | Actual four alternating native local launches, documentary usable while model warms, genuine ready label; not inference/whole-app speed |
 | [Audio first-interaction delivery](performance/REPORT.md) | first cue **10.05×** faster, ambience **32.279→2.214 s (14.58×)**, audio wire **7,245,978→330,706 B** | Historical independent browser A/B at 2 Mbps, 150ms, 4× CPU; lower gain at 4 Mbps, not overall app speed |
 | [Blood notebook retrieval](refactor/FINAL-VERIFICATION.md) | **55.05×** at 400 synthetic long legal turns; **5.74×** at 10 normal turns | Historical independently measured optimized WASM; recovered binary matched before structural refactor, later controlled parity/no material normal median regression |
 | [Lazy Three.js initialization](performance/lazy-3d-startup/README.md) | mandatory JS transfer **376,051→211,594 B**, ready median **6.472→5.040 s** | Actual Still cold mobile browser, 4× CPU / 1.5 Mbps / 150 ms, two alternating matched pairs, no model |

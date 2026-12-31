@@ -1,0 +1,16 @@
+1 | import assert from 'node:assert/strict';
+2 | import path from 'node:path';
+3 | const root=path.resolve('the-empty-plinth'),toolchain=path.resolve('toolchain'), rows=[];const script=path.join(root,'tools/deploy/run-local.sh');const save=()=>Bun.write('local-startup-qa/faults.json',JSON.stringify(rows,null,2));
+4 | async function get(url){try{const r=await fetch(url,{signal:AbortSignal.timeout(500)});return {status:r.status,text:await r.text()}}catch{return null}}
+5 | async function run(name,overrides={}){const env={...process.env,PATH:path.join(toolchain,'bun/node_modules/.bin')+':'+process.env.PATH,TOOLCHAIN_ROOT:toolchain,PORT:'5890',MINICO_PORT:'5891',...overrides};const proc=Bun.spawn(['bash',script],{cwd:root,env,stdout:Bun.file(`local-startup-qa/fault-${name}.log`),stderr:Bun.file(`local-startup-qa/fault-${name}.log`)});const code=await Promise.race([proc.exited,Bun.sleep(20000).then(()=>null)]);if(code===null){proc.kill('SIGTERM');await proc.exited;throw Error('launcher failed to exit '+name)};return {name,code,game:await get('http://127.0.0.1:5890/'),native:await get('http://127.0.0.1:5891/health')};}
+
+ENOENT: no such file or directory, posix_spawn 'bash'
+    path: "bash",
+ syscall: "posix_spawn",
+   errno: -2,
+    code: "ENOENT"
+
+      at run (/workspace/scratch/26ebbbd6b481/local-startup-qa/faults.mjs:5:221)
+      at /workspace/scratch/26ebbbd6b481/local-startup-qa/faults.mjs:6:21
+
+Bun v1.5.0 (Linux x64)

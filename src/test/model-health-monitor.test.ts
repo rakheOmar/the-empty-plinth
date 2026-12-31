@@ -33,7 +33,7 @@ beforeEach(() => {
   state = { asyncStatus: 'idle', modelHealthRevision: 0 };
   vi.stubGlobal('document', page);
   vi.stubGlobal('navigator', navigatorState);
-  vi.stubGlobal('window', Object.assign(network, { setInterval, clearInterval }));
+  vi.stubGlobal('window', Object.assign(network, { setInterval, clearInterval, setTimeout, clearTimeout }));
 });
 
 afterEach(() => {
@@ -44,6 +44,49 @@ afterEach(() => {
 });
 
 describe('advisory model health lifecycle', () => {
+  it('tries a bounded startup burst only until ready, then retains the steady interval', async () => {
+    const {probe,pending}=deferredProbe();
+    const publish=vi.fn();
+    stop=startModelHealthMonitor(()=>state,probe,publish);
+    pending[0].resolve(false);await flush();
+    await vi.advanceTimersByTimeAsync(999);expect(probe).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);expect(probe).toHaveBeenCalledTimes(2);
+    pending[1].resolve(false);await flush();
+    await vi.advanceTimersByTimeAsync(2000);expect(probe).toHaveBeenCalledTimes(3);
+    pending[2].resolve(true);await flush();
+    await vi.advanceTimersByTimeAsync(21999);expect(probe).toHaveBeenCalledTimes(3);
+    await vi.advanceTimersByTimeAsync(1);expect(probe).toHaveBeenCalledTimes(4);
+    pending[3].resolve(false);await flush();
+    await vi.advanceTimersByTimeAsync(24999);expect(probe).toHaveBeenCalledTimes(4);
+    await vi.advanceTimersByTimeAsync(1);expect(probe).toHaveBeenCalledTimes(5);
+  });
+
+  it('exhausts at most five extra startup retries while the model stays unavailable', async () => {
+    const {probe,pending}=deferredProbe();
+    stop=startModelHealthMonitor(()=>state,probe,vi.fn());
+    for(const [i,delay] of [1000,2000,4000,4000,4000].entries()) {
+      pending[i].resolve(false);await flush();
+      await vi.advanceTimersByTimeAsync(delay);expect(probe).toHaveBeenCalledTimes(i+2);
+    }
+    pending[5].resolve(false);await flush();
+    await vi.advanceTimersByTimeAsync(9999);expect(probe).toHaveBeenCalledTimes(6);
+    await vi.advanceTimersByTimeAsync(1);expect(probe).toHaveBeenCalledTimes(7);
+  });
+
+  it('clears startup retry on hidden and cancels superseded health probes', async () => {
+    const {probe,pending}=deferredProbe();
+    const publish=vi.fn();
+    stop=startModelHealthMonitor(()=>state,probe,publish);
+    pending[0].resolve(false);await flush();
+    visibility('hidden');await vi.advanceTimersByTimeAsync(30000);
+    expect(probe).toHaveBeenCalledTimes(1);expect(vi.getTimerCount()).toBe(0);
+    visibility('visible');expect(probe).toHaveBeenCalledTimes(2);
+    pending[1].resolve(false);await flush();
+    state.asyncStatus='interviewing';await vi.advanceTimersByTimeAsync(2000);
+    expect(probe).toHaveBeenCalledTimes(2);
+    stop();stop=undefined;expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('does not start or wake the health timer while hidden, probes once on foreground, and cancels stale hidden results', async () => {
     visibility('hidden');
     const { probe, pending } = deferredProbe();

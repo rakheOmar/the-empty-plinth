@@ -25,12 +25,13 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
+bun tools/deploy/serve.mjs &
+proxy_pid=$!
 for ((i=1; i<=90; i++)); do
+  if ! kill -0 "$proxy_pid" 2>/dev/null; then echo 'Local game server exited during startup.' >&2; exit 1; fi
   if ! kill -0 "$model_pid" 2>/dev/null; then echo 'Minico exited during startup.' >&2; exit 1; fi
   if curl -fsS --connect-timeout 1 --max-time 2 "http://127.0.0.1:$MINICO_PORT/health" 2>/dev/null | grep -q '"status":"ok"'; then break; fi
   if [[ "$i" -eq 90 ]]; then echo 'Minico did not become healthy.' >&2; exit 1; fi
   sleep 1
 done
-bun tools/deploy/serve.mjs &
-proxy_pid=$!
 wait "$proxy_pid"

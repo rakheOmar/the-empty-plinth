@@ -155,6 +155,7 @@ export default function App() {
 
   const busy = !showGame || state.asyncStatus !== 'idle' || state.notebookRefreshRequired;
   const interviewBusy = state.asyncStatus === 'interviewing';
+  const canPrepareWhileInterviewing = !closed && interviewBusy && state.lastInterview?.status === 'running' && !state.notebookRefreshRequired;
   const modelDisplay = selectModelDisplay(state);
   const interviewId = interviewBusy ? state.activeOperationId : null;
   const cancelActiveInterview = (id: number) => {
@@ -344,6 +345,7 @@ export default function App() {
               notebook={state.notebook}
               lastDiscovery={state.lastDiscovery}
               busy={busy}
+              canPrepareWhileInterviewing={canPrepareWhileInterviewing}
               onSearch={(leadId) => void operations.execute({ kind: 'search', leadId })}
               onGateMistake={() => playSound('error')}
               onDismissDiscovery={() => dispatch({ type: 'DISMISS_DISCOVERY' })}
@@ -353,6 +355,7 @@ export default function App() {
                 navigate('evidence', true);
               }}
               onAttachAndInterview={(cardIds) => {
+                if (!canStartAsync(stateRef.current)) return;
                 dispatchCue({ type: 'PIN_CARDS', cardIds });
                 navigate('witness', true);
               }}
@@ -402,7 +405,7 @@ export default function App() {
               onTogglePin={(cardId) => dispatchCue({ type: 'TOGGLE_PIN', cardId })}
               onOpenLeads={() => navigate('leads', true)}
               busy={busy}
-              canEditSketchWhileInterviewing={!closed && state.asyncStatus === 'interviewing' && state.lastInterview?.status === 'running' && !state.notebookRefreshRequired}
+              canEditSketchWhileInterviewing={canPrepareWhileInterviewing}
               onChangeSlot={(slot: SlotId, value: string) =>
                 dispatchCue({ type: 'SET_DRAFT_SLOT', slot, value })
               }

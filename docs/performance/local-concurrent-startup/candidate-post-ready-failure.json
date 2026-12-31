@@ -1,0 +1,49 @@
+{
+  "name": "candidate-post-ready-failure",
+  "status": "passed",
+  "errors": [],
+  "external": [],
+  "health": [
+    {
+      "time": 941.9244190000002,
+      "status": 503
+    },
+    {
+      "time": 2178.3393020000003,
+      "status": 503
+    },
+    {
+      "time": 4183.688037,
+      "status": 503
+    },
+    {
+      "time": 8211.622263,
+      "status": 503
+    },
+    {
+      "time": 12219.437144,
+      "status": 200
+    },
+    {
+      "time": 25926.471472,
+      "status": 502
+    }
+  ],
+  "httpReadyMs": 405.07485500000007,
+  "introReadyMs": 1286.6316209999998,
+  "documentaryReadyMs": 2205.109173,
+  "earlyLabel": "TESTIMONY\nMinico offline",
+  "nativeReadyMs": 10693.511797,
+  "browserMinicoReadyMs": 12250.340509,
+  "healthyAfterModelExit": null,
+  "gameAfterModelExit": 200,
+  "proxyHealthAfterExit": 502,
+  "browserOfflineAfterModelExit": true,
+  "exit": {
+    "code": 143,
+    "signal": null
+  },
+  "cleanup": true,
+  "gameAfterCleanup": null,
+  "nativeAfterCleanup": null
+}

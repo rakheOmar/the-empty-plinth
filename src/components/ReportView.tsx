@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type Ref } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { CaretRight, Check, Lock } from '@/components/Icons';
-import { FINDING_LABELS } from '@/lib/constants';
+import { FINDING_LABELS, TIMELINE_HINTS } from '@/lib/constants';
 import { reportProofExhibits } from '@/lib/report-proof';
 import type { Card, Notebook, Report } from '@/types/game';
 import type { ReportDraft } from '@/state/game-machine';
@@ -19,19 +19,35 @@ export interface ReportViewProps {
   newCaseDisabled?: boolean;
 }
 
-function CaseCloseout({ report, onStartNewCase, newCaseDisabled }: { report: Report; onStartNewCase?: () => void; newCaseDisabled?: boolean }) {
+function custodyChronology(notebook: Notebook | null, report: Report) {
+  if (!report.filed) return null;
+  const ids = reportProofExhibits(notebook, report, 'custody').map(card => card.id);
+  if (!ids.includes('handoff') || !ids.includes('bulletin')) return null;
+  const acknowledgment = TIMELINE_HINTS.handoff.time;
+  const [drafted, sent] = TIMELINE_HINTS.bulletin.time.split(' → ');
+  const minutes = (clock: string | undefined) => {
+    const match = /^(\d{2}):(\d{2})$/.exec(clock ?? '');
+    return match ? Number(match[1]) * 60 + Number(match[2]) : NaN;
+  };
+  const gap = minutes(sent) - minutes(acknowledgment);
+  if (!(minutes(drafted) > minutes(acknowledgment) && minutes(sent) > minutes(drafted) && gap > 0)) return null;
+  return { acknowledgment, drafted, sent, gap };
+}
+
+function CaseCloseout({ report, notebook, onStartNewCase, newCaseDisabled }: { report: Report; notebook: Notebook | null; onStartNewCase?: () => void; newCaseDisabled?: boolean }) {
   const published = new Set((report.headline ?? []).flatMap(line => {
     const match = /^([^ ]+) \[[^\]]+\] — /u.exec(line);
     return match && Object.hasOwn(FINDING_LABELS, match[1]) ? [match[1]] : [];
   }));
   const remainingCore = [...new Set((report.open ?? []).filter(id => id !== 'public-june' && Object.hasOwn(FINDING_LABELS, id) && !published.has(id)))];
   const recovered = published.has('recovery');
+  const chronology = custodyChronology(notebook, report);
   const privateRecord = Boolean(report.private_note);
   const optionalUnfiled = !privateRecord && !published.has('public-june') && (report.available ?? []).includes('public-june');
   const consequences = [
     recovered ? 'The clerk can bring the sealed capsule to the ceremony under the approved running order.' : '',
     published.has('door') ? 'The side-door discrepancy stands in the record separately from the capsule loss.' : '',
-    published.has('custody') ? 'The signed acknowledgment and later bulletin are now part of the official record.' : '',
+    published.has('custody') && !chronology ? 'The signed acknowledgment and later bulletin are now part of the official record.' : '',
     published.has('motive') ? 'The evidence supports a possible financial motive, not a proved funding ultimatum.' : '',
     published.has('public-june') ? 'The corroborated panel identification is part of the filed record.' : '',
   ].filter(Boolean);
@@ -43,6 +59,15 @@ function CaseCloseout({ report, onStartNewCase, newCaseDisabled }: { report: Rep
       <p>{recovered
         ? 'Mara has filed the verified recovery of TC-1976. Its custody tie was intact.'
         : 'Mara has filed what the evidence supports. The rest is not part of this public record.'}</p>
+      {chronology && <section className="case-closeout-reveal" aria-label="Custody chronology">
+        <h3>The signature came first.</h3>
+        <ol>
+          <li><time dateTime={chronology.acknowledgment}>{chronology.acknowledgment}</time><span>Custody acknowledged</span></li>
+          <li><time dateTime={chronology.drafted}>{chronology.drafted}</time><span>Bulletin drafted blaming Arthur’s shift</span></li>
+          <li><time dateTime={chronology.sent}>{chronology.sent}</time><span>Bulletin sent</span></li>
+        </ol>
+        <p>{chronology.gap} minutes from signature to public claim.</p>
+      </section>}
       {consequences.length > 0 && <p className="case-closeout-consequences">{consequences.join(' ')}</p>}
       {published.size > 0 && <p className="case-closeout-count">
         <strong>{published.size}</strong> {published.size === 1 ? 'finding' : 'findings'} filed
@@ -170,7 +195,7 @@ export function ReportView({
     return (
       <section className="narrative-view narrative-report case-report" aria-label="Filed public report">
         {report?.filed ? <>
-          <CaseCloseout report={report} onStartNewCase={onStartNewCase} newCaseDisabled={newCaseDisabled} />
+          <CaseCloseout report={report} notebook={notebook} onStartNewCase={onStartNewCase} newCaseDisabled={newCaseDisabled} />
           <ReportDocument report={report} notebook={notebook} onOpenEvidence={onOpenEvidence} />
         </> : <div className="case-report-no-findings" role="status">Case closed. The filed document is not yet available to display.</div>}
       </section>
